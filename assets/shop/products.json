@@ -18,6 +18,9 @@
       ],
       "unit": "Stück",
       "price": 20,
+        "until": "2026-12-24",
+   "price-after": 20,
+      "out": "2028-03-18",
       "pickupRequired": false,
       "decorateJuice": false
     },
@@ -87,6 +90,9 @@
       "variants": ["Standard"],
       "unit": "Stück",
       "price": 20,
+      "until": "2026-12-24",
+   "price-after": 15,
+      "out": "2027-01-24",
       "pickupRequired": false
     },
     {
@@ -102,6 +108,9 @@
       "variants": ["Standard"],
       "unit": "Stück",
       "price": 20,
+        "until": "2026-12-24",
+   "price-after": 15,
+      "out": "2027-01-24",
       "pickupRequired": false
     },
     {
@@ -116,6 +125,9 @@
       "variants": ["Standard"],
       "unit": "Stück",
       "price": 10,
+      "until": "2026-12-24",
+   "price-after": 7,
+      "out": "2027-01-24",
       "pickupRequired": false
     },
      {
@@ -130,6 +142,9 @@
       "variants": ["Standard"],
       "unit": "Stück",
       "price": 10,
+      "until": "2026-12-24",
+   "price-after": 15,
+      "out": "",
       "pickupRequired": false
     },
     {
@@ -150,6 +165,9 @@
       "variants": ["Textilkunst", "Blumen", "Holz", "eigene Idee"],
       "unit": "Stück",
       "price": 25,
+      "until": "",
+   "price-after": 25,
+      "out": "",
       "pricesByVariant": {
         "Textilkunst": 25,
         "Blumen": 25,

@@ -2645,6 +2645,19 @@ async function loadBooksFromWorkIndex() {
     const publishedStr = String(meta.published || "").trim();
     if (publishedStr && publishedStr > todayStr) return null;
 
+    // Gegenstück zu "published": "out" ist der LETZTE Tag, an dem der
+    // Artikel im Shop steht, ab dem Tag danach ist er vollständig weg —
+    // alle Sprachen, alle Varianten, Werkstatt- und Gebrauchtexemplare
+    // eingeschlossen. Absichtlich NICHT die graue "Bald wieder
+    // verfügbar"-Karte (das heißt ja: kommt wieder), sondern dieselbe
+    // vollständige Abwesenheit wie bei einem noch nicht erschienenen
+    // Buch. Bestände bleiben dabei in der meta.json stehen und werden
+    // nur nicht mehr angeboten; nichts wird gelöscht. Wirkt nur im
+    // Shop: Artikelseite, Startseiten-Karussell und Autorenseite lesen
+    // work-index.json und zeigen ohnehin keinen Preis.
+    const outStr = String(meta.out || "").trim();
+    if (outStr && outStr < todayStr) return null;
+
     // Stock-driven availability, PER LANGUAGE — a book can well have used
     // German copies but no used English ones, so "bestand" lives UNDER
     // each entry of meta.sprachen, not beside it. meta.sprachen is an
@@ -2739,7 +2752,24 @@ async function loadBooksFromWorkIndex() {
       ? (totalVorrat <= 0)
       : (!isAvailable || meta.comingSoon === true);
 
-    const pricePrint = toNumber(meta["price-print"] ?? meta.pricePrint ?? meta.price_print ?? meta.price);
+    // Preisumstellung zum Stichtag: "until" ist der letzte Tag, an dem
+    // "price-print" gilt; ab dem Tag danach gilt "priceprint-after".
+    // Fehlt "priceprint-after", bleibt der alte Preis stehen. Das ist
+    // eine echte, dauerhafte Neufestsetzung des gebundenen Preises, KEINE
+    // befristete Aktion: der neue Preis ersetzt den alten schlicht, ohne
+    // durchgestrichenen Altpreis und ohne Ribbon (anders als die "sales"-
+    // Logik, die auf preisgebundene Bücher nicht angewandt werden darf,
+    // siehe DOCUMENTATION.md "Buchpreisbindung"). Ein späteres
+    // Zurücksetzen auf den alten Wert würde die Abfolge nachträglich zu
+    // einer unzulässigen Rabattaktion machen.
+    // Betrifft nur den regulären Neupreis. Werkstattexemplare rechnen
+    // weiter aus "specs" und gebrauchte Exemplare aus
+    // "ueberlassungspreis" + Aufschlag, beide bleiben unberührt.
+    const pricePrintAfter = toNumber(meta["priceprint-after"]);
+    const priceUntilStr = String(meta.until || "").trim();
+    const pricePrint = (priceUntilStr && priceUntilStr < todayStr && pricePrintAfter != null)
+      ? pricePrintAfter
+      : toNumber(meta["price-print"] ?? meta.pricePrint ?? meta.price_print ?? meta.price);
 const priceDigital = toNumber(meta["price-digital"] ?? meta.priceDigital ?? meta.price_digital);
 
 if (pricePrint == null && priceDigital == null) return null; // nothing sellable
@@ -2906,10 +2936,33 @@ async function loadMerchProducts() {
     if (s && s.id) salesById.set(String(s.id), s);
   });
 
+  // Dieselbe Datumsregel wie bei Büchern (siehe loadBooksFromWorkIndex),
+  // nur mit den Feldnamen, die zum Preisfeld dieser Datei passen:
+  // "price"/"price-after" statt "price-print"/"priceprint-after".
+  const todayStr = new Date().toISOString().slice(0, 10);
+
   return items
     .filter(p => p && (p.page || "") === "webshop")
+    // "out" = letzter Tag im Shop, danach ist das Produkt vollständig weg
+    // (keine graue Karte). Für saisonale Artikel heißt das: das Datum muss
+    // zum nächsten Mal von Hand hochgesetzt werden, sie kommen nicht von
+    // selbst zurück.
+    .filter(p => {
+      const outStr = String(p.out || "").trim();
+      return !(outStr && outStr < todayStr);
+    })
     .map(p => {
-      const price = toNumber(p.price);
+      // "until" = letzter Tag des alten Preises, ab dem Tag danach gilt
+      // "price-after". Ersetzt NUR den Grundpreis; eine Variante mit
+      // eigenem Eintrag in "pricesByVariant" behält ihren Preis (siehe
+      // priceByVariant unten). Die Zugabepreise am Ende der products.json
+      // (cover, farbschnitt, kordel, holzschmuck) sind davon nicht
+      // erfasst — das sind eigene Zahlen.
+      const priceAfter = toNumber(p["price-after"]);
+      const untilStr = String(p.until || "").trim();
+      const price = (untilStr && untilStr < todayStr && priceAfter != null)
+        ? priceAfter
+        : toNumber(p.price);
       const variants = Array.isArray(p.variants) ? p.variants : ["Standard"];
       // Same shape as books: an explicit price-per-variant map, no
       // string-sniffing. Most merch charges the same price regardless of

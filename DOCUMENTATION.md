@@ -1346,6 +1346,12 @@ z. B. `"reznik-debater"`):
 ],
 ```
 
+**Achtung, das Beispiel oben benutzt ein Buch und ist genau deshalb ein
+schlechtes Vorbild:** technisch geht es, rechtlich darf dort kein
+preisgebundenes Buch stehen (siehe die Korrektur weiter unten in diesem
+Abschnitt). Für Bücher gibt es stattdessen `until`/`priceprint-after`,
+siehe "Preisumstellung und Shop-Ende zum Stichtag".
+
 `"amount"` statt `"percent"` für einen festen Euro-Abzug (z. B. `4.50`).
 `"from"` und `"until"` sind beide optional (`"YYYY-MM-DD"`): ohne `"from"`
 gilt der Rabatt sofort, ohne `"until"` unbefristet. Mit beiden gesetzt
@@ -1392,11 +1398,22 @@ Preisangaben gebunden. Deshalb gilt:
   hat. Nicht weil das technisch unmöglich wäre, sondern weil Bücher rechtlich
   anders (strenger) behandelt werden müssen als Merch.
 - **`assets/shop/products.json`** ist bewusst der Ort für alles, was sich
-  **ändern darf** — die zentrale `sales`-Liste (siehe oben) gilt für Bücher
-  UND Merch, weil ein zeitlich befristeter Rabatt nach den gesetzlichen
-  Ausnahmen der Buchpreisbindung zulässig ist, aber eben nur als
-  vorübergehende, klar befristete Aktion, nicht als dauerhafte
-  Preisänderung am Buch selbst. Merch (T-Shirts, Socken etc.) unterliegt
+  **ändern darf** — die zentrale `sales`-Liste (siehe oben) ist technisch
+  für Bücher UND Merch gebaut, weil sie über die `id` beide Quellen
+  bedient. **Korrektur (15.12.2026):** Hier stand früher, ein zeitlich
+  befristeter Rabatt sei nach den gesetzlichen Ausnahmen der
+  Buchpreisbindung zulässig. Das war falsch und widersprach dem Abschnitt
+  "Was grundsätzlich NICHT erlaubt ist" ganz oben, der genau diese Form
+  ausschließt: eine befristete "-10% bis 08.09."-Aktion ist das Gegenteil
+  einer dauerhaften Preisänderung und damit der Fall, den das Gesetz
+  verhindern soll. Für ein preisgebundenes Buch darf in der `sales`-Liste
+  also **kein** Eintrag stehen. Zulässig sind nur die anerkannten
+  Ausnahmen (Werkstatt-/Mängelexemplare, gebrauchte Exemplare, nach 18
+  Monaten aus der Bindung entlassene Titel) und die dauerhafte
+  Neufestsetzung über `until`/`priceprint-after` (siehe
+  "Preisumstellung und Shop-Ende zum Stichtag"). Dass die Mechanik auch
+  für Bücher funktioniert, heißt nicht, dass sie für Bücher benutzt
+  werden darf. Merch (T-Shirts, Socken etc.) unterliegt
   der Buchpreisbindung ohnehin nicht und darf frei rabattiert werden — es
   lebt in derselben Datei, weil es ohnehin schon "das veränderliche Zeug"
   ist, keine so strengen Regeln wie Bücher befolgen muss.
@@ -1429,6 +1446,80 @@ Modal-Preiszeile (Durchstreichung + `.sale-badge`-Pille), und beim
 Warenkorb/Bestellmail (`resolveModalSelection()` → `applySale()`, siehe
 "Preis-/Varianten-Architektur" weiter oben), damit der tatsächlich in der
 Mail stehende Preis korrekt reduziert ist.
+
+### Preisumstellung und Shop-Ende zum Stichtag (`until`, `*-after`, `out`)
+
+Abzugrenzen vom Rabatt-/Sale-System oben, das ist **nicht** dasselbe. Drei
+optionale Felder, direkt am Artikel, tagesgenau und ohne Pflege am
+Stichtag selbst:
+
+| Feld | Buch (`assets/work/books/<slug>/meta.json`) | Merch (`assets/shop/products.json`) |
+|---|---|---|
+| letzter Tag des alten Preises | `until` | `until` |
+| Preis ab dem Tag danach | `priceprint-after` | `price-after` |
+| letzter Tag im Shop | `out` | `out` |
+
+Die Feldnamen für den Folgepreis unterscheiden sich bewusst, weil sich
+jeder an sein eigenes Preisfeld anlehnt: `price-print` beim Buch, `price`
+bei Merch. Leerer String oder fehlendes Feld heißt "nicht gesetzt", dann
+passiert nichts. Beide Daten sind **einschließlich** des genannten Tages:
+`"until": "2026-12-18"` heißt, am 18.12. gilt noch der alte Preis, ab dem
+19.12. der neue. Fehlt der Folgepreis, bleibt der alte Preis stehen.
+
+**Wirkung:**
+
+- `until` + Folgepreis ersetzen **nur den Grundpreis**. Eine Variante mit
+  eigenem Eintrag in `pricesByVariant` behält ihren Preis (ausdrückliche
+  Nutzerentscheidung). Werkstattexemplare rechnen weiter aus `specs` und
+  gebrauchte Exemplare aus `ueberlassungspreis` + Aufschlag, beide bleiben
+  unberührt. Ebenso wenig erfasst sind die Zugabepreise am Ende der
+  `products.json` (`cover`, `farbschnitt`, `kordel`, `holzschmuck`), das
+  sind eigene Zahlen.
+- `out` nimmt den Artikel **vollständig** aus dem Shop: alle Sprachen,
+  alle Varianten, Werkstatt- und Gebrauchtexemplare eingeschlossen. Keine
+  graue "Bald wieder verfügbar"-Karte, denn die heißt "kommt wieder".
+  Gegenstück zum `published`-Riegel, der ein Buch bis zum Erscheinen
+  vollständig abwesend hält. Bestände bleiben dabei in der `meta.json`
+  stehen und werden nur nicht mehr angeboten, nichts wird gelöscht. Für
+  saisonale Artikel heißt das: das Datum muss zum nächsten Mal von Hand
+  hochgesetzt werden, sie kommen nicht von selbst zurück.
+- `out` wirkt **nur im Shop**. Artikelseite, Startseiten-Karussell und
+  Autorenseite lesen `assets/work-index.json`, das keines dieser Felder
+  kennt, und zeigen ohnehin keinen Preis. Ein Buch behält also seine
+  Seite, ist aber nicht mehr bestellbar.
+
+**Buchpreisbindung — der entscheidende Unterschied zum Sale-System.** Eine
+Umstellung über `until`/`priceprint-after` ist eine **dauerhafte
+Neufestsetzung** des gebundenen Preises durch den Verlag, und als solche
+zulässig. Deshalb ersetzt der neue Preis den alten schlicht: keine
+Durchstreichung des Altpreises, kein Ribbon, keine Aktionssprache. Der
+Satz weiter oben, `price-print` niemals anzufassen, bezieht sich auf
+**Rabatte** und gilt dafür unverändert. Ein befristeter Nachlass auf ein
+preisgebundenes Buch gehört weiterhin nicht hierher, und nach dem
+Abschnitt "Was grundsätzlich NICHT erlaubt ist" ganz oben auch nicht in
+die `sales`-Liste.
+
+**Die Falle dabei:** Wird ein Folgepreis später wieder auf den alten Wert
+zurückgesetzt, ist die Abfolge im Ergebnis eine befristete Rabattaktion
+auf ein preisgebundenes Buch, auch wenn jeder einzelne Schritt für sich
+wie eine Neufestsetzung aussieht. Vor so einem Rücksetzer prüfen. Bei
+einer echten Neufestsetzung gehören außerdem die übrigen Vertriebswege
+informiert (`alsoPublished`, z. B. Amazon, und die Autorenseite).
+
+**Kein Abgleich im Warenkorb, bewusst.** Der Warenkorb liegt im
+localStorage und speichert `unitPrice` fest. Ein Korb, der über den
+Stichtag hinweg offen bleibt, schickt den alten Preis oder einen
+ausgelaufenen Artikel in die Anfragemail. Da jede Bestellung ohnehin eine
+Anfrage ist und per Mail bestätigt wird (siehe "Rechtsstatus des
+Webshops"), wird der Fall dort abgefangen statt durch zusätzliche
+Prüflogik im Shop.
+
+**Umsetzung:** vier kleine Stellen in `webpages/webshop/index.html`, je
+zwei in `loadBooksFromWorkIndex()` (der `out`-Riegel neben dem
+`published`-Riegel, die `pricePrint`-Ermittlung) und zwei in
+`loadMerchProducts()` (ein `.filter()` für `out`, die `price`-Ermittlung).
+Alles Weitere, also Variantenpreise, Karte, Modal und Bestellmail, hängt
+schon an diesen beiden Werten und folgt von selbst.
 
 **Sale-Ribbon — Verlauf der Korrekturen:** Drei Iterationen, jeweils ohne
 Möglichkeit, live im Browser zu testen (kein Browser-Zugriff in dieser

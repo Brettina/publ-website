@@ -12,7 +12,10 @@
 
     "tags": ["relationship", "facereading", "guide","publishing", "book","translation"],
     "excerpt": "Für alle, die an die Liebe auf den ersten Blick glauben, sowie phenomenologisch Interessierte.",
- "price-print":28,
+  "price-print":28,
+   "until": "2026-12-18",
+   "priceprint-after": 22,
+   "out": "2027-03-18",
   "sprachen": {
     "Deutsch": {
       "bestand": {
