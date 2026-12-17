@@ -115,6 +115,30 @@
     {
       "type": "work",
       "category": "books",
+      "slug": "drei-reiche",
+      "title": "Die Saga der drei Reiche",
+      "published": "2026-12-20",
+      "updated": "2026-12-20",
+      "eigenanteil": "Übersetzung ins Deutsche",
+      "hidden": false,
+      "tags": [
+        "chinesisch",
+        "classic",
+        "book",
+        "translation"
+      ],
+      "excerpt": "Für alle Liebhaber von beinahe so stattgefundener Geschichten.",
+      "description": "",
+      "images": [
+        "/assets/work/books/drei-reiche/buch_hero.jpg"
+      ],
+      "cover": "/assets/work/books/drei-reiche/buch_hero.jpg",
+      "contentUrl": "/assets/work/books/drei-reiche/article.html",
+      "metaUrl": "/assets/work/books/drei-reiche/meta.json"
+    },
+    {
+      "type": "work",
+      "category": "books",
       "slug": "jung-lichtstrahl",
       "title": "Ein Lichtstrahl seiner Liebe",
       "published": "2024-10-01",

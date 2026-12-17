@@ -1785,6 +1785,26 @@ function buildZustandOptions(p, sprache) {
 // (editing a cart item needs to preselect its saved Zustand).
 let pendingZustandPreselect = null;
 
+// Aufpreis für "Eigenes Cover" als Zugabe zu einem Buch. Normalfall ist
+// die globale Zugabe aus products.json (coverZugabe), je Cover-Art. Ein
+// einzelnes Buch darf das überschreiben: "coverAufpreis" in seiner
+// meta.json gilt dann für JEDE Cover-Art dieses Buchs. Gedacht für
+// Ausgaben, deren Einband eine andere Arbeit ist als das übliche
+// Wunschcover (z. B. die Saga der drei Reiche mit Zikadenpapier und
+// Bambusholz). Eine Zugabe ist das trotzdem: das Buch selbst wird
+// weiter zu seinem gebundenen Preis verkauft, der Aufpreis steht
+// getrennt daneben (siehe renderModalPriceForVariant) — das ist der
+// Grund, warum ein teureres Sonderexemplar NICHT als Werkstatt-
+// exemplar angelegt wird, siehe DOCUMENTATION.md "Werkstattexemplare".
+// Alle drei Stellen, die einen Cover-Aufpreis anzeigen oder rechnen,
+// gehen durch diese Funktion, damit Beschriftung, Auswahlliste und
+// Preiszeile nicht auseinanderlaufen können.
+function coverAufpreisFuer(p, art) {
+  const eigener = toNumber(p?.coverAufpreis);
+  if (eigener != null) return eigener;
+  return coverZugabe.preiseByArt[art] ?? coverZugabe.preis ?? 0;
+}
+
 // Reads the modal's current dropdown state and resolves it to ONE
 // concrete thing to sell: which variant, which Sprache, which Zustand
 // (books only), and the resulting unit price. Both the price display
@@ -1837,10 +1857,10 @@ function resolveModalSelection(p) {
   // "Eigenes Cover" — Weg 2 (Zugabe zu einem Buch): eigener,
   // unabhängiger Block, analog zu Farbschnitt/Holzschmuck. Jedes Cover
   // ist immer personalisiert (eigenes Design/eigene Vorstellung), kein
-  // zusätzlicher Haken dafür nötig.
+  // zusätzlicher Haken dafür nötig. Aufpreis siehe coverAufpreisFuer.
   const coverAdd = isBook && !!modalCoverAdd?.checked;
   const coverArt = coverAdd ? (modalCoverArt?.value || coverZugabe.arten[0] || "") : "";
-  const coverAufpreis = coverAdd ? (coverZugabe.preiseByArt[coverArt] ?? coverZugabe.preis ?? 0) : 0;
+  const coverAufpreis = coverAdd ? coverAufpreisFuer(p, coverArt) : 0;
 
   // "Eigenes Cover" — Weg 1 (eigenständiges Produkt): Maße statt
   // Zustand/Sprache, da nicht an ein Buch gebunden. Die Art-Auswahl
@@ -2119,14 +2139,21 @@ function openProductModal(p, opts = {}) {
   if (modalCoverAdd) modalCoverAdd.checked = false;
   if (modalCoverArtWrap) modalCoverArtWrap.style.display = "none";
   if (modalCoverAddLabel) {
-    modalCoverAddLabel.textContent = `Eigenes Cover dazu bestellen (ab +${formatEUR(coverZugabe.preis)})`;
+    // "ab" = die günstigste Cover-Art dieses Buchs, nicht pauschal der
+    // globale Grundpreis — sonst stünde bei einem Buch mit eigenem
+    // Aufpreis in der Beschriftung eine andere Zahl als in der
+    // Preiszeile darunter.
+    const abPreis = coverZugabe.arten.length
+      ? Math.min(...coverZugabe.arten.map(art => coverAufpreisFuer(p, art)))
+      : coverAufpreisFuer(p, "");
+    modalCoverAddLabel.textContent = `Eigenes Cover dazu bestellen (ab +${formatEUR(abPreis)})`;
   }
   if (modalCoverArt) {
     modalCoverArt.innerHTML = "";
     coverZugabe.arten.forEach(art => {
       const opt = document.createElement("option");
       opt.value = art;
-      const preis = coverZugabe.preiseByArt[art] ?? coverZugabe.preis;
+      const preis = coverAufpreisFuer(p, art);
       opt.textContent = `${art} (+${formatEUR(preis)})`;
       modalCoverArt.appendChild(opt);
     });
@@ -2829,6 +2856,10 @@ return {
   id: w.id,
   slug: w.slug,
   category: w.category,
+
+  // Optionaler eigener Cover-Aufpreis dieses Buchs, siehe
+  // coverAufpreisFuer. Fehlt das Feld, gilt die globale Zugabe.
+  coverAufpreis: toNumber(meta.coverAufpreis),
 
   name: title,
   author,

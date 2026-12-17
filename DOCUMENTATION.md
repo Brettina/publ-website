@@ -669,6 +669,28 @@ Mechanismen:
 - Hinweistext zum manuellen Bild-Anhang/zur Beschreibung in den Notizen
   erscheint bei Weg 1 immer, bei Weg 2 sobald die Checkbox an ist —
   gleiche `mailto:`-Einschränkung wie bei Holzschmuck.
+
+**Eigener Aufpreis für ein einzelnes Buch (17.12.2026).** Ein Buch darf
+`"coverAufpreis": 8` in seiner `meta.json` tragen. Dieser Wert schlägt
+dann bei Weg 2 die globale Zugabe, und zwar für JEDE Cover-Art dieses
+Buchs; Bücher ohne das Feld bleiben bei 25 € bzw. 40 €. Gedacht für
+Ausgaben, deren Einband eine andere Arbeit ist als das übliche
+Wunschcover, erster Fall: die Saga der drei Reiche mit Zikadenpapier und
+Bambusholz. Im Code geht alles durch `coverAufpreisFuer(p, art)`, das
+Beschriftung ("ab +X €"), Auswahlliste und Preiszeile gemeinsam versorgt,
+damit die drei nicht auseinanderlaufen.
+
+**Warum das der richtige Ort für ein teureres Sonderexemplar ist.** Ein
+besonders ausgestattetes Exemplar gehört NICHT in den
+`bestand.werkstatt`-Topf, auch wenn es verlockend aussieht, dort einfach
+einen höheren Preis zu hinterlegen. Das Werkstattexemplar ist rechtlich
+ein Mängelexemplar (siehe oben), der Kunde bekommt beim Auswählen
+ausdrücklich gesagt, das Exemplar könne fehlerhaft sein, und genau diese
+Eigenschaft begründet die Ausnahme von der Buchpreisbindung. Ein
+schöneres, teureres Buch ist das Gegenteil davon. Als Zugabe bleibt
+dagegen alles sauber getrennt: das Buch wird zu seinem festgesetzten
+Preis verkauft, der Einband ist eine zusätzliche Leistung und steht mit
+eigenem Betrag daneben ("+ Eigenes Cover (Holz): 8,00 € = 30,00 €").
 - Per echtem Codelauf geprüft: Weg 1 "eigene Idee" + Maße 20×15×3 cm →
   40,00 €; Weg 2 Buch (8 €) + Cover "Holz" (25 €) → 33,00 €, beides
   korrekt im Warenkorb, der Preisanzeige und im Bestelltext.
