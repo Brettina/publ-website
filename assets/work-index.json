@@ -26,7 +26,7 @@
       "type": "work",
       "category": "articles",
       "slug": "agents-sind-tot",
-      "title": "Agents sind tot, lang leben die Agenten!",
+      "title": "Agents sind tot, es leben die Agenten!",
       "published": "2026-12-19",
       "updated": "2026-12-19",
       "eigenanteil": "",
@@ -39,8 +39,10 @@
       ],
       "excerpt": "Werden Vermittler überflüssig, wenn jeder selbst senden kann? Ein Blick auf die Zahlen.",
       "description": "",
-      "images": [],
-      "cover": "",
+      "images": [
+        "/assets/work/articles/agents-sind-tot/C-schreiber.png"
+      ],
+      "cover": "/assets/work/articles/agents-sind-tot/C-schreiber.png",
       "contentUrl": "/assets/work/articles/agents-sind-tot/article.html",
       "metaUrl": "/assets/work/articles/agents-sind-tot/meta.json"
     },
