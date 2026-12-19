@@ -1,6 +1,22 @@
 {
-  "generatedAt": "2026-11-22T10:05:00.119Z",
+  "generatedAt": "2026-12-19T10:52:55.287Z",
   "items": [
+    {
+      "slug": "agents-sind-tot",
+      "title": "Agents sind tot, lang leben die Agenten!",
+      "date": "2026-12-19",
+      "excerpt": "Werden Vermittler überflüssig, wenn jeder selbst senden kann? Ein Blick auf die Zahlen.",
+      "tags": [
+        "media",
+        "ai",
+        "publishing",
+        "article"
+      ],
+      "cover": "",
+      "contentUrl": "/assets/work/blog/agents-sind-tot/article.html",
+      "sourceUrl": "/assets/work/articles/agents-sind-tot/article.html",
+      "sourceCategory": "articles"
+    },
     {
       "slug": "termin-2026-10-31",
       "title": "BuchBerlin",
