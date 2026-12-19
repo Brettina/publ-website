@@ -1,10 +1,11 @@
 {
   "id": "agents-sind-tot",
-  "title": "Agents sind tot, lang leben die Agenten!",
+  "title": "Agents sind tot, es leben die Agenten!",
   "author": "Bettina Lohr",
   "published": "2026-12-19",
   "updated": "2026-12-19",
   "available": "nein",
+    "cover": "/assets/work/articles/agents-sind-tot/C-schreiber.png",
   "tags": ["media", "ai", "publishing", "article"],
   "excerpt": "Werden Vermittler überflüssig, wenn jeder selbst senden kann? Ein Blick auf die Zahlen."
 }
