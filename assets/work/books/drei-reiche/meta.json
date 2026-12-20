@@ -20,8 +20,8 @@
   "sprachen": {
     "Deutsch": {
       "bestand": {
-        "regulaer": { "anzahl": 1 },
-        "werkstatt": { "anzahl": 0 },
+        "regulaer": { "anzahl": 0 },
+        "werkstatt": { "anzahl": 1 },
         "gebraucht": [
           { "anzahl": 0, "ueberlassungspreis": 5 }
         ]
