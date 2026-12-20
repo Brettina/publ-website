@@ -12,7 +12,7 @@
 // Neuer Tag in einer meta.json? Hier eine Zeile ergänzen, sonst erscheint
 // der englische Rohwert.
 const TAG_LABELS_DE = {
-  therapy: "Therapie",
+  therapy: "Heilung",
   guide: "Ratgeber",
   publishing: "Verlagswesen",
   translation: "Übersetzung",
@@ -35,7 +35,7 @@ const TAG_LABELS_DE = {
   ai: "KI",
   fair: "Messe",
   christmas: "Weihnachten",
-  merch: "Merch"
+  merch: "Spittel"
 };
 
 function tagLabel(t) {
