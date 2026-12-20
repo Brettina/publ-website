@@ -37,12 +37,17 @@
       ],
       "status": "verfügbar",
       "variants": [
-
-        "L"
-
+        "Weiß (L)",
+        "Schwarz (L)",
+        "Partneredition weiß + schwarz (Größen nach Wunsch)"
       ],
       "unit": "Stück",
       "price": 15,
+      "pricesByVariant": {
+        "Weiß (L)": 15,
+        "Schwarz (L)": 15,
+        "Partneredition weiß + schwarz (Größen nach Wunsch)": 25
+      },
       "pickupRequired": false,
       "decorateJuice": false
     },

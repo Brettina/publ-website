@@ -7,6 +7,7 @@
 
   <meta name="description" content="Laden. Anfrage per E-Mail." />
   <link rel="stylesheet" href="/assets/styles.css?v=5" />
+  <script src="/assets/tags.js"></script>
   <link rel="icon" href="/img/webicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="/img/webicon.png" />
   <meta name="color-scheme" content="light dark" />
@@ -1233,38 +1234,7 @@
       return Number.isFinite(n) ? n : null;
     }
 
-    // Tags are stored in English (meta.json/products.json) since they're
-    // also used as internal filter keys — this only translates the
-    // DISPLAYED label, never the underlying value used for matching/URLs.
-    const TAG_LABELS_DE = {
-      therapy: "Therapie",
-      guide: "Ratgeber",
-      publishing: "Verlagswesen",
-      translation: "Übersetzung",
-      christian: "Christlich",
-      biography: "Biografie",
-      book: "Buch",
-      relationship: "Beziehung",
-      facereading: "Gesichtslesen",
-      morphology: "Gesichtslesen",
-      chinese: "Chinesisch",
-      classic: "Klassiker",
-      media: "Medien",
-      ai: "KI",
-      game: "Spiel",
-      psychology: "Psychologie",
-      reading: "Lesen",
-      politics: "Politik",
-      article: "Artikel",
-      libertarian: "Libertär",
-      activism: "Aktivismus",
-      fair: "Messe",
-      merch: "Merch"
-    };
-    function tagLabel(t) {
-      const key = String(t || "").toLowerCase().trim();
-      return TAG_LABELS_DE[key] || String(t || "");
-    }
+    // tagLabel() kommt aus /assets/site.js — eine Tabelle für alle Seiten.
 
     function formatEUR(n) {
       if (n === 0) return "Kostenlos";

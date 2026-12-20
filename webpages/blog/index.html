@@ -8,6 +8,7 @@
 
   <meta name="description" content="Blog — Artikel zum Aufklappen. Neueste zuerst." />
   <link rel="stylesheet" href="/assets/styles.css?v=5" />
+  <script src="/assets/tags.js"></script>
   <link rel="icon" href="/img/webicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="/img/webicon.png" />
   <meta name="color-scheme" content="light dark" />
@@ -260,6 +261,7 @@
       <h3 id="article-modal-title" style="margin:0;"></h3>
       <button class="button button-secondary" type="button" id="article-modal-close">Schließen</button>
     </div>
+    <div class="post-meta" id="article-modal-meta"></div>
     <div class="article-modal-body prose" id="article-modal-body"></div>
   </dialog>
 
@@ -274,6 +276,7 @@
     const articleModalTitle = document.getElementById("article-modal-title");
     const articleModalBody = document.getElementById("article-modal-body");
     const articleModalClose = document.getElementById("article-modal-close");
+    const articleModalMeta = document.getElementById("article-modal-meta");
 
     const BATCH_SIZE = 3;
 
@@ -344,9 +347,26 @@
       });
     }
 
-    async function openArticleModal(url, title) {
+    // Datum, Kategorie und Tags eines Beitrags. Eine Stelle für Liste und
+    // Artikelfenster, damit beide dasselbe zeigen. Die deutschen
+    // Tag-Beschriftungen kommen aus /assets/tags.js, derselben Tabelle, die
+    // auch Startseite und Webshop benutzen.
+    function fillPostMeta(host, item) {
+      host.replaceChildren(Object.assign(document.createElement("span"), {
+        className: "fineprint", textContent: formatDate(item.date)
+      }));
+      // Dubletten raus: Kategorie "articles" und Tag "article" heißen beide
+      // "Artikel" und stünden sonst zweimal nebeneinander.
+      [...new Set([CATEGORY_LABELS[item.sourceCategory], ...(item.tags || []).map(tagLabel)].filter(Boolean))]
+        .forEach(text => host.appendChild(Object.assign(document.createElement("span"), {
+          className: "post-pill", textContent: text
+        })));
+    }
+
+    async function openArticleModal(url, item) {
       if (!articleModal) return;
-      articleModalTitle.textContent = title || "";
+      articleModalTitle.textContent = item?.title || "";
+      if (articleModalMeta) fillPostMeta(articleModalMeta, item || {});
       articleModalBody.innerHTML = "<p class='fineprint'>Lade…</p>";
       if (!articleModal.open) articleModal.showModal();
       articleModalBody.innerHTML = await loadFullArticle(url);
@@ -363,7 +383,7 @@
       container.querySelectorAll('a[href^="/assets/work/"]').forEach(a => {
         a.addEventListener("click", (e) => {
           e.preventDefault();
-          openArticleModal(a.getAttribute("href"), item.title);
+          openArticleModal(a.getAttribute("href"), item);
         });
       });
     }
@@ -382,16 +402,7 @@
 
       const meta = document.createElement("div");
       meta.className = "post-meta";
-      meta.appendChild(Object.assign(document.createElement("span"), {
-        className: "fineprint", textContent: formatDate(item.date)
-      }));
-      const catLabel = CATEGORY_LABELS[item.sourceCategory] || "";
-      if (catLabel) {
-        const pill = document.createElement("span");
-        pill.className = "post-pill";
-        pill.textContent = catLabel;
-        meta.appendChild(pill);
-      }
+      fillPostMeta(meta, item);
       head.appendChild(meta);
 
       const body = document.createElement("div");

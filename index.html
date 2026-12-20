@@ -13,6 +13,7 @@
     content="publish-Lohr — Bücher und Artikel verlegen."
   />
   <link rel="stylesheet" href="/assets/styles.css?v=5" />
+  <script src="/assets/tags.js"></script>
   <meta name="color-scheme" content="light dark" />
 
   <style>
@@ -1549,32 +1550,7 @@ Bei unseren Einzelanfertigungen muss jedes Detail stimmen, und bis ein Buch gena
   const root = document.querySelector("[data-blog-gallery]");
   if (!root) return;
 
-  // Tags are stored in English (meta.json) — this only translates the
-  // DISPLAYED label, never the underlying value used for matching/URLs.
-  const TAG_LABELS_DE = {
-    therapy: "Therapie",
-    guide: "Ratgeber",
-    publishing: "Verlagswesen",
-    translation: "Übersetzung",
-    christian: "Christlich",
-    biography: "Biografie",
-    book: "Buch",
-    relationship: "Beziehung",
-    facereading: "Gesichtslesen",
-    morphology: "Gesichtslesen",
-    politics: "Politik",
-    article: "Artikel",
-    libertarian: "Libertär",
-    activism: "Aktivismus",
-    psychology: "Psychologie",
-    reading: "Lesen",
-    fair: "Messe",
-    merch: "Merch"
-  };
-  function tagLabel(t) {
-    const key = String(t || "").toLowerCase().trim();
-    return TAG_LABELS_DE[key] || String(t || "");
-  }
+  // tagLabel() kommt aus /assets/site.js — eine Tabelle für alle Seiten.
 
   const leftFig = root.querySelector('[data-slot="left"]');
   const centerFig = root.querySelector('[data-slot="center"]');
