@@ -34,6 +34,7 @@ const TAG_LABELS_DE = {
   media: "Medien",
   ai: "KI",
   fair: "Messe",
+  christmas: "Weihnachten",
   merch: "Merch"
 };
 

@@ -85,6 +85,7 @@
     },
     {
       "id": "lichterhaus",
+      "tags": ["christmas"],
       "category": "holz",
       "page": "webshop",
       "name": "Lichterhaus (Reh)",
@@ -102,6 +103,7 @@
     },
     {
       "id": "schwibbogen",
+      "tags": ["christmas"],
       "category": "holz",
       "page": "webshop",
       "comingSoon": true,
@@ -120,6 +122,7 @@
     },
     {
       "id": "baumanhaenger",
+      "tags": ["christmas"],
       "category": "holz",
       "page": "webshop",
       "name": "Baumanhänger (Weihnachten)",

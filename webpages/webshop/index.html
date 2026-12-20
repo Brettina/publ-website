@@ -3005,7 +3005,12 @@ async function loadMerchProducts() {
 
       unit: p.unit || "Stück",
       variants,
-      tags: ["Merch"],
+      // Eigene Tags aus products.json zuerst (z. B. "christmas"), danach
+      // immer "merch". Der erste Tag steht als Plakette auf der Karte, ein
+      // Weihnachtsartikel zeigt also "Weihnachten" statt "Merch", bleibt
+      // aber über den Merch-Filter auffindbar. Kleingeschrieben wie überall
+      // sonst, übersetzt wird erst in der Anzeige (siehe /assets/tags.js).
+      tags: [...(Array.isArray(p.tags) ? p.tags : []), "merch"],
 
       updated: "",
       status: p.status || "verfügbar",
