@@ -133,10 +133,17 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   background: color-mix(in srgb, var(--panel) 85%, transparent);
 }
 
+@media (max-width: 650px){
+  :root{ --gap: 8px; }
+  .nav{ display: block; padding: 10px 0; }
+  .nav-list{ margin-top: 8px; gap: 6px 8px; }
+  .nav-list a{ display: block; }
+}
+
 .hero{
   display: grid;
   gap: 22px;
-  grid-template-columns: 180px 1fr;
+  grid-template-columns: 180px minmax(0, 1fr);
   align-items: center;
   padding: 22px;
   border: 1px solid var(--border);
@@ -147,7 +154,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   box-shadow: 0 10px 30px var(--shadow);
 }
 @media (max-width: 800px){
-  .hero{ grid-template-columns: 1fr; }
+  .hero{ grid-template-columns: minmax(0, 1fr); }
 }
 
 .avatar{
@@ -250,6 +257,8 @@ p{ margin: 0 0 10px; color: var(--muted); }
 
 .card{
   display: block;
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding: 16px;
   border-radius: var(--radius);
   border: 1px solid var(--border);
@@ -590,6 +599,9 @@ p{ margin: 0 0 10px; color: var(--muted); }
   /* Slightly desaturated + a touch more contrast so the gold/brown wash
      below reads as a tint, not a wash-out. */
   filter: grayscale(.25) contrast(1.08) brightness(.97);
+}
+.author-photo-frame img[src$="/guanzhong-l.png"]{
+  object-position: center top;
 }
 /* Duotone wash in the exact CD gold/brown, via mix-blend-mode: color —
    keeps every photo's own luminance/detail (so faces stay recognizable)

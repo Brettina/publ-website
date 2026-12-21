@@ -2192,6 +2192,43 @@ Fix: `.blog-card.is-center { touch-action: manipulation; }` — erlaubt
 Tap/Pinch-Zoom, unterdrückt aber die Scroll-Mehrdeutigkeit nur für dieses
 eine Element; der Rest der Galerie behält `pan-y`.
 
+### Mobiles Layout und Autorenbild (21.12.2026)
+
+Die Startseite hat jetzt zwei `.hero`-Karten. Die obere enthält „Willkommen
+in der Werkstatt“ und die Titelliste ohne Foto. Die untere enthält „Die
+Verlegerin“ mit dem Profilfoto links neben dem Text. Unter 800 px ordnet
+die gemeinsame `.hero`-Regel Bild und Text untereinander an. Der übrige
+Inhalt ab „Die Verlegerin“ bleibt in der unteren Karte.
+
+Ein langer Chip unter „Leistungsbereiche“ hatte `white-space: nowrap` und
+verbreiterte damit auf Mobilgeräten die Textspalte der Karte. Der Chip
+darf jetzt umbrechen. Die Grid-Spalte der `.hero`-Karte verwendet
+`minmax(0, 1fr)`; `.card` bricht auch lange, untrennbare Texte um.
+
+Bis 650 px beträgt der gemeinsame Seitenabstand für `.container` und
+`.nav` 8 statt 16 px. Die Marke steht im Menü über den Links, die dadurch
+die verfügbare Breite nutzen. Der Header selbst füllt den Viewport. Auf
+der Startseite zeigt die „Neues“-Galerie unter 900 px nur die mittlere
+Karte; die seitlichen bleiben im Datenmodell und sind weiterhin über
+Pfeile und Wischen erreichbar. Ab 900 px bleiben drei Karten nebeneinander.
+
+Die Illustration von Luo Guanzhong bleibt dieselbe Datei. Für dieses
+Bild setzt `.author-photo-frame` den Ausschnitt an den oberen Bildrand,
+damit sein Gesicht auf der Autorenkarte sichtbar ist. Die Änderung wirkt
+auch auf andere Ansichten, die denselben Bildrahmen verwenden. Die
+Stylesheet-Referenzen wurden von `?v=5` auf `?v=6` erhöht.
+
+Im lokalen Headless-Browser wurden Startseite, Blog, Autorenübersicht und
+Webshop bei 320 und 390 px geprüft. Der Header füllte jeweils den
+Viewport, Menülinks lagen innerhalb der Breite und es gab keinen
+horizontalen Seitenüberlauf. Auf der Startseite war eine Galeriekarte
+sichtbar; der Pfeil wechselte deren Inhalt. Eine Prüfung der tatsächlich
+veröffentlichten Seite oder der Ladezeit über Mobilfunk fand nicht statt.
+
+Offener Ladezeitbefund: `img/bg.png` hat 3.515.630 Byte. Das als 28 px
+großes Menüsymbol verwendete `img/library_moldy.png` hat 2.934.015 Byte.
+Diese Dateien wurden noch nicht verkleinert.
+
 ### "Kontaktieren Sie mich!" — wirklich EIN Kasten statt zwei mit Lücke
 
 Der vorherige Merge (siehe oben) hatte technisch bereits EINEN `.section`

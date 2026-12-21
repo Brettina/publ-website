@@ -12,7 +12,7 @@
     name="description"
     content="publish-Lohr — Bücher und Artikel verlegen."
   />
-  <link rel="stylesheet" href="/assets/styles.css?v=5" />
+  <link rel="stylesheet" href="/assets/styles.css?v=6" />
   <script src="/assets/tags.js"></script>
   <meta name="color-scheme" content="light dark" />
 
@@ -122,6 +122,8 @@
       border-radius: 16px;
       object-fit: cover;
     }
+    .hero-intro { grid-template-columns: minmax(0, 1fr); }
+    .page-home .hero + .hero { margin-top: 18px; }
     /* Ensure loaded article content stays readable in dark modal */
 .blog-modal {
   color: inherit;
@@ -246,6 +248,9 @@
   transform: scale(0.96);
   filter: saturate(0.92);
 }
+@media (max-width: 899px) {
+  .blog-card.is-side { display: none; }
+}
 
 .blog-dots {
   display: inline-flex;
@@ -364,12 +369,13 @@
 }
 .leistungs-chips .chip {
   display: inline-flex;
+  max-width: 100%;
   padding: 4px 10px;
   border-radius: 999px;
   border: 1px solid currentColor;
   font-size: 0.85em;
   opacity: 0.85;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 /* chips */
@@ -475,7 +481,6 @@
 <section class="section" aria-labelledby="blog-gallery-title">
   <div class="section-head">
     <h2 id="blog-gallery-title" style="margin:0;">Neues</h2>
-    <p class="fineprint" style="margin:0;">Ein paar visuelle Eindrücke aus dem Blog. Klicken Sie auf das mittlere Bild um etwas darüber zu lesen.</p>
   </div>
 
   <div class="blog-gallery" data-blog-gallery>
@@ -514,19 +519,8 @@
 
 
 
-    <!-- HERO (kept, but removed main-menu links/buttons) -->
-    <section class="hero" aria-label="Vorstellung">
-      <div class="hero-media">
-        <img
-          class="avatar"
-          src="/img/profile.png"
-          alt="Profilfoto von Bettina Lohr"
-          loading="eager"
-          decoding="async"
-          style="object-fit: cover;"
-        />
-      </div>
-
+    <!-- Vorstellung und Verlegerin in zwei Karten -->
+    <section class="hero hero-intro" aria-label="Willkommen in der Werkstatt">
       <div class="hero-text">
         <h1 style="margin-top:0;">Willkommen in der Werkstatt!</h1>
       </br>
@@ -569,8 +563,23 @@
   </li>
 </ul>
 </br></br>
-            <h3>Die Verlegerin</h3> 
-            Bettina Lohr ist IT-Beraterin, Gewinnerin des Jungautorenwettbewerbs 2025
+</div>
+    </section>
+
+    <section class="hero" aria-label="Die Verlegerin">
+      <div class="hero-media">
+        <img
+          class="avatar"
+          src="/img/profile.png"
+          alt="Profilfoto von Bettina Lohr"
+          loading="eager"
+          decoding="async"
+          style="object-fit: cover;"
+        />
+      </div>
+      <div class="hero-text">
+        <h3>Die Verlegerin</h3>
+        <p>Bettina Lohr ist IT-Beraterin, Gewinnerin des Jungautorenwettbewerbs 2025
   und Trägerin der
   <a href="https://faucherpreis.info/" target="_blank" rel="noopener">Julius-Faucher-Medaille</a>,
   die von der Zeitschrift „eigentümlich frei“ verliehen wird. Sie hat unter anderem Gamedesign und
@@ -602,8 +611,7 @@
 </div>
         </div>
       </div>
-
-
+      </div>
     </section>
 
     <section class="section" aria-labelledby="mitglied-werden" id="mitglied-werden">
