@@ -608,7 +608,102 @@
       outline: 2px solid currentColor;
       outline-offset: 2px;
     }
-  </style>
+  
+/* ===== Kauf-Popup im Webshop-Hauptdesign (Viktoria: Onyx, Marmor, Gold),
+   bewusst asymmetrisch. Funktion und Beschriftungen unveraendert
+   ("In Auswahl" bleibt: Bestellung ist eine Anfrage, siehe DOCUMENTATION.md
+   "Rechtsstatus des Webshops"). ===== */
+#product-modal{ background: rgba(8,8,10,.78); backdrop-filter: blur(3px); }
+#product-modal .modal{
+  position: relative;
+  width: min(1060px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  grid-template-areas: "img info" "form form";
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1.5px solid #C5A04A;
+  border-radius: 14px;
+  color: #EEE6D6;
+  background: #111114 !important;
+  box-shadow: 0 30px 80px rgba(0,0,0,.7);
+}
+#product-modal .modal-body{ display: contents; }
+#product-modal .modal-img{
+  grid-area: img;
+  height: auto;
+  min-height: 300px;
+  max-height: min(60vh, 520px);
+  padding: 26px 10px 10px 26px;
+  background: radial-gradient(ellipse at 40% 60%, rgba(197,160,74,.16), transparent 65%);
+}
+#product-modal .modal-img .gallery-img{ max-height: min(56vh, 480px); filter: drop-shadow(0 16px 24px rgba(0,0,0,.6)); }
+#product-modal .ws-info{
+  grid-area: info;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  margin: 20px 20px 0 -6%;
+  padding: 34px 44px 30px 16%;
+  color: #1d1a16;
+  background: url("/assets/website-elements/webshop-marmor-klein.webp") center / 100% 100% no-repeat;
+}
+#product-modal .ws-info h3{ font-size: clamp(1.4rem, 2.6vw, 2rem); color: #111114; padding-right: 36px; }
+#product-modal .ws-info p, #product-modal .ws-info .fineprint, #product-modal .ws-info a{ color: #3b3328; }
+#product-modal .ws-info .modal-price{ color: #111114; font-size: 1.5rem; padding-bottom: 8px; border-bottom: 1px solid #C5A04A; }
+#product-modal .ws-form{
+  grid-area: form;
+  display: grid;
+  gap: 12px;
+  padding: 24px 34px 30px 26%;
+  background: url("/assets/website-elements/webshop-onyx-ecke-klein.webp") left bottom / 22% auto no-repeat;
+}
+#product-modal .ws-form label, #product-modal .ws-form .fineprint{ color: #EEE6D6; }
+#product-modal select, #product-modal input[type="number"], #product-modal input[type="text"]{
+  background: #1a1a1e;
+  color: #EEE6D6;
+  border: 1px solid #C5A04A;
+  border-radius: 6px;
+}
+#product-modal input[type="checkbox"]{ accent-color: #C5A04A; }
+#product-modal .field.checkbox{ padding: 8px 0; border-top: 1px solid rgba(197,160,74,.35); }
+#product-modal .modal-actions{ margin-top: 6px; }
+#product-modal #modal-add{
+  min-width: 240px;
+  padding: 16px 40px;
+  border: 0;
+  background: url("/assets/website-elements/webshop-knopf-gold-klein.webp") center / 100% 100% no-repeat;
+  color: #111114;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+#product-modal #modal-add:hover{ filter: brightness(1.1); }
+#product-modal #modal-return{ border-color: #C5A04A; color: #C5A04A; }
+#product-modal #modal-close{
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1.5px solid #C5A04A;
+  background: #111114;
+  color: #C5A04A;
+}
+#product-modal .modal-top{ display: block; }
+@media (max-width: 820px){
+  #product-modal .modal{
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "img" "info" "form";
+  }
+  #product-modal .modal-img{ min-height: 220px; max-height: 42vh; padding: 18px 18px 0; }
+  #product-modal .modal-img .gallery-img{ max-height: 38vh; }
+  #product-modal .ws-info{ margin: 10px 10px 0; padding: 26px 26px 24px 14%; }
+  #product-modal .ws-form{ padding: 20px 18px 26px; background-size: 30% auto; }
+  #product-modal #modal-add{ min-width: 0; width: 100%; }
+}
+</style>
 </head>
 
 <body class="page-webshop">
@@ -737,6 +832,7 @@
     <article class="card modal">
     <div id="modal-img" class="modal-img"></div>
         <div class="modal-body">
+          <div class="ws-info">
           <div class="modal-top">
             <h3 id="modal-title" style="margin:0;"></h3>
             <button type="button" class="btn-mini" id="modal-close" aria-label="Schließen">✕</button>
@@ -755,7 +851,9 @@
           <p id="modal-klappentext" style="margin:0;"></p>
 
           <p id="modal-material" class="fineprint" style="margin:0; opacity:0.75; font-style:italic;"></p>
+          </div>
 
+          <div class="ws-form">
           <div class="shop-row">
             <div class="field" id="modal-variant-wrap">
               <label for="modal-variant">Variante</label>
@@ -874,6 +972,7 @@
           <p class="fineprint" style="margin:8px 0 0;">
             <button type="button" class="btn-mini" id="modal-return" style="display:none;">Buch zurückgeben</button>
           </p>
+          </div>
         </div>
     </article>
 
