@@ -786,8 +786,12 @@
     .ew .ew-frage {
       display: flow-root;
       margin: 18px 0 14px -10px;
-      padding: 1.1em 17% 1.7em 7%; /* rechts Bluete, unten gerissene Kante */
-      background: url("/assets/website-elements/elli-werkstatt-streifen-klein.webp") center / 100% 100% no-repeat;
+      /* Neun-Teile-Rahmen: Bluete rechts und gerissene Kanten bleiben
+         unverzerrt, nur die glatte Papiermitte waechst mit dem Text */
+      padding: 4px 6px 0;
+      border-style: solid;
+      border-width: 18px 156px 27px 48px;
+      border-image: url("/assets/website-elements/elli-werkstatt-streifen-klein.webp") 30 260 45 80 fill / 18px 156px 27px 48px stretch;
       color: #5a1e2c !important; /* allgemeine Ueberschriftenfarbe (Gold) waere auf Papier unlesbar */
       font-style: italic;
       font-size: clamp(1.05rem, 1.9vw, 1.4rem);
@@ -830,7 +834,7 @@
       .ew-spalten { grid-template-columns: minmax(0, 1fr); gap: 18px; }
       .ew-spalte + .ew-spalte { border-left: 0; border-top: 1px solid color-mix(in srgb, var(--elli-gold) 60%, transparent); padding-top: 16px; }
       .ew-buecher { display: none; }
-      .ew .ew-frage { margin-left: 0; padding: 1em 22% 2.6em 8%; font-size: 1rem; }
+      .ew .ew-frage { margin-left: 0; font-size: 1rem; border-width: 14px 117px 20px 36px; border-image-width: 14px 117px 20px 36px; }
     }
     .hero-intro .hero-text::after { content: ""; display: block; clear: both; }
 
@@ -1482,7 +1486,7 @@ Bei unseren Einzelanfertigungen muss jedes Detail stimmen, und bis ein Buch gena
       </p>
       <a class="button" href="#contact">Interesse? Schreiben Sie mir eine Mail</a>
     </section>
-
+<br></br>
     <section class="hero" aria-label="Die Verlegerin">
       <div class="hero-media">
         <img
