@@ -703,6 +703,118 @@
   #product-modal .ws-form{ padding: 20px 18px 26px; background-size: 30% auto; }
   #product-modal #modal-add{ min-width: 0; width: 100%; }
 }
+
+/* ===== Webshop-Hauptdesign (Viktoria): Seitenleiste auf schwarzem Marmor,
+   Sortiment auf hellem Marmor, Goldkanten, schraege Kante. Inhalte, Preise
+   und Bestellweg (Anfrage per E-Mail) unveraendert. ===== */
+:root{
+  --bg: #0d0d10; --panel: #141418; --text: #EEE6D6; --muted: #cdbf9a;
+  --border: rgba(197,160,74,.45); --accent: #C5A04A; --accent-2: #403044;
+}
+body{
+  background-image: radial-gradient(ellipse at 80% 0%, rgba(197,160,74,.10), transparent 55%) !important;
+  background-color: #0d0d10 !important;
+}
+.ws-shop{
+  display: grid;
+  grid-template-columns: minmax(250px, 300px) minmax(0, 1fr);
+  align-items: stretch;
+  margin-top: 18px;
+  border: 1.5px solid #C5A04A;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0,0,0,.6);
+}
+.ws-shop .shop-head.page-hero{
+  margin: 0;
+  padding: 30px 26px 30px;
+  border: 0;
+  border-radius: 0;
+  background: #111114 url("/assets/website-elements/webshop-marmor-schwarz-klein.webp") left top / 360px auto repeat !important;
+  box-shadow: inset -2px 0 0 #C5A04A;
+}
+.ws-shop .shop-head h1{
+  margin: 0 0 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(197,160,74,.6);
+  color: #D9B866;
+  font-size: 2.3rem;
+}
+.ws-shop .shop-head .lead{ font-size: .9rem; color: #EEE6D6; }
+.ws-shop .shop-head .note-block{ background: rgba(0,0,0,.45) !important; border: 1px solid rgba(197,160,74,.4); }
+.ws-bereiche{ display: grid; gap: 4px; margin: 18px 0; }
+.ws-bereich{
+  display: grid;
+  grid-template-columns: 26px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(197,160,74,.25);
+  color: #EEE6D6;
+  text-decoration: none;
+}
+.ws-bereich svg{ width: 24px; height: 24px; fill: none; stroke: #C5A04A; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ws-bereich:hover{ color: #fff; background: rgba(197,160,74,.12); }
+.ws-bereich.is-aktiv{
+  border: 0;
+  border-radius: 999px;
+  color: #111114;
+  font-weight: 700;
+  background: linear-gradient(90deg, #f0d58c, #C5A04A 60%, #9c7a2e);
+}
+.ws-bereich.is-aktiv svg{ stroke: #111114; }
+.ws-shop .shop-controls{ grid-template-columns: 1fr !important; margin-top: 8px !important; }
+.ws-shop .shop-controls label{ color: #D9B866; }
+.ws-shop .shop-controls input, .ws-shop .shop-controls select{
+  background: #111114; color: #EEE6D6; border: 1px solid #C5A04A; border-radius: 6px;
+}
+/* Sortiment auf hellem Marmor, mit schraeger Goldkante oben links */
+.ws-shop > .section{
+  margin: 0;
+  padding: 28px 26px 34px;
+  border: 0;
+  border-radius: 0;
+  color: #1d1a16;
+  background: #efe8dc url("/assets/website-elements/webshop-marmor-weiss-klein.webp") center / cover !important;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+.ws-shop > .section h2{ color: #111114; }
+.ws-shop > .section h2 a{ color: #8a6a1e; }
+.ws-shop .shop-card{
+  background: rgba(255,255,255,.72) !important;
+  border: 1px solid #C5A04A;
+  border-radius: 10px;
+  color: #1d1a16;
+  box-shadow: 0 10px 22px rgba(60,45,20,.18);
+}
+.ws-shop .shop-card *{ color: inherit; }
+.ws-shop .shop-card .fineprint{ color: #5a4c36; }
+.ws-shop .shop-card:hover{ transform: translateY(-3px); box-shadow: 0 16px 30px rgba(60,45,20,.28); }
+/* Sortiment: Karten mindestens 210 px breit, Auswahl darueber (auf sehr
+   breiten Bildschirmen rechts daneben) */
+.ws-shop .shop-layout{ display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.ws-shop .shop-layout > aside{ order: -1; }
+.ws-shop .shop-grid{ grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)) !important; }
+@media (min-width: 1500px){
+  .ws-shop .shop-layout{ grid-template-columns: minmax(0, 1fr) 300px; }
+  .ws-shop .shop-layout > aside{ order: 0; }
+}
+/* Auswahl (Warenkorb) als Onyx-Kasten */
+.ws-shop .cart-hero{
+  padding: 18px;
+  border: 1.5px solid #C5A04A;
+  border-radius: 10px;
+  color: #EEE6D6;
+  background: #141418 !important;
+}
+.ws-shop .cart-hero h2{ color: #D9B866; }
+.ws-shop .cart-hero .fineprint{ color: #cdbf9a; }
+.ws-shop #buy-btn{ border: 0; color: #111114; font-weight: 700; background: url("/assets/website-elements/webshop-knopf-gold-klein.webp") center / 100% 100% no-repeat; padding: 10px 26px; }
+@media (max-width: 860px){
+  .ws-shop{ grid-template-columns: minmax(0, 1fr); }
+  .ws-shop .shop-head.page-hero{ position: static; box-shadow: inset 0 -2px 0 #C5A04A; }
+  .ws-bereiche{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 </style>
 </head>
 
@@ -733,8 +845,9 @@
   </header>
 
   <main id="main" class="container">
+    <div class="ws-shop">
     <header class="page-hero shop-head">
-      <h1>Laden</h1>
+      <h1>Webshop</h1>
       <p class="lead" style="margin:0;">
         Hier können Sie Artikel auswählen und mir Ihre Zusammenstellung per E-Mail zukommen lassen. Es erfolgt keine Bezahlung auf dieser Internetseite.
       </p>
@@ -747,13 +860,7 @@
           Viele Artikel sind Handarbeit — Abweichungen vom gezeigten Bild sind daher möglich.
         </p>
       </div>
-    </header>
-
-    <section class="section" aria-labelledby="shop">
-      <div class="section-head">
-        <h2 id="shop" style="margin:0;">Sortiment</h2>
-
-      </div>
+      <nav class="ws-bereiche" id="ws-bereiche" aria-label="Bereiche"></nav>
 
       <div class="shop-controls" style="margin-top:12px;">
         <div class="field">
@@ -776,6 +883,14 @@
             <option value="price">Preis</option>
           </select>
         </div>
+      </div>
+
+    </header>
+
+    <section class="section" aria-labelledby="shop">
+      <div class="section-head">
+        <h2 id="shop" style="margin:0;">Sortiment</h2>
+
       </div>
 
       <div class="shop-layout" style="margin-top:14px;">
@@ -823,8 +938,7 @@
         </aside>
       </div>
     </section>
-
-
+    </div>
   </main>
 
   <!-- Product modal -->
@@ -1498,6 +1612,18 @@
     const aktiverBereich = (typeof BEREICHE !== "undefined")
       ? BEREICHE.find(x => x.kategorien && x.key === new URLSearchParams(location.search).get("bereich"))
       : null;
+    // Bereiche in der Seitenleiste (aus BEREICHE in /assets/tags.js)
+    (function renderBereiche() {
+      const nav = document.getElementById("ws-bereiche");
+      if (!nav || typeof BEREICHE === "undefined") return;
+      const eintrag = (href, label, icon, aktiv) =>
+        `<a class="ws-bereich${aktiv ? " is-aktiv" : ""}" href="${href}"${aktiv ? ' aria-current="page"' : ""}>
+           <svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg><span>${label}</span><span class="ws-pfeil" aria-hidden="true">›</span></a>`;
+      nav.innerHTML =
+        eintrag("/webpages/webshop/", "Alle", '<rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/>', !aktiverBereich) +
+        BEREICHE.filter(b => b.kategorien).map(b => eintrag(b.href, b.label, b.icon, aktiverBereich === b)).join("");
+    })();
+
     (function setShopHeading() {
       const h = document.getElementById("shop");
       if (!h || typeof BEREICHE === "undefined") return;
