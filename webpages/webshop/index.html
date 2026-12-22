@@ -1135,6 +1135,8 @@ body{
 }
 .ws-shop .shop-body > * + *{ margin-top: 10px; }
 .ws-shop .shop-body .shop-topline{ display: block; }
+/* lange Woerter (z. B. "Materialzusammensetzung") nach deutscher Silbentrennung umbrechen */
+.ws-shop .shop-body{ hyphens: auto; -webkit-hyphens: auto; }
 .ws-shop .shop-body .shop-topline > * + *{ margin-top: 6px; }
 .ws-shop .shop-body::before, .ws-shop .shop-body .ws-keil-r{
   content: "";
