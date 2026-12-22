@@ -412,19 +412,22 @@
   border-radius: 14px;
   background: rgba(0,0,0,.25);
 }
-.bm-stage img{
+.bm-stage #bm-img{
   display: block;
   width: 100%;
-  height: min(60vh, 520px);
+  height: auto;
+  max-height: min(60vh, 520px);
   object-fit: contain;
   border-radius: 8px;
 }
-.bm-blueten{
+.bm-stage .bm-blueten{ /* Zierde an der unteren linken Ecke, waechst mit dem Rahmen */
   position: absolute;
-  left: -30px;
-  bottom: -22px;
-  width: 130px;
+  left: -6%;
+  bottom: -9%;
+  width: clamp(64px, 26%, 150px);
+  height: auto;
   pointer-events: none;
+  z-index: 1;
 }
 .bm-arrow{
   position: absolute;
@@ -507,7 +510,8 @@
   .bm-text > #blog-modal-excerpt,
   .bm-text > #blog-modal-links,
   .bm-text > .blog-modal-body{ order: 3; }
-  .bm-stage img{ height: min(45vh, 360px); }
+  .bm-stage #bm-img{ max-height: min(45vh, 360px); }
+  .bm-stage .bm-blueten{ left: -3%; bottom: -7%; width: clamp(56px, 22%, 100px); }
   .bm-prev{ left: 4px; }
   .bm-next{ right: 4px; }
 }
