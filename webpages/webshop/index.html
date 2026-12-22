@@ -627,9 +627,10 @@
   color: #EEE6D6;
   /* oben der Besprechungsraum (Buch steht auf dem Tisch), darunter dunkler Marmor */
   background:
-    url("/assets/website-elements/webshop-besprechungsraum-klein.webp") left top / 110% auto no-repeat,
-    url("/assets/website-elements/webshop-marmor-dunkel-klein.webp") center / 800px auto repeat,
+    url("/assets/website-elements/webshop-besprechungsraum-klein.webp") left top / 110% auto no-repeat local,
+    url("/assets/website-elements/webshop-marmor-dunkel-klein.webp") center / 800px auto repeat local,
     #111114 !important;
+  padding: 0 !important; /* Formular reicht bis an den Rand, kein Raum scheint durch */
   box-shadow: 0 30px 80px rgba(0,0,0,.7);
 }
 #product-modal .modal-body{ display: contents; }
@@ -642,6 +643,8 @@
   align-items: flex-end;
   justify-content: center;
   padding: 26px 10px 18px 26px;
+  position: relative;
+  z-index: 2; /* Bild und Blaetterpfeile vor der ueberlappenden Marmorflaeche */
 }
 #product-modal .modal-img .gallery-img{ max-height: min(56vh, 480px); filter: drop-shadow(0 16px 24px rgba(0,0,0,.6)); }
 #product-modal .ws-info{
@@ -675,14 +678,22 @@
 #product-modal .ws-info .shop-author{ font-size: 1.05rem; }
 #product-modal .ws-info p, #product-modal .ws-info .fineprint, #product-modal .ws-info a{ color: #3b3328; }
 #product-modal .ws-info #modal-status{ font-size: .78rem; opacity: .8; }
-#product-modal .ws-info .modal-price{ display: inline-block; color: #111114; font-size: 1.9rem; font-weight: 700; padding-bottom: 8px; border-bottom: 1px solid #C5A04A; }
+/* Preis als normaler Absatz (kein inline-block): lange Zeilen, z. B. mit
+   durchgestrichenem Preis, brechen um, statt unter die schraege Form zu rutschen.
+   Goldlinie als Unterstreichung, damit sie dem Text folgt. */
+#product-modal .ws-info .modal-price{
+  color: #111114; font-size: 1.9rem; font-weight: 700; line-height: 1.25;
+  text-decoration: underline 1px #C5A04A; text-underline-offset: 10px; text-decoration-skip-ink: none;
+}
+#product-modal .ws-info .modal-price .ws-mwst, #product-modal .ws-info .modal-price span{ text-decoration: none; }
+/* alter, durchgestrichener Preis klein in eigener Zeile darueber */
+#product-modal .ws-info .modal-price > span[style*="line-through"]{ display: block; text-decoration: line-through !important; font-size: .5em !important; }
 #product-modal .ws-info .ws-mwst{ font-size: .95rem; font-weight: 400; }
 #product-modal .ws-form{
   grid-area: form;
   display: grid;
   gap: 12px;
   padding: 24px 34px 30px 26%;
-  background: url("/assets/website-elements/webshop-onyx-ecke-klein.webp") left bottom / 22% auto no-repeat;
 }
 #product-modal .ws-form label, #product-modal .ws-form .fineprint{ color: #EEE6D6; }
 #product-modal select, #product-modal input[type="number"], #product-modal input[type="text"]{
@@ -695,8 +706,9 @@
 #product-modal .field.checkbox{ padding: 8px 0; border-top: 1px solid rgba(197,160,74,.35); }
 #product-modal .modal-actions{ margin-top: 6px; }
 #product-modal #modal-add{
-  min-width: 240px;
-  padding: 16px 40px;
+  min-width: 260px;
+  padding: 18px 48px;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
   border: 0;
   background: url("/assets/website-elements/webshop-knopf-gold-klein.webp") center / 100% 100% no-repeat;
   color: #111114;
@@ -704,7 +716,30 @@
   font-weight: 700;
 }
 #product-modal #modal-add:hover{ filter: brightness(1.1); }
-#product-modal #modal-return{ border-color: #C5A04A; color: #C5A04A; }
+/* "Buch zurueckgeben" als schlichter Textlink mit Pfeil wie im Entwurf */
+#product-modal #modal-return{
+  padding: 4px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(197,160,74,.5);
+  border-radius: 0;
+  background: none;
+  color: #EEE6D6;
+  font-size: .95rem;
+}
+#product-modal #modal-return::before{ content: "↺"; margin-right: 10px; color: #C5A04A; font-size: 1.1rem; }
+#product-modal #modal-return:hover{ color: #f0d58c; }
+/* Themen als Goldpillen */
+#product-modal #modal-tags a{
+  display: inline-block;
+  margin: 3px 6px 3px 0;
+  padding: 3px 14px;
+  border: 1.5px solid #C5A04A;
+  border-radius: 999px;
+  color: #1d1a16;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  text-decoration: none;
+}
+#product-modal #modal-tags a:hover{ background: rgba(197,160,74,.18); }
 #product-modal #modal-close{
   position: absolute; /* bezogen auf die Marmorflaeche: liegt ueber dem eingezeichneten Knopf */
   top: calc(5% - 22px);
@@ -998,7 +1033,9 @@ body{
   margin-top: -40px;
   padding-top: 64px;
   background:
-    url("/assets/website-elements/webshop-onyx-ecke-klein.webp") left bottom / 22% auto no-repeat,
+    /* zwei feine Goldlinien schraeg links unten (statt Onyx-Ecke, wie Vorlage) */
+    linear-gradient(to top right, transparent calc(50% - 1px), rgba(197,160,74,.85) 50%, transparent calc(50% + 1px)) left bottom / 20% 100% no-repeat,
+    linear-gradient(to top right, transparent calc(50% - 1px), rgba(197,160,74,.45) 50%, transparent calc(50% + 1px)) left bottom / 27% 100% no-repeat,
     url("/assets/website-elements/webshop-marmor-dunkel-klein.webp") center / 800px auto repeat,
     #111114;
   clip-path: polygon(0 40px, 100% 0, 100% 100%, 0 100%);
@@ -1013,7 +1050,7 @@ body{
 }
 
 /* Menge mit Minus/Plus */
-.ws-menge{ display: inline-grid; grid-template-columns: 40px 64px 40px; border: 1px solid #C5A04A; border-radius: 6px; overflow: hidden; }
+.ws-menge{ display: inline-grid; justify-self: start; width: max-content; grid-template-columns: 46px 58px 46px; height: 44px; border: 1px solid #C5A04A; border-radius: 6px; overflow: hidden; }
 .ws-menge input{ border: 0 !important; border-left: 1px solid #C5A04A !important; border-right: 1px solid #C5A04A !important; border-radius: 0 !important; text-align: center; -moz-appearance: textfield; }
 .ws-menge input::-webkit-inner-spin-button, .ws-menge input::-webkit-outer-spin-button{ -webkit-appearance: none; margin: 0; }
 .ws-menge-btn{ border: 0; background: #1a1a1e; color: #C5A04A; font-size: 1.2rem; cursor: pointer; transition: background .25s; }
@@ -2531,7 +2568,7 @@ function renderModalPriceForVariant(p) {
     } else if (sel.usesZustandPreis) {
       modalPrice.innerHTML =
         `<span style="text-decoration:line-through; opacity:0.6; font-weight:400; font-size:0.75em;">${formatEUR(sel.basePrice)} ${vat}</span> ` +
-        `Preis (${sel.zustandLabel}): ${formatEUR(sel.unitPrice)} <span class="ws-mwst">${vat}</span>`;
+        `${formatEUR(sel.unitPrice)} <span class="ws-mwst">${vat} · ${escapeHtmlAttr(sel.zustandLabel)}</span>`;
     } else if (sel.unitPrice !== sel.basePrice) {
       modalPrice.innerHTML =
         `<span style="text-decoration:line-through; opacity:0.6; font-weight:400; font-size:0.75em;">${formatEUR(sel.basePrice)} ${vat}</span> ` +
@@ -2675,7 +2712,7 @@ function openProductModal(p, opts = {}) {
   // tags
   if (modalTags) {
     const tags = Array.isArray(p.tags) ? p.tags : [];
-    modalTags.innerHTML = tags.length ? `Themen: ${tags.map(t => tagLinkHtml(t)).join(", ")}` : "";
+    modalTags.innerHTML = tags.map(t => tagLinkHtml(t)).join(" ");
   }
 
   // links: alsoPublished [{label,url}]
