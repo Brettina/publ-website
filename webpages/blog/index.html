@@ -316,28 +316,41 @@
       transform: rotate(var(--foto, -4deg));
       box-shadow: 0 8px 16px rgba(0,0,0,.5);
     }
+    /* Hochkant-Schnipsel als 9-teiliger Rahmen: eingerollte Ecken und
+       Zahnraeder bleiben unverzerrt, nur die glatte Mitte waechst mit dem Text */
     .page-blog .post-paper{
       position: relative;
       z-index: 1;
       width: 100%;
-      padding: 44px 13% 34px;
+      padding: 0 4px;
       color: #24180c;
-      background: url("/assets/website-elements/linus-karte-d-klein.webp") center / 100% 100% no-repeat;
+      border-style: solid;
+      border-width: 70px 30px 78px 34px;
+      border-image: url("/assets/website-elements/blog-schnipsel-1-klein.webp") 24% 12% 24% 14% fill / 70px 30px 78px 34px stretch;
       transform: rotate(var(--blatt, 1.5deg));
       filter: drop-shadow(0 10px 14px rgba(0,0,0,.5));
     }
-    .page-blog .post:nth-child(3n+3) .post-paper{ background-image: url("/assets/website-elements/linus-pergament-klein.webp"); padding: 40px 12% 40px; }
-    /* Reisszwecke / Zahnrad an manchen Karten */
-    .page-blog .post:nth-child(2n+2) .post-paper::after,
-    .page-blog .post:nth-child(3n+4) .post-paper::after{
-      content: "";
-      position: absolute;
-      right: 6%;
-      bottom: 6%;
-      width: 34px;
-      height: 34px;
-      background: url("/assets/website-elements/linus-zahnrad-klein.webp") center / contain no-repeat;
+    .page-blog .post:nth-child(4n+3) .post-paper{ border-image-source: url("/assets/website-elements/blog-schnipsel-2-klein.webp"); }
+    .page-blog .post:nth-child(4n+4) .post-paper{ border-image-source: url("/assets/website-elements/blog-schnipsel-3-klein.webp"); }
+    .page-blog .post:nth-child(4n+5) .post-paper{ border-image-source: url("/assets/website-elements/blog-schnipsel-4-klein.webp"); }
+    /* lange Texte auf der Karte kuerzen, ganzer Text im Artikelfenster */
+    .page-blog .post-content{ max-height: 15em; overflow: hidden; }
+    .page-blog .post-content.is-gekuerzt{
+      -webkit-mask-image: linear-gradient(#000 70%, transparent);
+      mask-image: linear-gradient(#000 70%, transparent);
     }
+    .page-blog .post-weiter{
+      margin-top: 6px;
+      padding: 4px 14px;
+      border: 1.5px solid #8a4a22;
+      border-radius: 999px;
+      background: transparent;
+      color: #5a2a0e;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .page-blog .post-weiter:hover{ background: #8a4a22; color: #f4ead2; }
+    /* Reisszwecke / Zahnrad an manchen Karten */
     .page-blog .post:nth-child(4n+3)::after{
       content: "";
       position: absolute;
@@ -392,9 +405,12 @@
     .page-blog .post:first-child .post-paper{
       grid-column: 2;
       padding: 54px 12% 56px 14%;
-      background-image: url("/assets/website-elements/linus-pergament-klein.webp");
+      border: 0;
+      border-image: none;
+      background: url("/assets/website-elements/linus-pergament-klein.webp") center / 100% 100% no-repeat;
       transform: rotate(2deg);
     }
+    .page-blog .post:first-child .post-content{ max-height: none; -webkit-mask-image: none; mask-image: none; }
     .page-blog .post:first-child .post-title{ font-size: clamp(1.4rem, 2.4vw, 1.9rem); }
     .page-blog .post:first-child::after{
       content: "";
@@ -454,7 +470,13 @@
       .page-blog .post{ --hor: 0px !important; --ver: 0px !important; }
       .page-blog .post:first-child{ display: flex; }
       .page-blog .post:first-child .post-cover{ height: 210px; border-width: 14px; margin: 0 0 -20px; width: 94%; }
-      .page-blog .post:first-child .post-paper{ padding: 44px 12% 50px; }
+      .page-blog .post:first-child .post-paper{
+        padding: 0 4px;
+        border-style: solid;
+        border-width: 70px 30px 78px 34px;
+        border-image: url("/assets/website-elements/blog-schnipsel-1-klein.webp") 24% 12% 24% 14% fill / 70px 30px 78px 34px stretch;
+        background: none;
+      }
       .page-blog .post::after, .page-blog .post::before{ display: none; }
     }
   </style>
@@ -688,6 +710,18 @@
       loadFullArticle(item.contentUrl).then(html => {
         content.innerHTML = html;
         wireInternalLinks(content, item);
+        // Zu langer Text: auf der Karte gekuerzt, "Weiterlesen" oeffnet ihn ganz
+        requestAnimationFrame(() => {
+          if (content.scrollHeight > content.clientHeight + 4) {
+            content.classList.add("is-gekuerzt");
+            const more = document.createElement("button");
+            more.type = "button";
+            more.className = "post-weiter";
+            more.textContent = "Weiterlesen ›";
+            more.addEventListener("click", () => openArticleModal(item.contentUrl, item));
+            paper.appendChild(more);
+          }
+        });
       });
 
       paper.appendChild(head);
