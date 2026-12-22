@@ -20,12 +20,16 @@
        the light theme's near-black text was never designed to sit over
        panels showing it through). */
     :root {
-      --bg: #0b0c0f;
-      --panel: #12141a;
-      --text: #e9eef6;
-      --muted: #c9b48f;
-      --border: rgba(255,255,255,.12);
-      --shadow: rgba(0,0,0,.35);
+      /* Linus Springinsfeld (siehe assets/website-elements/seiten-avatare.md):
+         Tiefgruen, Kupfer, Pergament, Kohle */
+      --bg: #0b1f1c;
+      --panel: #10302b;
+      --text: #f1e6cc;
+      --muted: #D6C6A1;
+      --border: rgba(182,110,60,.5);
+      --shadow: rgba(0,0,0,.5);
+      --accent: #B66E3C;
+      --accent-2: #073B35;
     }
     body { color-scheme: dark; }
 
@@ -34,11 +38,11 @@
        it doesn't stretch oddly on a long, infinite-scroll post list; dark
        fallback color in case the image is slow/fails to load. */
     body {
-      background-color: #0b0c0f;
-      background-image: url("/img/bg.png");
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
+      background-color: #0b1f1c;
+      background-image:
+        radial-gradient(ellipse at 20% 0%, rgba(214,198,161,.10), transparent 55%),
+        radial-gradient(ellipse at 100% 100%, rgba(7,59,53,.9), transparent 60%),
+        linear-gradient(160deg, #10302b 0%, #0b1f1c 55%, #202629 100%);
       background-attachment: fixed;
     }
 
@@ -207,6 +211,197 @@
       color: inherit !important;
       background: transparent !important;
     }
+
+    /* ===== Linus-Gestaltung: absichtlich schief und unsymmetrisch,
+       Reihenfolge bleibt chronologisch (neueste zuerst). ===== */
+    .blog-head.page-hero{
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+      align-items: end;
+      gap: 10px 24px;
+      padding: 0 !important;
+      background: transparent !important;
+      border: 0;
+      box-shadow: none;
+    }
+    .lb-deko{ display: flex; align-items: flex-end; gap: 6px; grid-column: 1; margin-bottom: -18px; }
+    .lb-deko img{ height: auto; display: block; }
+    .lb-deko .lb-buecher{ width: 150px; transform: rotate(-3deg); }
+    .lb-deko .lb-rabe{ width: 110px; margin: 0 0 30px -150px; }
+    .lb-deko .lb-sphaere{ width: 90px; transform: rotate(4deg); }
+    .lb-titel{
+      grid-column: 1;
+      position: relative;
+      padding: 7% 12% 9%;
+      background: url("/assets/website-elements/linus-band-klein.webp") center / 100% 100% no-repeat;
+      transform: rotate(-2deg);
+      color: #3a2a17;
+    }
+    .lb-titel h1{ margin: 0; color: #4a2410; font-size: clamp(2rem, 4vw, 2.8rem); }
+    .lb-titel .lead{ color: #3a2a17 !important; font-style: italic; }
+    .lb-linus{ grid-column: 2; grid-row: 1 / span 2; align-self: end; }
+    .lb-linus img{ display: block; width: 100%; height: auto; }
+    .blog-head .blog-controls{ grid-column: 1 / -1; transform: rotate(.6deg); }
+    .blog-head .field label{ color: #D6C6A1; }
+    .blog-head input, .blog-head select{
+      background: #e9dcb8;
+      color: #2b1d10;
+      border: 2px solid #B66E3C;
+      border-radius: 999px;
+      padding: 10px 16px;
+    }
+    .page-blog .section{
+      background: transparent !important;
+      border: 0;
+      box-shadow: none;
+      padding: 0;
+    }
+    #posts-title{ color: #D6C6A1; transform: rotate(-1.5deg); display: inline-block; }
+
+    .blog-list{
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 34px 26px;
+      align-items: start;
+      padding: 10px 6px 30px;
+    }
+    .page-blog .post{
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: visible;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      padding: 0 0 26px;
+      color: #2b1d10;
+      background: url("/assets/website-elements/linus-karte-a-klein.webp") center bottom / 100% 72% no-repeat !important;
+      transform: rotate(var(--rot, -1.5deg)) translateY(var(--ver, 0));
+      filter: drop-shadow(0 10px 14px rgba(0,0,0,.45));
+      transition: transform .2s;
+    }
+    .page-blog .post:hover{ transform: rotate(0deg) translateY(var(--ver, 0)) scale(1.02); z-index: 2; }
+    .page-blog .post:nth-child(4n+2){ --rot: 2deg;    --ver: 18px; }
+    .page-blog .post:nth-child(4n+3){ --rot: -1deg;   --ver: -6px;
+      background-image: url("/assets/website-elements/linus-karte-b-klein.webp") !important; }
+    .page-blog .post:nth-child(4n+4){ --rot: 1.2deg;  --ver: 28px;
+      background-image: url("/assets/website-elements/linus-karte-c-klein.webp") !important; }
+    .page-blog .post:nth-child(4n+5){ --rot: -2.4deg; --ver: 8px;
+      background-image: url("/assets/website-elements/linus-karte-d-klein.webp") !important; }
+    .page-blog .post-body{ display: contents; }
+    .page-blog .post-cover{
+      order: 1;
+      width: 92%;
+      height: clamp(150px, 20vw, 210px);
+      margin: 0 auto -8px;
+      object-fit: cover;
+      border: 7px solid #efe3c4;
+      border-radius: 2px;
+      background: #efe3c4;
+      transform: rotate(calc(var(--rot, -1.5deg) * -1.6));
+      box-shadow: 0 6px 12px rgba(0,0,0,.4);
+      position: relative;
+      z-index: 1;
+    }
+    .page-blog .post-head{ order: 2; padding: 26px 12% 0; }
+    .page-blog .post-content{ order: 3; padding: 8px 12% 6px; color: #2b1d10; background: transparent !important; }
+    .page-blog .post-content p, .page-blog .post-content{ color: #2b1d10; }
+    .page-blog .post-content a{ color: #7a3b14; font-weight: 600; }
+    .page-blog .post-title{ color: #4a2410; font-size: 1.1rem; }
+    .page-blog .post-meta{ color: #6b4a2a; }
+    .page-blog .post-pill{ border-color: #B66E3C; color: #6b2f12; opacity: 1; }
+
+    /* Neuester Beitrag gross: Bild im Pergamentrahmen, Text auf grossem Pergament */
+    .page-blog .post:first-child{
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+      grid-template-rows: auto 1fr;
+      align-items: center;
+      gap: 0 10px;
+      padding: 20px 20px 30px;
+      --rot: -.8deg;
+      --ver: 0px;
+      background: url("/assets/website-elements/linus-pergament-klein.webp") right center / 66% 100% no-repeat !important;
+    }
+    .page-blog .post:first-child .post-cover{
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      width: 100%;
+      height: clamp(220px, 28vw, 330px);
+      margin: 0;
+      border: 20px solid transparent;
+      border-image: url("/assets/website-elements/linus-rahmen-klein.webp") 34 stretch;
+      background: #1a1410;
+      transform: rotate(-3.5deg);
+    }
+    .page-blog .post:first-child .post-head{ grid-column: 2; padding: 30px 14% 0 12%; }
+    .page-blog .post:first-child .post-content{ grid-column: 2; padding: 6px 14% 20px 12%; align-self: start; }
+    .page-blog .post:first-child .post-title{ font-size: clamp(1.3rem, 2.2vw, 1.8rem); }
+    .page-blog .post:first-child::after{
+      content: "";
+      position: absolute;
+      right: 2%;
+      bottom: -12px;
+      width: 70px;
+      height: 118px;
+      background: url("/assets/website-elements/linus-siegel-klein.webp") center / contain no-repeat;
+      transform: rotate(8deg);
+    }
+    .page-blog .post:first-child::before{
+      content: "";
+      position: absolute;
+      left: -26px;
+      bottom: -20px;
+      width: 110px;
+      height: 102px;
+      background: url("/assets/website-elements/linus-kompass-klein.webp") center / contain no-repeat;
+      transform: rotate(-12deg);
+      z-index: 2;
+    }
+
+    /* Fusszeile in Linus' Variante */
+    .page-blog .site-footer{
+      --ft-grund: #0b2421;
+      --ft-welle: linear-gradient(178deg, #B66E3C 0 3px, transparent 4px), linear-gradient(transparent, transparent);
+      --ft-deko-links: url("/assets/website-elements/linus-buecher-klein.webp");
+      --ft-deko-rechts: url("/assets/website-elements/linus-tinte-klein.webp");
+      --ft-text: #f1e6cc;
+      --ft-akzent: #D6C6A1;
+      --ft-linie: rgba(182,110,60,.7);
+    }
+
+    /* Artikelfenster als Pergament */
+    .page-blog .article-modal{
+      background: #efe3c4;
+      color: #2b1d10;
+      border: 3px solid #B66E3C;
+      border-radius: 6px;
+      box-shadow: 0 30px 80px rgba(0,0,0,.6);
+    }
+    .page-blog .article-modal h3{ color: #4a2410; }
+    .page-blog .article-modal .post-meta{ color: #6b4a2a; }
+
+    @media (max-width: 900px){
+      .blog-list{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px){
+      .blog-head.page-hero{ grid-template-columns: minmax(0, 1fr); }
+      .lb-linus{ grid-column: 1; grid-row: 1; width: 88%; justify-self: end; }
+      .lb-deko{ display: none; }
+      .lb-titel{ grid-column: 1; }
+      .blog-list{ grid-template-columns: minmax(0, 1fr); gap: 26px; }
+      .page-blog .post{ --ver: 0px !important; }
+      .page-blog .post:first-child{
+        display: flex;
+        padding: 0 0 26px;
+        background: url("/assets/website-elements/linus-karte-d-klein.webp") center bottom / 100% 70% no-repeat !important;
+      }
+      .page-blog .post:first-child .post-cover{ height: 210px; border-width: 14px; }
+      .page-blog .post:first-child .post-head,
+      .page-blog .post:first-child .post-content{ padding-left: 12%; padding-right: 12%; }
+      .page-blog .post:first-child::before{ display: none; }
+    }
   </style>
 </head>
 
@@ -217,10 +412,22 @@
 
   <main id="main" class="container">
     <header class="page-hero blog-head">
-      <h1>Blog</h1>
-      <p class="lead" style="margin:0;">
-        Neueste zuerst. Beim Scrollen werden weitere Beiträge nachgeladen.
-      </p>
+      <div class="lb-deko" aria-hidden="true">
+        <img class="lb-buecher" src="/assets/website-elements/linus-buecher-klein.webp" alt="" />
+        <img class="lb-rabe" src="/assets/website-elements/linus-rabe-klein.webp" alt="" />
+        <img class="lb-sphaere" src="/assets/website-elements/linus-sphaere-klein.webp" alt="" />
+      </div>
+      <div class="lb-titel">
+        <h1>Blog</h1>
+        <p class="lead" style="margin:0;">
+          Neueste zuerst. Beim Scrollen werden weitere Beiträge nachgeladen.
+        </p>
+      </div>
+      <picture class="lb-linus">
+        <source media="(max-width: 760px)" srcset="/assets/website-elements/linus-lupe-klein.webp" />
+        <img src="/assets/website-elements/linus-denkend-klein.webp" width="600" height="553"
+             alt="Prof. Dr. Linus Springinsfeld, Figur des Verlags, nachdenklich" />
+      </picture>
 
       <div class="blog-controls">
         <div class="field">
