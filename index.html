@@ -695,9 +695,10 @@
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       align-items: center;
-      aspect-ratio: 3 / 1;
+      /* Hoehe richtet sich nach dem Text: der Schal wird so hoch gezogen,
+         dass die Schrift immer im roten Mittelteil liegt */
       margin: 22px 0;
-      padding: 10.5% 10% 10%;
+      padding: 6.6em 10% 6.2em;
       background: url("/assets/website-elements/schal-von-elli-klein.webp") center / 100% 100% no-repeat;
     }
     .elli-band a {
@@ -712,7 +713,7 @@
     }
     .elli-band a + a { border-left: 2px solid color-mix(in srgb, var(--elli-gold) 70%, transparent); }
     /* Texte folgen der Welle des Schals: mittig tiefer, rechts hoeher */
-    .elli-band a:nth-child(1) { transform: translateY(min(.3vw, 4px)) rotate(2deg); }
+    .elli-band a:nth-child(1) { transform: translateY(max(-.6vw, -8px)) rotate(2deg); }
     .elli-band a:nth-child(2) { transform: translateY(min(1.2vw, 14px)) rotate(.5deg); }
     .elli-band a:nth-child(3) { transform: translateY(min(.4vw, 5px)) rotate(-2deg); }
     .elli-band a:nth-child(4) { transform: translateY(max(-.8vw, -10px)) rotate(-3deg); }
@@ -765,7 +766,6 @@
       .elli-band {
         grid-template-columns: minmax(0, 1fr);
         gap: 10px;
-        aspect-ratio: auto;
         padding: 0;
         background: none;
       }
