@@ -107,6 +107,7 @@
     .av-card.is-figur .av-text{ margin-left: 30%; }
     .av-text h3{ margin: 0 0 8px; color: var(--av-text, #F3E7D8); font-size: 1.35rem; }
     .av-card .author-genres .chip{ border-color: var(--av-linie, #B89555); color: var(--av-text, #F3E7D8); opacity: 1; }
+    .av-kurz{ margin: 12px 0 0; font-size: .92rem; line-height: 1.45; color: var(--av-text, #F3E7D8); }
     .av-mehr{
       display: inline-block;
       margin-top: 12px;
@@ -205,6 +206,7 @@
             <div class="av-text">
               <h3>${escapeHtml(name)}</h3>
               ${genres.length ? `<div class="author-genres">${genres.map(g => `<span class="chip">${escapeHtml(g)}</span>`).join("")}</div>` : ""}
+              ${author.kurz ? `<p class="av-kurz">${escapeHtml(author.kurz)}</p>` : ""}
               <span class="av-mehr">Zum Autorenprofil ›</span>
             </div>
           </a>
