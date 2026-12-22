@@ -190,7 +190,7 @@
         const name = author.name || slug;
         const genres = Array.isArray(author.genres) ? author.genres : [];
         const href = `/webpages/autoren/${encodeURIComponent(slug)}/`;
-        const avatar = RAHMEN[author.avatar] ? author.avatar : "elli";
+        const avatar = RAHMEN[author.avatar] ? author.avatar : "elli"; // author.avatar wird unten aus den Buechern berechnet
         const key = mitFigur ? `${avatar}-figur` : avatar;
         const f = RAHMEN[key];
         // Foto etwas groesser als das Fenster, damit keine Luecke am Rand bleibt
@@ -223,13 +223,32 @@
         return;
       }
 
+      // Primaerer Avatar je Autor aus den Avataren seiner Buecher
+      // (assets/author/buch-avatare.json, eine Zeile pro Buch). Autoren mit
+      // nur einer Moeglichkeit zuerst; wer mehrere hat, bekommt einen noch
+      // freien Avatar, sonst den haeufigsten seiner Buecher. Ohne Angabe: Elli.
+      const buchAvatar = (await fetchJson("/assets/author/buch-avatare.json")) || {};
+      const kandidaten = a => {
+        const liste = ((a.works && a.works.books) || []).map(b => buchAvatar[b]).filter(v => RAHMEN[v]);
+        const zaehl = {};
+        liste.forEach(v => { zaehl[v] = (zaehl[v] || 0) + 1; });
+        return Object.keys(zaehl).sort((x, y) => zaehl[y] - zaehl[x]);
+      };
+      const vergeben = new Set();
+      authors
+        .map((a, i) => ({ a, i, k: kandidaten(a) }))
+        .sort((x, y) => (x.k.length - y.k.length) || (x.i - y.i))
+        .forEach(({ a, k }) => {
+          a.avatar = k.find(v => !vergeben.has(v)) || k[0] || "elli";
+          vergeben.add(a.avatar);
+        });
+
       // Erster Autor je Avatar (Reihenfolge aus author-index.json) bekommt den
       // Kasten mit Figur, alle weiteren den einfachen Kasten.
       const schonMitFigur = new Set();
       grid.innerHTML = authors.map(a => {
-        const av = RAHMEN[a.avatar] ? a.avatar : "elli";
-        const mitFigur = !schonMitFigur.has(av);
-        schonMitFigur.add(av);
+        const mitFigur = !schonMitFigur.has(a.avatar);
+        schonMitFigur.add(a.avatar);
         return authorCardHtml(a, mitFigur);
       }).join("");
     })();
