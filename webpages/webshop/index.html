@@ -1732,7 +1732,8 @@ body{
 
         const badge = document.createElement("span");
         badge.className = "shop-badge";
-        badge.textContent = (p.tags && p.tags.length) ? tagLabel(p.tags[0]) : "Buch";
+        if (p.tags && p.tags.length) badge.innerHTML = tagLinkHtml(p.tags[0]);
+        else badge.textContent = "Buch";
 
 
         top.appendChild(h);
@@ -2234,7 +2235,7 @@ function openProductModal(p, opts = {}) {
   // tags
   if (modalTags) {
     const tags = Array.isArray(p.tags) ? p.tags : [];
-    modalTags.textContent = tags.length ? `Themen: ${tags.map(tagLabel).join(", ")}` : "";
+    modalTags.innerHTML = tags.length ? `Themen: ${tags.map(t => tagLinkHtml(t)).join(", ")}` : "";
   }
 
   // links: alsoPublished [{label,url}]
@@ -3280,7 +3281,8 @@ async function loadMerchProducts() {
       const allTags = new Set();
       products.forEach(p => (p.tags || []).forEach(t => allTags.add(String(t))));
 
-      const current = status.value || "";
+      // Tag aus dem Link (?tag=…, z. B. von Startseite oder Blog) uebernehmen
+      const current = status.value || new URLSearchParams(location.search).get("tag") || "";
       status.innerHTML =
         `<option value="">Alle</option>` +
         Array.from(allTags)
@@ -3293,6 +3295,20 @@ async function loadMerchProducts() {
 
     // Wire controls
     [q, status, sort].forEach(el => el.addEventListener("input", renderProducts));
+
+    // Tag-Links auf dieser Seite filtern direkt, ohne Neuladen
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("a[data-tag]");
+      if (!a || !status) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (Array.from(status.options).some(o => o.value.toLowerCase() === a.dataset.tag)) {
+        status.value = Array.from(status.options).find(o => o.value.toLowerCase() === a.dataset.tag).value;
+      }
+      if (typeof closeProductModal === "function") closeProductModal();
+      renderProducts();
+      document.getElementById("shop")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, true);
 
 
     // init

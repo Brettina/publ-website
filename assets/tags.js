@@ -70,3 +70,13 @@ function shopBereicheText() {
   const n = BEREICHE.filter(b => b.kategorien).map(b => b.label);
   return n.length > 1 ? n.slice(0, -1).join(", ") + " & " + n[n.length - 1] : (n[0] || "");
 }
+
+// Tags sind ueberall anklickbar und fuehren in den Webshop, gefiltert nach
+// diesem Tag (?tag=…). Der Webshop setzt damit seinen Tag-Filter; auf der
+// Webshop-Seite selbst filtert ein Klick direkt ohne Neuladen.
+function tagHref(t) {
+  return "/webpages/webshop/?tag=" + encodeURIComponent(String(t || "").toLowerCase().trim());
+}
+function tagLinkHtml(t, cls) {
+  return `<a class="${cls || "tag-link"}" href="${tagHref(t)}" data-tag="${String(t).toLowerCase().trim()}">${tagLabel(t)}</a>`;
+}

@@ -2115,7 +2115,7 @@ async function openCurrent() {
   // Tags
   if (modalTags) {
     const tags = (Array.isArray(meta?.tags) ? meta.tags : cur.tags) || [];
-    modalTags.innerHTML = tags.map(t => `<span class="chip">${tagLabel(t)}</span>`).join("");
+    modalTags.innerHTML = tags.map(t => tagLinkHtml(t, "chip")).join("");
   }
 
   // alsoPublished links

@@ -8,6 +8,7 @@
 
   <meta name="description" content="Autoren von publish-Lohr - Bücher, Werkzeuge und mehr auf einen Blick." />
   <link rel="stylesheet" href="/assets/styles.css?v=7" />
+  <script src="/assets/tags.js"></script>
   <link rel="icon" href="/img/webicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="/img/webicon.png" />
   <meta name="color-scheme" content="light dark" />
@@ -109,6 +110,17 @@
     .av-text h3{ margin: 0 0 8px; color: var(--av-text, #F3E7D8); font-size: 1.35rem; }
     .av-card .author-genres .chip{ border-color: var(--av-linie, #B89555); color: var(--av-text, #F3E7D8); opacity: 1; }
     .av-kurz{ margin: 12px 0 0; font-size: .92rem; line-height: 1.45; color: var(--av-text, #F3E7D8); }
+    .av-tags{ display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; }
+    .av-tags button{
+      padding: 4px 12px;
+      border: 1px solid #B89555;
+      border-radius: 999px;
+      background: transparent;
+      color: #F3E7D8;
+      cursor: pointer;
+    }
+    .av-tags button.is-aktiv{ background: #B89555; color: #1a1008; }
+    .av-card[hidden]{ display: none; }
     .av-elli    { --av-grund: #5a1e2c; --av-linie: #B89555; --av-text: #F3E7D8; --av-akzent: #E6CF95; }
     .av-linus   { --av-grund: #0b2e29; --av-linie: #B66E3C; --av-text: #f1e6cc; --av-akzent: #D6C6A1; }
     .av-viktoria{ --av-grund: #2a1d33; --av-linie: #C5A04A; --av-text: #EEE6D6; --av-akzent: #C5A04A; }
@@ -133,6 +145,7 @@
 
     <section class="section" aria-labelledby="autoren-title">
       <h2 id="autoren-title" style="margin:0 0 12px;">Alle Autoren</h2>
+      <div class="av-tags" id="autoren-tags" aria-label="Nach Themen ordnen"></div>
       <div id="autoren-grid" class="av-grid" aria-live="polite"></div>
       <div id="autoren-empty" class="card empty" style="display:none; margin-top:14px;">
         <p class="fineprint" style="margin:0;">Aktuell sind keine Autoren hinterlegt.</p>
@@ -190,7 +203,7 @@
         const fotoStyle = `left:${f.l - 1}%;top:${f.t - 1}%;width:${f.w + 2}%;height:${f.h + 2}%;`;
 
         return `
-          <a class="av-card av-${avatar} ${mitFigur ? "is-figur" : "is-einfach"}" href="${href}">
+          <a class="av-card av-${avatar} ${mitFigur ? "is-figur" : "is-einfach"}" href="${href}" data-tags="${(author.tags || []).join(" ")}">
             <span class="av-bild">
               <img class="av-foto" style="${fotoStyle}" src="${photo}" alt="${escapeHtml(name)}" loading="lazy" onerror="this.src='/img/webicon.png';" />
               <img class="av-rahmen" src="/assets/website-elements/rahmen-${key}-klein.webp" alt="" loading="lazy" />
@@ -236,6 +249,15 @@
           vergeben.add(a.avatar);
         });
 
+      // Themen der Autoren aus den Tags ihrer Buecher (work-index.json), kein
+      // eigenes Taggen der Autoren noetig
+      const werke = (await fetchJson("/assets/work-index.json")) || { items: [] };
+      const tagsJeBuch = Object.fromEntries((werke.items || []).map(w => [w.slug, w.tags || []]));
+      authors.forEach(a => {
+        a.tags = [...new Set(((a.works && a.works.books) || []).flatMap(b => tagsJeBuch[b] || []).map(t => String(t).toLowerCase()))]
+          .filter(t => t !== "book");
+      });
+
       // Erster Autor je Avatar (Reihenfolge aus author-index.json) bekommt den
       // Kasten mit Figur, alle weiteren den einfachen Kasten.
       const schonMitFigur = new Set();
@@ -244,6 +266,26 @@
         schonMitFigur.add(a.avatar);
         return authorCardHtml(a, mitFigur);
       }).join("");
+
+      // Themenleiste: Klick ordnet die Autoren nach Thema (auch per ?tag=…)
+      const leiste = document.getElementById("autoren-tags");
+      const alleTags = [...new Set(authors.flatMap(a => a.tags))]
+        .sort((x, y) => tagLabel(x).localeCompare(tagLabel(y)));
+      const filtern = (tag) => {
+        grid.querySelectorAll(".av-card").forEach(card => {
+          card.hidden = !!tag && !card.dataset.tags.split(" ").includes(tag);
+        });
+        leiste.querySelectorAll("button").forEach(b => b.classList.toggle("is-aktiv", (b.dataset.tag || "") === (tag || "")));
+      };
+      if (leiste && typeof tagLabel === "function" && alleTags.length) {
+        leiste.innerHTML = `<button type="button" data-tag="">Alle</button>` +
+          alleTags.map(t => `<button type="button" data-tag="${t}">${tagLabel(t)}</button>`).join("");
+        leiste.addEventListener("click", e => {
+          const b = e.target.closest("button");
+          if (b) filtern(b.dataset.tag || "");
+        });
+        filtern(new URLSearchParams(location.search).get("tag") || "");
+      }
     })();
   </script>
 </body>

@@ -716,12 +716,17 @@
       host.replaceChildren(Object.assign(document.createElement("span"), {
         className: "fineprint", textContent: formatDate(item.date)
       }));
-      // Dubletten raus: Kategorie "articles" und Tag "article" heißen beide
-      // "Artikel" und stünden sonst zweimal nebeneinander.
-      [...new Set([CATEGORY_LABELS[item.sourceCategory], ...(item.tags || []).map(tagLabel)].filter(Boolean))]
-        .forEach(text => host.appendChild(Object.assign(document.createElement("span"), {
-          className: "post-pill", textContent: text
-        })));
+      // Kategorie als Text, Tags als Links in den Webshop (tagLinkHtml aus
+      // tags.js). Dubletten raus: Kategorie "articles" und Tag "article"
+      // heissen beide "Artikel" und stuenden sonst zweimal nebeneinander.
+      const kat = CATEGORY_LABELS[item.sourceCategory];
+      if (kat) host.appendChild(Object.assign(document.createElement("span"), { className: "post-pill", textContent: kat }));
+      const gesehen = new Set([kat]);
+      (item.tags || []).forEach(t => {
+        if (gesehen.has(tagLabel(t))) return;
+        gesehen.add(tagLabel(t));
+        host.insertAdjacentHTML("beforeend", tagLinkHtml(t, "post-pill"));
+      });
     }
 
     async function openArticleModal(url, item) {

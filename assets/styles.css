@@ -787,9 +787,13 @@ p{ margin: 0 0 10px; color: var(--muted); }
   opacity: .6;
 }
 
+/* Biografie nutzt die ganze Kastenbreite: auf breiten Bildschirmen in
+   Spalten (gut lesbare Zeilenlaenge), auf schmalen in einer Spalte */
 .author-bio{
-  max-width: 68ch;
   line-height: 1.7;
+  columns: 2 34ch;
+  column-gap: 40px;
+  column-rule: 1px solid rgba(211,181,100,.25);
 }
 
 .author-works-section{ margin-top: 4px; }
