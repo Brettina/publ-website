@@ -310,6 +310,21 @@
       filter: drop-shadow(0 8px 12px rgba(0,0,0,.55));
     }
     .page-blog .post-paper{ cursor: pointer; }
+    /* Lesesymbol unten rechts: hier geht es weiter */
+    .page-blog .post-lesen{
+      position: absolute;
+      right: 2px;
+      bottom: -6px;
+      width: 30px;
+      height: 30px;
+      fill: rgba(239,227,196,.6);
+      stroke: #6b3a14;
+      stroke-width: 1.4;
+      stroke-linejoin: round;
+      transition: transform .25s;
+    }
+    .page-blog .post:first-child .post-lesen{ right: 11%; bottom: 13%; } /* grosses Pergament: Ecke unten rechts ist eingerollt */
+    .page-blog .post-paper:hover .post-lesen{ transform: scale(1.15) rotate(-4deg); }
     .page-blog .post-paper:focus-visible{ outline: 3px solid #D6C6A1; outline-offset: 4px; }
     /* Hochkant-Schnipsel als 9-teiliger Rahmen: eingerollte Ecken und
        Zahnraeder bleiben unverzerrt, nur die glatte Mitte waechst mit dem Text */
@@ -511,8 +526,10 @@
       background: transparent;
       border-style: solid;
       /* unterer Rahmenteil umfasst Zahnraeder und eingerollte Ecke: der Text endet darueber */
-      border-width: 82px 79px 210px 56px;
-      border-image: url("/assets/website-elements/blog-popup-rahmen-klein.webp") 110 105 280 75 fill / 82px 79px 210px 56px stretch;
+      /* Schnittkanten so, dass eingerollte Ecken, Manometer, Laterne und
+         Zahnraeder in den festen Randteilen liegen und nicht mitwachsen */
+      border-width: 149px 75px 238px 82px;
+      border-image: url("/assets/website-elements/blog-popup-rahmen-klein.webp") 200 100 320 110 fill / 149px 75px 238px 82px stretch;
       border-radius: 0;
       box-shadow: none;
       filter: drop-shadow(0 30px 50px rgba(0,0,0,.7));
@@ -520,12 +537,12 @@
     .page-blog .article-modal::backdrop{ background: rgba(5,20,18,.75); backdrop-filter: blur(3px); }
     /* Innenabstand: Manometer, eingerollte Ecken und Zahnraeder des Rahmens
        ragen in die Flaeche hinein, der Text bleibt davon frei */
-    .page-blog .article-modal-head{ align-items: flex-start; padding: 46px 10px 0 64px; }
-    .page-blog .article-modal .post-meta{ padding-left: 52px; }
-    .page-blog .article-modal-body{ padding: 0 30px 10px 52px; }
+    .page-blog .article-modal-head{ align-items: flex-start; padding: 0 8px 0 12px; }
+    .page-blog .article-modal .post-meta{ padding-left: 12px; }
+    .page-blog .article-modal-body{ padding: 0 18px 6px 12px; }
     .page-blog .article-modal h3{ color: #3a1a08; font-size: clamp(1.3rem, 2.6vw, 1.8rem); transform: rotate(-1deg); }
     .page-blog .article-modal-body{
-      max-height: calc(94dvh - 420px);
+      max-height: calc(94dvh - 480px);
       font: 1.02rem/1.6 "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
       text-shadow: 0 0 1px rgba(70,35,10,.3);
     }
@@ -557,12 +574,12 @@
       }
       .page-blog .post::after, .page-blog .post::before{ display: none; }
       .page-blog .article-modal{
-        border-width: 55px 52px 140px 37px;
-        border-image-width: 55px 52px 140px 37px;
+        border-width: 100px 50px 160px 55px;
+        border-image-width: 100px 50px 160px 55px;
       }
-      .page-blog .article-modal-body{ max-height: calc(94dvh - 340px); padding: 0 26px 10px 44px; }
-      .page-blog .article-modal-head{ padding: 40px 6px 0 44px; }
-      .page-blog .article-modal .post-meta{ padding-left: 44px; }
+      .page-blog .article-modal-body{ max-height: calc(94dvh - 370px); padding: 0 10px 6px 8px; }
+      .page-blog .article-modal-head{ padding: 0 4px 0 8px; }
+      .page-blog .article-modal .post-meta{ padding-left: 8px; }
       .page-blog .post:not(:first-child){ margin-top: -50px; }
     }
   </style>
@@ -795,6 +812,14 @@
 
       loadFullArticle(item.contentUrl).then(html => {
         content.innerHTML = html;
+        // Link "Vollstaendigen Artikel lesen" / "Mehr zum Buch" nicht zeigen:
+        // das Blatt selbst oeffnet den vollen Artikel, das Lesesymbol zeigt es an
+        content.querySelectorAll('a[href^="/assets/work/"]').forEach(a => {
+          if (!/artikel lesen|mehr zum buch|weiterlesen/i.test(a.textContent)) return;
+          paper.dataset.voll = paper.dataset.voll || a.getAttribute("href");
+          const absatz = a.closest("p");
+          (absatz && absatz.textContent.trim() === a.textContent.trim() ? absatz : a).remove();
+        });
         wireInternalLinks(content, item);
         // Zu langer Text: auf der Karte weich ausgeblendet; das ganze Blatt oeffnet ihn
         requestAnimationFrame(() => {
@@ -804,6 +829,8 @@
 
       paper.appendChild(head);
       paper.appendChild(content);
+      paper.insertAdjacentHTML("beforeend",
+        '<svg class="post-lesen" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5c3-1 6-1 10 1 4-2 7-2 10-1v14c-3-1-6-1-10 1-4-2-7-2-10-1zM12 6v14"/></svg>');
 
       // Das ganze Blatt ist der Knopf zum Artikel: voller Artikel, wenn der
       // Vorschautext auf ihn verlinkt, sonst der Vorschautext selbst
@@ -812,8 +839,7 @@
       paper.setAttribute("aria-label", `Artikel öffnen: ${item.title || ""}`);
       const oeffnen = (e) => {
         if (e.target.closest("a")) return; // Links im Text behalten ihr eigenes Verhalten
-        const voll = content.querySelector('a[href^="/assets/work/"]');
-        openArticleModal(voll ? voll.getAttribute("href") : item.contentUrl, item);
+        openArticleModal(paper.dataset.voll || item.contentUrl, item);
       };
       paper.addEventListener("click", oeffnen);
       paper.addEventListener("keydown", (e) => {

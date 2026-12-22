@@ -625,7 +625,11 @@
   border: 1.5px solid #C5A04A;
   border-radius: 14px;
   color: #EEE6D6;
-  background: url("/assets/website-elements/webshop-samt-klein.webp") center / cover, #111114 !important;
+  /* oben der Besprechungsraum (Buch steht auf dem Tisch), darunter dunkler Marmor */
+  background:
+    url("/assets/website-elements/webshop-besprechungsraum-klein.webp") left top / 110% auto no-repeat,
+    url("/assets/website-elements/webshop-marmor-dunkel-klein.webp") center / 800px auto repeat,
+    #111114 !important;
   box-shadow: 0 30px 80px rgba(0,0,0,.7);
 }
 #product-modal .modal-body{ display: contents; }
@@ -634,8 +638,10 @@
   height: auto;
   min-height: 300px;
   max-height: min(60vh, 520px);
-  padding: 26px 10px 10px 26px;
-  background: radial-gradient(ellipse at 40% 60%, rgba(197,160,74,.16), transparent 65%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 26px 10px 18px 26px;
 }
 #product-modal .modal-img .gallery-img{ max-height: min(56vh, 480px); filter: drop-shadow(0 16px 24px rgba(0,0,0,.6)); }
 #product-modal .ws-info{
@@ -646,7 +652,7 @@
   margin: 20px 20px 0 -6%;
   padding: 0 56px 0 0; /* rechts: Schliessen-Knopf; links/unten regelt die Form */
   color: #1d1a16;
-  background: url("/assets/website-elements/webshop-marmor-klein.webp") center / 100% 100% no-repeat;
+  background: url("/assets/website-elements/webshop-marmor-popup-klein.webp") center / 100% 100% no-repeat;
 }
 /* Text folgt der schraegen Marmorflaeche: unsichtbarer Keil links und unten,
    Hoehe setzt wsFormAnpassen() */
@@ -655,14 +661,22 @@
   float: left;
   width: calc(100% + 56px);
   height: var(--ws-h, 0px);
-  shape-outside: polygon(0 0, 31% 0, 4% 74%, 100% 95%, 100% 100%, 0 100%);
+  shape-outside: polygon(0 0, 22% 0, 2% 73%, 100% 96%, 100% 100%, 0 100%);
   shape-margin: 16px;
 }
 #product-modal .ws-info > * + *{ margin-top: 10px; }
 #product-modal .ws-info .modal-top{ padding-top: 34px; }
-#product-modal .ws-info h3{ font-size: clamp(1.4rem, 2.6vw, 2rem); color: #111114; padding-right: 36px; }
+/* Schrift wie im Entwurf: Serife, Titel hoechstens zwei Zeilen (wsFormAnpassen
+   verkleinert bei Bedarf), Preis gross, Mehrwertsteuer klein */
+#product-modal .ws-info h3, #product-modal .ws-info .modal-price, #product-modal .ws-info .shop-author{
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+}
+#product-modal .ws-info h3{ font-size: clamp(1.3rem, 2.2vw, 1.8rem); line-height: 1.15; font-weight: 400; color: #111114; padding-right: 36px; }
+#product-modal .ws-info .shop-author{ font-size: 1.05rem; }
 #product-modal .ws-info p, #product-modal .ws-info .fineprint, #product-modal .ws-info a{ color: #3b3328; }
-#product-modal .ws-info .modal-price{ display: inline-block; color: #111114; font-size: 1.5rem; padding-bottom: 8px; border-bottom: 1px solid #C5A04A; }
+#product-modal .ws-info #modal-status{ font-size: .78rem; opacity: .8; }
+#product-modal .ws-info .modal-price{ display: inline-block; color: #111114; font-size: 1.9rem; font-weight: 700; padding-bottom: 8px; border-bottom: 1px solid #C5A04A; }
+#product-modal .ws-info .ws-mwst{ font-size: .95rem; font-weight: 400; }
 #product-modal .ws-form{
   grid-area: form;
   display: grid;
@@ -692,12 +706,12 @@
 #product-modal #modal-add:hover{ filter: brightness(1.1); }
 #product-modal #modal-return{ border-color: #C5A04A; color: #C5A04A; }
 #product-modal #modal-close{
-  position: absolute;
-  top: 14px;
-  right: 14px;
+  position: absolute; /* bezogen auf die Marmorflaeche: liegt ueber dem eingezeichneten Knopf */
+  top: calc(5% - 22px);
+  right: calc(5% - 22px);
   z-index: 3;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 1.5px solid #C5A04A;
   background: #111114;
@@ -973,7 +987,24 @@ body{
   animation: ws-von-rechts .9s .15s cubic-bezier(.2,.8,.2,1) both;
 }
 #product-modal.is-open .ws-form{ animation: ws-auftauchen .7s .3s cubic-bezier(.2,.8,.2,1) both; }
-#product-modal .ws-form{ background-image: linear-gradient(90deg, rgba(197,160,74,.06), transparent 40%), url("/assets/website-elements/webshop-onyx-ecke-klein.webp"); background-size: auto, 22% auto; background-position: 0 0, left bottom; background-repeat: no-repeat; }
+#product-modal .ws-form{
+  position: relative;
+  margin-top: -40px;
+  padding-top: 64px;
+  background:
+    url("/assets/website-elements/webshop-onyx-ecke-klein.webp") left bottom / 22% auto no-repeat,
+    url("/assets/website-elements/webshop-marmor-dunkel-klein.webp") center / 800px auto repeat,
+    #111114;
+  clip-path: polygon(0 40px, 100% 0, 100% 100%, 0 100%);
+}
+#product-modal .ws-form::before{
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 40px;
+  background: linear-gradient(to top right, transparent calc(50% - 1px), #C5A04A, transparent calc(50% + 1px));
+  pointer-events: none;
+}
 
 /* Menge mit Minus/Plus */
 .ws-menge{ display: inline-grid; grid-template-columns: 40px 64px 40px; border: 1px solid #C5A04A; border-radius: 6px; overflow: hidden; }
@@ -2475,13 +2506,13 @@ function renderModalPriceForVariant(p) {
     } else if (sel.usesZustandPreis) {
       modalPrice.innerHTML =
         `<span style="text-decoration:line-through; opacity:0.6; font-weight:400; font-size:0.75em;">${formatEUR(sel.basePrice)} ${vat}</span> ` +
-        `Preis (${sel.zustandLabel}): ${formatEUR(sel.unitPrice)} ${vat}`;
+        `Preis (${sel.zustandLabel}): ${formatEUR(sel.unitPrice)} <span class="ws-mwst">${vat}</span>`;
     } else if (sel.unitPrice !== sel.basePrice) {
       modalPrice.innerHTML =
         `<span style="text-decoration:line-through; opacity:0.6; font-weight:400; font-size:0.75em;">${formatEUR(sel.basePrice)} ${vat}</span> ` +
-        `Preis: ${formatEUR(sel.unitPrice)} ${vat} <span class="sale-badge" style="margin-left:6px;">${escapeHtmlAttr(saleRibbonLabel(p.sale))}</span>`;
+        `${formatEUR(sel.unitPrice)} <span class="ws-mwst">${vat}</span> <span class="sale-badge" style="margin-left:6px;">${escapeHtmlAttr(saleRibbonLabel(p.sale))}</span>`;
     } else {
-      modalPrice.textContent = `Preis: ${formatEUR(sel.basePrice)} ${vat}`;
+      modalPrice.innerHTML = `${formatEUR(sel.basePrice)} <span class="ws-mwst">${vat}</span>`;
     }
   }
 
@@ -2548,8 +2579,18 @@ function wsFormAnpassen() {
   };
   box.style.setProperty("--ws-h", "0px");
   let h = Math.ceil(inhaltUnten() / 0.88);
+  const titel = box.querySelector("h3");
+  const titelKuerzen = () => {
+    titel.style.fontSize = "";
+    let fs = parseFloat(getComputedStyle(titel).fontSize);
+    while (titel.offsetHeight > 2 * parseFloat(getComputedStyle(titel).lineHeight) + 4 && fs > 13) {
+      fs -= 1;
+      titel.style.fontSize = fs + "px";
+    }
+  };
   for (let i = 0; i < 20; i++) {
     box.style.setProperty("--ws-h", h + "px");
+    titelKuerzen();
     if (inhaltUnten() <= h * 0.88) break;
     h = Math.ceil(h * 1.04);
   }
