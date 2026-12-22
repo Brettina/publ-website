@@ -11,14 +11,145 @@
   <link rel="apple-touch-icon" href="/img/webicon.png" />
   <meta name="color-scheme" content="light dark" />
   <script src="/assets/site.js" defer></script>
+  <style>
+    /* Nur diese Seite: helle Gestaltung mit roten Akzenten (Vorlage Widerrufsseite). */
+    body.page-widerruf{
+      --bg: #f2efed;
+      --panel: #ffffff;
+      --text: #1d1d1f;
+      --muted: #555;
+      --border: rgba(0,0,0,.12);
+      --shadow: rgba(0,0,0,.08);
+      --wr-rot: #c1121f;
+      background:
+        linear-gradient(135deg, transparent 78%, rgba(193,18,31,.85) 78.2%, #5a0a10 100%) fixed,
+        linear-gradient(115deg, #f7f5f3 0%, #ebe7e4 45%, #f7f5f3 46%, #e9e5e2 100%) fixed;
+    }
+    .page-widerruf .wr-layout{
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 24px;
+      align-items: start;
+    }
+    .page-widerruf .wr-figur{
+      position: sticky;
+      top: 20px;
+    }
+    .page-widerruf .wr-figur img{ width: 100%; height: auto; display: block; }
+    .page-widerruf .page-hero,
+    .page-widerruf .section{
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      padding: 0;
+    }
+    .page-widerruf .wr-kicker{
+      margin: 24px 0 4px;
+      font: italic 700 .95rem/1.2 system-ui, Arial, sans-serif;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+    }
+    .page-widerruf .wr-kicker::after{
+      content: "";
+      display: inline-block;
+      width: 48px;
+      height: 3px;
+      margin-left: 14px;
+      vertical-align: middle;
+      background: var(--wr-rot);
+    }
+    .page-widerruf h1,
+    .page-widerruf h2{
+      font-family: system-ui, "Segoe UI", Arial, sans-serif;
+      font-style: italic;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .page-widerruf h1{ font-size: clamp(2.2rem, 6vw, 4rem); letter-spacing: -.02em; line-height: 1.1; }
+    .page-widerruf h2{ font-size: 1.6rem; margin-top: 34px; }
+    .page-widerruf h1::before,
+    .page-widerruf h2::before{
+      content: "";
+      display: inline-block;
+      width: .28em;
+      height: .9em;
+      margin-right: .35em;
+      background: var(--wr-rot);
+      transform: skewX(-18deg);
+      vertical-align: -.08em;
+    }
+    .page-widerruf .section p,
+    .page-widerruf .section li{ font-size: .95rem; }
+    .page-widerruf .section ul{ list-style: none; padding-left: 1.2em; }
+    .page-widerruf .section li{ position: relative; margin-bottom: 6px; }
+    .page-widerruf .section li::before{
+      content: "";
+      position: absolute;
+      left: -1.1em;
+      top: .5em;
+      width: .5em;
+      height: .5em;
+      background: var(--wr-rot);
+    }
+    .page-widerruf .wr-adresse{
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 18px;
+      margin: 14px 0;
+    }
+    .page-widerruf .wr-adresse > *:not(:first-child)::before{
+      content: "/";
+      margin-right: 18px;
+      color: var(--wr-rot);
+      font-size: 1.5rem;
+      font-style: italic;
+    }
+    .page-widerruf .wr-adresse strong{
+      font: italic 800 1.3rem/1.2 system-ui, Arial, sans-serif;
+    }
+    .page-widerruf .wr-formular{
+      position: relative;
+      margin-top: 36px;
+      padding: 22px 18px 18px;
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .page-widerruf .wr-formular pre{
+      white-space: pre-wrap;
+      margin: 0;
+      font: .9rem/1.45 ui-monospace, Consolas, "Courier New", monospace;
+    }
+    .page-widerruf .wr-copy{
+      position: absolute;
+      top: -20px;
+      right: 14px;
+      padding: 9px 16px;
+      border: 0;
+      border-radius: 4px;
+      background: var(--wr-rot);
+      color: #fff;
+      font: 600 .95rem system-ui, Arial, sans-serif;
+      cursor: pointer;
+    }
+    .page-widerruf .wr-copy:hover{ background: #9b0e18; }
+    @media (max-width: 900px){
+      .page-widerruf .wr-layout{ grid-template-columns: 1fr; }
+      .page-widerruf .wr-figur{ display: none; }
+    }
+  </style>
 </head>
-<body>
+<body class="page-widerruf">
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
   <div id="header-slot"></div>
 
   <main id="main" class="container">
+   <div class="wr-layout">
+    <div class="wr-text">
     <header class="page-hero">
+      <p class="wr-kicker">publish-Lohr · Service</p>
       <h1>Widerrufsbelehrung</h1>
     </header>
 
@@ -46,10 +177,10 @@
       <p>
         Um Ihr Widerrufsrecht auszuüben, müssen Sie mir
       </p>
-      <p>
-        Bettina Lohr<br />
-        Thalheimer Str. 14, 09387 Jahnsdorf<br />
-        E-Mail: anfrage@publish-lohr.com
+      <p class="wr-adresse">
+        <strong>Bettina Lohr</strong>
+        <span>Thalheimer Str. 14, 09387 Jahnsdorf</span>
+        <span>E-Mail: <a href="mailto:anfrage@publish-lohr.com">anfrage@publish-lohr.com</a></span>
       </p>
       <p>
         mittels einer eindeutigen Erklärung (z. B. ein mit der Post
@@ -125,11 +256,9 @@
         <a href="mailto:anfrage@publish-lohr.com">anfrage@publish-lohr.com</a>.
         Eine Unterschrift ist per E-Mail nicht nötig.
       </p>
-      <div class="card" style="padding:14px; margin-top:10px;">
-        <p class="fineprint" style="margin:0 0 10px;">
-          Zum Kopieren — als Text in eine E-Mail einfügen:
-        </p>
-        <pre style="white-space:pre-wrap; margin:0; font-family:inherit;">An: Bettina Lohr, Thalheimer Str. 14, 09387 Jahnsdorf, anfrage@publish-lohr.com
+      <div class="wr-formular">
+        <button type="button" class="wr-copy" data-copy="#wr-muster">Text kopieren</button>
+        <pre id="wr-muster">An: Bettina Lohr, Thalheimer Str. 14, 09387 Jahnsdorf, anfrage@publish-lohr.com
 
 Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über den Kauf der folgenden Waren (*)/die Erbringung der folgenden Dienstleistung (*):
 [Artikelbezeichnung(en) eintragen]
@@ -153,7 +282,28 @@ Datum:
         Widerruf klassisch auf Papier statt per E-Mail erklären möchten.
       </p>
     </section>
+    </div>
+    <aside class="wr-figur" aria-hidden="true">
+      <img src="/img/widerruf-figur.webp" alt="" width="643" height="1100" loading="lazy" />
+    </aside>
+   </div>
   </main>
+
+  <script>
+    // "Text kopieren": legt nur den Formulartext in die Zwischenablage, nichts wird gesendet.
+    document.querySelectorAll(".wr-copy").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const text = document.querySelector(btn.dataset.copy).textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.textContent = "Kopiert";
+        } catch {
+          btn.textContent = "Bitte Text markieren und kopieren";
+        }
+        setTimeout(() => { btn.textContent = "Text kopieren"; }, 2500);
+      });
+    });
+  </script>
 
   <div id="footer-slot"></div>
 </body>
