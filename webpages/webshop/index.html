@@ -1671,6 +1671,23 @@ body{
     function compare(a, b) { return a < b ? -1 : a > b ? 1 : 0; }
 
     function safeImage(p) { return p?.image || "/img/webicon.png"; }
+    // Verkleinerte Fassung "<name>-<endung>-klein.webp" neben dem Original
+    // (max. 1200 px; Endung im Namen, weil es z. B. kordel.jpg und kordel.png gibt).
+    // Fehlt sie (neu hochgeladenes Bild), laedt bildFehler() das Original.
+    function kleinBild(url) {
+      return /^\/assets\/.*\.(png|jpe?g)$/i.test(url || "")
+        ? url.replace(/\.(png|jpe?g)$/i, (m, endung) => `-${endung.toLowerCase()}-klein.webp`)
+        : url;
+    }
+    function setzeBild(img, url) {
+      img.dataset.original = url;
+      img.src = kleinBild(url);
+    }
+    function bildFehler(img) {
+      const orig = img.dataset.original;
+      if (orig && !img.src.endsWith(encodeURI(orig)) && img.src !== orig) img.src = orig;
+      else img.src = "/img/webicon.png";
+    }
     function safeImages(p) {
       return (Array.isArray(p?.images) && p.images.length) ? p.images : [safeImage(p)];
     }
@@ -1692,7 +1709,8 @@ body{
       img.className = "gallery-img";
       img.loading = "lazy";
       img.alt = altText || "";
-      img.addEventListener("error", () => { img.src = "/img/webicon.png"; });
+      img.decoding = "async";
+      img.addEventListener("error", () => bildFehler(img));
 
       const video = document.createElement("video");
       video.className = "gallery-img";
@@ -1712,7 +1730,7 @@ body{
           video.pause();
           video.style.display = "none";
           img.style.display = "";
-          img.src = src;
+          setzeBild(img, src);
         }
         // .modal-img/.shop-img sind auf Produktfotos (eher breit/quadratisch)
         // zugeschnitten. Ein Hochkant-Video wird darin von object-fit:contain
@@ -2163,7 +2181,8 @@ body{
         thumb.className = "cart-thumb";
         thumb.alt = it.name || "Buch";
         thumb.loading = "lazy";
-        thumb.src = it.image || "/img/webicon.png";
+        thumb.addEventListener("error", () => bildFehler(thumb));
+        setzeBild(thumb, it.image || "/img/webicon.png");
 
         const right = document.createElement("div");
 

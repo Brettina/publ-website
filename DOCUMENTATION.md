@@ -3199,6 +3199,28 @@ Alle Kästen stehen auf einer Linie, damit niemand hervorgehoben wirkt.
   sichtbar.
 - Bestellhinweise erscheinen als kleines Popup am Titel „Webshop“.
 
+### Fehlende Funktionen und Fehlerseite
+- Wo eine Funktion noch fehlt (Login/Mitgliedschaft, Archiv-Suche), steht
+  nur das Bild `bald-verfuegbar-klein.webp` (Klasse `.bald-verfuegbar` in
+  `assets/styles.css`), keine Erklärtexte wie „noch im Aufbau“. Das
+  Suchformular des Archivs ist dafür entfernt; das Skript mit dem
+  Anschlusspunkt `search()` bleibt und bricht ohne Formular ab.
+- `404.html` im Hauptordner: Cloudflare Pages zeigt sie automatisch bei
+  unbekannten Adressen (Status 404). Bild `fehler-klein.webp`.
+
+### Webshop-Bilder: verkleinerte Fassung neben dem Original
+- Zu jedem PNG/JPG in `assets/shop/` und `assets/work/books/` liegt eine
+  `<name>-<endung>-klein.webp` (z. B. `kordel-png-klein.webp`; die Endung
+  steht im Namen, weil es `kordel.jpg` und `kordel.png` gibt) (höchstens 1200 px an der längsten Seite) im selben
+  Ordner. Die Originale bleiben unverändert.
+- Der Webshop lädt immer die kleine Fassung (`kleinBild()`/`setzeBild()`);
+  fehlt sie, lädt er das Original (`bildFehler()`). Ein neues Bild
+  funktioniert also sofort, ist aber erst nach dem Verkleinern schnell.
+- Ergebnis 22.12.2026: Webshop lädt 1,3 MB statt 11,8 MB.
+- `convert_articles.py` überspringt `*-klein.*` beim Sammeln der Buchbilder,
+  sonst erschienen sie doppelt in der Galerie.
+- Befehl für neue Bilder: siehe „Nützliche Befehle“.
+
 ### Blog
 - Kopf: Linus’ Schreibtisch (`blog-kopf`, Handy `blog-kopf-mobil`), der
   Schriftzug „Blog“ steht auf dem Schild.
@@ -3216,7 +3238,7 @@ Klassen erhalten.
 ## Offene Punkte
 
 - **Ladezeiten durch große Inhaltsbilder** (gemessen 22.12.2026): Blog lädt
-  etwa 15 MB, Webshop etwa 12 MB, fast alles Inhaltsbilder (z. B.
+  etwa 15 MB (Webshop inzwischen gelöst, siehe „Webshop-Bilder“; vorher etwa 12 MB), fast alles Inhaltsbilder (z. B.
   Kalenderfoto 12000 × 9000 Pixel mit 9 MB, Flyer-PNG 6,5 MB). 32 Bilder über
   300 KB, zusammen 69 MB. Die Gestaltungsbilder sind klein. Verkleinern der
   Inhaltsbilder ist noch nicht entschieden.
@@ -3280,6 +3302,28 @@ veralteten `work-index.json`:
 python convert_articles.py                     # assets/work-index.json aus assets/work/<kategorie>/* neu bauen
 node assets/tools/generate-blog-feed.mjs        # assets/work/blog/* + blog-index.json neu bauen (write-once pro Slug), danach llms.txt + sitemap.xml
 node assets/tools/generate-ki-index.mjs         # nur llms.txt + sitemap.xml neu bauen
+```
+
+Verkleinerte Webshop-Bilder (`-<endung>-klein.webp`) für alle PNG/JPG in `assets/shop/`
+und `assets/work/books/` anlegen bzw. erneuern (Originale bleiben):
+
+```
+python - <<'EOF'
+import os
+from PIL import Image, ImageOps
+Image.MAX_IMAGE_PIXELS = None
+for ordner in ["assets/shop", "assets/work/books"]:
+    for pfad, _, dateien in os.walk(ordner):
+        for name in dateien:
+            if not name.lower().endswith((".png", ".jpg", ".jpeg")):
+                continue
+            quelle = os.path.join(pfad, name)
+            stamm, endung = os.path.splitext(name)
+            bild = ImageOps.exif_transpose(Image.open(quelle))
+            bild = bild.convert("RGBA" if bild.mode in ("RGBA", "LA", "P") else "RGB")
+            bild.thumbnail((1200, 1200))
+            bild.save(os.path.join(pfad, f"{stamm}-{endung[1:].lower()}-klein.webp"), quality=80, method=6)
+EOF
 ```
 
 Shop-Produkte (`assets/shop/products.json`) sind kein Generator-Ziel mehr —

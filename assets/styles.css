@@ -995,3 +995,9 @@ body.page-milo{
   .page-milo .milo-karte{ grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 12px 14px; }
   .page-milo .milo-icon{ width: 40px; }
 }
+
+/* Gemeinsames Bild fuer Funktionen, die es noch nicht gibt (Login, Archiv-Suche):
+   ersetzt Erklaertexte wie "noch im Aufbau" */
+.bald-verfuegbar{ display: block; width: min(100%, 1000px); height: auto; margin: 18px auto; }
+/* Fehlerseite (404.html) */
+.fehler-bild{ display: block; width: min(100%, 460px); height: auto; margin: 8px auto 0; }

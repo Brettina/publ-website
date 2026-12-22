@@ -109,7 +109,8 @@ def list_images(folder: Path) -> list[str]:
     exts = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"}
     imgs = []
     for p in sorted(folder.iterdir()):
-        if p.is_file() and p.suffix.lower() in exts:
+        # "-klein.webp" sind verkleinerte Fassungen fuer den Webshop, keine eigenen Bilder
+        if p.is_file() and p.suffix.lower() in exts and not p.stem.endswith("-klein"):
             imgs.append(p.name)  # store file name only; client can build URL
     return imgs
 

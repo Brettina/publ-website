@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Seite nicht gefunden - publish-Lohr</title>
+  <meta name="robots" content="noindex" />
+  <!-- Cloudflare Pages zeigt diese Datei automatisch bei unbekannten Adressen (Status 404). -->
+  <script src="/assets/site.js" defer></script>
+  <link rel="stylesheet" href="/assets/styles.css?v=8" />
+  <link rel="icon" href="/img/webicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/img/webicon.png" />
+  <meta name="color-scheme" content="light dark" />
+  <style>
+    /* dunkles Thema wie Login und Archiv */
+    :root {
+      --bg: #0b0c0f;
+      --panel: #12141a;
+      --text: #e9eef6;
+      --muted: #c9b48f;
+      --border: rgba(255,255,255,.12);
+      --shadow: rgba(0,0,0,.35);
+    }
+    .section { background: color-mix(in srgb, var(--panel) 50%, transparent) !important; }
+    body {
+      color-scheme: dark;
+      background: #0b0c0f url("/img/bg.webp") center / cover no-repeat fixed;
+    }
+    .fehler-text { text-align: center; }
+    .fehler-text .cta-row { justify-content: center; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <div id="header-slot"></div>
+
+  <main id="main" class="container">
+    <section class="section fehler-text">
+      <h1>Seite nicht gefunden</h1>
+      <img class="fehler-bild" src="/assets/website-elements/fehler-klein.webp" width="700" height="639"
+           alt="Prof. Linus Springinsfeld sitzt ratlos am Boden, neben ihm eine qualmende Apparatur und eine kaputte Glühbirne." />
+      <p>Diese Seite gibt es nicht oder nicht mehr.</p>
+      <div class="cta-row">
+        <a class="button" href="/">Zur Startseite</a>
+        <a class="button" href="/webpages/webshop/">Zum Webshop</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-slot"></div>
+</body>
+</html>

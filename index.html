@@ -831,16 +831,24 @@
     .ew-spalte h3 { margin: 0; color: var(--elli-gold); font-size: 1.15rem; }
     .ew-spalte p { margin: 0; font-size: .92rem; }
     .ew-spalte .leistungs-chips { grid-column: 1 / -1; margin-top: 8px; }
+    /* Knopf waechst mit dem Text: runde Kappe links und Pfeil rechts bleiben
+       unverzerrt (Neun-Teile-Rahmen), nur die Mitte wird breiter */
     .ew-knopf {
-      display: grid;
-      place-items: center;
-      width: min(400px, 90%);
-      aspect-ratio: 500 / 97;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: fit-content;
+      max-width: 100%;
+      min-height: 54px;
       margin: 30px auto 6px;
-      padding-right: 10%;
-      background: url("/assets/website-elements/elli-werkstatt-knopf-klein.webp") center / 100% 100% no-repeat;
+      padding: 0 10px 0 4px;
+      border-style: solid;
+      border-width: 0 56px 0 28px;
+      border-image: url("/assets/website-elements/elli-werkstatt-knopf-klein.webp") 0 100 0 50 fill / 0 56px 0 28px stretch;
       color: var(--elli-creme);
       font-weight: 700;
+      font-size: clamp(.8rem, 3.6vw, 1.15rem);
+      white-space: nowrap;
       text-decoration: none;
       transition: filter .25s;
     }

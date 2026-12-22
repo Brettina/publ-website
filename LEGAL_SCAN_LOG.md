@@ -18,6 +18,17 @@ Neuester Eintrag zuerst.
 
 -->
 
+## 2026-12-22 — delta — Verantwortlicher in der Datenschutzerklärung
+
+- Geprüfte Bereiche: Art. 13 Abs. 1 lit. a DSGVO (Name und Kontaktdaten des
+  Verantwortlichen). Sonst nichts berührt.
+- Ergebnis: „Adresse auf Anfrage“ genügte nicht. Ein bloßer Verweis aufs
+  Impressum ist nicht sicher belegt; empfohlen wird, Name und Anschrift in
+  der Datenschutzerklärung selbst zu nennen. Umgesetzt: Bettina Lohr,
+  Thalheimer Str. 14, 09387 Jahnsdorf, wie im Impressum.
+- Quellen: https://www.ihk-muenchen.de/de/Service/Recht-und-Steuern/Datenschutz/Die-EU-Datenschutz-Grundverordnung/Datenschutzerklärung/ ,
+  https://www.goingelectric.de/datenschutzerklaerung/
+
 ## 2026-12-22 — delta — Haftungsausschluss der Startseite verschieben/verkleinern?
 
 - Geprüfte Bereiche: Impressumspflicht (§ 5 DDG), Haftung für eigene/fremde
