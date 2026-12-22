@@ -3237,6 +3237,11 @@ Klassen erhalten.
 
 ## Offene Punkte
 
+- **Mitgliedschaft mit Anmeldung und KI-Suche im Archiv**: Stand, offene
+  Entscheidungen und Arbeitsschritte in `TODO-archiv-ki-suche.md`
+  (22.12.2026: D1-Datenbank angelegt und verbunden, Mailversand und
+  Entscheidungen offen, noch kein Code).
+
 - **Ladezeiten durch große Inhaltsbilder** (gemessen 22.12.2026): Blog lädt
   etwa 15 MB (Webshop inzwischen gelöst, siehe „Webshop-Bilder“; vorher etwa 12 MB), fast alles Inhaltsbilder (z. B.
   Kalenderfoto 12000 × 9000 Pixel mit 9 MB, Flyer-PNG 6,5 MB). 32 Bilder über
