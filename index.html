@@ -711,6 +711,11 @@
       text-decoration: none;
     }
     .elli-band a + a { border-left: 2px solid color-mix(in srgb, var(--elli-gold) 70%, transparent); }
+    /* Texte folgen der Welle des Schals: mittig tiefer, rechts hoeher */
+    .elli-band a:nth-child(1) { transform: translateY(min(.3vw, 4px)) rotate(2deg); }
+    .elli-band a:nth-child(2) { transform: translateY(min(1.2vw, 14px)) rotate(.5deg); }
+    .elli-band a:nth-child(3) { transform: translateY(min(.4vw, 5px)) rotate(-2deg); }
+    .elli-band a:nth-child(4) { transform: translateY(max(-.8vw, -10px)) rotate(-3deg); }
     .elli-band a:hover strong { text-decoration: underline; }
     .elli-band svg {
       width: 34px;
@@ -765,6 +770,7 @@
         background: none;
       }
       .elli-band svg { grid-row: span 2; }
+      .elli-band a:nth-child(n) { transform: none; }
       .elli-band a,
       .elli-band a + a {
         grid-template-columns: auto 1fr;

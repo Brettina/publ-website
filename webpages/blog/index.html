@@ -302,7 +302,7 @@
       width: 88%;
       height: clamp(150px, 19vw, 200px);
       margin: 0 0 -26px;
-      object-fit: cover;
+      object-fit: contain; /* ganzes Bild zeigen, nicht beschneiden */
       border: 8px solid #f4ead2;
       border-bottom-width: 22px;
       border-radius: 2px;
@@ -318,9 +318,12 @@
       width: 100%;
       padding: 0 4px;
       color: #24180c;
+      /* gleicher Massstab (0,8) fuer Breite und Hoehe der Raender: Ecken,
+         Rollen und Zahnraeder werden nicht gestaucht; breite Raender oben/unten */
       border-style: solid;
-      border-width: 70px 30px 78px 34px;
-      border-image: url("/assets/website-elements/blog-schnipsel-1-klein.webp") 24% 12% 24% 14% fill / 70px 30px 78px 34px stretch;
+      border-width: 190px 54px 168px 58px;
+      border-image: url("/assets/website-elements/blog-schnipsel-1-klein.webp") 240 68 212 73 fill / 190px 54px 168px 58px stretch;
+      margin: -70px 0 0;
       transform: rotate(var(--blatt, 1.5deg));
       filter: drop-shadow(0 10px 14px rgba(0,0,0,.5));
     }
@@ -367,14 +370,38 @@
       transform: rotate(18deg);
       z-index: 3;
     }
-    .page-blog .post-head{ padding: 0; }
-    .page-blog .post-content{ padding: 8px 0 0; color: #24180c; background: transparent !important; font-size: .98rem; line-height: 1.5; }
-    .page-blog .post-content p{ color: #24180c; margin: 0 0 6px; }
-    .page-blog .post-content a{ color: #7a2e0c; font-weight: 700; }
-    .page-blog .post-title{ color: #3a1a08; font-size: 1.25rem; line-height: 1.25; }
+    /* Schrift wie von Hand und Feder: Buchschrift in Tintenbraun, Papyrus-
+       Initiale, Datum in Schreibmaschine, Tags als schiefe Stempel */
+    .page-blog .post-head{ padding: 0 2px; }
+    .page-blog .post-content{
+      padding: 8px 2px 0;
+      color: #2a1606;
+      background: transparent !important;
+      font: 1.02rem/1.55 "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      text-shadow: 0 0 1px rgba(70,35,10,.35);
+    }
+    .page-blog .post-content p{ color: #2a1606; margin: 0 0 7px; }
+    .page-blog .post-content p:first-of-type::first-letter{
+      float: left;
+      margin: 4px 6px 0 0;
+      font: 2.4rem/0.8 "Papyrus", serif;
+      color: #7a2e0c;
+    }
+    .page-blog .post-content a{ color: #7a2e0c; font-weight: 700; text-decoration-style: wavy; }
+    .page-blog .post-title{ color: #3a1a08; font-size: 1.3rem; line-height: 1.2; transform: rotate(-1deg); }
     .page-blog .post-meta{ color: #4a3220; opacity: 1; }
-    .page-blog .post-meta .fineprint{ color: #4a3220; }
-    .page-blog .post-pill{ border-color: #8a4a22; color: #5a2a0e; opacity: 1; font-weight: 600; }
+    .page-blog .post-meta .fineprint{ color: #4a3220; font-family: "Courier New", Courier, monospace; font-size: .85rem; }
+    .page-blog .post-pill{
+      border: 1.5px dashed #8a4a22;
+      border-radius: 4px;
+      color: #6b2a0c;
+      opacity: 1;
+      font: 700 .72rem "Courier New", Courier, monospace;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      transform: rotate(-3deg);
+    }
+    .page-blog .post-pill:nth-child(odd){ transform: rotate(2.5deg); }
 
     /* Neuester Beitrag gross: Foto im Pergamentrahmen links, Text auf grossem Pergament */
     .page-blog .post:first-child{
@@ -405,6 +432,16 @@
       transform: rotate(2deg);
     }
     .page-blog .post:first-child .post-content{ max-height: none; -webkit-mask-image: none; mask-image: none; }
+    /* Grosser Artikel: erst blass, beim Darueberfahren voll lesbar (nur mit Maus;
+       auf Touch-Geraeten immer voll lesbar) */
+    @media (hover: hover){
+      .page-blog .post:first-child .post-head,
+      .page-blog .post:first-child .post-content{ opacity: .45; transition: opacity .35s; }
+      .page-blog .post:first-child:hover .post-head,
+      .page-blog .post:first-child:hover .post-content,
+      .page-blog .post:first-child:focus-within .post-head,
+      .page-blog .post:first-child:focus-within .post-content{ opacity: 1; }
+    }
     .page-blog .post:first-child .post-title{ font-size: clamp(1.4rem, 2.4vw, 1.9rem); }
     .page-blog .post:first-child::after{
       content: "";
@@ -440,15 +477,37 @@
       --ft-linie: rgba(182,110,60,.7);
     }
 
-    /* Artikelfenster als Pergament */
+    /* Artikelfenster im Messingrahmen des Professors (blog2.png, 9-teilig:
+       Manometer, Laterne und Zahnraeder bleiben unverzerrt) */
     .page-blog .article-modal{
-      background: #efe3c4;
-      color: #2b1d10;
-      border: 3px solid #B66E3C;
-      border-radius: 6px;
-      box-shadow: 0 30px 80px rgba(0,0,0,.6);
+      width: min(860px, calc(100vw - 16px));
+      max-height: 94vh;
+      max-height: 94dvh;
+      overflow: hidden;
+      padding: 0;
+      color: #2a1606;
+      background: transparent;
+      border-style: solid;
+      border-width: 82px 79px 120px 56px;
+      border-image: url("/assets/website-elements/blog-popup-rahmen-klein.webp") 110 105 160 75 fill / 82px 79px 120px 56px stretch;
+      border-radius: 0;
+      box-shadow: none;
+      filter: drop-shadow(0 30px 50px rgba(0,0,0,.7));
     }
-    .page-blog .article-modal h3{ color: #4a2410; }
+    .page-blog .article-modal::backdrop{ background: rgba(5,20,18,.75); backdrop-filter: blur(3px); }
+    .page-blog .article-modal-head{ align-items: center; }
+    .page-blog .article-modal h3{ color: #3a1a08; font-size: clamp(1.3rem, 2.6vw, 1.8rem); transform: rotate(-1deg); }
+    .page-blog .article-modal-body{
+      max-height: calc(94dvh - 260px);
+      font: 1.02rem/1.6 "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      text-shadow: 0 0 1px rgba(70,35,10,.3);
+    }
+    .page-blog .article-modal #article-modal-close{
+      border: 1.5px solid #8a4a22;
+      background: #3a2a17;
+      color: #efe3c4;
+    }
+
     .page-blog .article-modal .post-meta{ color: #6b4a2a; }
 
     @media (max-width: 900px){
@@ -467,11 +526,16 @@
       .page-blog .post:first-child .post-paper{
         padding: 0 4px;
         border-style: solid;
-        border-width: 70px 30px 78px 34px;
-        border-image: url("/assets/website-elements/blog-schnipsel-1-klein.webp") 24% 12% 24% 14% fill / 70px 30px 78px 34px stretch;
+        border-width: 190px 54px 168px 58px;
+        border-image: url("/assets/website-elements/blog-schnipsel-1-klein.webp") 240 68 212 73 fill / 190px 54px 168px 58px stretch;
         background: none;
       }
       .page-blog .post::after, .page-blog .post::before{ display: none; }
+      .page-blog .article-modal{
+        border-width: 55px 52px 80px 37px;
+        border-image-width: 55px 52px 80px 37px;
+      }
+      .page-blog .article-modal-body{ max-height: calc(94dvh - 200px); }
     }
   </style>
 </head>
@@ -691,6 +755,7 @@
         img.loading = "lazy";
         img.alt = item.title || "";
         img.src = item.cover;
+        img.onerror = () => img.remove(); // fehlendes Bild: kein leerer Rahmen
         post.appendChild(img);
       }
 
