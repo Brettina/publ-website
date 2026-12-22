@@ -30,13 +30,33 @@
        (equal specificity, later in source order) regardless of system
        preference. See DOCUMENTATION.md, "Seiten-Hintergrundbild". */
     :root {
-      --bg: #0b0c0f;
-      --panel: #12141a;
-      --text: #e9eef6;
-      --muted: #c9b48f;
-      --border: rgba(255,255,255,.12);
-      --shadow: rgba(0,0,0,.35);
+      /* Dunkel, aber warm: Braun statt Blaugrau, Gold/Bordeaux als Akzente
+         (Elli-Gestaltung, siehe assets/website-elements/seiten-avatare.md) */
+      --bg: #1c110a;
+      --panel: #2b1a10;
+      --text: #F3E7D8;
+      --muted: #d9c3a0;
+      --border: rgba(184,149,85,.45);
+      --shadow: rgba(0,0,0,.45);
+      --accent: #B89555;
+      --accent-2: #A64F67;
     }
+    .page-home h1, .page-home h2, .page-home h3 { color: #E6CF95; }
+    .page-home .button {
+      border-color: #B89555;
+      background: #6b1f2e;
+      color: #F3E7D8;
+    }
+    .page-home .button:hover { background: #A64F67; }
+    .page-home .leistungs-chips .chip,
+    .page-home .blog-modal-chips .chip {
+      border-color: #B89555;
+      background: color-mix(in srgb, #6b1f2e 75%, transparent) !important;
+      color: #F3E7D8;
+      opacity: 1;
+    }
+    .page-home .section,
+    .page-home .hero { border-color: rgba(184,149,85,.55); }
     body { color-scheme: dark; }
 
     /* Page background — only on this page, not site-wide (webshop and blog
@@ -330,17 +350,165 @@
   outline-offset: 2px;
 }
 
-/* Modal */
+/* Modal (Popup des Karussells): passt sich dem Fenster an; Bilder links als
+   eigenes kleines Karussell, Text rechts. Auf dem Handy untereinander mit
+   nur einer Scrollleiste. Bilder: assets/website-elements (karussell.png). */
 .blog-modal {
-  width: min(980px, calc(100vw - 24px));
-  max-height: min(82vh, 900px);
-  border: 1px solid rgba(127,127,127,0.45);
-  border-radius: 16px;
-  padding: 14px 16px 16px;
+  width: min(1100px, calc(100vw - 24px));
+  max-height: 92vh;
+  max-height: 92dvh;
+  overflow: visible;
+  padding: 0;
+  border: 2px solid #B89555;
+  border-radius: 22px;
+  color: #F3E7D8;
+  background:
+    radial-gradient(ellipse at 70% 0%, rgba(166,79,103,.25), transparent 60%),
+    #3a2214 url("/assets/website-elements/textur-braun-klein.webp") repeat;
+  box-shadow: 0 0 0 6px rgba(107,31,46,.85), 0 30px 80px rgba(0,0,0,.6);
 }
-
 .blog-modal::backdrop {
-  background: rgba(0,0,0,0.55);
+  background: rgba(20,10,5,0.7);
+  backdrop-filter: blur(3px);
+}
+.blog-modal::before{ /* Ellis Schal an der Ecke */
+  content: "";
+  position: absolute;
+  left: -26px;
+  top: -24px;
+  width: 120px;
+  height: 148px;
+  background: url("/assets/website-elements/popup-schal-klein.webp") left top / contain no-repeat;
+  pointer-events: none;
+  z-index: 3;
+}
+.blog-modal::after{ /* Bordeaux-Welle unten */
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 46px;
+  border-radius: 0 0 20px 20px;
+  background: url("/assets/website-elements/footer-welle-klein.webp") center top / 100% 100% no-repeat;
+  transform: scaleY(-1);
+  pointer-events: none;
+}
+.bm-inner{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 28px;
+  max-height: inherit;
+  padding: 34px 34px 60px;
+}
+.bm-media{ display: flex; flex-direction: column; align-items: center; gap: 10px; min-height: 0; }
+.bm-stage{
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 8px;
+  border: 1px solid #B89555;
+  border-radius: 14px;
+  background: rgba(0,0,0,.25);
+}
+.bm-stage img{
+  display: block;
+  width: 100%;
+  height: min(60vh, 520px);
+  object-fit: contain;
+  border-radius: 8px;
+}
+.bm-blueten{
+  position: absolute;
+  left: -30px;
+  bottom: -22px;
+  width: 130px;
+  pointer-events: none;
+}
+.bm-arrow{
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border: 1px solid #B89555;
+  border-radius: 999px;
+  background: #6b1f2e;
+  color: #F3E7D8;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.bm-arrow:hover{ background: #A64F67; }
+.bm-prev{ left: -14px; }
+.bm-next{ right: -14px; }
+.bm-dots{ display: flex; gap: 6px; }
+.bm-dots span{ width: 10px; height: 10px; border: 1px solid #B89555; border-radius: 999px; }
+.bm-dots span.is-active{ background: #D3B564; }
+.bm-text{
+  min-height: 0;
+  max-height: calc(92vh - 94px);
+  max-height: calc(92dvh - 94px);
+  overflow: auto;
+  padding-right: 8px;
+}
+.bm-text .blog-modal-title{
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  font-style: italic;
+  color: #F3E7D8;
+}
+.bm-ornament{
+  height: 14px;
+  margin: 10px 0 12px;
+  background:
+    radial-gradient(circle, #D3B564 0 3px, transparent 4px) center / 14px 14px no-repeat,
+    linear-gradient(#B89555, #B89555) center / 100% 1px no-repeat;
+}
+.bm-text #blog-modal-meta{ color: #F3E7D8; }
+.bm-text #blog-modal-excerpt{
+  padding-bottom: 12px;
+  border-bottom: 1px solid #B89555;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: #D3B564;
+}
+.bm-text .blog-modal-body{ color: #F3E7D8; }
+.bm-text .blog-modal-body p{ color: #F3E7D8; }
+.blog-modal-close{
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 4;
+  width: 44px;
+  height: 44px;
+  border: 2px solid #B89555;
+  border-radius: 999px;
+  background: #6b1f2e;
+  color: #F3E7D8;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.blog-modal-close:hover{ background: #A64F67; }
+@media (max-width: 760px){
+  .blog-modal{ width: calc(100vw - 16px); }
+  .blog-modal::before{ left: -10px; top: -12px; width: 80px; height: 100px; }
+  .bm-inner{
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    overflow: auto;
+    padding: 56px 18px 56px;
+  }
+  .bm-inner{ max-height: 92vh; max-height: 92dvh; }
+  /* Reihenfolge wie Vorlage: Titel, Tags, Bilder, Kurztext, Artikel */
+  .bm-text{ display: contents; }
+  .bm-text > *{ order: 1; }
+  .bm-media{ order: 2; }
+  .bm-text > #blog-modal-excerpt,
+  .bm-text > #blog-modal-links,
+  .bm-text > .blog-modal-body{ order: 3; }
+  .bm-stage img{ height: min(45vh, 360px); }
+  .bm-prev{ left: 4px; }
+  .bm-next{ right: 4px; }
 }
 
 #cal-lightbox::backdrop {
@@ -354,11 +522,7 @@
   align-items: flex-start;
 }
 
-.blog-modal-body {
-  overflow: auto;
-  max-height: calc(82vh - 220px);
-  padding-right: 4px;
-}
+.blog-modal-body img { max-width: 100%; height: auto; }
 
 /* Leistungsbereiche chips */
 .leistungs-chips {
@@ -463,6 +627,148 @@
       font-size: 0.9em;
       opacity: 0.9;
     }
+
+    /* ===== Elli-Gestaltung der Startseite (siehe assets/website-elements/seiten-avatare.md).
+       Grundton bleibt braun/altertümlich (bg.png, Gold/Braun); Ellis Farben ergänzen. ===== */
+    .page-home {
+      --elli-rose: #A64F67;
+      --elli-creme: #F3E7D8;
+      --elli-gold: #B89555;
+      --elli-kastanie: #65473F;
+      --elli-bordeaux: #6b1f2e;
+    }
+    .elli-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+      align-items: end;
+      gap: 10px;
+      margin: 18px 0 10px;
+      padding: 34px 34px 0;
+      min-height: 380px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(90deg, rgba(38,20,12,.94) 0%, rgba(38,20,12,.8) 55%, rgba(38,20,12,.35) 100%);
+      border-bottom: 4px solid var(--elli-gold);
+      box-shadow: 0 14px 34px rgba(0,0,0,.45);
+    }
+    .elli-hero-text { align-self: center; padding-bottom: 34px; }
+    .elli-kicker {
+      margin: 0 0 8px;
+      font-size: .8rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--elli-creme);
+      opacity: .85;
+    }
+    .elli-hero .saftladen-title {
+      margin: 0;
+      font-size: clamp(2rem, 4.6vw, 3.4rem);
+      color: var(--elli-creme);
+    }
+    .elli-hero-sub {
+      margin: 10px 0 22px;
+      font-style: italic;
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      color: var(--elli-creme);
+    }
+    .elli-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 22px;
+      border: 1px solid var(--elli-gold);
+      border-radius: 999px;
+      background: var(--elli-bordeaux);
+      color: var(--elli-creme);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .elli-btn:hover { background: var(--elli-rose); }
+    .elli-hero-img {
+      display: block;
+      justify-self: end;
+      width: 100%;
+      max-width: 430px;
+      height: auto;
+    }
+
+    /* Bereichsband auf Ellis Schal */
+    .elli-band {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: center;
+      min-height: 230px;
+      margin: 22px 0;
+      padding: 60px 9% 56px;
+      background: url("/assets/website-elements/schal-von-elli-klein.webp") center / 100% 100% no-repeat;
+    }
+    .elli-band a {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 2px 12px;
+      padding: 6px 16px;
+      color: var(--elli-creme);
+      text-decoration: none;
+    }
+    .elli-band a + a { border-left: 2px solid color-mix(in srgb, var(--elli-gold) 70%, transparent); }
+    .elli-band a:hover strong { text-decoration: underline; }
+    .elli-band svg {
+      grid-row: span 2;
+      width: 40px;
+      height: 40px;
+      fill: none;
+      stroke: var(--elli-gold);
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .elli-band strong { font-family: "Papyrus", serif; font-size: 1.3rem; }
+    .elli-band span { font-size: .85rem; opacity: .9; }
+
+    /* Elli im Willkommen-Kasten: rechts, Text fliesst am Umriss entlang */
+    .elli-figur {
+      float: right;
+      width: clamp(130px, 32%, 320px);
+      height: auto;
+      margin: 0 0 10px 16px;
+      shape-outside: url("/assets/website-elements/elli-zeigend-klein.webp");
+      shape-image-threshold: .3;
+      shape-margin: 10px;
+    }
+    .hero-intro .hero-text::after { content: ""; display: block; clear: both; }
+
+    /* Verlegerin: Foto mit Goldrand, Zitat hervorgehoben */
+    .hero[aria-label="Die Verlegerin"] .avatar { border: 3px solid var(--elli-gold); }
+    .hero[aria-label="Die Verlegerin"] h2 {
+      padding-left: 14px;
+      border-left: 3px solid var(--elli-gold);
+      font-style: italic;
+    }
+
+    @media (max-width: 760px) {
+      .elli-hero {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 24px 20px 0;
+        min-height: 0;
+      }
+      .elli-hero-text { padding-bottom: 6px; }
+      .elli-hero-img { justify-self: center; max-width: 300px; }
+      .elli-band {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+        min-height: 0;
+        padding: 0;
+        background: none;
+      }
+      .elli-band a,
+      .elli-band a + a {
+        padding: 12px 16px;
+        border: 1px solid var(--elli-gold);
+        border-radius: 12px;
+        background: var(--elli-bordeaux);
+      }
+    }
   </style>
 </head>
 
@@ -473,14 +779,21 @@
 
   <main id="main" class="container">
     <!-- TOP HEADING -->
-<section class="saftladen-top" aria-label="Bettina Lohr, M. Sc.">
-  <h1 class="saftladen-title">Lohr Verlag, publish-Lohr</h1>
+<section class="saftladen-top elli-hero" aria-label="Bettina Lohr, M. Sc.">
+  <div class="elli-hero-text">
+    <p class="elli-kicker">Unabhängiger Verlag aus Ostdeutschland</p>
+    <h1 class="saftladen-title">Lohr Verlag, publish-Lohr</h1>
+    <p class="elli-hero-sub">Bücher, Spiele und Projekte, die neue Perspektiven eröffnen.</p>
+    <a class="elli-btn" href="#blog-gallery-title">Neu entdecken <span aria-hidden="true">→</span></a>
+  </div>
+  <img class="elli-hero-img" src="/assets/website-elements/elli-anlehnend-klein.webp"
+       alt="Elli Weber, Figur des Verlags, auf alte Bücher gelehnt" width="945" height="900" />
 </section>
 
 <!-- BLOG-GALERIE (Bilder + Pfeile + Popup) -->
 <section class="section" aria-labelledby="blog-gallery-title">
   <div class="section-head">
-    <h2 id="blog-gallery-title" style="margin:0;">Neues</h2>
+    <h2 id="blog-gallery-title" style="margin:0;">Neues aus der Werkstatt</h2>
   </div>
 
   <div class="blog-gallery" data-blog-gallery>
@@ -517,11 +830,32 @@
   </div>
 </section>
 
+<!-- BEREICHE (Band auf Ellis Schal) -->
+<nav class="elli-band" aria-label="Bereiche">
+  <a href="/webpages/webshop/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5c3-1 6-1 9 1v14c-3-2-6-2-9-1z"/><path d="M21 5c-3-1-6-1-9 1v14c3-2 6-2 9-1z"/></svg>
+    <strong>Bücher</strong>
+    <span>Geschichten, Wissen und Perspektiven.</span>
+  </a>
+  <a href="/webpages/autoren/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M15 14.6c3 0 6 1.7 6 5.4"/></svg>
+    <strong>Autoren</strong>
+    <span>Die Menschen hinter den Werken.</span>
+  </a>
+  <a href="/webpages/archiv/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7 10.5v4"/><path d="M5 12.5h4"/><circle cx="15.5" cy="11.5" r=".8"/><circle cx="17.8" cy="13.8" r=".8"/></svg>
+    <strong>Projekte &amp; Spiele</strong>
+    <span>Ideen, Werkzeuge und Experimente.</span>
+  </a>
+</nav>
+
 
 
     <!-- Vorstellung und Verlegerin in zwei Karten -->
     <section class="hero hero-intro" aria-label="Willkommen in der Werkstatt">
       <div class="hero-text">
+        <img class="elli-figur" src="/assets/website-elements/elli-zeigend-klein.webp"
+             alt="" width="989" height="900" loading="lazy" />
         <h1 style="margin-top:0;">Willkommen in der Werkstatt!</h1>
       </br>
         <p class="lead">
@@ -566,60 +900,32 @@
 </div>
     </section>
 
-    <section class="hero" aria-label="Die Verlegerin">
-      <div class="hero-media">
-        <img
-          class="avatar"
-          src="/img/profile.png"
-          alt="Profilfoto von Bettina Lohr"
-          loading="eager"
-          decoding="async"
-          style="object-fit: cover;"
-        />
-      </div>
-      <div class="hero-text">
-        <h3>Die Verlegerin</h3>
-        <p>Bettina Lohr ist IT-Beraterin, Gewinnerin des Jungautorenwettbewerbs 2025
-  und Trägerin der
-  <a href="https://faucherpreis.info/" target="_blank" rel="noopener">Julius-Faucher-Medaille</a>,
-  die von der Zeitschrift „eigentümlich frei“ verliehen wird. Sie hat unter anderem Gamedesign und
-  Politik/Journalismus studiert, einige Zeit (noch vor KI) als Softwareentwicklerin im Ausland gearbeitet und lässt ihre Offenheit und Leidenschaft für das Lesen, Experimentieren und
-  Basteln in ihre Arbeit einfließen. 
-  <br> 
-        </p>
-                    <div style="margin-top:14px;">
-         <br></br>
 
-             <h2>Info vorab: "Gendern" ist, wenn der Sachse mit dem Boot umkippt.</h2>
-
-            <div style="margin-top:14px;">
-         <br></br>
-
-             
-        </div>
-      </div>
-      </div>
-    </section>
 
    
 <dialog class="blog-modal" id="blog-modal" aria-label="Blogartikel">
-  <div class="blog-modal-head">
-    <div>
-      <h3 class="blog-modal-title" id="blog-modal-title" style="margin:0;">Titel</h3>
-      <p class="fineprint" id="blog-modal-meta" style="margin:6px 0 0; opacity:.9;"></p>
+  <button class="blog-modal-close" type="button" data-blog-close aria-label="Schließen">×</button>
+  <div class="bm-inner">
+    <div class="bm-media" id="blog-modal-media" hidden>
+      <figure class="bm-stage">
+        <img id="bm-img" src="" alt="" />
+        <button class="bm-arrow bm-prev" type="button" data-bm-prev aria-label="Vorheriges Bild">‹</button>
+        <button class="bm-arrow bm-next" type="button" data-bm-next aria-label="Nächstes Bild">›</button>
+        <img class="bm-blueten" src="/assets/website-elements/popup-blueten-klein.webp" alt="" />
+      </figure>
+      <div class="bm-dots" id="bm-dots" aria-hidden="true"></div>
     </div>
-    <button class="button button-secondary" type="button" data-blog-close>Schließen</button>
+
+    <div class="bm-text">
+      <h3 class="blog-modal-title" id="blog-modal-title" style="margin:0;">Titel</h3>
+      <div class="bm-ornament" aria-hidden="true"></div>
+      <p class="fineprint" id="blog-modal-meta" style="margin:0;"></p>
+      <div class="blog-modal-chips" id="blog-modal-tags" aria-label="Tags"></div>
+      <p class="fineprint" id="blog-modal-excerpt" style="margin-top:12px;"></p>
+      <div class="blog-modal-links" id="blog-modal-links" style="margin-top:10px;"></div>
+      <article class="blog-modal-body" id="blog-modal-body"></article>
+    </div>
   </div>
-
-  <div class="blog-modal-chips" id="blog-modal-tags" aria-label="Tags"></div>
-
-  <p class="fineprint" id="blog-modal-excerpt" style="margin-top:10px;"></p>
-
-  <div class="blog-modal-links" id="blog-modal-links" style="margin-top:10px;"></div>
-
-  <hr style="margin:14px 0; opacity:.35;" />
-
-  <article class="blog-modal-body" id="blog-modal-body"></article>
 </dialog>
 
 <!-- AUSKLAPPBAR: 15% Rabatt auf Ihre Meinung (direkt unter "Neues") -->
@@ -1059,6 +1365,41 @@ Bei unseren Einzelanfertigungen muss jedes Detail stimmen, und bis ein Buch gena
       <a class="button" href="#contact">Interesse? Schreiben Sie mir eine Mail</a>
     </section>
 
+    <section class="hero" aria-label="Die Verlegerin">
+      <div class="hero-media">
+        <img
+          class="avatar"
+          src="/img/profile.png"
+          alt="Profilfoto von Bettina Lohr"
+          loading="eager"
+          decoding="async"
+          style="object-fit: cover;"
+        />
+      </div>
+      <div class="hero-text">
+        <h3>Die Verlegerin</h3>
+        <p>Bettina Lohr ist IT-Beraterin, Gewinnerin des Jungautorenwettbewerbs 2025
+  und Trägerin der
+  <a href="https://faucherpreis.info/" target="_blank" rel="noopener">Julius-Faucher-Medaille</a>,
+  die von der Zeitschrift „eigentümlich frei“ verliehen wird. Sie hat unter anderem Gamedesign und
+  Politik/Journalismus studiert, einige Zeit (noch vor KI) als Softwareentwicklerin im Ausland gearbeitet und lässt ihre Offenheit und Leidenschaft für das Lesen, Experimentieren und
+  Basteln in ihre Arbeit einfließen. 
+  <br> 
+        </p>
+                    <div style="margin-top:14px;">
+         <br></br>
+
+             <h2>Info vorab: "Gendern" ist, wenn der Sachse mit dem Boot umkippt.</h2>
+
+            <div style="margin-top:14px;">
+         <br></br>
+
+             
+        </div>
+      </div>
+      </div>
+    </section>
+
     <!-- PROFILE & PRÄSENZ (kept) -->
     <section class="section" aria-labelledby="profiles">
       <h2 id="profiles"> Kontaktieren Sie mich!</h2>
@@ -1233,15 +1574,7 @@ Bei unseren Einzelanfertigungen muss jedes Detail stimmen, und bis ein Buch gena
     <!-- Haftungsausschluss/Hinweise: ins Impressum verschoben (/regulation/imprint/) -->
   </main>
 
-  <footer class="site-footer">
-    <p>© <span id="year"></span> publish-Lohr</p>
-    <ul class="footer-links">
-      <li><a href="/regulation/privacy/">Datenschutz</a></li>
-      <li><a href="/regulation/cookies/">Cookies</a></li>
-      <li><a href="/regulation/withdrawal/">Widerruf</a></li>
-      <li><a href="/regulation/imprint/">Impressum</a></li>
-    </ul>
-  </footer>
+  <div id="footer-slot"></div>
 
   <script src="/assets/site.js" defer></script>
 
@@ -1450,7 +1783,7 @@ Bei unseren Einzelanfertigungen muss jedes Detail stimmen, und bis ein Buch gena
   <!-- Removed the entire project carousel script block -->
 
   <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
+    // Jahr steht jetzt in der gemeinsamen Fusszeile (data-year, assets/site.js).
 
     (function () {
       const TO = ["anfrage", "publish-lohr.com"].join("@");
@@ -1660,6 +1993,35 @@ Bei unseren Einzelanfertigungen muss jedes Detail stimmen, und bis ein Buch gena
 
 
 
+// Bild-Karussell im Popup
+const bmMedia = document.getElementById("blog-modal-media");
+const bmImg = document.getElementById("bm-img");
+const bmDots = document.getElementById("bm-dots");
+let bmList = [];
+let bmIndex = 0;
+function showModalImage(i) {
+  if (!bmList.length || !bmImg) return;
+  bmIndex = mod(i, bmList.length);
+  bmImg.src = bmList[bmIndex];
+  bmImg.alt = `Bild ${bmIndex + 1} von ${bmList.length}`;
+  if (bmDots) bmDots.querySelectorAll("span").forEach((d, k) => d.classList.toggle("is-active", k === bmIndex));
+}
+function setModalImages(list) {
+  bmList = (list || []).filter(Boolean);
+  if (bmMedia) bmMedia.hidden = !bmList.length;
+  const many = bmList.length > 1;
+  bmMedia?.querySelectorAll(".bm-arrow").forEach(b => { b.hidden = !many; });
+  if (bmDots) bmDots.innerHTML = many ? bmList.map(() => "<span></span>").join("") : "";
+  showModalImage(0);
+}
+bmMedia?.querySelector("[data-bm-prev]")?.addEventListener("click", () => showModalImage(bmIndex - 1));
+bmMedia?.querySelector("[data-bm-next]")?.addEventListener("click", () => showModalImage(bmIndex + 1));
+dialog?.addEventListener("keydown", (e) => {
+  if (bmList.length < 2) return;
+  if (e.key === "ArrowLeft") showModalImage(bmIndex - 1);
+  if (e.key === "ArrowRight") showModalImage(bmIndex + 1);
+});
+
 async function openCurrent() {
   if (!dialog) return;
   if (!items.length) return;
@@ -1726,15 +2088,11 @@ async function openCurrent() {
       .join(" ");
   }
 
-  // Build image gallery HTML (from work-index.json images)
+  // Bilder fuer das Karussell im Popup (work-index.json images; Bilder aus
+  // dem Artikel kommen weiter unten dazu, Titelbild als Rueckfall)
   const imgs = (Array.isArray(cur.images) ? cur.images : []).filter(Boolean);
-  const galleryHtml = imgs.length
-    ? imgs.map(u => `
-        <figure class="card" style="margin:0 0 12px; padding:10px;">
-          <img src="${u}" alt="" loading="lazy" style="width:100%; height:auto; object-fit:contain;" />
-        </figure>
-      `).join("")
-    : "";
+  const galleryHtml = "";
+  setModalImages(imgs.length ? imgs : [safeCover(cur)]);
 
   // Fetch article first; only open modal if it looks valid
   try {
@@ -1787,6 +2145,23 @@ async function openCurrent() {
         if (/^(https?:|mailto:|tel:|#|\/)/i.test(v)) return;
         a.setAttribute("href", new URL(v, baseDir).toString());
       });
+
+      // Bilder aus dem Artikel ins Karussell verschieben (ohne Doppelte)
+      const fromArticle = [];
+      modalBody.querySelectorAll("img").forEach(img => {
+        const src = img.getAttribute("src");
+        if (src) fromArticle.push(src);
+        const parent = img.parentElement;
+        img.remove();
+        if (parent && parent !== modalBody && !parent.textContent.trim() && !parent.querySelector("img,video,iframe")) parent.remove();
+      });
+      if (fromArticle.length) {
+        const seen = new Set();
+        const all = (imgs.length ? imgs : []).concat(fromArticle)
+          .map(u => new URL(u, window.location.href).toString())
+          .filter(u => !seen.has(u) && seen.add(u));
+        setModalImages(all);
+      }
     }
   } catch {
     if (dialog?.open) dialog.close();
