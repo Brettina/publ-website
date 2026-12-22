@@ -261,6 +261,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .nav{ display: block; padding: 10px 0; }
   .nav-list{ margin-top: 8px; gap: 6px 8px; }
   .nav-list a{ display: block; }
+  /* Handy: Menue als eine wischbare Zeile statt drei Zeilen Pillen, damit die
+     mitlaufende Kopfzeile nicht ein Viertel des Bildschirms belegt */
+  .site-header .nav-list{ flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .site-header .nav-list a{ white-space: nowrap; font-size: .95rem; padding: 6px 10px; }
 }
 
 .hero{
