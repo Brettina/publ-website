@@ -154,8 +154,10 @@
       0%, 100% { background-color: transparent; }
       50% { background-color: #f59e0b; }
     }
+    /* dreimal, mit Leuchtrand, damit es auch auf dem Handy nach dem Scrollen auffaellt */
     .attention-blink {
-      animation: attention-blink 2s ease-in-out;
+      animation: attention-blink 1s ease-in-out 3;
+      box-shadow: 0 0 0 3px #f59e0b;
     }
 
     /* --- Saftladen header replacement + hero image --- */
@@ -1633,7 +1635,7 @@ Bei unseren Einzelanfertigungen muss jedes Detail stimmen, und bis ein Buch gena
               ></textarea>
             </div>
 
-            <div class="field checkbox">
+            <div class="field checkbox" id="contact-consent-feld">
               <input id="contact-consent" name="consent" type="checkbox" required />
               <label for="contact-consent">Ich stimme zu, dass meine Daten zur Beantwortung meiner Anfrage verwendet werden.</label>
             </div>
@@ -1642,7 +1644,7 @@ Bei unseren Einzelanfertigungen muss jedes Detail stimmen, und bis ein Buch gena
               Siehe <a href="/regulation/privacy/">Datenschutz</a>, <a href="/regulation/cookies/">Cookies</a>, <a href="/regulation/imprint/">Impressum</a>.
             </p>
 
-            <button class="button" type="submit">E-Mail-Entwurf öffnen</button>
+            <button class="button" type="submit" id="contact-submit">E-Mail-Entwurf öffnen</button>
 
             <p class="fineprint" data-contact-hint style="margin-top:10px; opacity:0.9;"></p>
           </form>
@@ -1692,27 +1694,36 @@ Bei unseren Einzelanfertigungen muss jedes Detail stimmen, und bis ein Buch gena
           const street = form.querySelector("#sub-street").value.trim();
           const zip = form.querySelector("#sub-zip").value.trim();
           const city = form.querySelector("#sub-city").value.trim();
-          const address = `${name}, ${street}, ${zip} ${city}`;
-
           const message =
-            "Ich möchte die kostenlosen Leseproben und Werbung abonnieren. Meine Adresse lautet:\n\n" +
-            address;
+            "Ich möchte die kostenlosen Leseproben, Probezugänge und Werbung " +
+            "vierteljährlich per Post abonnieren.\n\n" +
+            "Meine Adresse:\n" +
+            `${name}\n${street}\n${zip} ${city}`;
 
           const contactName = document.getElementById("contact-name");
           const contactMessage = document.getElementById("contact-message");
           if (contactName) contactName.value = name;
-          if (contactMessage) contactMessage.value = message;
+          if (contactMessage) {
+            contactMessage.value = message;
+            contactMessage.closest("form").dataset.betreff = "Abo Leseproben und Probezugänge";
+          }
 
           document.getElementById("contact")?.scrollIntoView({ behavior: "smooth", block: "start" });
 
           // Draw attention to the card + its submit button so people
           // actually notice they still need to click through.
-          [document.getElementById("contact-card"), document.getElementById("contact-submit")].forEach(el => {
+          // Kasten, Zustimmungshaekchen und Absendeknopf blinken; der Leuchtrand
+          // bleibt, bis die E-Mail geoeffnet wurde (siehe unten)
+          ["contact-card", "contact-consent-feld", "contact-submit"].forEach(id => {
+            const el = document.getElementById(id);
             if (!el) return;
             el.classList.remove("attention-blink");
             void el.offsetWidth; // reflow, so re-clicking Abonnieren restarts the animation
             el.classList.add("attention-blink");
           });
+        });
+        document.getElementById("contact-submit")?.closest("form")?.addEventListener("submit", () => {
+          document.querySelectorAll(".attention-blink").forEach(el => el.classList.remove("attention-blink"));
         });
       })();
     </script>
@@ -1961,7 +1972,8 @@ Bei unseren Einzelanfertigungen muss jedes Detail stimmen, und bis ein Buch gena
           name || "—"
         ].join(CRLF);
 
-        const subject = "[Website] Kontaktanfrage";
+        // Abonnieren-Knopf setzt einen eigenen Betreff (gilt nur fuer diese Nachricht)
+        const subject = `[Website] ${form.dataset.betreff || "Kontaktanfrage"}`;
 
         return { to: TO, subject, body };
       }
@@ -1998,6 +2010,7 @@ Bei unseren Einzelanfertigungen muss jedes Detail stimmen, und bis ein Buch gena
 
         const fd = new FormData(form);
         const mail = buildMailto(fd);
+        delete form.dataset.betreff;
         openMailto(mail);
 
         if (hint) {
