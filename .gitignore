@@ -26,3 +26,6 @@ Thumbs.db # Windows
 .idea/
 *.suo # Visual Studio
 *.user # Visual Studio
+
+# Originalbilder der Gestaltung (nur die -klein.webp-Fassungen gehoeren ins Repo)
+assets/website-elements/*.png
