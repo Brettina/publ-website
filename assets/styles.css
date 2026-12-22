@@ -84,9 +84,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   box-shadow: 0 6px 18px rgba(0,0,0,.35);
   font-family: "Papyrus", Arial, sans-serif;
 }
+.site-header{ overflow: visible; }
 .site-header::before{
   content: "";
   position: absolute;
+  z-index: 2;
   left: 0;
   top: -2px;
   width: 56px;
@@ -95,8 +97,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   pointer-events: none;
 }
 @media (max-width: 1240px){ .site-header .nav{ padding-left: 44px; } }
-.site-header .brand{ color: #F3E7D8; font-size: 1.25rem; }
-.site-header .nav-list a{ color: #F3E7D8; }
+.site-header .brand{ color: #F3E7D8; font-size: 1.35rem; text-shadow: 0 1px 3px rgba(0,0,0,.85); }
+.site-header .brand-icon{ width: 34px; height: 34px; }
+.site-header .nav-list a{ color: #F3E7D8; font-size: 1.02rem; text-shadow: 0 1px 3px rgba(0,0,0,.85); }
 .site-header .nav-list a:hover{
   color: #fff;
   border-color: #B89555;
@@ -109,37 +112,48 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   background: #6b1f2e;
 }
 
+/* Fusszeile: gleicher Aufbau auf allen Seiten, Aussehen je Seite/Avatar ueber
+   Variablen. Standard = Verlag/Elli (Braun/Gold). Eine Seite ueberschreibt nur
+   die --ft-Variablen an ihrem body (Beispiel: regulation/withdrawal, Milo). */
 .site-footer{
+  --ft-grund: #3a2214 url("/assets/website-elements/textur-braun-klein.webp") repeat;
+  --ft-welle: url("/assets/website-elements/footer-welle-klein.webp");
+  --ft-deko-links: url("/assets/website-elements/footer-buecher-klein.webp");
+  --ft-deko-rechts: url("/assets/website-elements/footer-kompass-klein.webp");
+  --ft-text: #F3E7D8;
+  --ft-akzent: #D3B564;
+  --ft-linie: rgba(184,149,85,.6);
   position: relative;
   margin-top: 40px;
-  padding: 70px 0 18px;
-  color: #F3E7D8;
-  background:
-    url("/assets/website-elements/footer-welle-klein.webp") center top / 100% 70px no-repeat,
-    #3a2214 url("/assets/website-elements/textur-braun-klein.webp") repeat;
-  border-bottom: 3px solid #B89555;
+  padding: 76px 0 18px;
+  color: var(--ft-text);
+  background: var(--ft-welle) center top / 100% 64px no-repeat, var(--ft-grund);
+  border-bottom: 3px solid var(--ft-linie);
   font-family: "Papyrus", Arial, sans-serif;
 }
+/* Eckmotive nur, wo neben dem Inhalt Platz ist (nie ueber Text) */
 .site-footer::before,
 .site-footer::after{
-  content: "";
+  content: none;
   position: absolute;
-  bottom: 0;
+  bottom: 6px;
   pointer-events: none;
-  -webkit-mask-image: radial-gradient(closest-side, #000 70%, transparent);
-  mask-image: radial-gradient(closest-side, #000 70%, transparent);
 }
-.site-footer::before{
-  left: 0;
-  width: 190px;
-  height: 134px;
-  background: url("/assets/website-elements/footer-buecher-klein.webp") center / contain no-repeat;
-}
-.site-footer::after{
-  right: 8px;
-  width: 150px;
-  height: 138px;
-  background: url("/assets/website-elements/footer-kompass-klein.webp") center / contain no-repeat;
+@media (min-width: 1440px){
+  .site-footer::before,
+  .site-footer::after{ content: ""; }
+  .site-footer::before{
+    left: 10px;
+    width: 160px;
+    height: 113px;
+    background: var(--ft-deko-links) left bottom / contain no-repeat;
+  }
+  .site-footer::after{
+    right: 10px;
+    width: 130px;
+    height: 120px;
+    background: var(--ft-deko-rechts) right bottom / contain no-repeat;
+  }
 }
 .footer-inner{
   position: relative;
@@ -150,45 +164,45 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr));
   gap: 24px;
 }
-.footer-brand .brand{ color: #F3E7D8; font-size: 1.4rem; }
-.footer-claim{ margin: 10px 0 0; font-style: italic; color: #F3E7D8; }
-.footer-col{ padding-left: 18px; border-left: 1px solid rgba(184,149,85,.6); }
-.footer-col h2{ margin: 0 0 8px; font-size: 1.1rem; color: #D3B564; }
-.footer-col ul{ list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-family: system-ui, Arial, sans-serif; font-size: .9rem; }
-.site-footer a{ color: #F3E7D8; }
-.site-footer a:hover{ color: #D3B564; }
+.footer-brand .brand{ color: var(--ft-text); font-size: 1.4rem; text-decoration: none; }
+.footer-claim{ margin: 10px 0 0; font-style: italic; color: var(--ft-text); }
+.footer-col{ padding-left: 18px; border-left: 1px solid var(--ft-linie); }
+.footer-col h2{ margin: 0 0 8px; font-size: 1.1rem; color: var(--ft-akzent); }
+.footer-col ul{ list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-family: system-ui, Arial, sans-serif; font-size: .92rem; }
+.site-footer p, .site-footer li{ color: var(--ft-text); }
+.site-footer a{ color: var(--ft-text); }
+.site-footer a:hover{ color: var(--ft-akzent); }
 .footer-social{ display: flex !important; gap: 12px !important; }
 .footer-social svg{
   width: 30px;
   height: 30px;
   fill: none;
-  stroke: #F3E7D8;
+  stroke: var(--ft-text);
   stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.footer-social a:hover svg{ stroke: #D3B564; }
+.footer-social a:hover svg{ stroke: var(--ft-akzent); }
 .footer-bottom{
   position: relative;
   z-index: 1;
   width: min(var(--max), calc(100% - 2*var(--gap)));
   margin: 22px auto 0;
   padding-top: 10px;
-  border-top: 1px solid rgba(184,149,85,.6);
+  border-top: 1px solid var(--ft-linie);
   text-align: center;
   font: .82rem system-ui, Arial, sans-serif;
-  color: rgba(243,231,216,.85);
 }
 @media (max-width: 900px){
   .footer-inner{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-brand{ grid-column: 1 / -1; text-align: center; }
-  .site-footer::before, .site-footer::after{ opacity: .35; }
 }
 @media (max-width: 520px){
   .footer-inner{ grid-template-columns: minmax(0, 1fr); }
-  .footer-col{ padding: 10px 0 0; border-left: 0; border-top: 1px solid rgba(184,149,85,.6); }
+  .footer-col{ padding: 10px 0 0; border-left: 0; border-top: 1px solid var(--ft-linie); }
   .site-header::before{ width: 36px; height: 75px; }
 }
+
 
 .nav{
   width: min(var(--max), calc(100% - 2*var(--gap)));
