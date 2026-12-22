@@ -987,18 +987,21 @@
   </article>
 </div>
 
-  <footer class="site-footer">
-    <p>© <span id="year"></span> Publish-Lohr</p>
-    <ul class="footer-links">
-      <li><a href="/regulation/privacy/">Datenschutz</a></li>
-      <li><a href="/regulation/cookies/">Cookies</a></li>
-      <li><a href="/regulation/withdrawal/">Widerruf</a></li>
-      <li><a href="/regulation/imprint/">Impressum</a></li>
-    </ul>
-  </footer>
+  <div id="footer-slot"></div>
+  <script>
+    // Gemeinsame Fusszeile laden (diese Seite bindet assets/site.js nicht ein).
+    fetch("/assets/partials/footer.html", { cache: "no-cache" })
+      .then(r => (r.ok ? r.text() : ""))
+      .then(html => {
+        const slot = document.getElementById("footer-slot");
+        slot.innerHTML = html;
+        slot.querySelectorAll("[data-year]").forEach(el => { el.textContent = new Date().getFullYear(); });
+      })
+      .catch(() => {});
+  </script>
 
   <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
+    // Jahr steht jetzt in der gemeinsamen Fusszeile (data-year, assets/site.js).
 
     const CONTACT_EMAIL = "anfrage@publish-lohr.com";
     const CART_KEY = "weichware_webshop_cart_v1";
