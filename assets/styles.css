@@ -99,6 +99,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 @media (max-width: 1260px){ .site-header .nav{ padding-left: 60px; } }
 .site-header .brand{ color: #F3E7D8; font-size: 1.35rem; text-shadow: 0 1px 3px rgba(0,0,0,.85); }
 .site-header .brand-icon{ width: 34px; height: 34px; }
+.site-header .nav-list{ align-items: center; } /* Warenkorb im Webshop ist hoeher; Text bleibt mittig */
 .site-header .nav-list a{ color: #F3E7D8; font-size: 1.02rem; text-shadow: 0 1px 3px rgba(0,0,0,.85); }
 .site-header .nav-list a:hover{
   color: #fff;
