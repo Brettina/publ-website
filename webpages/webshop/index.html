@@ -910,7 +910,7 @@ body{
   <h2 id="cart" style="margin:0;">Ihre Auswahl</h2>
   <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
     <button class="btn-mini" type="button" id="cart-clear" style="display:none;">Alles leeren</button>
-    <button class="button" type="button" id="buy-btn" disabled>Kaufen</button>
+    <button class="button" type="button" id="buy-btn" disabled>Anfrage senden</button>
   </div>
 </div>
 
@@ -1096,7 +1096,7 @@ body{
   <article class="card modal">
     <div class="modal-body">
       <div class="modal-top">
-        <h3 id="checkout-title" style="margin:0;">Kaufen</h3>
+        <h3 id="checkout-title" style="margin:0;">Anfrage senden</h3>
         <button type="button" class="btn-mini" id="checkout-close" aria-label="Schließen">✕</button>
       </div>
 
@@ -1958,14 +1958,14 @@ body{
       if (buyBtn) buyBtn.disabled = !ok;
 
       if (!ok) {
-        if (buyHint) buyHint.textContent = "Fügen Sie mindestens einen Artikel hinzu, dann können Sie kaufen.";
+        if (buyHint) buyHint.textContent = "Fügen Sie mindestens einen Artikel hinzu, dann können Sie Ihre Anfrage senden.";
         return;
       }
 
       const needsPickup = cart.some(x => x.pickupRequired);
       if (buyHint) buyHint.textContent = needsPickup
         ? "Hinweis: Mindestens ein Artikel erfordert Abholung (steht in der Auswahl)."
-        : "Klicken Sie auf „Kaufen“, um die E-Mail zu öffnen.";
+        : "Klicken Sie auf „Anfrage senden“, um die E-Mail zu öffnen.";
     }
 // The only place a variant's price is looked up — always from the
 // product's own priceByVariant map (built once when the product list

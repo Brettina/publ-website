@@ -1,8 +1,8 @@
 // --- NEW: partial loader + page renderer ---
 
 
-const CONTACT_EMAIL = "anfrage@weichware-lohr.de"; // <-- put your real inbox here
-const DISPLAY_EMAIL = "anfrage [at] weichware-lohr.de"; // shown on page
+const CONTACT_EMAIL = "anfrage@publish-lohr.com";
+const DISPLAY_EMAIL = "anfrage [at] publish-lohr.com"; // Anzeige auf der Seite
 
 let PRODUCTS_CACHE = null;
 
