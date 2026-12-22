@@ -2307,8 +2307,8 @@ function openProductModal(p, opts = {}) {
       const isDigital = shipping.toLowerCase() === "nur digital";
 
       const addressBlock = isDigital
-        ? "— (nur digital)"
-        : [street, `${zip} ${town}`.trim(), country].filter(Boolean).join("\r\n");
+        ? "(nur digital, keine Lieferadresse)"
+        : [street, `${zip} ${town}`.trim(), country].filter(Boolean).join("\n");
 
       const orderLines = cartLinesText();
 
@@ -2316,24 +2316,25 @@ function openProductModal(p, opts = {}) {
       // once the order has at least 2 items total (see syncCheckoutState).
       const goody = (cartTotalQty() >= 2 && goodySelect) ? goodySelect.value : "";
 
-      const CRLF = "\r\n";
-
       const bodyLines = [
-        "Hallo Frau Lohr",
+        "Guten Tag Frau Lohr,",
         "",
-        "Adresse:",
-        addressBlock || "—",
+        "hiermit möchte ich folgende Bestellung anfragen:",
         "",
-        "Bestellung:",
-        orderLines.length ? orderLines.join(CRLF) : "—",
-        ""
+        "BESTELLUNG",
+        orderLines.length ? orderLines.join("\n") : "(leer)"
       ];
-      if (goody) bodyLines.push(`Gratis-Goody: ${goody}`, "");
+      if (goody) bodyLines.push(`• Gratis-Goody: ${goody}`);
       bodyLines.push(
-        "Notizen:",
-        notes || "—",
         "",
-        `Bezahlung: ${payment || "—"}.`
+        `Summe (ohne Versand): ${formatEUR(total)}`,
+        `Versandweg: ${shipping || "(nicht angegeben)"}`,
+        "",
+        "LIEFERADRESSE",
+        addressBlock || "(nicht angegeben)",
+        "",
+        "BEZAHLUNG",
+        payment || "(nicht angegeben)"
       );
       // Static, reusable "Offener Betrag" link — just a reference the
       // customer uses on their own later, same as an IBAN would be. Only
@@ -2341,34 +2342,35 @@ function openProductModal(p, opts = {}) {
       // DOCUMENTATION.md "Rechtsstatus des Webshops".
       if (payment.startsWith("SumUp")) {
         bodyLines.push(
-          `SumUp-Zahlung: ${SUMUP_PAY_LINK}`,
-          "(Bitte erst nach meiner Bestätigung des Gesamtbetrags inkl. Versand dort zahlen — der Link fragt den Betrag ab, bitte den bestätigten Gesamtbetrag eingeben.)"
+          "Bitte erst nach Ihrer Bestätigung des Gesamtbetrags inkl. Versand zahlen. Der Link fragt den Betrag ab; dort den bestätigten Gesamtbetrag eingeben:",
+          SUMUP_PAY_LINK
         );
       }
       bodyLines.push(
         "",
-        "Summe (ohne Versand):",
-        formatEUR(total),
-        "",
-
-        `Versandweg: ${shipping || "—"}.`,
+        "NOTIZEN",
+        notes || "(keine)",
         "",
         "Vielen Dank!",
         "",
-        "Mit freundlichen Grüßen,",
-        name || "—"
+        "Mit freundlichen Grüßen",
+        name || "",
+        "",
+        "______________________",
+        "publish-Lohr · Lohr Verlag · publish-lohr.com",
+        "Bestellanfrage über den Buchshop (keine Zahlung auf der Website)"
       );
-      const body = bodyLines.join(CRLF);
+      const body = bodyLines.join("\n");
 
-      const subject = `[Buchshop] Bestellung — ${cart.length} Position(en)`;
+      const subject = `[Buchshop] Bestellanfrage: ${cart.length} ${cart.length === 1 ? "Position" : "Positionen"}`;
       return { to: CONTACT_EMAIL, subject, body };
     }
 
     function openMailto({ to, subject, body }) {
+      // Plain \n line breaks: some mobile mail apps (e.g. WEB.DE Android)
+      // collapsed the previous \r\n breaks into one paragraph.
       const normalizedBody = String(body || "")
-        .replace(/\r\n/g, "\n")
-        .replace(/\r/g, "\n")
-        .replace(/\n/g, "\r\n");
+        .replace(/\r\n?/g, "\n");
 
       const mailto =
         `mailto:${to}` +
@@ -2411,20 +2413,22 @@ function openReturnMailto(p) {
 
 function cartLinesText() {
   return cart.map(it => {
-    const p = typeof it.unitPrice === "number" ? ` — ${formatEUR(it.unitPrice)}` : "";
+    // One bullet line per item, details indented below it.
+    const details = [];
     const zustand = it.zustandLabel ? ` (${it.zustandLabel})` : "";
-    const sprache = it.sprache ? ` — Sprache: ${it.sprache}` : "";
-    const geschenk = it.geschenk
-      ? ` — Geschenkverpackung: Farbschnitt Hintergrund ${it.farbschnittHintergrund}, Schrift ${it.farbschnittSchrift}, Text „${it.farbschnittText || "—"}“`
-      : "";
+    const preis = typeof it.unitPrice === "number" ? `: ${formatEUR(it.unitPrice)}` : "";
+    details.push(`${it.variant}${zustand}${preis}`);
+    if (it.sprache) details.push(`Sprache: ${it.sprache}`);
+    if (it.geschenk) details.push(`Geschenkverpackung: Farbschnitt Hintergrund ${it.farbschnittHintergrund}, Schrift ${it.farbschnittSchrift}, Text „${it.farbschnittText || ""}“`);
     const holzOptionen = [it.holzPersonalisiert && "Personalisiert (Bild bitte als Anhang mitschicken!)", it.holzGlitzer && "Glitzer", it.holzBemalt && "Acryl-/Wasserfarbe"].filter(Boolean);
-    const holz = holzOptionen.length ? ` — Zusatzoptionen: ${holzOptionen.join(", ")}` : "";
-    const coverAdd = it.coverAdd ? ` — Eigenes Cover: ${it.coverArt} (Design bitte als Anhang mitschicken oder in den Notizen beschreiben!)` : "";
-    const coverMasse = (it.coverHoehe != null || it.coverBreite != null || it.coverTiefe != null)
-      ? ` — Maße: ${it.coverHoehe ?? "?"}×${it.coverBreite ?? "?"}×${it.coverTiefe ?? "?"} cm`
-      : "";
-    const kordelAdd = it.kordelAdd ? ` — Kordel: ${it.kordelArt}` : "";
-    return `- ${it.name} — ${it.qty} ${it.unit} — Variante: ${it.variant}${zustand}${sprache}${p}${geschenk}${holz}${coverAdd}${coverMasse}${kordelAdd}${it.pickupRequired ? " (Abholung erforderlich)" : ""}`;
+    if (holzOptionen.length) details.push(`Zusatzoptionen: ${holzOptionen.join(", ")}`);
+    if (it.coverAdd) details.push(`Eigenes Cover: ${it.coverArt} (Design bitte als Anhang mitschicken oder in den Notizen beschreiben!)`);
+    if (it.coverHoehe != null || it.coverBreite != null || it.coverTiefe != null) {
+      details.push(`Maße: ${it.coverHoehe ?? "?"}×${it.coverBreite ?? "?"}×${it.coverTiefe ?? "?"} cm`);
+    }
+    if (it.kordelAdd) details.push(`Kordel: ${it.kordelArt}`);
+    if (it.pickupRequired) details.push("Abholung erforderlich");
+    return [`• ${it.name}, ${it.qty} ${it.unit}`, ...details.map(d => `   ${d}`)].join("\n");
   });
 }
 

@@ -18,6 +18,22 @@ Neuester Eintrag zuerst.
 
 -->
 
+## 2026-12-22 — delta — Haftungsausschluss der Startseite verschieben/verkleinern?
+
+- Geprüfte Bereiche: Impressumspflicht (§ 5 DDG), Haftung für eigene/fremde
+  Inhalte, Abgrenzung Heilkunde (HeilprG/UWG) für den Hinweis „keine
+  Psychotherapie“. Rest nicht berührt (keine Daten-, Preis- oder
+  Checkout-Änderung).
+- Ergebnis: Disclaimer ist keine Pflichtangabe, Ort und Schriftgröße frei;
+  Verschieben ins Impressum oder kleiner Footer-Text zulässig. Pauschaler
+  Haftungsausschluss für eigene/verlegte Inhalte wirkt ohnehin nicht. Der
+  Hinweis „keine Psychotherapie/medizinische Behandlung“ hilft nur, wenn er
+  zum Angebot passt; er ersetzt keine zulässige Außenwerbung.
+- Quellen: https://www.ihk-muenchen.de/de/Service/Recht-und-Steuern/Internetrecht/Haftung-im-Internet/ ,
+  https://www.ihk.de/duesseldorf/recht-und-steuern/recht/merkblaetter-von-a-bis-z/website-checkliste-fuer-eine-rechtssichere-webseite-5866022 ,
+  https://www.dahag.de/c/ebs/internetrecht/reicht-ein-haftungsausschluss-im-impressum-der-webseite-4752 ,
+  https://www.onwalt.de/akademie/heilversprechen-coaching
+
 ## 2026-10-25 — voll — erster Baseline-Scan nach Einrichtung der Skill
 
 - Geprüfte Bereiche: Buchpreisbindung, Fernabsatzrecht/Buttonlösung,
