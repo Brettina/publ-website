@@ -90,13 +90,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   position: absolute;
   z-index: 2;
   left: 0;
-  top: -2px;
-  width: 56px;
-  height: 116px;
-  background: url("/assets/website-elements/header-schal-klein.webp") left top / contain no-repeat;
+  top: -6px;
+  width: 72px;
+  height: 89px;
+  background: url("/assets/website-elements/popup-schal-klein.webp") left top / contain no-repeat;
   pointer-events: none;
 }
-@media (max-width: 1240px){ .site-header .nav{ padding-left: 44px; } }
+@media (max-width: 1260px){ .site-header .nav{ padding-left: 60px; } }
 .site-header .brand{ color: #F3E7D8; font-size: 1.35rem; text-shadow: 0 1px 3px rgba(0,0,0,.85); }
 .site-header .brand-icon{ width: 34px; height: 34px; }
 .site-header .nav-list a{ color: #F3E7D8; font-size: 1.02rem; text-shadow: 0 1px 3px rgba(0,0,0,.85); }
@@ -200,7 +200,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 @media (max-width: 520px){
   .footer-inner{ grid-template-columns: minmax(0, 1fr); }
   .footer-col{ padding: 10px 0 0; border-left: 0; border-top: 1px solid var(--ft-linie); }
-  .site-header::before{ width: 36px; height: 75px; }
+  .site-header::before{ width: 46px; height: 57px; }
 }
 
 
