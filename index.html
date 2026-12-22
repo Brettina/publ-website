@@ -12,7 +12,7 @@
     name="description"
     content="publish-Lohr — Bücher und Artikel verlegen."
   />
-  <link rel="stylesheet" href="/assets/styles.css?v=7" />
+  <link rel="stylesheet" href="/assets/styles.css?v=8" />
   <script src="/assets/tags.js"></script>
   <script type="application/ld+json">
 {
@@ -793,16 +793,25 @@
     /* Frage auf dem Textfeld (Konzept "elli werkstatt text"): festes
        Seitenverhaeltnis, nichts wird verzerrt; Text links der Bluete */
     .ew .ew-frage {
-      display: grid;
-      align-content: center;
+      display: flow-root; /* steht neben Elli statt unter ihr */
       aspect-ratio: 900 / 352;
       margin: 18px 0 14px -10px;
-      padding: 4.3% 30% 5.9% 10%; /* oben/unten gerissene Kante, rechts Bluete, links Goldstrich */
+      /* Textflaeche nach Vorgabe (rot markiert): oben 22 %, unten 24 % der
+         Hoehe frei (Werte hier in Prozent der Breite), links Goldstrich */
+      padding: 8.6% 4% 9.4% 11%;
       background: url("/assets/website-elements/elli-werkstatt-textfeld-klein.webp") center / 100% 100% no-repeat;
       color: #5a1e2c !important; /* allgemeine Ueberschriftenfarbe (Gold) waere auf Papier unlesbar */
       font-style: italic;
-      font-size: clamp(14px, 1.7vw, 1.35rem);
+      font-size: clamp(13px, 1.55vw, 1.25rem);
       line-height: 1.3;
+    }
+    /* rechts schraeg an der Bluete entlang: oben bis 72 %, unten bis 52 % der Breite */
+    .ew .ew-frage::before {
+      content: "";
+      float: right;
+      width: 100%;
+      height: 100%;
+      shape-outside: polygon(72% 0, 100% 0, 100% 100%, 48% 100%);
     }
     .ew-ruf { margin: 0 0 10px; color: var(--elli-gold); font-style: italic; font-size: clamp(1.5rem, 3vw, 2.1rem); }
     .ew-trenner { clear: both; display: flex; align-items: center; gap: 14px; margin: 22px 0 18px; }

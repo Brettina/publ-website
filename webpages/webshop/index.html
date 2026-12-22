@@ -6,7 +6,7 @@
   <title>Laden - Publish-Lohr</title>
 
   <meta name="description" content="Laden. Anfrage per E-Mail." />
-  <link rel="stylesheet" href="/assets/styles.css?v=7" />
+  <link rel="stylesheet" href="/assets/styles.css?v=8" />
   <script src="/assets/tags.js"></script>
   <link rel="icon" href="/img/webicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="/img/webicon.png" />
@@ -865,6 +865,12 @@ body{
     url("/assets/website-elements/webshop-knopf-gold-klein.webp") center / 100% 100% no-repeat;
   clip-path: none;
   box-shadow: none;
+  /* Goldknopf ist an beiden Enden schraeg: volles Gold nur zwischen 10 % und
+     90 % der Breite. Breite folgt dem Text, Rand 2,4em je Seite haelt ihn
+     sicher in der vollen Goldflaeche (gilt fuer Texte bis etwa 19em). */
+  width: max-content;
+  padding: 7px 2.4em;
+  font-size: .74rem;
   color: #111114;
   text-shadow: none;
   transition: background-position .8s ease;

@@ -858,3 +858,140 @@ p{ margin: 0 0 10px; color: var(--muted); }
 .social-links a:hover img{
   transform: translateY(-2px);
 }
+
+/* ===== Milo: Rechtstexte (Widerruf, Datenschutz, Cookies) =====
+   Auf <body class="page-milo">; siehe assets/website-elements/seiten-avatare.md */
+/* Hell mit roten Akzenten fuer Rechtstexte (Widerruf, Datenschutz, Cookies). */
+body.page-milo{
+  --bg: #f2efed;
+  --panel: #ffffff;
+  --text: #1d1d1f;
+  --muted: #555;
+  --border: rgba(0,0,0,.12);
+  --shadow: rgba(0,0,0,.08);
+  --wr-rot: #c1121f;
+  /* graue Splitter, rote Ecke rechts unten (Bogen "milo sections2") */
+  background: #f2efed url("/assets/website-elements/milo-hintergrund-klein.webp") center / cover fixed;
+}
+/* Figur rechts, skaliert mit der Breite; Text fliesst am Umriss entlang */
+.page-milo .wr-figur{
+  float: right;
+  width: clamp(120px, 30%, 300px);
+  height: auto;
+  margin: 10px 0 10px 16px;
+  shape-outside: url("/assets/website-elements/miro-haftungsausschluss-klein.webp");
+  shape-image-threshold: .3;
+  shape-margin: 12px;
+}
+/* Fusszeile in Milos Variante (gleicher Aufbau, andere Farben, keine Eckmotive) */
+.page-milo .site-footer{
+  --ft-grund: #141418;
+  --ft-welle: linear-gradient(176deg, #c1121f 0 45%, #7a0b14 46%, transparent 47%);
+  --ft-deko-links: none;
+  --ft-deko-rechts: none;
+  --ft-text: #F4F5F8;
+  --ft-akzent: #ff4d5a;
+  --ft-linie: rgba(193,18,31,.7);
+}
+/* Silbernes Logo im gemeinsamen Seitenkopf, auf Milos Seiten */
+.page-milo .brand-icon{
+  content: url("/assets/website-elements/logo-silbern-klein.webp");
+}
+.page-milo .page-hero,
+.page-milo .section{
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+.page-milo .wr-kicker{
+  margin: 24px 0 4px;
+  font: italic 700 .95rem/1.2 system-ui, Arial, sans-serif;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+}
+.page-milo .wr-kicker::after{
+  content: "";
+  display: inline-block;
+  width: 48px;
+  height: 3px;
+  margin-left: 14px;
+  vertical-align: middle;
+  background: var(--wr-rot);
+}
+.page-milo main h1,
+.page-milo main h2{
+  font-family: system-ui, "Segoe UI", Arial, sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  color: var(--text);
+}
+.page-milo main h1{ font-size: clamp(2.2rem, 6vw, 4rem); letter-spacing: -.02em; line-height: 1.1; }
+.page-milo main h2{ font-size: 1.6rem; margin-top: 34px; }
+.page-milo main h1::before,
+.page-milo main h2::before{
+  content: "";
+  display: inline-block;
+  width: .28em;
+  height: .9em;
+  margin-right: .35em;
+  background: var(--wr-rot);
+  transform: skewX(-18deg);
+  vertical-align: -.08em;
+}
+.page-milo .section p,
+.page-milo .section li{ font-size: .95rem; }
+.page-milo .section ul{ list-style: none; padding-left: 1.2em; }
+.page-milo .section li{ position: relative; margin-bottom: 6px; }
+.page-milo .section li::before{
+  content: "";
+  position: absolute;
+  left: -1.1em;
+  top: .5em;
+  width: .5em;
+  height: .5em;
+  background: var(--wr-rot);
+}
+@media (max-width: 650px){
+  .page-milo .wr-figur{ width: 34%; margin-left: 8px; }
+  .page-milo main h1{ font-size: 2rem; hyphens: auto; }
+}
+/* Figur endet mit dem Inhalt, nicht erst in der Fusszeile */
+.page-milo main::after{ content: ""; display: block; clear: both; }
+/* Karten fuer Rechtstexte (Datenschutz, Cookies): schraeger roter Strich
+   links, Symbol, Ueberschrift und Text; stehen neben der Figur */
+.page-milo .milo-karten{ display: grid; gap: 14px; margin-top: 22px; }
+.page-milo .milo-karte{
+  position: relative;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  margin-left: 14px;
+  padding: 14px 20px;
+  background: rgba(255,255,255,.92);
+  border-radius: 6px;
+  box-shadow: 0 4px 14px var(--shadow);
+}
+.page-milo .milo-karte.ohne-icon{ grid-template-columns: minmax(0, 1fr); }
+.page-milo .milo-karte::before{
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: var(--wr-rot);
+  transform: skewX(-12deg);
+}
+.page-milo .milo-icon{ width: 64px; height: auto; }
+.page-milo main .milo-karte h2{ margin: 0 0 4px; font-size: 1.3rem; }
+.page-milo main .milo-karte h2::before{ display: none; }
+.page-milo .milo-karte p{ margin: 0; }
+.page-milo .milo-karte p + p{ margin-top: 6px; }
+.page-milo .wr-figur.hockend{ shape-outside: url("/assets/website-elements/milo-hockend-klein.webp"); }
+@media (max-width: 650px){
+  .page-milo .milo-karten{ clear: both; } /* volle Breite unter der Figur statt schmal daneben */
+  .page-milo .milo-karte{ grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 12px 14px; }
+  .page-milo .milo-icon{ width: 40px; }
+}
