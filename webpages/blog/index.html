@@ -220,22 +220,21 @@
       border: 0;
       box-shadow: none;
     }
-    .lb-deko{ display: flex; align-items: flex-end; gap: 6px; grid-column: 1; margin-bottom: -26px; }
-    .lb-deko img{ height: auto; display: block; }
-    .lb-deko .lb-buecher{ width: 150px; transform: rotate(-3deg); }
-    .lb-deko .lb-rabe{ width: 110px; margin: 0 0 30px -150px; }
-    .lb-deko .lb-sphaere{ width: 90px; transform: rotate(4deg); }
-    .lb-titel{
-      grid-column: 1;
-      justify-self: start;
-      width: min(100%, 460px);
-      padding: 34px 20% 46px 22%;
-      background: url("/assets/website-elements/linus-band-klein.webp") center / 100% 100% no-repeat;
-      transform: rotate(-3deg);
+    /* Kopf nach Konzept 2: Linus' Schreibtisch, Schriftzug auf dem Schild.
+       Lage des Schilds in Prozent des Bildes (blog-kopf / blog-kopf-mobil). */
+    .lb-kopf{ grid-column: 1 / -1; position: relative; container-type: inline-size; }
+    .lb-kopf img{ display: block; width: 100%; height: auto; }
+    .lb-kopf h1{
+      position: absolute;
+      left: 22.6%;
+      top: 62%;
+      transform: translate(-50%, -50%) rotate(-1deg);
+      margin: 0;
+      color: #4a2410;
+      font-size: 5cqw;
+      line-height: 1;
+      text-shadow: 0 1px 0 rgba(255,240,210,.6);
     }
-    .lb-titel h1{ margin: 0; color: #4a2410; font-size: clamp(2.2rem, 5vw, 3rem); }
-    .lb-linus{ grid-column: 2; grid-row: 1 / span 3; align-self: end; transform: rotate(2deg); }
-    .lb-linus img{ display: block; width: 100%; height: auto; }
     .blog-head .blog-controls{ grid-column: 1 / -1; transform: rotate(.6deg); margin-top: 14px; }
     .blog-head .field label{ color: #f1e6cc; font-size: .95rem; }
     .blog-head input, .blog-head select{
@@ -332,6 +331,14 @@
     .page-blog .post:nth-child(4n+3) .post-paper{ border-image-source: url("/assets/website-elements/blog-schnipsel-2-klein.webp"); }
     .page-blog .post:nth-child(4n+4) .post-paper{ border-image-source: url("/assets/website-elements/blog-schnipsel-3-klein.webp"); }
     .page-blog .post:nth-child(4n+5) .post-paper{ border-image-source: url("/assets/website-elements/blog-schnipsel-4-klein.webp"); }
+    /* Abstaende, damit kein Text auf eingerollten Ecken, Zahnraedern oder dem
+       Anhaenger liegt (Lage im jeweiligen Bild gemessen) */
+    .page-blog .post-paper{ padding: 34px 4px 44px; }
+    .page-blog .post:nth-child(4n+5) .post-paper{ padding-bottom: 60px; }
+    .page-blog .post:nth-child(7n+3) .post-paper{ padding: 90px 4px 30px; }
+    .page-blog .post:nth-child(7n+5) .post-paper{ padding: 0 4px; }
+    .page-blog .post:nth-child(7n+6) .post-paper{ padding: 0 4px; }
+    .page-blog .post:nth-child(7n+7) .post-paper{ padding: 70px 4px 0; }
     .page-blog .post:nth-child(7n+3) .post-paper{
       border-width: 82px 30px 90px 38px;
       border-image: url("/assets/website-elements/blog-blatt-1-klein.webp") 110 40 120 50 fill / 82px 30px 90px 38px stretch;
@@ -440,7 +447,7 @@
     }
     .page-blog .post:first-child .post-paper{
       grid-column: 2;
-      padding: 54px 12% 56px 14%;
+      padding: 8% 11% 19% 13%; /* unten links rollt sich das Pergament ein */
       border: 0;
       border-image: none;
       background: url("/assets/website-elements/linus-pergament-klein.webp") center / 100% 100% no-repeat;
@@ -535,9 +542,7 @@
     }
     @media (max-width: 760px){
       .blog-head.page-hero{ grid-template-columns: minmax(0, 1fr); }
-      .lb-linus{ grid-column: 1; grid-row: 1; width: 86%; justify-self: end; }
-      .lb-deko{ display: none; }
-      .lb-titel{ grid-column: 1; }
+      .lb-kopf h1{ left: 33.5%; top: 68%; font-size: 8cqw; }
       .blog-list{ grid-template-columns: minmax(0, 1fr); gap: 40px; }
       /* mobil weniger Versatz, damit nichts ueberlappt; Schieflage bleibt */
       .page-blog .post{ --hor: 0px !important; --ver: 0px !important; }
@@ -570,19 +575,14 @@
 
   <main id="main" class="container">
     <header class="page-hero blog-head">
-      <div class="lb-deko" aria-hidden="true">
-        <img class="lb-buecher" src="/assets/website-elements/linus-buecher-klein.webp" alt="" />
-        <img class="lb-rabe" src="/assets/website-elements/linus-rabe-klein.webp" alt="" />
-        <img class="lb-sphaere" src="/assets/website-elements/linus-sphaere-klein.webp" alt="" />
-      </div>
-      <div class="lb-titel">
+      <div class="lb-kopf">
+        <picture>
+          <source media="(max-width: 760px)" srcset="/assets/website-elements/blog-kopf-mobil-klein.webp" width="760" height="184" />
+          <img src="/assets/website-elements/blog-kopf-klein.webp" width="1400" height="303" fetchpriority="high"
+               alt="Schreibtisch von Prof. Dr. Linus Springinsfeld mit Lampe, Büchern, Luftschiffskizze und Tasse; rechts Linus selbst, nachdenklich" />
+        </picture>
         <h1>Blog</h1>
       </div>
-      <picture class="lb-linus">
-        <source media="(max-width: 760px)" srcset="/assets/website-elements/linus-lupe-klein.webp" />
-        <img src="/assets/website-elements/linus-denkend-klein.webp" width="600" height="553"
-             alt="Prof. Dr. Linus Springinsfeld, Figur des Verlags, nachdenklich" />
-      </picture>
 
       <div class="blog-controls">
         <div class="field">

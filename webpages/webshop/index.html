@@ -755,7 +755,27 @@ body{
   font-size: 2.3rem;
 }
 .ws-shop .shop-head .lead{ font-size: .9rem; color: #EEE6D6; }
-.ws-shop .shop-head .note-block{ background: rgba(0,0,0,.45) !important; border: 1px solid rgba(197,160,74,.4); }
+/* Bestellhinweise als kleines Popup am Titel (Darueberfahren oder Antippen des i) */
+.ws-titel{ position: relative; display: flex; align-items: center; gap: 12px; }
+.ws-info-knopf{
+  width: 24px; height: 24px; padding: 0; flex: none;
+  border: 1px solid #C5A04A; border-radius: 50%;
+  background: transparent; color: #C5A04A;
+  font: italic 700 .85rem Georgia, serif; cursor: pointer;
+}
+.ws-hinweis{
+  position: absolute; left: 0; top: 100%; z-index: 20;
+  width: min(250px, 80vw); padding: 12px 14px;
+  border: 1px solid #C5A04A; border-radius: 8px;
+  background: #111114; color: #EEE6D6;
+  font: .85rem/1.5 system-ui, sans-serif;
+  box-shadow: 0 14px 30px rgba(0,0,0,.6);
+  opacity: 0; visibility: hidden; transform: translateY(-4px);
+  transition: opacity .25s, transform .25s, visibility .25s;
+}
+.ws-titel:hover .ws-hinweis, .ws-info-knopf:focus-visible + .ws-hinweis, .ws-info-knopf:focus + .ws-hinweis{
+  opacity: 1; visibility: visible; transform: none;
+}
 .ws-bereiche{ display: grid; gap: 4px; margin: 18px 0; }
 .ws-bereich{
   display: grid;
@@ -824,14 +844,18 @@ body{
 /* Hinweisbaender (Werkstattexemplar, gebraucht, Angebot) im Goldknopf-Stil
    mit Lichtschimmer beim Darueberfahren */
 .ws-shop .sale-ribbon{
-  background: url("/assets/website-elements/webshop-knopf-gold-klein.webp") center / 100% 100% no-repeat;
+  /* Text bleibt immer sichtbar; der Lichtschimmer ist eine zweite
+     Hintergrundebene, die beim Darueberfahren ueber das Band laeuft */
+  background:
+    linear-gradient(100deg, transparent 35%, rgba(255,250,225,.7) 50%, transparent 65%) -150% 0 / 60% 100% no-repeat,
+    url("/assets/website-elements/webshop-knopf-gold-klein.webp") center / 100% 100% no-repeat;
   clip-path: none;
   box-shadow: none;
-  filter: drop-shadow(0 3px 5px rgba(0,0,0,.35));
   color: #111114;
   text-shadow: none;
-  overflow: hidden;
+  transition: background-position .8s ease;
 }
+.ws-shop .shop-card:hover .sale-ribbon{ background-position: 250% 0, center; }
 .ws-shop .cart-hero h2{ color: #D9B866; }
 .ws-shop .cart-hero .fineprint{ color: #cdbf9a; }
 .ws-shop #buy-btn{ border: 0; color: #111114; font-weight: 700; background: url("/assets/website-elements/webshop-knopf-gold-klein.webp") center / 100% 100% no-repeat; padding: 10px 26px; }
@@ -926,7 +950,7 @@ body{
 
 /* Goldene Knoepfe: Glanz laeuft darueber */
 #product-modal #modal-add, .ws-shop #buy-btn{ position: relative; overflow: hidden; transition: filter .3s, transform .3s; }
-#product-modal #modal-add::after, .ws-shop #buy-btn::after, .ws-shop .sale-ribbon::after{
+#product-modal #modal-add::after, .ws-shop #buy-btn::after{
   content: "";
   position: absolute;
   inset: 0;
@@ -934,7 +958,7 @@ body{
   transform: translateX(-120%);
   transition: transform .8s cubic-bezier(.2,.8,.2,1);
 }
-#product-modal #modal-add:hover::after, .ws-shop #buy-btn:hover::after, .ws-shop .shop-card:hover .sale-ribbon::after{ transform: translateX(120%); }
+#product-modal #modal-add:hover::after, .ws-shop #buy-btn:hover::after{ transform: translateX(120%); }
 #product-modal #modal-add:hover{ transform: translateY(-1px); }
 
 /* Kauf-Popup: weich einblenden; Marmor gleitet mit Transparenzverlauf von rechts herein */
@@ -1121,19 +1145,17 @@ body{
   <main id="main" class="container">
     <div class="ws-shop">
     <header class="page-hero shop-head">
-      <h1>Webshop</h1>
+      <h1 class="ws-titel">Webshop
+        <button type="button" class="ws-info-knopf" aria-label="Hinweise zur Bestellung" aria-describedby="ws-hinweis">i</button>
+        <span class="ws-hinweis" id="ws-hinweis" role="tooltip">
+          Bestellung = Anfrage/Reservierung. Ich bestätige per Mail. Sonderwünsche einfach in die Notizen.<br />
+          Viele Artikel sind Handarbeit — Abweichungen vom gezeigten Bild sind daher möglich.
+        </span>
+      </h1>
       <p class="lead" style="margin:0;">
         Hier können Sie Artikel auswählen und mir Ihre Zusammenstellung per E-Mail zukommen lassen. Es erfolgt keine Bezahlung auf dieser Internetseite.
       </p>
 
-      <div class="note-block" style="margin-top:12px;">
-        <p class="fineprint" style="margin:0;">
-          Bestellung = Anfrage/Reservierung. Ich bestätige per Mail. Sonderwünsche einfach in die Notizen.
-        </p>
-        <p class="fineprint" style="margin:6px 0 0;">
-          Viele Artikel sind Handarbeit — Abweichungen vom gezeigten Bild sind daher möglich.
-        </p>
-      </div>
       <nav class="ws-bereiche" id="ws-bereiche" aria-label="Bereiche"></nav>
 
       <div class="shop-controls" style="margin-top:12px;">
@@ -1207,7 +1229,7 @@ body{
           </div>
 
           <div id="cart-empty" class="card empty" style="margin-top:12px;">
-            <p class="fineprint" style="margin:0;">Noch nichts ausgewählt. Klicken Sie auf einen Artikel und fügen Sie ihn hinzu.</p>
+            <p class="fineprint" style="margin:0;">Noch nichts ausgewählt. Klicken Sie zum Hinzufügen auf einen Artikel.</p>
           </div>
         </aside>
       </div>

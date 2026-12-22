@@ -721,31 +721,33 @@
 
     /* Bereichsband auf Ellis Schal */
     .elli-band {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      align-items: center;
-      /* Hoehe richtet sich nach dem Text: der Schal wird so hoch gezogen,
-         dass die Schrift immer im roten Mittelteil liegt */
+      /* Schal unverzerrt (Seitenverhaeltnis des Bildes); jeder Bereich sitzt
+         im roten Mittelteil zwischen den Goldkanten an seiner Stelle.
+         Werte in Prozent des Schalbildes gemessen. */
+      position: relative;
+      aspect-ratio: 1400 / 466;
       margin: 22px 0;
-      padding: 6.6em 10% 6.2em;
       background: url("/assets/website-elements/schal-von-elli-klein.webp") center / 100% 100% no-repeat;
     }
     .elli-band a {
+      position: absolute;
+      width: 20%;
       display: grid;
       grid-template-columns: minmax(0, 1fr);
+      align-content: center;
       justify-items: center;
       text-align: center;
       gap: 2px;
-      padding: 4px 10px;
+      padding: 0 10px;
       color: var(--elli-creme);
       text-decoration: none;
     }
     .elli-band a + a { border-left: 2px solid color-mix(in srgb, var(--elli-gold) 70%, transparent); }
-    /* Texte folgen der Welle des Schals: mittig tiefer, rechts hoeher */
-    .elli-band a:nth-child(1) { transform: translateY(max(-.6vw, -8px)) rotate(2deg); }
-    .elli-band a:nth-child(2) { transform: translateY(min(1.2vw, 14px)) rotate(.5deg); }
-    .elli-band a:nth-child(3) { transform: translateY(min(.4vw, 5px)) rotate(-2deg); }
-    .elli-band a:nth-child(4) { transform: translateY(max(-.8vw, -10px)) rotate(-3deg); }
+    /* Fenster je Bereich (links, oben, Hoehe) und Neigung folgen der Welle */
+    .elli-band a:nth-child(1) { left: 10%; top: 24%; height: 40%; transform: rotate(3deg); }
+    .elli-band a:nth-child(2) { left: 30%; top: 34%; height: 35%; transform: rotate(4deg); }
+    .elli-band a:nth-child(3) { left: 50%; top: 38%; height: 33%; transform: rotate(-3deg); }
+    .elli-band a:nth-child(4) { left: 70%; top: 27%; height: 36%; transform: rotate(-5deg); }
     .elli-band a:hover strong { text-decoration: underline; }
     .elli-band svg {
       width: 34px;
@@ -758,21 +760,77 @@
     }
     .elli-band strong { font-family: "Papyrus", serif; font-size: 1.1rem; hyphens: manual; }
     .elli-band span { font-size: .8rem; line-height: 1.3; opacity: .9; }
-    @media (max-width: 1000px) and (min-width: 761px) {
+    @media (max-width: 1100px) and (min-width: 761px) {
       .elli-band strong { font-size: .95rem; }
       .elli-band span { display: none; }
       .elli-band svg { width: 26px; height: 26px; }
     }
 
-    /* Elli im Willkommen-Kasten: rechts, Text fliesst am Umriss entlang */
-    .elli-figur {
+    /* Willkommen in der Werkstatt (Konzept "elli werkstatt"): Bordeaux,
+       Elli rechts mit Textfluss, Frage auf Papierstreifen, drei Spalten */
+    .page-home .hero.ew { background: radial-gradient(ellipse at 70% 20%, #5a1e2c, #3a121b 70%) !important; }
+    .ew .hero-text { position: relative; padding-bottom: 10px; }
+    .ew-elli {
       float: right;
-      width: clamp(130px, 32%, 320px);
+      width: clamp(150px, 34%, 360px);
       height: auto;
-      margin: 0 0 10px 16px;
-      shape-outside: url("/assets/website-elements/elli-zeigend-klein.webp");
+      margin: -6px -10px 10px 16px;
+      shape-outside: url("/assets/website-elements/elli-werkstatt-figur-klein.webp");
       shape-image-threshold: .3;
-      shape-margin: 10px;
+      shape-margin: 12px;
+    }
+    .ew-titel { margin: 0 0 14px; padding-top: 14px; position: relative; }
+    .ew-titel::before { content: ""; position: absolute; top: 0; left: 0; width: 70px; height: 2px; background: var(--elli-gold); }
+    .ew-titel em { color: var(--elli-gold); }
+    .ew .lead { margin: 0 0 10px; }
+    .ew .ew-frage {
+      display: flow-root;
+      margin: 18px 0 14px -10px;
+      padding: 1.1em 17% 1.7em 7%; /* rechts Bluete, unten gerissene Kante */
+      background: url("/assets/website-elements/elli-werkstatt-streifen-klein.webp") center / 100% 100% no-repeat;
+      color: #5a1e2c !important; /* allgemeine Ueberschriftenfarbe (Gold) waere auf Papier unlesbar */
+      font-style: italic;
+      font-size: clamp(1.05rem, 1.9vw, 1.4rem);
+      line-height: 1.35;
+    }
+    .ew-ruf { margin: 0 0 10px; color: var(--elli-gold); font-style: italic; font-size: clamp(1.5rem, 3vw, 2.1rem); }
+    .ew-trenner { clear: both; display: flex; align-items: center; gap: 14px; margin: 22px 0 18px; }
+    .ew-trenner::before, .ew-trenner::after { content: ""; flex: 1; height: 1px; background: var(--elli-gold); opacity: .7; }
+    .ew-trenner img { width: 44px; height: auto; }
+    .ew-unsichtbar { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .ew-spalten { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ew-spalte {
+      display: grid;
+      grid-template-columns: 54px minmax(0, 1fr);
+      align-content: start;
+      gap: 6px 14px;
+      padding: 0 18px;
+    }
+    .ew-spalte + .ew-spalte { border-left: 1px solid color-mix(in srgb, var(--elli-gold) 60%, transparent); }
+    .ew-spalte img { grid-row: span 2; width: 54px; height: auto; }
+    .ew-spalte h3 { margin: 0; color: var(--elli-gold); font-size: 1.15rem; }
+    .ew-spalte p { margin: 0; font-size: .92rem; }
+    .ew-spalte .leistungs-chips { grid-column: 1 / -1; margin-top: 8px; }
+    .ew-knopf {
+      display: grid;
+      place-items: center;
+      width: min(400px, 90%);
+      aspect-ratio: 500 / 97;
+      margin: 30px auto 6px;
+      padding-right: 10%;
+      background: url("/assets/website-elements/elli-werkstatt-knopf-klein.webp") center / 100% 100% no-repeat;
+      color: var(--elli-creme);
+      font-weight: 700;
+      text-decoration: none;
+      transition: filter .25s;
+    }
+    .ew-knopf:hover { filter: brightness(1.15); }
+    .ew-buecher { position: absolute; left: -16px; bottom: -14px; width: clamp(120px, 20%, 230px); height: auto; pointer-events: none; }
+    @media (max-width: 900px) {
+      .ew-spalten { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+      .ew-spalte + .ew-spalte { border-left: 0; border-top: 1px solid color-mix(in srgb, var(--elli-gold) 60%, transparent); padding-top: 16px; }
+      .ew-buecher { display: none; }
+      .ew .ew-frage { margin-left: 0; padding: 1em 22% 2.6em 8%; font-size: 1rem; }
     }
     .hero-intro .hero-text::after { content: ""; display: block; clear: both; }
 
@@ -793,11 +851,14 @@
       .elli-hero-text { padding-bottom: 6px; }
       .elli-hero-img { justify-self: center; max-width: 300px; }
       .elli-band {
+        display: grid;
         grid-template-columns: minmax(0, 1fr);
         gap: 10px;
+        aspect-ratio: auto;
         padding: 0;
         background: none;
       }
+      .elli-band a:nth-child(n) { position: static; width: auto; height: auto; }
       .elli-band svg { grid-row: span 2; }
       .elli-band a:nth-child(n) { transform: none; }
       .elli-band a,
@@ -892,51 +953,69 @@
 
 
     <!-- Vorstellung und Verlegerin in zwei Karten -->
-    <section class="hero hero-intro" aria-label="Willkommen in der Werkstatt">
+    <section class="hero hero-intro ew" aria-label="Willkommen in der Werkstatt">
       <div class="hero-text">
-        <img class="elli-figur" src="/assets/website-elements/elli-zeigend-klein.webp"
-             alt="" width="989" height="900" loading="lazy" />
-        <h1 style="margin-top:0;">Willkommen in der Werkstatt!</h1>
-      </br>
+        <img class="ew-elli" src="/assets/website-elements/elli-werkstatt-figur-klein.webp"
+             alt="" width="520" height="590" loading="lazy" decoding="async" />
+        <h1 class="ew-titel">Willkommen in der <em>Werkstatt!</em></h1>
         <p class="lead">
           Unser Lohr Verlag bzw. Publish-Lohr ist ein unabhängiger Verlag aus Ostdeutschland für Experimente und neue Perspektiven;
-          für <strong>die, die eigene Wege gehen.</strong> </br>
-        Wir entwickeln gemeinsam mit Autoren, Experten und Künstlern maßgeschneiderte Publikationen<strong> vom ersten Konzept bis zu druckfertigen Daten oder sorgen selbst für eine Verlegung in kleiner Auflage. </strong>
-       Wir beraten, lektorieren, gestalten und produzieren, einschließlich anspruchsvoller Farb- und Bildgestaltung, und unterstützen auch bei Marketing und Vertrieb. 
-       <br></br>       
-        
-       <h2>
+          für <strong>die, die eigene Wege gehen.</strong>
+        </p>
+        <p class="lead">
+          Wir entwickeln gemeinsam mit Autoren, Experten und Künstlern maßgeschneiderte Publikationen <strong>vom ersten Konzept bis zu druckfertigen Daten oder sorgen selbst für eine Verlegung in kleiner Auflage.</strong>
+        </p>
+
+        <h2 class="ew-frage">
           Lässt sich Ihr Werk nicht klar in etablierte Genres einordnen, ist das klassische Verlagsmodell nichts für Sie oder suchen Sie eine individuelle Vertragslösung?
         </h2>
-      </br>
-       <h1> Dann kommen Sie zu uns!</h1>
+        <h2 class="ew-ruf">Dann kommen Sie zu uns!</h2>
 
-       </br>
-      <h3> Sie sind bei uns richtig,</h3> wenn Sie eine Idee haben und Unterstützung bei ihrer Umsetzung suchen, wenn Sie neue oder ungewöhnliche Perspektiven vertreten oder wenn Sie für Ihr Werk eine individuelle Lösung in Gestaltung, Produktion und Vertrieb brauchen.
-      
-        </p>
-        <p class="fineprint">
-          Unser Programm ist offen für unterschiedliche Themen, Perspektiven und Formen. Wir veröffentlichen Bücher und arbeiten auch mit digitalen und gamifizierten Inhalten, immer mit Blick auf die Idee und darauf, welche Form ihr am besten gerecht wird.
-        </p>
-       
-        <p class="fineprint" style="margin-bottom:0;">
-        </br></br>
-        <h3>Leistungsbereiche</h3>
-<div class="leistungs-chips">
-  <span class="chip">Beratung</span>
-  <span class="chip">Übersetzung &amp; Lektorat</span>
-  <span class="chip">Gestaltung</span>
-    <span class="chip">Einzelanfertigungen &amp; Rebindings</span>
-  <span class="chip">Druck, Produktion &amp; Verlegung</span>
-  <span class="chip">Marketing</span>
-    <span class="chip">Webdesign &amp; Programmierung</span>
-  <span class="chip">Vertrieb &amp; Online-Shop</span>
-  <span class="chip">Netzwerk &amp; Kooperationen</span>
-  <span class="chip">Seminare &amp; Vorträge</span>
-</div>
-          
-</br></br>
-</div>
+        <p><strong>Sie sind bei uns richtig,</strong> wenn Sie eine Idee haben und Unterstützung bei ihrer Umsetzung suchen, wenn Sie neue oder ungewöhnliche Perspektiven vertreten oder wenn Sie für Ihr Werk eine individuelle Lösung in Gestaltung, Produktion und Vertrieb brauchen.</p>
+        <p>Unser Programm ist offen für unterschiedliche Themen, Perspektiven und Formen. Wir veröffentlichen Bücher und arbeiten auch mit digitalen und gamifizierten Inhalten, immer mit Blick auf die Idee und darauf, welche Form ihr am besten gerecht wird.</p>
+
+        <div class="ew-trenner" aria-hidden="true">
+          <img src="/assets/website-elements/elli-werkstatt-buch-icon-klein.webp" alt="" width="90" height="52" loading="lazy" />
+        </div>
+
+        <h2 class="ew-unsichtbar">Leistungsbereiche</h2>
+        <div class="ew-spalten">
+          <div class="ew-spalte">
+            <img src="/assets/website-elements/elli-werkstatt-buecher-icon-klein.webp" alt="" width="160" height="99" loading="lazy" />
+            <h3>Beratung &amp; Konzept</h3>
+            <p>Wir beraten, lektorieren und entwickeln mit Ihnen die beste Form für Ihre Idee.</p>
+            <div class="leistungs-chips">
+              <span class="chip">Beratung</span>
+              <span class="chip">Übersetzung &amp; Lektorat</span>
+            </div>
+          </div>
+          <div class="ew-spalte">
+            <img src="/assets/website-elements/elli-werkstatt-feder-klein.webp" alt="" width="120" height="135" loading="lazy" />
+            <h3>Gestaltung &amp; Herstellung</h3>
+            <p>Wir gestalten, setzen und produzieren Ihr Werk, einschließlich anspruchsvoller Farb- und Bildgestaltung.</p>
+            <div class="leistungs-chips">
+              <span class="chip">Gestaltung</span>
+              <span class="chip">Einzelanfertigungen &amp; Rebindings</span>
+              <span class="chip">Druck, Produktion &amp; Verlegung</span>
+              <span class="chip">Webdesign &amp; Programmierung</span>
+            </div>
+          </div>
+          <div class="ew-spalte">
+            <img src="/assets/website-elements/elli-werkstatt-megafon-klein.webp" alt="" width="130" height="111" loading="lazy" />
+            <h3>Veröffentlichung &amp; Vermarktung</h3>
+            <p>Wir begleiten Ihr Werk als Buch, in kleiner Auflage, digital oder in besonderen Formaten und unterstützen bei Marketing und Vertrieb.</p>
+            <div class="leistungs-chips">
+              <span class="chip">Marketing</span>
+              <span class="chip">Vertrieb &amp; Online-Shop</span>
+              <span class="chip">Netzwerk &amp; Kooperationen</span>
+              <span class="chip">Seminare &amp; Vorträge</span>
+            </div>
+          </div>
+        </div>
+
+        <a class="ew-knopf" href="#contact">Jetzt unverbindlich anfragen</a>
+        <img class="ew-buecher" src="/assets/website-elements/elli-werkstatt-buecher-klein.webp" alt="" width="420" height="224" loading="lazy" decoding="async" />
+      </div>
     </section>
 
 

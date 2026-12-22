@@ -19,8 +19,8 @@ Bestellungen im Webshop sind Anfragen per E-Mail; auf der Webseite wird nicht be
 - Gestaltung
 - Einzelanfertigungen & Rebindings
 - Druck, Produktion & Verlegung
-- Marketing
 - Webdesign & Programmierung
+- Marketing
 - Vertrieb & Online-Shop
 - Netzwerk & Kooperationen
 - Seminare & Vorträge

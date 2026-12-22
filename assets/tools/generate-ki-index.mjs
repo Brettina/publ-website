@@ -56,8 +56,8 @@ export async function generateKiIndex() {
   const beitraege = (blog.items || []).filter(x => x.sourceCategory === "articles" || x.sourceCategory === "events");
 
   const home = await readText("index.html");
-  const leistungen = [...(home.match(/<div class="leistungs-chips">([\s\S]*?)<\/div>/)?.[1] || "").matchAll(/<span class="chip">([\s\S]*?)<\/span>/g)].map(m => stripTags(m[1]));
-  const lead = stripTags(home.match(/<p class="lead">([\s\S]*?)<\/p>/)?.[1] || "").split(/(?<=\.)\s/).slice(0, 3).join(" ");
+  const leistungen = [...home.matchAll(/<div class="leistungs-chips">([\s\S]*?)<\/div>/g)].flatMap(d => [...d[1].matchAll(/<span class="chip">([\s\S]*?)<\/span>/g)]).map(m => stripTags(m[1]));
+  const lead = [...home.matchAll(/<p class="lead">([\s\S]*?)<\/p>/g)].map(m => stripTags(m[1])).join(" ").split(/(?<=\.)\s/).slice(0, 3).join(" ");
 
   const L = [];
   L.push("# publish-Lohr (Lohr Verlag)", "");
