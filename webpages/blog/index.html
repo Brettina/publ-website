@@ -503,8 +503,9 @@
       color: #2a1606;
       background: transparent;
       border-style: solid;
-      border-width: 82px 79px 120px 56px;
-      border-image: url("/assets/website-elements/blog-popup-rahmen-klein.webp") 110 105 160 75 fill / 82px 79px 120px 56px stretch;
+      /* unterer Rahmenteil umfasst Zahnraeder und eingerollte Ecke: der Text endet darueber */
+      border-width: 82px 79px 210px 56px;
+      border-image: url("/assets/website-elements/blog-popup-rahmen-klein.webp") 110 105 280 75 fill / 82px 79px 210px 56px stretch;
       border-radius: 0;
       box-shadow: none;
       filter: drop-shadow(0 30px 50px rgba(0,0,0,.7));
@@ -517,7 +518,7 @@
     .page-blog .article-modal-body{ padding: 0 30px 10px 52px; }
     .page-blog .article-modal h3{ color: #3a1a08; font-size: clamp(1.3rem, 2.6vw, 1.8rem); transform: rotate(-1deg); }
     .page-blog .article-modal-body{
-      max-height: calc(94dvh - 340px); /* endet ueber den Zahnraedern unten */
+      max-height: calc(94dvh - 420px);
       font: 1.02rem/1.6 "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
       text-shadow: 0 0 1px rgba(70,35,10,.3);
     }
@@ -551,10 +552,10 @@
       }
       .page-blog .post::after, .page-blog .post::before{ display: none; }
       .page-blog .article-modal{
-        border-width: 55px 52px 80px 37px;
-        border-image-width: 55px 52px 80px 37px;
+        border-width: 55px 52px 140px 37px;
+        border-image-width: 55px 52px 140px 37px;
       }
-      .page-blog .article-modal-body{ max-height: calc(94dvh - 330px); padding: 0 26px 10px 44px; }
+      .page-blog .article-modal-body{ max-height: calc(94dvh - 340px); padding: 0 26px 10px 44px; }
       .page-blog .article-modal-head{ padding: 40px 6px 0 44px; }
       .page-blog .article-modal .post-meta{ padding-left: 44px; }
       .page-blog .post:not(:first-child){ margin-top: -50px; }
