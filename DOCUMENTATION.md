@@ -3237,6 +3237,10 @@ Klassen erhalten.
 
 ## Offene Punkte
 
+- **KI-Suche im Archiv für Mitglieder**: Konzept und Arbeitsschritte in
+  `TODO-archiv-ki-suche.md` (Stand 22.12.2026, noch nichts umgesetzt).
+  Setzt die Mitgliedschaft mit Anmeldung voraus.
+
 - **Ladezeiten durch große Inhaltsbilder** (gemessen 22.12.2026): Blog lädt
   etwa 15 MB (Webshop inzwischen gelöst, siehe „Webshop-Bilder“; vorher etwa 12 MB), fast alles Inhaltsbilder (z. B.
   Kalenderfoto 12000 × 9000 Pixel mit 9 MB, Flyer-PNG 6,5 MB). 32 Bilder über

@@ -1,0 +1,131 @@
+# TODO: KI-Suche im Archiv (nur für Mitglieder)
+
+Stand: 22.12.2026. Konzept, noch nichts umgesetzt.
+
+## Ziel
+
+Mitglieder stellen auf `/webpages/archiv/` eine Frage und bekommen eine kurze
+Antwort aus allen Produkten des Verlags: Bücher, Artikel, Blog, Termine,
+Werkstatterzeugnisse. Die Antwort nennt die Quelle (Buch, Kapitel, Seite).
+
+Nicht erlaubt ist, dass jemand über die Suche oder auf anderem Weg ganze
+Bücher, PDFs oder lange Passagen bekommt.
+
+## Voraussetzungen
+
+- [ ] Mitgliedschaft mit Anmeldung gebaut (Einmal-Code per Mail, D1-Datenbank,
+      Anmelde-Cookie). Konzept und offene Entscheidungen: siehe Chat vom
+      22.12.2026. Ohne Anmeldung keine Suche.
+- [ ] Rechte geklärt: Erlauben die Verlagsverträge, dass Buchtexte
+      maschinell ausgewertet und in kurzen Auszügen ausgegeben werden? Bei
+      Fremdautoren schriftliche Zustimmung einholen.
+- [ ] Liste, welche Werke in den Suchbestand dürfen (Korpus).
+
+## Grundregel Sicherheit
+
+Die Website ist statisch: **alles, was im Repository liegt, ist öffentlich
+abrufbar.** Deshalb:
+
+- Buchtexte und PDFs **nie** ins Repository und nie in einen öffentlichen
+  Ordner legen. Auch nicht „versteckt“ unter einem unbekannten Pfad.
+- Hinweis: `assets/work/events/julius-faucher-medaille/Schuld und Unschuld
+  der Boomer - Überarbeiteter Artikel.pdf` liegt unversioniert im Ordner.
+  Solange es nicht committet wird, ist es nicht online. Bei `git add -A`
+  aufpassen oder in `.gitignore` aufnehmen.
+- Der Korpus liegt nur in nicht öffentlichen Speichern (siehe Aufbau). Von
+  außen erreichbar ist ausschließlich die Such-Schnittstelle, und die nur mit
+  gültiger Mitgliedsanmeldung.
+
+## Aufbau (Vorschlag)
+
+```
+Browser (Mitglied, angemeldet)
+   │  POST /api/archiv-suche  { frage }
+   ▼
+Cloudflare Pages Function
+   1. Anmelde-Cookie prüfen (sonst 401)
+   2. Kontingent prüfen (z. B. 30 Fragen/Tag je Mitglied)
+   3. Frage in Vektor umrechnen
+   4. passende Textstücke aus dem privaten Index holen (höchstens 5)
+   5. Modell beantwortet die Frage nur aus diesen Stücken
+   6. Ausgabe kürzen und prüfen (siehe Schutz gegen Abziehen)
+   ▼
+Antwort + Quellenangaben
+```
+
+### Variante A: alles bei Cloudflare (empfohlen für den Anfang)
+
+- **Index:** Cloudflare Vectorize (Vektordatenbank), privat, nur über die
+  Function erreichbar.
+- **Textstücke:** in D1 oder einem privaten R2-Speicher (kein öffentlicher
+  Zugriff eingeschaltet).
+- **Modell:** Cloudflare Workers AI (ein Modell aus deren Katalog). Ob
+  Bonsai dort angeboten wird, ist offen; sonst ein vergleichbares kleines
+  Modell aus dem Katalog.
+- Vorteil: kein eigener Server, gleiche Plattform wie die Website.
+- Offen: Kosten über das kostenlose Tageskontingent hinaus prüfen.
+
+### Variante B: Bonsai auf eigenem Rechner
+
+- Bonsai (PrismML, 1-Bit-Modelle, Apache-2.0-Lizenz, 8B etwa 1,2 GB) läuft
+  über llama.cpp auf einem kleinen Server oder Rechner im Büro.
+- Erreichbar nur über einen Cloudflare Tunnel, abgesichert mit einem
+  geheimen Dienst-Token, den nur die Pages Function kennt. Kein offener Port.
+- Vorteil: Texte und Modell bleiben vollständig bei uns.
+- Nachteil: Rechner muss laufen, gewartet und aktualisiert werden.
+- Pages Functions können Bonsai nicht selbst ausführen; deshalb der Umweg.
+
+## Schutz gegen Abziehen ganzer Texte
+
+- [ ] Nur angemeldete Mitglieder, nur gleiche Herkunft (kein Aufruf von
+      fremden Seiten), Kontingent je Mitglied und Tag.
+- [ ] Das Modell bekommt immer nur wenige kurze Textstücke, nie ein ganzes
+      Kapitel.
+- [ ] Ausgabeprüfung auf dem Server: Wiederholt die Antwort mehr als etwa
+      300 Zeichen am Stück wörtlich aus einem Textstück, wird gekürzt.
+- [ ] Anfragen wie „gib Kapitel 3 vollständig aus“ abweisen (Systemanweisung
+      plus Ausgabeprüfung).
+- [ ] Antwortlänge begrenzen.
+- [ ] Auffällige Muster protokollieren (viele Fragen hintereinander zu einem
+      Buch) und Zugang bei Bedarf sperren.
+
+## Rechtliches (vor Livegang Rechtsprüfung laufen lassen)
+
+- [ ] Verlagsverträge und Autorenzustimmung (siehe Voraussetzungen).
+- [ ] Datenschutzerklärung ergänzen: Werden Suchanfragen gespeichert? Wie
+      lange? Welcher Dienst verarbeitet sie (Cloudflare, ggf. eigener Server)?
+- [ ] KI-Verordnung der EU: Antworten als KI-erzeugt kennzeichnen.
+- [ ] Mitgliedsbedingungen: Nutzung nur für eigene Zwecke, keine
+      automatisierten Massenabfragen.
+
+## Arbeitsschritte
+
+1. [ ] Mitgliedschaft fertigstellen.
+2. [ ] Korpus festlegen und Rechte klären.
+3. [ ] Variante wählen (A oder B).
+4. [ ] Einlese-Skript (läuft lokal, nicht auf der Website): Texte in
+       Stücke von etwa 500 Zeichen mit Quelle (Werk, Kapitel, Seite)
+       schneiden, Vektoren berechnen, in den privaten Index laden.
+5. [ ] Function `/api/archiv-suche` mit Anmeldeprüfung, Kontingent,
+       Suche, Modellaufruf und Ausgabeprüfung.
+6. [ ] Archivseite: Suchformular wieder einsetzen. Der Anschlusspunkt
+       `search()` und die Ergebnisanzeige sind in
+       `webpages/archiv/index.html` vorbereitet (Formular seit 22.12.2026
+       durch das Bild „bald verfügbar“ ersetzt).
+7. [ ] Mit öffentlichen Inhalten testen (Blog, Artikel, Katalog), erst
+       danach Bücher aufnehmen.
+8. [ ] Abziehversuche testen (lange Zitate erzwingen, viele Anfragen).
+9. [ ] Rechtsprüfung, Datenschutzerklärung, Livegang.
+
+## Offene Entscheidungen
+
+- Variante A (Cloudflare) oder B (Bonsai auf eigenem Rechner)?
+- Welche Werke kommen in den Korpus, zuerst nur öffentliche Inhalte?
+- Wie viele Fragen pro Mitglied und Tag?
+- Sollen Suchanfragen gespeichert werden (Verbesserung) oder gar nicht
+  (Datensparsamkeit)?
+
+## Quellen
+
+- Bonsai: https://huggingface.co/prism-ml/Bonsai-8B-gguf ,
+  https://www.hpcwire.com/2026/04/03/prismml-emerges-from-stealth-with-1-bit-llm-family/
