@@ -21,21 +21,55 @@
       --border: rgba(0,0,0,.12);
       --shadow: rgba(0,0,0,.08);
       --wr-rot: #c1121f;
-      background:
-        linear-gradient(135deg, transparent 78%, rgba(193,18,31,.85) 78.2%, #5a0a10 100%) fixed,
-        linear-gradient(115deg, #f7f5f3 0%, #ebe7e4 45%, #f7f5f3 46%, #e9e5e2 100%) fixed;
+      background: linear-gradient(115deg, #f7f5f3 0%, #ebe7e4 45%, #f7f5f3 46%, #e9e5e2 100%) fixed;
     }
-    .page-widerruf .wr-layout{
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 300px;
-      gap: 24px;
-      align-items: start;
-    }
+    /* Figur rechts, skaliert mit der Breite; Text fliesst am Umriss entlang */
     .page-widerruf .wr-figur{
-      position: sticky;
-      top: 20px;
+      float: right;
+      width: clamp(120px, 30%, 300px);
+      height: auto;
+      margin: 10px 0 10px 16px;
+      shape-outside: url("/assets/website-elements/miro-haftungsausschluss-klein.webp");
+      shape-image-threshold: .3;
+      shape-margin: 12px;
     }
-    .page-widerruf .wr-figur img{ width: 100%; height: auto; display: block; }
+    /* Kurz-gesagt-Kasten */
+    .page-widerruf .wr-kurz{
+      display: flow-root; /* Kasten endet neben der Figur statt darunter */
+      margin: 22px 0 8px;
+      padding: 14px 18px;
+      background: rgba(255,255,255,.85);
+      border-left: 6px solid var(--wr-rot);
+      border-radius: 6px;
+      box-shadow: 0 4px 14px var(--shadow);
+    }
+    .page-widerruf .wr-kurz h2{ margin-top: 0; font-size: 1.25rem; }
+    .page-widerruf .wr-kurz .fineprint{ margin: 8px 0 0; font-size: .82rem; color: var(--muted); }
+    /* Fussbereich als roter Keil unter dem Text */
+    .page-widerruf .site-footer{
+      clear: both;
+      margin-top: 40px;
+      min-height: 230px;
+      padding: 120px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: flex-end;
+      color: #fff;
+      background: linear-gradient(135deg, #d6303f, #5a0a10);
+      clip-path: polygon(0 100%, 100% 0, 100% 100%);
+    }
+    .page-widerruf .footer-links{
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px 18px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .page-widerruf .site-footer a{ color: #fff; }
+    .page-widerruf .site-footer .fineprint{ margin: 8px 0 0 !important; color: rgba(255,255,255,.85); }
     /* Silbernes Logo im gemeinsamen Seitenkopf, nur auf dieser Seite */
     .page-widerruf .brand-icon{
       content: url("/assets/website-elements/logo-silbern-klein.webp");
@@ -126,10 +160,15 @@
       margin: 0;
       font: .9rem/1.45 ui-monospace, Consolas, "Courier New", monospace;
     }
-    .page-widerruf .wr-copy{
+    .page-widerruf .wr-knoepfe{
       position: absolute;
       top: -20px;
       right: 14px;
+      display: flex;
+      gap: 8px;
+    }
+    .page-widerruf .wr-copy,
+    .page-widerruf .wr-mail{
       padding: 9px 16px;
       border: 0;
       border-radius: 4px;
@@ -138,10 +177,18 @@
       font: 600 .95rem system-ui, Arial, sans-serif;
       cursor: pointer;
     }
-    .page-widerruf .wr-copy:hover{ background: #9b0e18; }
-    @media (max-width: 900px){
-      .page-widerruf .wr-layout{ grid-template-columns: 1fr; }
-      .page-widerruf .wr-figur{ display: none; }
+    .page-widerruf .wr-copy:hover,
+    .page-widerruf .wr-mail:hover{ background: #9b0e18; }
+    .page-widerruf .wr-mail{ background: #1d1d1f; }
+    /* Formularkasten und Knoepfe neben der Figur nicht darunter schieben */
+    .page-widerruf .wr-formular{ clear: both; }
+    @media (max-width: 650px){
+      .page-widerruf .wr-figur{ width: 34%; margin-left: 8px; }
+      .page-widerruf h1{ font-size: 2rem; }
+      .page-widerruf .wr-formular{ padding-top: 14px; }
+      .page-widerruf .wr-knoepfe{ position: static; flex-wrap: wrap; margin-bottom: 12px; }
+      .page-widerruf .site-footer{ clip-path: polygon(0 55%, 100% 0, 100% 100%, 0 100%); padding-top: 90px; }
+      .page-widerruf .footer-links{ justify-content: flex-end; }
     }
   </style>
 </head>
@@ -151,17 +198,30 @@
   <div id="header-slot"></div>
 
   <main id="main" class="container">
-   <div class="wr-layout">
-    <div class="wr-text">
+    <img class="wr-figur" src="/assets/website-elements/miro-haftungsausschluss-klein.webp" alt="" width="643" height="1100" />
     <header class="page-hero">
       <p class="wr-kicker">publish-Lohr · Service</p>
       <h1>Widerrufsbelehrung</h1>
     </header>
 
+    <aside class="wr-kurz" aria-label="Kurz gesagt">
+      <h2>Kurz gesagt</h2>
+      <ul>
+        <li><strong>14 Tage</strong> Zeit, ohne Begründung.</li>
+        <li>Die Frist beginnt bei Büchern mit dem <strong>Erhalt</strong>, beim E-Book mit dem <strong>Kauf</strong>.</li>
+        <li>Eine <strong>E-Mail oder ein Brief genügt</strong>; das Formular unten hilft, ist aber nicht Pflicht.</li>
+        <li>Rechtzeitiges <strong>Absenden</strong> reicht.</li>
+        <li>Sie erhalten Ihr Geld inkl. Standardversand <strong>binnen 14 Tagen</strong> zurück.</li>
+        <li>Die Ware schicken Sie binnen 14 Tagen zurück; die <strong>Rücksendekosten tragen Sie</strong>.</li>
+        <li>Beim E-Book <strong>entfällt</strong> das Widerrufsrecht, sobald die Lieferung mit Ihrer Zustimmung begonnen hat.</li>
+      </ul>
+      <p class="fineprint">Diese Zusammenfassung ist eine Lesehilfe. Rechtlich maßgeblich ist der vollständige Text darunter.</p>
+    </aside>
+
     <section class="section">
       <h2>Widerrufsrecht</h2>
       <p>
-        Sie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen
+        Sie haben das Recht, <strong>binnen vierzehn Tagen ohne Angabe von Gründen</strong>
         diesen Vertrag zu widerrufen.
       </p>
       <p>
@@ -171,12 +231,12 @@
         <li>
           bei einem Kaufvertrag über Waren (z. B. gedruckte Bücher): an dem
           Sie oder ein von Ihnen benannter Dritter, der nicht der Beförderer
-          ist, die letzte Ware in Besitz genommen haben bzw. hat;
+          ist, <strong>die letzte Ware in Besitz genommen</strong> haben bzw. hat;
         </li>
         <li>
           bei einem Vertrag über nicht auf einem körperlichen Datenträger
-          befindliche digitale Inhalte (z. B. ein E-Book): ab dem Tag des
-          Vertragsschlusses.
+          befindliche digitale Inhalte (z. B. ein E-Book): <strong>ab dem Tag des
+          Vertragsschlusses</strong>.
         </li>
       </ul>
       <p>
@@ -188,7 +248,7 @@
         <span>E-Mail: <a href="mailto:anfrage@publish-lohr.com">anfrage@publish-lohr.com</a></span>
       </p>
       <p>
-        mittels einer eindeutigen Erklärung (z. B. ein mit der Post
+        mittels einer <strong>eindeutigen Erklärung</strong> (z. B. ein mit der Post
         versandter Brief oder eine E-Mail) über Ihren Entschluss, diesen
         Vertrag zu widerrufen, informieren. Sie können dafür das unten
         stehende Muster-Widerrufsformular verwenden, das ist aber nicht
@@ -196,18 +256,18 @@
       </p>
       <p>
         Zur Wahrung der Widerrufsfrist reicht es aus, dass Sie die
-        Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der
-        Widerrufsfrist absenden.
+        Mitteilung über die Ausübung des Widerrufsrechts <strong>vor Ablauf der
+        Widerrufsfrist absenden</strong>.
       </p>
 
       <h2>Folgen des Widerrufs</h2>
       <p>
-        Wenn Sie diesen Vertrag widerrufen, erhalten Sie alle Zahlungen, die
-        ich von Ihnen erhalten habe, einschließlich der Lieferkosten (mit
+        Wenn Sie diesen Vertrag widerrufen, erhalten Sie <strong>alle Zahlungen</strong>, die
+        ich von Ihnen erhalten habe, <strong>einschließlich der Lieferkosten</strong> (mit
         Ausnahme der zusätzlichen Kosten, die sich daraus ergeben, dass Sie
         eine andere Art der Lieferung als die von mir angebotene, günstigste
-        Standardlieferung gewählt haben), unverzüglich und spätestens
-        binnen vierzehn Tagen ab dem Tag zurück, an dem die Mitteilung über
+        Standardlieferung gewählt haben), unverzüglich und <strong>spätestens
+        binnen vierzehn Tagen</strong> ab dem Tag zurück, an dem die Mitteilung über
         Ihren Widerruf dieses Vertrags bei mir eingegangen ist. Für diese
         Rückzahlung verwende ich dasselbe Zahlungsmittel, das Sie bei der
         ursprünglichen Transaktion eingesetzt haben, es sei denn, mit Ihnen
@@ -221,14 +281,14 @@
         je nachdem, welches der frühere Zeitpunkt ist.
       </p>
       <p>
-        Sie haben die Waren unverzüglich und in jedem Fall spätestens
-        binnen vierzehn Tagen ab dem Tag, an dem Sie mich über den Widerruf
+        Sie haben die Waren unverzüglich und in jedem Fall <strong>spätestens
+        binnen vierzehn Tagen</strong> ab dem Tag, an dem Sie mich über den Widerruf
         dieses Vertrags unterrichten, an mich zurückzusenden oder zu
         übergeben. Die Frist ist gewahrt, wenn Sie die Waren vor Ablauf der
         Frist von vierzehn Tagen absenden.
       </p>
       <p>
-        Sie tragen die unmittelbaren Kosten der Rücksendung der Waren.
+        Sie tragen die <strong>unmittelbaren Kosten der Rücksendung</strong> der Waren.
       </p>
       <p>
         Sie müssen für einen etwaigen Wertverlust der Waren nur aufkommen,
@@ -239,7 +299,7 @@
 
       <h2>Vorzeitiges Erlöschen bei digitalen Inhalten (E-Book)</h2>
       <p>
-        Ihr Widerrufsrecht erlischt bei einem Vertrag über die Lieferung
+        Ihr Widerrufsrecht <strong>erlischt</strong> bei einem Vertrag über die Lieferung
         von nicht auf einem körperlichen Datenträger befindlichen
         digitalen Inhalten (z. B. einem E-Book-Download) vorzeitig, wenn
         ich mit der Ausführung des Vertrags begonnen habe, nachdem Sie
@@ -262,7 +322,10 @@
         Eine Unterschrift ist per E-Mail nicht nötig.
       </p>
       <div class="wr-formular">
-        <button type="button" class="wr-copy" data-copy="#wr-muster">Text kopieren</button>
+        <div class="wr-knoepfe">
+          <button type="button" class="wr-copy" data-copy="#wr-muster">Text kopieren</button>
+          <button type="button" class="wr-mail" data-mail="#wr-muster">Kontakt aufnehmen</button>
+        </div>
         <pre id="wr-muster">An: Bettina Lohr, Thalheimer Str. 14, 09387 Jahnsdorf, anfrage@publish-lohr.com
 
 Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über den Kauf der folgenden Waren (*)/die Erbringung der folgenden Dienstleistung (*):
@@ -287,11 +350,6 @@ Datum:
         Widerruf klassisch auf Papier statt per E-Mail erklären möchten.
       </p>
     </section>
-    </div>
-    <aside class="wr-figur" aria-hidden="true">
-      <img src="/assets/website-elements/miro-haftungsausschluss-klein.webp" alt="" width="643" height="1100" loading="lazy" />
-    </aside>
-   </div>
   </main>
 
   <script>
@@ -306,6 +364,17 @@ Datum:
           btn.textContent = "Bitte Text markieren und kopieren";
         }
         setTimeout(() => { btn.textContent = "Text kopieren"; }, 2500);
+      });
+    });
+    // "Kontakt aufnehmen": oeffnet einen E-Mail-Entwurf an den Verlag mit dem Formulartext.
+    // Adresse unkodiert lassen (siehe DOCUMENTATION.md, mailto mit %40).
+    document.querySelectorAll(".wr-mail").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const text = document.querySelector(btn.dataset.mail).textContent
+          .replace(/^An:[^\n]*\n+/, "");
+        window.location.href = "mailto:anfrage@publish-lohr.com"
+          + "?subject=" + encodeURIComponent("Widerruf")
+          + "&body=" + encodeURIComponent(text);
       });
     });
   </script>
