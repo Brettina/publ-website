@@ -730,7 +730,7 @@ body{
   padding: 30px 26px 30px;
   border: 0;
   border-radius: 0;
-  background: #111114 url("/assets/website-elements/webshop-marmor-schwarz-klein.webp") left top / 360px auto repeat !important;
+  background: linear-gradient(90deg, rgba(10,10,12,.72), rgba(10,10,12,.45)), #111114 url("/assets/website-elements/webshop-marmor-schwarz-klein.webp") left top / 360px auto repeat !important;
   box-shadow: inset -2px 0 0 #C5A04A;
 }
 .ws-shop .shop-head h1{
@@ -814,6 +814,215 @@ body{
   .ws-shop{ grid-template-columns: minmax(0, 1fr); }
   .ws-shop .shop-head.page-hero{ position: static; box-shadow: inset 0 -2px 0 #C5A04A; }
   .ws-bereiche{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px){
+  .ws-bereiche{ grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ===== Edle Uebergaenge im Webshop: Verlaeufe von links nach rechts,
+   weiches Einblenden, Goldschimmer. Bei "Bewegung reduzieren" ohne Animation. ===== */
+@keyframes ws-auftauchen{ from{ opacity: 0; transform: translateY(18px); } to{ opacity: 1; transform: none; } }
+@keyframes ws-von-links{ from{ opacity: 0; transform: translateX(-24px); } to{ opacity: 1; transform: none; } }
+@keyframes ws-von-rechts{
+  from{ opacity: 0; transform: translateX(40px); -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+  to{ opacity: 1; transform: none; -webkit-mask-position: 0 0; mask-position: 0 0; }
+}
+@keyframes ws-karte{ from{ opacity: 0; transform: skewX(-5deg) translateY(18px); } to{ opacity: 1; transform: skewX(-5deg); } }
+@keyframes ws-popup{ from{ opacity: 0; transform: translateY(14px) scale(.98); } to{ opacity: 1; transform: none; } }
+@keyframes ws-hintergrund{ from{ opacity: 0; } to{ opacity: 1; } }
+
+/* Seitenleiste laeuft weich in den hellen Marmor aus, schraege Goldlinie */
+.ws-shop{ position: relative; }
+.ws-shop > .section{ position: relative; }
+.ws-shop > .section::before{
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 120px;
+  background: linear-gradient(90deg, rgba(17,17,20,.55), rgba(17,17,20,0));
+  pointer-events: none;
+}
+.ws-shop > .section::after{
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(180deg, transparent, #C5A04A 15%, #f0d58c 50%, #C5A04A 85%, transparent);
+  transform: skewX(-6deg);
+  transform-origin: top;
+  pointer-events: none;
+}
+.ws-shop > .section h2{ animation: ws-von-links .8s ease both; }
+
+/* Bereiche: Goldlinie waechst von links nach rechts */
+.ws-bereich{ position: relative; transition: color .3s, background-color .3s; }
+.ws-bereich:not(.is-aktiv)::after{
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: -1px;
+  height: 1.5px;
+  background: linear-gradient(90deg, #f0d58c, #C5A04A, transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .45s cubic-bezier(.2,.8,.2,1);
+}
+.ws-bereich:hover::after{ transform: scaleX(1); }
+.ws-bereich:hover{ background: linear-gradient(90deg, rgba(197,160,74,.16), transparent); }
+
+/* Karten: nacheinander einblenden, heben, Goldglanz von links nach rechts */
+.ws-shop .shop-card{
+  position: relative;
+  animation: ws-karte .7s cubic-bezier(.2,.8,.2,1) both;
+  transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s, border-color .45s;
+}
+.ws-shop .shop-card:nth-child(2){ animation-delay: .06s; }
+.ws-shop .shop-card:nth-child(3){ animation-delay: .12s; }
+.ws-shop .shop-card:nth-child(4){ animation-delay: .18s; }
+.ws-shop .shop-card:nth-child(5){ animation-delay: .24s; }
+.ws-shop .shop-card:nth-child(6){ animation-delay: .3s; }
+.ws-shop .shop-card:nth-child(n+7){ animation-delay: .36s; }
+.ws-shop .shop-card::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(105deg, transparent 40%, rgba(255,240,200,.55) 50%, transparent 60%) 120% 0 / 300% 100% no-repeat;
+  transition: background-position .9s cubic-bezier(.2,.8,.2,1);
+  pointer-events: none;
+}
+.ws-shop .shop-card:hover::after{ background-position: -20% 0; }
+.ws-shop .shop-card:hover{ transform: skewX(-5deg) translateY(-6px); border-color: #f0d58c; box-shadow: 0 22px 40px rgba(60,45,20,.32), 0 0 0 1px rgba(240,213,140,.6); }
+.ws-shop .shop-card .gallery-img{ transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+.ws-shop .shop-card:hover .gallery-img{ transform: scale(1.04); }
+
+/* Goldene Knoepfe: Glanz laeuft darueber */
+#product-modal #modal-add, .ws-shop #buy-btn{ position: relative; overflow: hidden; transition: filter .3s, transform .3s; }
+#product-modal #modal-add::after, .ws-shop #buy-btn::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.6) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform .8s cubic-bezier(.2,.8,.2,1);
+}
+#product-modal #modal-add:hover::after, .ws-shop #buy-btn:hover::after{ transform: translateX(120%); }
+#product-modal #modal-add:hover{ transform: translateY(-1px); }
+
+/* Kauf-Popup: weich einblenden; Marmor gleitet mit Transparenzverlauf von rechts herein */
+#product-modal.is-open{ animation: ws-hintergrund .35s ease both; }
+#product-modal.is-open .modal{ animation: ws-popup .5s cubic-bezier(.2,.8,.2,1) both; }
+#product-modal.is-open .modal-img{ animation: ws-von-links .7s .1s cubic-bezier(.2,.8,.2,1) both; }
+#product-modal.is-open .ws-info{
+  -webkit-mask-image: linear-gradient(90deg, #000 60%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 60%, transparent 100%);
+  -webkit-mask-size: 250% 100%;
+  mask-size: 250% 100%;
+  animation: ws-von-rechts .9s .15s cubic-bezier(.2,.8,.2,1) both;
+}
+#product-modal.is-open .ws-form{ animation: ws-auftauchen .7s .3s cubic-bezier(.2,.8,.2,1) both; }
+#product-modal .ws-form{ background-image: linear-gradient(90deg, rgba(197,160,74,.06), transparent 40%), url("/assets/website-elements/webshop-onyx-ecke-klein.webp"); background-size: auto, 22% auto; background-position: 0 0, left bottom; background-repeat: no-repeat; }
+
+/* Menge mit Minus/Plus */
+.ws-menge{ display: inline-grid; grid-template-columns: 40px 64px 40px; border: 1px solid #C5A04A; border-radius: 6px; overflow: hidden; }
+.ws-menge input{ border: 0 !important; border-left: 1px solid #C5A04A !important; border-right: 1px solid #C5A04A !important; border-radius: 0 !important; text-align: center; -moz-appearance: textfield; }
+.ws-menge input::-webkit-inner-spin-button, .ws-menge input::-webkit-outer-spin-button{ -webkit-appearance: none; margin: 0; }
+.ws-menge-btn{ border: 0; background: #1a1a1e; color: #C5A04A; font-size: 1.2rem; cursor: pointer; transition: background .25s; }
+.ws-menge-btn:hover{ background: #2a2418; }
+
+/* Mehr lesen */
+#modal-klappentext.ws-gekuerzt{
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ws-mehr{
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #6b5320;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* Symbole bei Geschenk und eigenem Cover */
+#modal-geschenk-label, #modal-cover-add-label{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+#modal-geschenk-label::before, #modal-cover-add-label::before{
+  content: "";
+  width: 26px;
+  height: 26px;
+  flex: none;
+  background: center / contain no-repeat;
+}
+#modal-geschenk-label::before{ background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C5A04A' stroke-width='1.6'%3E%3Crect x='3' y='8' width='18' height='4'/%3E%3Cpath d='M5 12v9h14v-9M12 8v13M12 8c-2-4-6-4-6-1s6 1 6 1c2-4 6-4 6-1s-6 1-6 1'/%3E%3C/svg%3E"); }
+#modal-cover-add-label::before{ background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C5A04A' stroke-width='1.6'%3E%3Crect x='5' y='3' width='14' height='18' rx='1.5'/%3E%3Cpath d='M8 3v18M11 9h5M11 12h5'/%3E%3C/svg%3E"); }
+
+
+/* ===== Schraeg wie im Vorbild ===== */
+/* Karten als Parallelogramme, Inhalt bleibt gerade */
+.ws-shop .shop-card{ transform: skewX(-5deg); }
+.ws-shop .shop-card > *{ transform: skewX(5deg); }
+/* Seitenleiste mit schraeger Kante und Goldlinie, dahinter laeuft der helle Marmor */
+@media (min-width: 861px){
+  .ws-shop{
+    grid-template-columns: 320px minmax(0, 1fr);
+    background: #efe8dc url("/assets/website-elements/webshop-marmor-weiss-klein.webp") center / cover;
+  }
+  .ws-shop::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 324px;
+    z-index: 1;
+    background: linear-gradient(180deg, #f0d58c, #C5A04A 40%, #8a6a1e);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 110px) 100%, 0 100%);
+    pointer-events: none;
+  }
+  .ws-shop .shop-head.page-hero{
+    position: relative;
+    z-index: 2;
+    padding-right: 60px;
+    box-shadow: none;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 110px) 100%, 0 100%);
+  }
+  .ws-shop > .section{ background: transparent !important; }
+  .ws-shop > .section::before, .ws-shop > .section::after{ display: none; }
+}
+/* Ueberschrift mit schraeger Goldlinie */
+.ws-shop #shop{ display: inline-block; padding-right: 60px; background: linear-gradient(100deg, transparent 0 calc(100% - 50px), #C5A04A calc(100% - 50px) calc(100% - 48px), transparent calc(100% - 48px)) ; }
+
+/* ===== Kopfzeile nur im Webshop: Schwarz und Gold mit schraeger Marmorflaeche ===== */
+.page-webshop .site-header{
+  /* oben: schraege Goldlinie; darunter deckt Schwarz den Marmor rechts der
+     Linie ab; ganz unten der schwarze Marmor */
+  background:
+    linear-gradient(115deg, transparent 0 22%, #C5A04A 22% calc(22% + 1.5px), #0d0d10 calc(22% + 1.5px)),
+    url("/assets/website-elements/webshop-marmor-schwarz-klein.webp") left top / 360px auto repeat,
+    #0d0d10;
+  border-top: 0;
+  border-bottom: 1.5px solid #C5A04A;
+}
+.page-webshop .site-header::before{ display: none; }
+.page-webshop .site-header .nav{ padding-left: 0; }
+.page-webshop .site-header .brand{ color: #EEE6D6; }
+.page-webshop .site-header .nav-list a{ color: #EEE6D6; }
+.page-webshop .site-header .nav-list a:hover{ background: rgba(197,160,74,.15); border-color: #C5A04A; }
+.page-webshop .site-header .nav-list a[aria-current="page"]{ background: transparent; border-color: #C5A04A; color: #f0d58c; }
+@media (prefers-reduced-motion: reduce){
+  .ws-shop *, #product-modal, #product-modal *{ animation: none !important; transition: none !important; }
 }
 </style>
 </head>
@@ -963,6 +1172,7 @@ body{
 
           <!-- KLAPPENTEXT -->
           <p id="modal-klappentext" style="margin:0;"></p>
+          <button type="button" class="ws-mehr" id="ws-mehr" hidden aria-expanded="false">Mehr lesen <span aria-hidden="true">▾</span></button>
 
           <p id="modal-material" class="fineprint" style="margin:0; opacity:0.75; font-style:italic;"></p>
           </div>
@@ -979,7 +1189,11 @@ body{
             </div>
             <div class="field">
               <label for="modal-qty">Menge</label>
-              <input id="modal-qty" type="number" min="1" max="50" value="1" />
+              <div class="ws-menge">
+                <button type="button" class="ws-menge-btn" data-menge="-1" aria-label="Menge verringern">−</button>
+                <input id="modal-qty" type="number" min="1" max="50" value="1" />
+                <button type="button" class="ws-menge-btn" data-menge="1" aria-label="Menge erhöhen">+</button>
+              </div>
             </div>
           </div>
 
@@ -2214,6 +2428,33 @@ function escapeHtmlAttr(s) {
 }
 
 
+// "Mehr lesen": langer Klappentext erst gekuerzt, Knopf klappt ihn auf
+function wsKlappentextPruefen() {
+  const t = document.getElementById("modal-klappentext");
+  const b = document.getElementById("ws-mehr");
+  if (!t || !b) return;
+  t.classList.add("ws-gekuerzt");
+  b.setAttribute("aria-expanded", "false");
+  b.firstChild.textContent = "Mehr lesen ";
+  requestAnimationFrame(() => { b.hidden = t.scrollHeight <= t.clientHeight + 4; });
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("#ws-mehr");
+  if (b) {
+    const t = document.getElementById("modal-klappentext");
+    const auf = t.classList.toggle("ws-gekuerzt") === false;
+    b.setAttribute("aria-expanded", String(auf));
+    b.firstChild.textContent = auf ? "Weniger " : "Mehr lesen ";
+    return;
+  }
+  const m = e.target.closest(".ws-menge-btn");
+  if (m) {
+    const q = document.getElementById("modal-qty");
+    q.value = String(Math.min(50, Math.max(1, (parseInt(q.value, 10) || 1) + Number(m.dataset.menge))));
+    q.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+});
+
 function openProductModal(p, opts = {}) {
   activeProduct = p;
   const meta = p._meta || {};
@@ -2256,6 +2497,7 @@ function openProductModal(p, opts = {}) {
     (p.longDescription || p.description || "").toString().trim();
 
   if (modalKlappentext) modalKlappentext.textContent = klappentext;
+  wsKlappentextPruefen();
 
   // Textilkennzeichnung (EU-Verordnung Nr. 1007/2011) — nur bei Produkten
   // mit "material"-Feld (Textil-Merch), Bücher haben keins.
