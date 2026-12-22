@@ -16,13 +16,17 @@
     /* Same dark-theme-always rule as Startseite/Blog/Archiv/Webshop — see
        index.html for the full explanation. */
     :root {
-      --bg: #0b0c0f;
-      --panel: #12141a;
-      --text: #e9eef6;
-      --muted: #c9b48f;
-      --border: rgba(255,255,255,.12);
-      --shadow: rgba(0,0,0,.35);
+      /* warm wie die Startseite (Verlagsfarben Braun/Gold) */
+      --bg: #1c110a;
+      --panel: #2b1a10;
+      --text: #F3E7D8;
+      --muted: #d9c3a0;
+      --border: rgba(184,149,85,.45);
+      --shadow: rgba(0,0,0,.45);
+      --accent: #B89555;
+      --accent-2: #A64F67;
     }
+    .page-autoren h1, .page-autoren h2 { color: #E6CF95; }
     body { color-scheme: dark; }
 
     body {
@@ -67,6 +71,58 @@
       opacity: 0.85;
       white-space: nowrap;
     }
+
+    /* ===== Autorenkaesten je Avatar (siehe assets/website-elements/seiten-avatare.md):
+       erster Autor eines Avatars = Kasten mit Figur, weitere = einfacher Kasten. ===== */
+    #autoren-grid.av-grid{
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 28px 22px;
+      align-items: end;
+    }
+    .av-card{
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--av-text, #F3E7D8);
+    }
+    .av-bild{ position: relative; display: block; width: 100%; }
+    .av-bild .av-foto{
+      position: absolute;
+      object-fit: cover;
+      border-radius: 6px;
+      background: #000;
+    }
+    .av-bild .av-rahmen{ position: relative; display: block; width: 100%; height: auto; pointer-events: none; }
+    .av-card.is-einfach .av-bild{ width: 82%; margin: 0 auto; }
+    .av-text{
+      margin-top: -6px;
+      padding: 16px 18px 18px;
+      text-align: center;
+      border: 2px solid var(--av-linie, #B89555);
+      border-radius: 10px;
+      background: var(--av-grund, #4a1a26);
+      box-shadow: 0 12px 26px rgba(0,0,0,.45);
+    }
+    .av-card.is-figur .av-text{ margin-left: 30%; }
+    .av-text h3{ margin: 0 0 8px; color: var(--av-text, #F3E7D8); font-size: 1.35rem; }
+    .av-card .author-genres .chip{ border-color: var(--av-linie, #B89555); color: var(--av-text, #F3E7D8); opacity: 1; }
+    .av-mehr{
+      display: inline-block;
+      margin-top: 12px;
+      padding: 7px 18px;
+      border: 1px solid var(--av-linie, #B89555);
+      border-radius: 999px;
+      color: var(--av-akzent, #E6CF95);
+    }
+    .av-card:hover .av-mehr, .av-card:focus-visible .av-mehr{ background: var(--av-linie, #B89555); color: #1a1008; }
+    .av-elli    { --av-grund: #5a1e2c; --av-linie: #B89555; --av-text: #F3E7D8; --av-akzent: #E6CF95; }
+    .av-linus   { --av-grund: #0b2e29; --av-linie: #B66E3C; --av-text: #f1e6cc; --av-akzent: #D6C6A1; }
+    .av-viktoria{ --av-grund: #2a1d33; --av-linie: #C5A04A; --av-text: #EEE6D6; --av-akzent: #C5A04A; }
+    .av-milo    { --av-grund: #141418; --av-linie: #c1121f; --av-text: #F4F5F8; --av-akzent: #ff4d5a; }
+    @media (max-width: 600px){
+      .av-card.is-figur .av-text{ margin-left: 0; }
+    }
   </style>
 </head>
 <body class="page-autoren">
@@ -84,7 +140,7 @@
 
     <section class="section" aria-labelledby="autoren-title">
       <h2 id="autoren-title" style="margin:0 0 12px;">Alle Autoren</h2>
-      <div id="autoren-grid" class="cards" aria-live="polite"></div>
+      <div id="autoren-grid" class="av-grid" aria-live="polite"></div>
       <div id="autoren-empty" class="card empty" style="display:none; margin-top:14px;">
         <p class="fineprint" style="margin:0;">Aktuell sind keine Autoren hinterlegt.</p>
       </div>
@@ -115,20 +171,42 @@
         }
       }
 
-      function authorCardHtml(author) {
+      // Rahmen je Avatar: Fotofenster in Prozent des Rahmenbildes (gemessen
+      // an assets/website-elements/autoren.png). "figur" = Kasten mit Avatar.
+      const RAHMEN = {
+        "elli":           { l: 26.83, t: 16.34, w: 50.14, h: 60.04 },
+        "milo":           { l: 23.77, t: 15.65, w: 53.33, h: 61.0 },
+        "linus":          { l: 22.83, t: 17.15, w: 54.05, h: 60.36 },
+        "viktoria":       { l: 19.89, t: 16.16, w: 51.14, h: 58.41 },
+        "elli-figur":     { l: 43.72, t: 41.67, w: 40.31, h: 41.67 },
+        "milo-figur":     { l: 43.5,  t: 42.5,  w: 42.18, h: 41.92 },
+        "linus-figur":    { l: 37.23, t: 44.05, w: 44.68, h: 41.26 },
+        "viktoria-figur": { l: 34.7,  t: 43.58, w: 43.44, h: 40.22 }
+      };
+
+      function authorCardHtml(author, mitFigur) {
         const slug = author.slug || "";
         const photo = author.photo || "/img/webicon.png";
         const name = author.name || slug;
         const genres = Array.isArray(author.genres) ? author.genres : [];
         const href = `/webpages/autoren/${encodeURIComponent(slug)}/`;
+        const avatar = RAHMEN[author.avatar] ? author.avatar : "elli";
+        const key = mitFigur ? `${avatar}-figur` : avatar;
+        const f = RAHMEN[key];
+        // Foto etwas groesser als das Fenster, damit keine Luecke am Rand bleibt
+        const fotoStyle = `left:${f.l - 1}%;top:${f.t - 1}%;width:${f.w + 2}%;height:${f.h + 2}%;`;
 
         return `
-          <a class="card author-card" href="${href}">
-            <span class="author-photo-frame">
-              <img src="${photo}" alt="${escapeHtml(name)}" loading="lazy" onerror="this.src='/img/webicon.png';" />
+          <a class="av-card av-${avatar} ${mitFigur ? "is-figur" : "is-einfach"}" href="${href}">
+            <span class="av-bild">
+              <img class="av-foto" style="${fotoStyle}" src="${photo}" alt="${escapeHtml(name)}" loading="lazy" onerror="this.src='/img/webicon.png';" />
+              <img class="av-rahmen" src="/assets/website-elements/rahmen-${key}-klein.webp" alt="" loading="lazy" />
             </span>
-            <h3>${escapeHtml(name)}</h3>
-            ${genres.length ? `<div class="author-genres">${genres.map(g => `<span class="chip">${escapeHtml(g)}</span>`).join("")}</div>` : ""}
+            <div class="av-text">
+              <h3>${escapeHtml(name)}</h3>
+              ${genres.length ? `<div class="author-genres">${genres.map(g => `<span class="chip">${escapeHtml(g)}</span>`).join("")}</div>` : ""}
+              <span class="av-mehr">Zum Autorenprofil ›</span>
+            </div>
           </a>
         `;
       }
@@ -145,7 +223,15 @@
         return;
       }
 
-      grid.innerHTML = authors.map(authorCardHtml).join("");
+      // Erster Autor je Avatar (Reihenfolge aus author-index.json) bekommt den
+      // Kasten mit Figur, alle weiteren den einfachen Kasten.
+      const schonMitFigur = new Set();
+      grid.innerHTML = authors.map(a => {
+        const av = RAHMEN[a.avatar] ? a.avatar : "elli";
+        const mitFigur = !schonMitFigur.has(av);
+        schonMitFigur.add(av);
+        return authorCardHtml(a, mitFigur);
+      }).join("");
     })();
   </script>
 </body>
