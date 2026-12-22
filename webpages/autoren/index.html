@@ -105,18 +105,10 @@
       box-shadow: 0 12px 26px rgba(0,0,0,.45);
     }
     .av-card.is-figur .av-text{ margin-left: 30%; }
+    .av-card:hover .av-text, .av-card:focus-visible .av-text{ border-color: var(--av-akzent, #E6CF95); }
     .av-text h3{ margin: 0 0 8px; color: var(--av-text, #F3E7D8); font-size: 1.35rem; }
     .av-card .author-genres .chip{ border-color: var(--av-linie, #B89555); color: var(--av-text, #F3E7D8); opacity: 1; }
     .av-kurz{ margin: 12px 0 0; font-size: .92rem; line-height: 1.45; color: var(--av-text, #F3E7D8); }
-    .av-mehr{
-      display: inline-block;
-      margin-top: 12px;
-      padding: 7px 18px;
-      border: 1px solid var(--av-linie, #B89555);
-      border-radius: 999px;
-      color: var(--av-akzent, #E6CF95);
-    }
-    .av-card:hover .av-mehr, .av-card:focus-visible .av-mehr{ background: var(--av-linie, #B89555); color: #1a1008; }
     .av-elli    { --av-grund: #5a1e2c; --av-linie: #B89555; --av-text: #F3E7D8; --av-akzent: #E6CF95; }
     .av-linus   { --av-grund: #0b2e29; --av-linie: #B66E3C; --av-text: #f1e6cc; --av-akzent: #D6C6A1; }
     .av-viktoria{ --av-grund: #2a1d33; --av-linie: #C5A04A; --av-text: #EEE6D6; --av-akzent: #C5A04A; }
@@ -207,7 +199,6 @@
               <h3>${escapeHtml(name)}</h3>
               ${genres.length ? `<div class="author-genres">${genres.map(g => `<span class="chip">${escapeHtml(g)}</span>`).join("")}</div>` : ""}
               ${author.kurz ? `<p class="av-kurz">${escapeHtml(author.kurz)}</p>` : ""}
-              <span class="av-mehr">Zum Autorenprofil ›</span>
             </div>
           </a>
         `;
