@@ -78,16 +78,19 @@
     #autoren-grid.av-grid{
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 28px 22px;
-      align-items: end;
+      gap: 0 22px;
     }
+    /* Alle auf einer Hoehe: Bild und Textkasten teilen sich je eine Zeile
+       des Rasters, Rahmen stehen auf derselben Grundlinie, Kaesten beginnen gleich hoch */
     .av-card{
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+      margin-bottom: 28px;
       text-decoration: none;
       color: var(--av-text, #F3E7D8);
     }
-    .av-bild{ position: relative; display: block; width: 100%; }
+    .av-bild{ position: relative; display: block; width: 100%; align-self: end; }
     .av-bild .av-foto{
       position: absolute;
       object-fit: cover;

@@ -625,7 +625,7 @@
   border: 1.5px solid #C5A04A;
   border-radius: 14px;
   color: #EEE6D6;
-  background: #111114 !important;
+  background: url("/assets/website-elements/webshop-samt-klein.webp") center / cover, #111114 !important;
   box-shadow: 0 30px 80px rgba(0,0,0,.7);
 }
 #product-modal .modal-body{ display: contents; }
@@ -640,17 +640,29 @@
 #product-modal .modal-img .gallery-img{ max-height: min(56vh, 480px); filter: drop-shadow(0 16px 24px rgba(0,0,0,.6)); }
 #product-modal .ws-info{
   grid-area: info;
-  display: grid;
-  gap: 10px;
-  align-content: start;
+  display: flow-root;
+  position: relative;
+  align-self: start; /* Hoehe kommt vom Keil, nicht von der Bildspalte */
   margin: 20px 20px 0 -6%;
-  padding: 34px 56px 80px 22%; /* links/unten: schraege Marmorkanten, rechts: Schliessen-Knopf */
+  padding: 0 56px 0 0; /* rechts: Schliessen-Knopf; links/unten regelt die Form */
   color: #1d1a16;
   background: url("/assets/website-elements/webshop-marmor-klein.webp") center / 100% 100% no-repeat;
 }
+/* Text folgt der schraegen Marmorflaeche: unsichtbarer Keil links und unten,
+   Hoehe setzt wsFormAnpassen() */
+#product-modal .ws-info::before{
+  content: "";
+  float: left;
+  width: calc(100% + 56px);
+  height: var(--ws-h, 0px);
+  shape-outside: polygon(0 0, 31% 0, 4% 74%, 100% 95%, 100% 100%, 0 100%);
+  shape-margin: 16px;
+}
+#product-modal .ws-info > * + *{ margin-top: 10px; }
+#product-modal .ws-info .modal-top{ padding-top: 34px; }
 #product-modal .ws-info h3{ font-size: clamp(1.4rem, 2.6vw, 2rem); color: #111114; padding-right: 36px; }
 #product-modal .ws-info p, #product-modal .ws-info .fineprint, #product-modal .ws-info a{ color: #3b3328; }
-#product-modal .ws-info .modal-price{ color: #111114; font-size: 1.5rem; padding-bottom: 8px; border-bottom: 1px solid #C5A04A; }
+#product-modal .ws-info .modal-price{ display: inline-block; color: #111114; font-size: 1.5rem; padding-bottom: 8px; border-bottom: 1px solid #C5A04A; }
 #product-modal .ws-form{
   grid-area: form;
   display: grid;
@@ -699,7 +711,9 @@
   }
   #product-modal .modal-img{ min-height: 220px; max-height: 42vh; padding: 18px 18px 0; }
   #product-modal .modal-img .gallery-img{ max-height: 38vh; }
-  #product-modal .ws-info{ margin: 10px 10px 0; padding: 30px 22px 24px 22%; }
+  #product-modal .ws-info{ margin: 10px 6px 0 -12%; padding: 0 18px 0 0; }
+  #product-modal .ws-info .modal-top{ padding-top: 28px; }
+  #product-modal .ws-info h3{ font-size: 1.3rem; hyphens: auto; }
   #product-modal .ws-info h3{ padding-right: 44px; }
   #product-modal .ws-form{ padding: 20px 18px 26px; background-size: 30% auto; }
   #product-modal #modal-add{ min-width: 0; width: 100%; }
@@ -713,8 +727,7 @@
   --border: rgba(197,160,74,.45); --accent: #C5A04A; --accent-2: #403044;
 }
 body{
-  background-image: radial-gradient(ellipse at 80% 0%, rgba(197,160,74,.10), transparent 55%) !important;
-  background-color: #0d0d10 !important;
+  background: radial-gradient(ellipse at 80% 0%, rgba(197,160,74,.10), transparent 55%), url("/assets/website-elements/webshop-marmor-dunkel-klein.webp") center / 800px auto repeat, #0d0d10 !important;
 }
 .ws-shop{
   display: grid;
@@ -806,7 +819,18 @@ body{
   border: 1.5px solid #C5A04A;
   border-radius: 10px;
   color: #EEE6D6;
-  background: #141418 !important;
+  background: url("/assets/website-elements/webshop-samt-klein.webp") center / cover, #141418 !important;
+}
+/* Hinweisbaender (Werkstattexemplar, gebraucht, Angebot) im Goldknopf-Stil
+   mit Lichtschimmer beim Darueberfahren */
+.ws-shop .sale-ribbon{
+  background: url("/assets/website-elements/webshop-knopf-gold-klein.webp") center / 100% 100% no-repeat;
+  clip-path: none;
+  box-shadow: none;
+  filter: drop-shadow(0 3px 5px rgba(0,0,0,.35));
+  color: #111114;
+  text-shadow: none;
+  overflow: hidden;
 }
 .ws-shop .cart-hero h2{ color: #D9B866; }
 .ws-shop .cart-hero .fineprint{ color: #cdbf9a; }
@@ -902,7 +926,7 @@ body{
 
 /* Goldene Knoepfe: Glanz laeuft darueber */
 #product-modal #modal-add, .ws-shop #buy-btn{ position: relative; overflow: hidden; transition: filter .3s, transform .3s; }
-#product-modal #modal-add::after, .ws-shop #buy-btn::after{
+#product-modal #modal-add::after, .ws-shop #buy-btn::after, .ws-shop .sale-ribbon::after{
   content: "";
   position: absolute;
   inset: 0;
@@ -910,7 +934,7 @@ body{
   transform: translateX(-120%);
   transition: transform .8s cubic-bezier(.2,.8,.2,1);
 }
-#product-modal #modal-add:hover::after, .ws-shop #buy-btn:hover::after{ transform: translateX(120%); }
+#product-modal #modal-add:hover::after, .ws-shop #buy-btn:hover::after, .ws-shop .shop-card:hover .sale-ribbon::after{ transform: translateX(120%); }
 #product-modal #modal-add:hover{ transform: translateY(-1px); }
 
 /* Kauf-Popup: weich einblenden; Marmor gleitet mit Transparenzverlauf von rechts herein */
@@ -934,13 +958,30 @@ body{
 .ws-menge-btn{ border: 0; background: #1a1a1e; color: #C5A04A; font-size: 1.2rem; cursor: pointer; transition: background .25s; }
 .ws-menge-btn:hover{ background: #2a2418; }
 
-/* Mehr lesen */
-#modal-klappentext.ws-gekuerzt{
-  display: -webkit-box;
-  -webkit-line-clamp: 4;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+/* Anfrage-Fenster kompakt: Felder nebeneinander, damit es ohne Scrollen passt */
+#checkout-modal .modal{ width: min(920px, 100%); border: 1.5px solid #C5A04A; background: url("/assets/website-elements/webshop-samt-klein.webp") center / cover, #111114 !important; }
+#checkout-modal .modal-body{ gap: 8px; }
+#checkout-modal-form{ grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px 12px; margin-top: 4px; }
+#checkout-modal-form > *{ grid-column: 1 / -1; margin: 0; }
+#checkout-modal-form .field{ gap: 3px; }
+#checkout-modal-form .field input, #checkout-modal-form .field select, #checkout-modal-form .field textarea{ padding: 6px 10px; }
+#checkout-modal-form .field:has(#co-name), #checkout-modal-form .field:has(#co-shipping), #checkout-modal-form .field:has(#co-address){ grid-column: span 3; }
+#checkout-modal-form .field:has(#co-zip){ grid-column: span 1; }
+#checkout-modal-form .field:has(#co-town), #checkout-modal-form .field:has(#co-country){ grid-column: span 2; }
+#checkout-modal-form .field:has(#co-payment){ grid-column: span 4; }
+#checkout-modal-form > p.fineprint{ font-size: .78rem; line-height: 1.35; }
+@media (max-width: 640px){
+  #checkout-modal-form{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #checkout-modal-form .field:has(input, select){ grid-column: 1 / -1; }
+  #checkout-modal-form .field:has(#co-zip){ grid-column: span 1; }
+  #checkout-modal-form .field:has(#co-town){ grid-column: span 1; }
 }
+
+/* Knoepfe zeigen die Klickhand, gesperrte das Verbotszeichen */
+.button, .btn-mini, #modal-add{ cursor: pointer; }
+.button:disabled, .btn-mini:disabled{ cursor: not-allowed; }
+
+/* Mehr lesen */
 .ws-mehr{
   justify-self: start;
   padding: 0;
@@ -974,6 +1015,29 @@ body{
 /* Karten als Parallelogramme, Inhalt bleibt gerade */
 .ws-shop .shop-card{ transform: skewX(-5deg); }
 .ws-shop .shop-card > *{ transform: skewX(5deg); }
+/* Bildflaeche bleibt schraeg wie die Karte, nur Bild und Hinweis stehen gerade */
+.ws-shop .shop-card > .shop-img{ transform: none; }
+.ws-shop .shop-img .gallery-img, .ws-shop .coming-soon-overlay{ transform: skewX(5deg); }
+.ws-shop .shop-card:hover .gallery-img{ transform: skewX(5deg) scale(1.04); }
+/* Text folgt den schraegen Kartenkanten, Buchstaben bleiben aufrecht:
+   Textflaeche steht ab ihrer Oberkante gerade, zwei unsichtbare Keile links
+   und rechts ruecken jede Zeile um die Schraege ein. --h setzt wsKartenSchraeg(). */
+.ws-shop .shop-card > .shop-body{
+  --s: calc(var(--h, 0px) * .0875); /* tan(5 Grad) */
+  display: flow-root;
+  transform-origin: 0 0;
+  margin-left: calc(-1 * var(--s));
+}
+.ws-shop .shop-body > * + *{ margin-top: 10px; }
+.ws-shop .shop-body .shop-topline{ display: block; }
+.ws-shop .shop-body .shop-topline > * + *{ margin-top: 6px; }
+.ws-shop .shop-body::before, .ws-shop .shop-body .ws-keil-r{
+  content: "";
+  width: var(--s);
+  height: var(--h, 0px);
+}
+.ws-shop .shop-body::before{ float: left; shape-outside: polygon(0 0, 100% 0, 0 100%); }
+.ws-shop .shop-body .ws-keil-r{ float: right; shape-outside: polygon(100% 0, 100% 100%, 0 100%); }
 /* Seitenleiste mit schraeger Kante und Goldlinie, dahinter laeuft der helle Marmor */
 @media (min-width: 861px){
   .ws-shop{
@@ -1143,7 +1207,7 @@ body{
           </div>
 
           <div id="cart-empty" class="card empty" style="margin-top:12px;">
-            <p class="fineprint" style="margin:0;">Noch nichts ausgewählt. Klicken Sie auf einen Artikel und füge ihn hinzu.</p>
+            <p class="fineprint" style="margin:0;">Noch nichts ausgewählt. Klicken Sie auf einen Artikel und fügen Sie ihn hinzu.</p>
           </div>
         </aside>
       </div>
@@ -1388,7 +1452,7 @@ body{
 
         <div class="field">
           <label for="co-notes">Notizen</label>
-          <textarea id="co-notes" name="notes" rows="4" placeholder="Sonderwünsche, Alternativen, etc."></textarea>
+          <textarea id="co-notes" name="notes" rows="2" placeholder="Sonderwünsche, Alternativen, etc."></textarea>
         </div>
 
         <div class="field checkbox">
@@ -2022,6 +2086,7 @@ body{
 
         grid.appendChild(card);
       });
+      wsKartenSchraeg();
     }
 
     function renderCart() {
@@ -2429,23 +2494,68 @@ function escapeHtmlAttr(s) {
 }
 
 
-// "Mehr lesen": langer Klappentext erst gekuerzt, Knopf klappt ihn auf
-function wsKlappentextPruefen() {
+// "Mehr lesen": langer Klappentext erst gekuerzt (am Wortende), Knopf klappt ihn auf.
+// Gekuerzt wird der Text selbst, damit er weiter der schraegen Form folgt.
+const WS_KURZ = 260;
+function wsKlappentextZeigen(auf) {
   const t = document.getElementById("modal-klappentext");
   const b = document.getElementById("ws-mehr");
   if (!t || !b) return;
-  t.classList.add("ws-gekuerzt");
-  b.setAttribute("aria-expanded", "false");
-  b.firstChild.textContent = "Mehr lesen ";
-  requestAnimationFrame(() => { b.hidden = t.scrollHeight <= t.clientHeight + 4; });
+  const voll = t.dataset.voll || "";
+  const lang = voll.length > WS_KURZ + 40;
+  t.textContent = auf || !lang ? voll : voll.slice(0, voll.lastIndexOf(" ", WS_KURZ)) + " …";
+  b.hidden = !lang;
+  b.setAttribute("aria-expanded", String(auf));
+  b.firstChild.textContent = auf ? "Weniger " : "Mehr lesen ";
+  wsFormAnpassen();
 }
+function wsKlappentextPruefen() {
+  const t = document.getElementById("modal-klappentext");
+  if (t) t.dataset.voll = t.textContent;
+  wsKlappentextZeigen(false);
+}
+// Hoehe des unsichtbaren Keils an den Inhalt anpassen: kleinste Hoehe, bei der
+// der Inhalt oberhalb von 88 % endet (darunter beginnt die schraege Unterkante).
+// Schrittweise von unten, weil eine kleinere Flaeche den Text laenger macht.
+function wsFormAnpassen() {
+  const box = document.querySelector("#product-modal .ws-info");
+  if (!box || !box.offsetParent) return;
+  const inhaltUnten = () => {
+    const letztes = [...box.children].filter(k => k.offsetHeight).pop();
+    return letztes ? letztes.offsetTop + letztes.offsetHeight : 0;
+  };
+  box.style.setProperty("--ws-h", "0px");
+  let h = Math.ceil(inhaltUnten() / 0.88);
+  for (let i = 0; i < 20; i++) {
+    box.style.setProperty("--ws-h", h + "px");
+    if (inhaltUnten() <= h * 0.88) break;
+    h = Math.ceil(h * 1.04);
+  }
+}
+window.addEventListener("resize", wsFormAnpassen);
+
+// Kartentext an die Schraege anpassen: Keilhoehe = Texthoehe (zwei Durchgaenge,
+// weil die Keile die Zeilen verkuerzen und der Text dadurch laenger wird)
+function wsKartenSchraeg() {
+  document.querySelectorAll(".ws-shop .shop-body").forEach(b => {
+    if (!b.querySelector(":scope > .ws-keil-r")) b.insertAdjacentHTML("afterbegin", '<i class="ws-keil-r" aria-hidden="true"></i>');
+    let h = 0;
+    for (let i = 0; i < 3; i++) {
+      b.style.setProperty("--h", h + "px");
+      const oben = b.getBoundingClientRect().top + parseFloat(getComputedStyle(b).paddingTop);
+      const letztes = b.lastElementChild;
+      const neu = Math.ceil(letztes.getBoundingClientRect().bottom - oben);
+      if (Math.abs(neu - h) < 3) break;
+      h = neu;
+    }
+    b.style.setProperty("--h", h + "px");
+  });
+}
+window.addEventListener("resize", wsKartenSchraeg);
 document.addEventListener("click", (e) => {
   const b = e.target.closest("#ws-mehr");
   if (b) {
-    const t = document.getElementById("modal-klappentext");
-    const auf = t.classList.toggle("ws-gekuerzt") === false;
-    b.setAttribute("aria-expanded", String(auf));
-    b.firstChild.textContent = auf ? "Weniger " : "Mehr lesen ";
+    wsKlappentextZeigen(b.getAttribute("aria-expanded") !== "true");
     return;
   }
   const m = e.target.closest(".ws-menge-btn");
@@ -2680,6 +2790,7 @@ function openProductModal(p, opts = {}) {
   renderModalPriceForVariant(p);
 
   modalBackdrop.classList.add("is-open");
+  wsFormAnpassen();
   document.body.style.overflow = "hidden";
   setTimeout(() => modalClose?.focus(), 0);
 }
