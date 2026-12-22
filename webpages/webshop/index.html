@@ -751,7 +751,7 @@
 
     <section class="section" aria-labelledby="shop">
       <div class="section-head">
-        <h2 id="shop" style="margin:0;">Bücher , Spiele &amp; Merch</h2>
+        <h2 id="shop" style="margin:0;">Sortiment</h2>
 
       </div>
 
@@ -1494,11 +1494,29 @@
       cartClear.style.display = cart.length ? "inline-flex" : "none";
     }
 
+    // Bereich aus dem Link (?bereich=…), Bereiche stehen in /assets/tags.js
+    const aktiverBereich = (typeof BEREICHE !== "undefined")
+      ? BEREICHE.find(x => x.kategorien && x.key === new URLSearchParams(location.search).get("bereich"))
+      : null;
+    (function setShopHeading() {
+      const h = document.getElementById("shop");
+      if (!h || typeof BEREICHE === "undefined") return;
+      if (aktiverBereich) {
+        h.innerHTML = `${aktiverBereich.label} <a class="fineprint" href="/webpages/webshop/" style="margin-left:10px;">alle anzeigen</a>`;
+      } else {
+        h.textContent = shopBereicheText();
+      }
+    })();
+
     function getFilteredProducts() {
       const qq = normalize(q.value);
       const st = normalize(status.value);
 
       let list = products.slice();
+
+      if (aktiverBereich) {
+        list = list.filter(p => aktiverBereich.kategorien.includes(p.category || "merch"));
+      }
 
       if (qq) {
         list = list.filter(p => {
