@@ -1,0 +1,109 @@
+// assets/tools/generate-ki-index.mjs
+//
+// Erzeugt /llms.txt (Kurzbeschreibung fuer KI-Systeme) und /sitemap.xml aus
+// denselben Daten, die die Webseite anzeigt. Nichts davon wird von Hand
+// gepflegt: Bereiche aus assets/tags.js (BEREICHE), Autoren aus
+// assets/author-index.json + assets/author/<slug>.json (Feld "kurz"),
+// Werke aus assets/work-index.json, Beitraege aus
+// assets/work/blog/blog-index.json, Leistungsbereiche aus index.html.
+//
+// Laeuft automatisch am Ende von generate-blog-feed.mjs, kann aber auch
+// allein gestartet werden: node assets/tools/generate-ki-index.mjs
+// Versteckte oder noch nicht veroeffentlichte Werke (hidden, published in
+// der Zukunft) erscheinen nicht.
+
+import { promises as fs } from "fs";
+import path from "path";
+import vm from "vm";
+import { pathToFileURL } from "url";
+
+const ROOT = process.cwd();
+const SITE = "https://publish-lohr.com";
+
+const readJson = async (p, fallback) => {
+  try { return JSON.parse(await fs.readFile(path.join(ROOT, p), "utf8")); } catch { return fallback; }
+};
+const readText = async (p) => {
+  try { return await fs.readFile(path.join(ROOT, p), "utf8"); } catch { return ""; }
+};
+const stripTags = (s) => String(s || "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+const today = new Date().toISOString().slice(0, 10);
+
+async function loadTagsTable() {
+  // tags.js ist Browser-Code; in einer abgeschotteten Umgebung ausfuehren
+  const ctx = {};
+  vm.createContext(ctx);
+  vm.runInContext((await readText("assets/tags.js")) + "\n;globalThis.__B = BEREICHE; globalThis.__T = TAG_LABELS_DE;", ctx);
+  return { bereiche: ctx.__B || [], tags: ctx.__T || {} };
+}
+
+export async function generateKiIndex() {
+  const { bereiche, tags } = await loadTagsTable();
+  const tagLabel = (t) => tags[String(t).toLowerCase()] || t;
+
+  const authorIndex = await readJson("assets/author-index.json", { authors: [] });
+  const authors = (await Promise.all((authorIndex.authors || []).map(s => readJson(`assets/author/${s}.json`, null)))).filter(Boolean);
+
+  const work = await readJson("assets/work-index.json", { items: [] });
+  const sichtbar = (work.items || []).filter(x => x && x.type === "work" && x.hidden !== true && !(x.published && x.published > today));
+  const books = sichtbar.filter(x => x.category === "books");
+  const bookAuthors = Object.fromEntries(await Promise.all(books.map(async b => {
+    const meta = await readJson(`assets/work/books/${b.slug}/meta.json`, {});
+    return [b.slug, meta.author || ""];
+  })));
+
+  const blog = await readJson("assets/work/blog/blog-index.json", { items: [] });
+  const beitraege = (blog.items || []).filter(x => x.sourceCategory === "articles" || x.sourceCategory === "events");
+
+  const home = await readText("index.html");
+  const leistungen = [...(home.match(/<div class="leistungs-chips">([\s\S]*?)<\/div>/)?.[1] || "").matchAll(/<span class="chip">([\s\S]*?)<\/span>/g)].map(m => stripTags(m[1]));
+  const lead = stripTags(home.match(/<p class="lead">([\s\S]*?)<\/p>/)?.[1] || "").split(/(?<=\.)\s/).slice(0, 3).join(" ");
+
+  const L = [];
+  L.push("# publish-Lohr (Lohr Verlag)", "");
+  L.push(`> ${lead}`, "");
+  L.push("Sitz: Thalheimer Str. 14, 09387 Jahnsdorf, Deutschland. Kontakt: anfrage@publish-lohr.com.");
+  L.push("Bestellungen im Webshop sind Anfragen per E-Mail; auf der Webseite wird nicht bezahlt.", "");
+  L.push("## Bereiche", "");
+  for (const b of bereiche) L.push(`- [${b.label}](${SITE}${b.href}): ${b.text}`);
+  if (leistungen.length) { L.push("", "## Leistungen", "", ...leistungen.map(l => `- ${l}`)); }
+  L.push("", "## Bücher", "");
+  for (const b of books) {
+    const autor = bookAuthors[b.slug] ? ` von ${bookAuthors[b.slug]}` : "";
+    const themen = (b.tags || []).filter(t => t !== "book").map(tagLabel).join(", ");
+    L.push(`- [${b.title}](${SITE}/webpages/webshop/?p=${encodeURIComponent(b.slug)})${autor}: ${b.excerpt || ""}${themen ? ` (Themen: ${themen})` : ""}`);
+  }
+  L.push("", "## Autoren", "");
+  for (const a of authors) L.push(`- [${a.name}](${SITE}/webpages/autoren/${a.slug}/)${a.kurz ? `: ${a.kurz}` : ""}`);
+  if (beitraege.length) {
+    L.push("", "## Beiträge", "");
+    for (const p of beitraege) {
+      const url = p.sourceUrl ? `${SITE}${p.sourceUrl}` : `${SITE}/webpages/blog/`;
+      L.push(`- [${p.title}](${url}) (${p.date}): ${p.excerpt || ""}`);
+    }
+  }
+  L.push("", "## Seiten", "");
+  L.push(`- [Startseite](${SITE}/)`, `- [Blog](${SITE}/webpages/blog/)`, `- [Archiv](${SITE}/webpages/archiv/)`,
+         `- [Webshop](${SITE}/webpages/webshop/)`, `- [Autoren](${SITE}/webpages/autoren/)`,
+         `- [Impressum](${SITE}/regulation/imprint/)`, `- [Datenschutz](${SITE}/regulation/privacy/)`,
+         `- [Widerrufsbelehrung](${SITE}/regulation/withdrawal/)`);
+  L.push("", `Stand: ${today}`, "");
+  await fs.writeFile(path.join(ROOT, "llms.txt"), L.join("\n"), "utf8");
+
+  const urls = [
+    "/", "/webpages/blog/", "/webpages/archiv/", "/webpages/webshop/", "/webpages/autoren/",
+    ...authors.map(a => `/webpages/autoren/${a.slug}/`),
+    "/regulation/imprint/", "/regulation/privacy/", "/regulation/cookies/", "/regulation/withdrawal/"
+  ];
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(u => `  <url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod></url>`).join("\n")}
+</urlset>
+`;
+  await fs.writeFile(path.join(ROOT, "sitemap.xml"), xml, "utf8");
+  console.log(`llms.txt und sitemap.xml geschrieben (${books.length} Bücher, ${authors.length} Autoren, ${beitraege.length} Beiträge).`);
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+  generateKiIndex().catch(err => { console.error(err); process.exit(1); });
+}

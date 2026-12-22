@@ -21,10 +21,12 @@
 // those are the originals and stay untouched no matter what.
 //
 // Run order: python convert_articles.py (refreshes assets/work-index.json)
-// THEN node assets/tools/generate-blog-feed.mjs.
+// THEN node assets/tools/generate-blog-feed.mjs. Am Ende werden auch
+// /llms.txt und /sitemap.xml neu erzeugt (generate-ki-index.mjs).
 
 import { promises as fs } from "fs";
 import path from "path";
+import { generateKiIndex } from "./generate-ki-index.mjs";
 
 const ROOT = process.cwd();
 const WORK_DIR = path.join(ROOT, "assets", "work");
@@ -331,6 +333,9 @@ async function main() {
   );
 
   console.log(`Wrote ${all.length} feed entries to ${path.relative(ROOT, OUT_MANIFEST)}`);
+
+  // KI-Index und Sitemap aus denselben Daten aktuell halten
+  await generateKiIndex();
 }
 
 main().catch(err => {

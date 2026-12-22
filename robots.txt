@@ -1,0 +1,6 @@
+# Alle Suchmaschinen und KI-Crawler duerfen die Seite lesen.
+User-agent: *
+Allow: /
+
+Sitemap: https://publish-lohr.com/sitemap.xml
+# Kurzbeschreibung fuer KI-Systeme: https://publish-lohr.com/llms.txt
