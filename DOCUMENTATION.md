@@ -3122,7 +3122,108 @@ Webshop, der seine eigene, nicht-partial-basierte Navigation hat (siehe
 Webshop hier eine Ausnahme ist). Beide Nav-Links zeigen auf die Übersicht
 `/webpages/autoren/`, nicht auf eine einzelne Autoren-Unterseite.
 
+## Gestaltung nach Avataren (Dezember 2026)
+
+Jede Seite hat eine Figur des Verlags mit eigener Farbwelt. Konzept und
+Zuordnung stehen in `assets/website-elements/seiten-avatare.md`, die Figuren
+selbst in `assets/website-elements/avatare.md`.
+
+| Seite | Avatar | Farbwelt |
+|---|---|---|
+| Startseite | Elli | Braun, Bordeaux, Gold |
+| Blog | Linus | Grün, Pergament, Messing |
+| Webshop | Viktoria | Onyx, heller und dunkler Marmor, Gold, Samt |
+| Widerruf | Milo | Schwarz, Rot |
+| Autoren | je Autor aus seinen Büchern | siehe unten |
+
+### Bilder
+- Originale liegen als PNG in `assets/website-elements/` und sind per
+  `.gitignore` ausgeschlossen. Eingebunden werden nur verkleinerte
+  `*-klein.webp`.
+- Ausschnitte aus Bildbögen werden über zusammenhängende Flächen der
+  Transparenz geschnitten, nicht über Rechtecke. Sonst hängen Reste
+  benachbarter Teile mit drin (passiert bei Elli und Papierstreifen).
+
+### Grundregel: Text liegt nie auf Zierelementen
+Eingerollte Ecken, Zahnräder, Uhren, Blüten und gerissene Kanten dürfen
+nicht unter Text liegen und nicht verzerrt werden. Drei Techniken:
+- **Neun-Teile-Rahmen** (`border-image`): Die Schnittkanten werden so
+  gesetzt, dass alle Zierteile in den festen Randteilen liegen. Nur die
+  glatte Mitte wächst mit dem Text. Beispiele: Blog-Popup
+  (`blog-popup-rahmen`, Schnitt 200 100 320 110), Blog-Blätter.
+- **Feste Seitenverhältnisse**: Das Schalband der Startseite und das
+  Textfeld der Frage im Willkommen-Kasten haben das Seitenverhältnis ihres
+  Bildes. Jeder Bereich im Schalband sitzt in einem gemessenen Fenster
+  zwischen den Goldkanten (`.elli-band a:nth-child(n)`).
+- **Text folgt der Form** (`shape-outside`): Kauf-Popup im Webshop
+  (`wsFormAnpassen()`, sucht schrittweise die kleinste Marmorfläche, in die
+  der Text passt, und verkleinert den Titel auf höchstens zwei Zeilen) und
+  die schrägen Produktkarten (`wsKartenSchraeg()`). Die Buchstaben bleiben
+  dabei aufrecht.
+
+Vor jeder Änderung an einem solchen Element das Bild vermessen (wo liegen
+die Zierteile in Prozent bzw. Pixel des Bildes) und das Ergebnis in Desktop-
+und Handybreite ansehen.
+
+### Kopf- und Fußzeile
+- Kopfzeile auf allen Seiten gleich (`assets/partials/header.html`). Einzige
+  Ausnahme: der Webshop hat eine eigene schwarz-goldene Kopfzeile, weil er
+  `site.js` nicht lädt.
+- Die Fußzeile ist überall dieselbe Datei; Farben je Seite über die
+  Variablen `--ft-grund`, `--ft-welle`, `--ft-text`, `--ft-akzent`,
+  `--ft-linie` und die Eckbilder `--ft-deko-links`/`--ft-deko-rechts`.
+
+### Bereiche und Tags zentral in `assets/tags.js`
+- `BEREICHE` legt die vier Bereiche fest (Bücher, Autoren, Bucheinbände,
+  Werkstatterzeugnisse). Daraus entstehen das Schalband der Startseite, die
+  Seitenleiste und die Überschrift des Webshops (`shopBereicheText()`) und
+  die Bereiche in `llms.txt`. Nur hier pflegen.
+- Tags sind überall Links (`tagLinkHtml()`): Sie öffnen den Webshop gefiltert
+  (`?tag=`), Bereiche über `?bereich=`. Die Autorenseite filtert nach den
+  Tags der Bücher eines Autors, Autoren werden nicht eigens getaggt.
+
+### Autoren: Avatar aus den Büchern
+`assets/author/buch-avatare.json` ordnet jedem Buch einen Avatar zu. Ein Autor
+bekommt den Avatar seiner Bücher; bei mehreren zuerst einen noch freien.
+Der erste Autor je Avatar erhält den Kasten mit Figur, weitere den einfachen.
+Alle Kästen stehen auf einer Linie, damit niemand hervorgehoben wirkt.
+
+### Webshop
+- Kauf-Popup nach Entwurf: Besprechungsraum hinter dem Buch, Marmorfläche
+  mit Infos, Formular auf dunklem Marmor mit schräger Goldkante.
+- Preis groß, Mehrwertsteuer klein (`.ws-mwst`).
+- Bewusst beibehalten: „In Auswahl“ und „Anfrage senden“ statt
+  „In den Warenkorb“/„Kaufen“, siehe „Rechtsstatus des Webshops“.
+- Bänder (Werkstattexemplar, gebraucht, Angebot) im Goldknopf-Stil; der
+  Lichtschimmer ist eine zweite Hintergrundebene, der Text bleibt immer
+  sichtbar.
+- Bestellhinweise erscheinen als kleines Popup am Titel „Webshop“.
+
+### Blog
+- Kopf: Linus’ Schreibtisch (`blog-kopf`, Handy `blog-kopf-mobil`), der
+  Schriftzug „Blog“ steht auf dem Schild.
+- Vorschauen als Stapel, neuester oben. Den Link „Vollständigen Artikel
+  lesen“ bzw. „Mehr zum Buch“ entfernt das Skript beim Laden; das Blatt
+  selbst öffnet den vollen Artikel, ein Lesesymbol unten rechts zeigt das an.
+
+### Dateien für KI-Suchdienste
+`llms.txt` und `sitemap.xml` erzeugt `assets/tools/generate-ki-index.mjs`
+(läuft am Ende von `generate-blog-feed.mjs` mit). Es liest Bücher, Autoren,
+Beiträge, `BEREICHE`, alle `<div class="leistungs-chips">`-Blöcke und die
+`<p class="lead">`-Absätze der Startseite. Beim Umbau der Startseite diese
+Klassen erhalten.
+
 ## Offene Punkte
+
+- **Ladezeiten durch große Inhaltsbilder** (gemessen 22.12.2026): Blog lädt
+  etwa 15 MB, Webshop etwa 12 MB, fast alles Inhaltsbilder (z. B.
+  Kalenderfoto 12000 × 9000 Pixel mit 9 MB, Flyer-PNG 6,5 MB). 32 Bilder über
+  300 KB, zusammen 69 MB. Die Gestaltungsbilder sind klein. Verkleinern der
+  Inhaltsbilder ist noch nicht entschieden.
+- **Webshop-Kopfbild** (drei Bücher auf Marmor) fehlt noch.
+- **Seiten ohne Avatar-Gestaltung**: Archiv, Anmelden/Verein,
+  Impressum/Datenschutz/Cookies, Morphologie-Werkzeug, einzelne
+  Autorenprofile.
 
 - **Bestandszahlen (`sprachen.<Sprache>.bestand.regulaer.anzahl`/
   `werkstatt.anzahl`/`gebraucht`) waren anfangs Platzhalter** — werden
@@ -3177,7 +3278,8 @@ veralteten `work-index.json`:
 
 ```
 python convert_articles.py                     # assets/work-index.json aus assets/work/<kategorie>/* neu bauen
-node assets/tools/generate-blog-feed.mjs        # assets/work/blog/* + blog-index.json neu bauen (write-once pro Slug)
+node assets/tools/generate-blog-feed.mjs        # assets/work/blog/* + blog-index.json neu bauen (write-once pro Slug), danach llms.txt + sitemap.xml
+node assets/tools/generate-ki-index.mjs         # nur llms.txt + sitemap.xml neu bauen
 ```
 
 Shop-Produkte (`assets/shop/products.json`) sind kein Generator-Ziel mehr —
