@@ -15,12 +15,15 @@ async function getProductsContent() {
 }
 
 
+// Laedt Kopf-/Fusszeile; scheitert das (offline, Server), bleibt die Seite
+// ohne diesen Teil benutzbar statt mit einem Skriptfehler abzubrechen.
 async function loadPartial(selector, url) {
   const host = document.querySelector(selector);
   if (!host) return;
-  const res = await fetch(url, { cache: "no-cache" });
-  if (!res.ok) return;
-  host.innerHTML = await res.text();
+  try {
+    const res = await fetch(url, { cache: "no-cache" });
+    if (res.ok) host.innerHTML = await res.text();
+  } catch { /* Teil fehlt, Rest der Seite laeuft weiter */ }
 }
 
 function setAriaCurrent(pageKey) {
@@ -785,8 +788,11 @@ if (page.hideStore) {
 }
 
 async function initSharedLayout() {
-  await loadPartial("#header-slot", "/assets/partials/header.html");
-  await loadPartial("#footer-slot", "/assets/partials/footer.html");
+  // Kopf und Fuss gleichzeitig laden statt nacheinander
+  await Promise.all([
+    loadPartial("#header-slot", "/assets/partials/header.html"),
+    loadPartial("#footer-slot", "/assets/partials/footer.html")
+  ]);
 
   // year in footer
   document.querySelectorAll("[data-year]").forEach(el => el.textContent = new Date().getFullYear());
@@ -803,10 +809,12 @@ async function initSharedLayout() {
 
 // Call these alongside your existing mailto/email-obfuscation init
 async function initSite() {
-  await initSharedLayout();
-  await initPageFromJSON();
-
-  renderObfuscatedEmail();
+  // Jeder Schritt einzeln abgesichert: faellt einer aus (z. B. pages.json
+  // nicht erreichbar), laufen die uebrigen trotzdem.
+  const schritt = async (fn) => { try { await fn(); } catch (e) { console.warn(e); } };
+  await schritt(initSharedLayout);
+  await schritt(initPageFromJSON);
+  await schritt(renderObfuscatedEmail);
 
   // Only pages driven by pages.json (data-page attribute) use the generic
   // form handlers below. Pages with their own dedicated contact/order form
