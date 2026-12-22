@@ -234,13 +234,6 @@
       transform: rotate(-3deg);
     }
     .lb-titel h1{ margin: 0; color: #4a2410; font-size: clamp(2.2rem, 5vw, 3rem); }
-    .lb-lead{
-      grid-column: 1;
-      margin: 0 0 0 8%;
-      color: #f1e6cc !important;
-      font-style: italic;
-      transform: rotate(1.2deg);
-    }
     .lb-linus{ grid-column: 2; grid-row: 1 / span 3; align-self: end; transform: rotate(2deg); }
     .lb-linus img{ display: block; width: 100%; height: auto; }
     .blog-head .blog-controls{ grid-column: 1 / -1; transform: rotate(.6deg); margin-top: 14px; }
@@ -269,12 +262,17 @@
       transform: rotate(-4deg);
     }
 
+    /* Unaufgeraeumter Schreibtisch: Blaetter ueberlappen sich, der neueste
+       liegt oben (z-index aus der Reihenfolge im Skript) */
     .blog-list{
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 46px 30px;
+      gap: 0 10px;
       align-items: start;
-      padding: 14px 6px 40px;
+      padding: 14px 6px 60px;
     }
+    .page-blog .post:not(:first-child){ margin-top: -110px; }
+    .page-blog .post:nth-child(2), .page-blog .post:nth-child(3), .page-blog .post:nth-child(4){ margin-top: -40px; }
+    .page-blog .post:hover, .page-blog .post:focus-within{ z-index: 2000 !important; }
     .page-blog .post{
       position: relative;
       display: flex;
@@ -291,11 +289,11 @@
     }
     .page-blog .post:hover{ transform: rotate(0deg) translate(var(--hor, 0), var(--ver, 0)) scale(1.03); z-index: 3; }
     /* wechselnde Schieflage und Versatz: wirkt zufaellig, Reihenfolge bleibt */
-    .page-blog .post:nth-child(5n+2){ --rot: 3deg;    --ver: 22px; --hor: -6px; --foto: -6deg; --blatt: 2deg; }
-    .page-blog .post:nth-child(5n+3){ --rot: -4deg;   --ver: -10px; --hor: 8px; --foto: 5deg;  --blatt: -3deg; }
-    .page-blog .post:nth-child(5n+4){ --rot: 2deg;    --ver: 36px; --hor: 4px;  --foto: -3deg; --blatt: 4deg; }
-    .page-blog .post:nth-child(5n+5){ --rot: -2.5deg; --ver: 6px;  --hor: -10px; --foto: 7deg; --blatt: -1.5deg; }
-    .page-blog .post:nth-child(5n+6){ --rot: 4deg;    --ver: 18px; --hor: 6px;  --foto: -4deg; --blatt: 1deg; }
+    .page-blog .post:nth-child(5n+2){ --rot: 5deg;    --ver: 30px; --hor: 24px;  --foto: -8deg; --blatt: 3deg; }
+    .page-blog .post:nth-child(5n+3){ --rot: -6deg;   --ver: -10px; --hor: -18px; --foto: 6deg; --blatt: -4deg; }
+    .page-blog .post:nth-child(5n+4){ --rot: 3deg;    --ver: 50px; --hor: -30px; --foto: -4deg; --blatt: 5deg; }
+    .page-blog .post:nth-child(5n+5){ --rot: -3.5deg; --ver: 10px; --hor: 34px;  --foto: 9deg; --blatt: -2deg; }
+    .page-blog .post:nth-child(5n+6){ --rot: 6deg;    --ver: 26px; --hor: -12px; --foto: -5deg; --blatt: 1.5deg; }
     .page-blog .post-cover{
       position: relative;
       z-index: 2;
@@ -330,6 +328,26 @@
     .page-blog .post:nth-child(4n+3) .post-paper{ border-image-source: url("/assets/website-elements/blog-schnipsel-2-klein.webp"); }
     .page-blog .post:nth-child(4n+4) .post-paper{ border-image-source: url("/assets/website-elements/blog-schnipsel-3-klein.webp"); }
     .page-blog .post:nth-child(4n+5) .post-paper{ border-image-source: url("/assets/website-elements/blog-schnipsel-4-klein.webp"); }
+    .page-blog .post:nth-child(7n+3) .post-paper{
+      border-width: 82px 30px 90px 38px;
+      border-image: url("/assets/website-elements/blog-blatt-1-klein.webp") 110 40 120 50 fill / 82px 30px 90px 38px stretch;
+      margin-top: -20px;
+    }
+    .page-blog .post:nth-child(7n+5) .post-paper{
+      border-width: 68px 38px 60px 34px;
+      border-image: url("/assets/website-elements/blog-blatt-2-klein.webp") 90 50 80 45 fill / 68px 38px 60px 34px stretch;
+      margin-top: -20px;
+    }
+    .page-blog .post:nth-child(7n+7) .post-paper{
+      border-width: 82px 68px 140px 34px;
+      border-image: url("/assets/website-elements/blog-blatt-3-klein.webp") 110 90 190 45 fill / 82px 68px 140px 34px stretch;
+      margin-top: -20px;
+    }
+    .page-blog .post:nth-child(7n+6) .post-paper{
+      border-width: 100px 48px 110px 60px;
+      border-image: url("/assets/website-elements/blog-blatt-liniert-klein.webp") 180 85 200 110 fill / 100px 48px 110px 60px stretch;
+      margin-top: -20px;
+    }
     /* lange Texte auf der Karte kuerzen, ganzer Text im Artikelfenster */
     .page-blog .post-content{ max-height: 15em; overflow: hidden; }
     .page-blog .post-content.is-gekuerzt{
@@ -495,7 +513,9 @@
       filter: drop-shadow(0 30px 50px rgba(0,0,0,.7));
     }
     .page-blog .article-modal::backdrop{ background: rgba(5,20,18,.75); backdrop-filter: blur(3px); }
-    .page-blog .article-modal-head{ align-items: center; }
+    .page-blog .article-modal-head{ align-items: center; padding: 6px 6px 0 26px; }
+    .page-blog .article-modal .post-meta{ padding-left: 26px; }
+    .page-blog .article-modal-body{ padding: 0 12px 0 26px; }
     .page-blog .article-modal h3{ color: #3a1a08; font-size: clamp(1.3rem, 2.6vw, 1.8rem); transform: rotate(-1deg); }
     .page-blog .article-modal-body{
       max-height: calc(94dvh - 260px);
@@ -517,7 +537,7 @@
       .blog-head.page-hero{ grid-template-columns: minmax(0, 1fr); }
       .lb-linus{ grid-column: 1; grid-row: 1; width: 86%; justify-self: end; }
       .lb-deko{ display: none; }
-      .lb-titel, .lb-lead{ grid-column: 1; }
+      .lb-titel{ grid-column: 1; }
       .blog-list{ grid-template-columns: minmax(0, 1fr); gap: 40px; }
       /* mobil weniger Versatz, damit nichts ueberlappt; Schieflage bleibt */
       .page-blog .post{ --hor: 0px !important; --ver: 0px !important; }
@@ -535,7 +555,9 @@
         border-width: 55px 52px 80px 37px;
         border-image-width: 55px 52px 80px 37px;
       }
-      .page-blog .article-modal-body{ max-height: calc(94dvh - 200px); }
+      .page-blog .article-modal-body{ max-height: calc(94dvh - 200px); padding: 0 6px 0 16px; }
+      .page-blog .article-modal-head, .page-blog .article-modal .post-meta{ padding-left: 16px; }
+      .page-blog .post:not(:first-child){ margin-top: -50px; }
     }
   </style>
 </head>
@@ -555,9 +577,6 @@
       <div class="lb-titel">
         <h1>Blog</h1>
       </div>
-      <p class="lead lb-lead">
-        Neueste zuerst. Beim Scrollen werden weitere Beiträge nachgeladen.
-      </p>
       <picture class="lb-linus">
         <source media="(max-width: 760px)" srcset="/assets/website-elements/linus-lupe-klein.webp" />
         <img src="/assets/website-elements/linus-denkend-klein.webp" width="600" height="553"
@@ -733,6 +752,8 @@
     function makePostCard(item) {
       const post = document.createElement("article");
       post.className = "card post";
+      // Stapel: der neueste Beitrag liegt oben
+      post.style.zIndex = String(1000 - allItems.indexOf(item));
 
       const head = document.createElement("div");
       head.className = "post-head";
