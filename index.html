@@ -822,17 +822,18 @@
     .ew-unsichtbar { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .ew-spalten { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .ew-spalte {
-      display: grid;
-      grid-template-columns: 54px minmax(0, 1fr);
-      align-content: start;
-      gap: 6px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
       padding: 0 18px;
     }
     .ew-spalte + .ew-spalte { border-left: 1px solid color-mix(in srgb, var(--elli-gold) 60%, transparent); }
-    .ew-spalte img { grid-row: span 2; width: 54px; height: auto; }
+    .ew-spalte img { width: 60px; height: auto; }
     .ew-spalte h3 { margin: 0; color: var(--elli-gold); font-size: 1.15rem; }
     .ew-spalte p { margin: 0; font-size: .92rem; }
-    .ew-spalte .leistungs-chips { grid-column: 1 / -1; margin-top: 8px; }
+    .ew-spalte .leistungs-chips { justify-content: center; margin-top: 6px; }
     /* Knopf waechst mit dem Text: runde Kappe links und Pfeil rechts bleiben
        unverzerrt (Neun-Teile-Rahmen), nur die Mitte wird breiter */
     .ew-knopf {
@@ -855,7 +856,21 @@
       transition: filter .25s;
     }
     .ew-knopf:hover { filter: brightness(1.15); }
-    .ew-buecher { position: absolute; left: -16px; bottom: -14px; width: clamp(120px, 20%, 230px); height: auto; pointer-events: none; }
+    .ew-buecher { position: absolute; left: 22px; bottom: 26px; width: clamp(120px, 20%, 230px); height: auto; pointer-events: none; }
+    /* Rabattaktionen: heller Marmor mit Bluetenranken, dunkle Schrift */
+    .page-home .section.rabatt {
+      background: #efe6d8 url("/assets/website-elements/rabatt-marmor-klein.webp") center / cover no-repeat !important;
+      border-color: #b9ac98 !important;
+    }
+    .page-home .rabatt h2 { color: #5a1e2c; }
+    .page-home .rabatt .rabatt-karte {
+      background: rgba(255,252,246,.72) !important;
+      border: 1px solid #b9ac98;
+      color: #3a2418;
+    }
+    .page-home .rabatt .rabatt-karte strong { color: #5a1e2c; font-size: 1.1rem; }
+    .page-home .rabatt .rabatt-karte p, .page-home .rabatt .rabatt-karte li { color: #3a2418 !important; }
+    .page-home .rabatt .rabatt-karte .service-body { display: block; padding-top: 6px; }
     @media (max-width: 900px) {
       .ew-spalten { grid-template-columns: minmax(0, 1fr); gap: 18px; }
       .ew-spalte + .ew-spalte { border-left: 0; border-top: 1px solid color-mix(in srgb, var(--elli-gold) 60%, transparent); padding-top: 16px; }
@@ -1121,8 +1136,8 @@
 </dialog>
 
 <!-- AUSKLAPPBAR: 15% Rabatt auf Ihre Meinung (direkt unter "Neues") -->
-<section class="section" aria-labelledby="rabatt-meinung-title">
-        <h2 id="services-title">Rabattaktionen</h2>
+<section class="section rabatt" aria-labelledby="rabatt-meinung-title">
+        <h2 id="rabatt-meinung-title">Rabattaktionen</h2>
 
 <div class="service-body">
   <div class="services" style="margin-top:10px; gap:10px;">
@@ -1130,14 +1145,14 @@
 
 
     <!-- 50% -->
-    <details class="service-item">
-      <summary class="service-summary">
+    <!-- immer aufgeklappt, nicht einklappbar -->
+    <div class="service-item rabatt-karte">
+      <div class="service-summary">
         <div>
           <strong>Beta-Tester werden</strong>
           <p class="fineprint">Vierteljährliche Leseproben und Probezugänge für neue Werke.</p>
         </div>
-        <span class="service-chevron" aria-hidden="true">⌄</span>
-      </summary>
+      </div>
       <div class="service-body">
         <ul class="fineprint" style="margin-top:0;">
           <li>Name + Adresse per formlose Anfrage senden</li>
@@ -1145,7 +1160,7 @@
           <li>Exklusive Einblicke in neue Werke vor Verkaufsstart erhalten und an ihrer Verbesserung mitwirken.</li>
         </ul>
       </div>
-    </details>
+    </div>
 
   </div>
 </div>
