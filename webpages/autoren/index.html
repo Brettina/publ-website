@@ -163,8 +163,11 @@
     .av-text > summary::-webkit-details-marker{ display: none; }
     .av-text > summary::after{ content: "⌄"; display: block; margin-top: 2px; color: var(--av-akzent, #E6CF95); transition: transform .25s; }
     .av-text[open] > summary::after{ transform: rotate(180deg); }
-    .av-text .author-genres{ display: flex; flex-wrap: nowrap; justify-content: center; gap: 5px; overflow: hidden;
-      -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
+    /* Tags hoechstens zwei Zeilen; Karten duerfen schmaler werden als ihr Inhalt (min-width 0),
+       damit der Abstand zur Nachbarkarte bleibt */
+    .av-card{ min-width: 0; }
+    .av-text .author-genres{ display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; overflow: hidden;
+      max-height: calc(2 * 1.9em + 5px); }
     .av-text .author-genres .chip{ flex: none; font-size: .78rem; padding: 2px 9px; white-space: nowrap; }
     .av-profil{ display: inline-block; margin-top: 10px; color: var(--av-akzent, #E6CF95); font-size: .9rem; }
     .av-card.is-figur .av-bild{ width: 88%; max-width: 340px; margin: 0 auto; }
