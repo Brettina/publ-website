@@ -1158,6 +1158,7 @@
           <li>Name + Adresse per formlose Anfrage senden</li>
           <li>Bestätigungs-Mail bestätigen</li>
           <li>Exklusive Einblicke in neue Werke vor Verkaufsstart erhalten und an ihrer Verbesserung mitwirken.</li>
+        <li>Keine Sorge. Ist natürlich darüberhinaus kostenlos. Deine Ideen bringen uns weiter.</li>
         </ul>
       </div>
     </div>
@@ -2123,6 +2124,13 @@ Bei unseren Einzelanfertigungen muss jedes Detail stimmen, und bis ein Buch gena
     if (active) active.classList.add("is-active");
   }
 
+  // Verkleinerte Bildfassung "<name>-<endung>-klein.webp" neben dem Original
+  // (siehe DOCUMENTATION.md "Webshop-Bilder"); fehlt sie, laedt das Original.
+  function kleinBildSetzen(img, url) {
+    if (!/^\/(assets|img)\/.*\.(png|jpe?g)$/i.test(url || "")) { img.src = url; return; }
+    img.onerror = () => { img.onerror = null; img.src = url; };
+    img.src = url.replace(/\.(png|jpe?g)$/i, (m, e) => `-${e.toLowerCase()}-klein.webp`);
+  }
   function safeCover(x) {
     if (!x || !x.cover) return "/img/concept.png";
     const raw = String(x.cover);
@@ -2141,9 +2149,9 @@ Bei unseren Einzelanfertigungen muss jedes Detail stimmen, und bis ein Buch gena
     const prev = items[mod(index - 1, items.length)];
     const next = items[mod(index + 1, items.length)];
 
-    if (leftImg)  { leftImg.src  = safeCover(prev); leftImg.alt  = "Bild"; }
-    if (centerImg){ centerImg.src= safeCover(cur);  centerImg.alt= `Work: ${safeTitle(cur)}`; }
-    if (rightImg) { rightImg.src = safeCover(next); rightImg.alt = "Bild"; }
+    if (leftImg)  { kleinBildSetzen(leftImg, safeCover(prev)); leftImg.alt  = "Bild"; }
+    if (centerImg){ kleinBildSetzen(centerImg, safeCover(cur));  centerImg.alt= `Work: ${safeTitle(cur)}`; }
+    if (rightImg) { kleinBildSetzen(rightImg, safeCover(next)); rightImg.alt = "Bild"; }
 
     if (capTitle) capTitle.textContent = safeTitle(cur);
     if (capDate) capDate.textContent = (cur.published || cur.updated) ? formatDate(cur.published || cur.updated) : "";
@@ -2209,7 +2217,7 @@ let bmIndex = 0;
 function showModalImage(i) {
   if (!bmList.length || !bmImg) return;
   bmIndex = mod(i, bmList.length);
-  bmImg.src = bmList[bmIndex];
+  kleinBildSetzen(bmImg, bmList[bmIndex]);
   bmImg.alt = `Bild ${bmIndex + 1} von ${bmList.length}`;
   if (bmDots) bmDots.querySelectorAll("span").forEach((d, k) => d.classList.toggle("is-active", k === bmIndex));
 }

@@ -98,7 +98,7 @@
       background: #000;
     }
     .av-bild .av-rahmen{ position: relative; display: block; width: 100%; height: auto; pointer-events: none; }
-    .av-card.is-einfach .av-bild{ width: 82%; margin: 0 auto; }
+    .av-card.is-einfach .av-bild{ width: 78%; margin: 0 auto; }
     .av-text{
       margin-top: -6px;
       padding: 16px 18px 18px;
@@ -288,14 +288,9 @@
           .filter(t => t !== "book");
       });
 
-      // Erster Autor je Avatar (Reihenfolge aus author-index.json) bekommt den
-      // Kasten mit Figur, alle weiteren den einfachen Kasten.
-      const schonMitFigur = new Set();
-      grid.innerHTML = authors.map(a => {
-        const mitFigur = !schonMitFigur.has(a.avatar);
-        schonMitFigur.add(a.avatar);
-        return authorCardHtml(a, mitFigur);
-      }).join("");
+      // Seit 23.12.2026 nur schlichte Rahmen ohne Figur (mit Figuren vor der
+      // Galeriewand zu ueberladen). Die Figur-Rahmen bleiben im Code verfuegbar.
+      grid.innerHTML = authors.map(a => authorCardHtml(a, false)).join("");
 
       // Themenleiste: Klick ordnet die Autoren nach Thema (auch per ?tag=…)
       const leiste = document.getElementById("autoren-tags");

@@ -571,6 +571,10 @@
       .page-blog .post:first-child .post-cover{ max-height: 230px; border-width: 14px; margin: 0 0 -20px; }
       .page-blog .post:first-child .post-paper{ --b: 100; margin-top: -20px; }
       .page-blog .post::after, .page-blog .post::before{ display: none; }
+      /* Karten passen samt Schieflage in die Breite, Weiterlesen innerhalb */
+      .page-blog .post-paper{ width: calc(var(--b) * .92cqw); }
+      .page-blog .post-lesen{ right: 4px; bottom: 4px; width: 46px; height: 46px; }
+      .page-blog main{ overflow-x: clip; }
       .page-blog .article-modal{ border-width: 26px; border-image-width: 26px; }
       .page-blog .article-modal-body{ max-height: calc(94dvh - 190px); padding: 0 8px 14px 12px; margin-right: 2px; }
       .page-blog .article-modal-head{ padding: 10px 6px 0 12px; }
@@ -656,7 +660,7 @@
             <div class="lb-kopfteil" id="lb-kopfteil">
               <img src="/assets/website-elements/blog-lampe-kopf-klein.webp" width="234" height="164" alt="" />
               <button type="button" class="lb-lampe" id="lb-lampe"
-                      aria-label="Schreibtischlampe: Lampenkopf ziehen, antippen zum Ein- und Ausschalten, mit Pfeiltasten verschieben"></button>
+                      aria-label="Schreibtischlampe: Lampenkopf ziehen, Mausrad dreht den Kopf, antippen zum Ein- und Ausschalten, mit Pfeiltasten verschieben"></button>
             </div>
           </div>
         </div>
@@ -818,6 +822,7 @@
       articleModalBody.innerHTML = "<p class='fineprint'>Lade…</p>";
       if (!articleModal.open) articleModal.showModal();
       articleModalBody.innerHTML = await loadFullArticle(url);
+      kleineBilder(articleModalBody);
     }
 
     articleModalClose?.addEventListener("click", () => articleModal.close());
@@ -827,6 +832,22 @@
     // lesen" link back to the real assets/work/<category>/<slug>/article.html.
     // That's a bare, unstyled fragment meant to be embedded, not visited
     // directly — so open it in the modal instead of navigating away.
+
+  // Verkleinerte Bildfassung "<name>-<endung>-klein.webp" neben dem Original
+  // (siehe DOCUMENTATION.md "Webshop-Bilder"); fehlt sie, laedt das Original.
+  function kleinBildSetzen(img, url) {
+    if (!/^\/(assets|img)\/.*\.(png|jpe?g)$/i.test(url || "")) { img.src = url; return; }
+    img.onerror = () => { img.onerror = null; img.src = url; };
+    img.src = url.replace(/\.(png|jpe?g)$/i, (m, e) => `-${e.toLowerCase()}-klein.webp`);
+  }
+    function kleineBilder(container) {
+      container.querySelectorAll("img").forEach(img => {
+        const url = img.getAttribute("src");
+        img.loading = "lazy"; img.decoding = "async";
+        kleinBildSetzen(img, url);
+      });
+    }
+
     function wireInternalLinks(container, item) {
       container.querySelectorAll('a[href^="/assets/work/"]').forEach(a => {
         a.addEventListener("click", (e) => {
@@ -862,8 +883,12 @@
         img.className = "post-cover";
         img.loading = "lazy";
         img.alt = item.title || "";
-        img.src = item.cover;
-        img.onerror = () => img.remove(); // fehlendes Bild: kein leerer Rahmen
+        // verkleinerte Fassung "<name>-<endung>-klein.webp", sonst Original
+        const klein = /^\/(assets|img)\/.*\.(png|jpe?g)$/i.test(item.cover)
+          ? item.cover.replace(/\.(png|jpe?g)$/i, (m, e) => `-${e.toLowerCase()}-klein.webp`) : item.cover;
+        img.decoding = "async";
+        img.src = klein;
+        img.onerror = () => { if (img.src.endsWith("-klein.webp")) img.src = item.cover; else img.remove(); }; // fehlendes Bild: kein leerer Rahmen
         post.appendChild(img);
       }
 
@@ -876,6 +901,7 @@
 
       loadFullArticle(item.contentUrl).then(html => {
         content.innerHTML = html;
+        kleineBilder(content);
         // Link "Vollstaendigen Artikel lesen" / "Mehr zum Buch" nicht zeigen:
         // das Blatt selbst oeffnet den vollen Artikel, das Lesesymbol zeigt es an
         content.querySelectorAll('a[href^="/assets/work/"]').forEach(a => {
@@ -1030,7 +1056,7 @@
       const cx = mitte.left + mitte.width / 2;
       const lang = Math.max(300, window.innerHeight * 0.5);
       let phi = Math.atan2(lang, (px - cx) * 0.9);
-      phi = Math.min(150 * GRAD, Math.max(30 * GRAD, phi));
+      phi = Math.min(165 * GRAD, Math.max(15 * GRAD, phi + (zustand.dreh || 0) * GRAD)); // Mausrad dreht zusaetzlich
       const kopfW = phi - LICHT0;
       kopf.style.transform = `translate(${ende[0]}px,${ende[1]}px) rotate(${kopfW}rad) translate(${-K_DREH[0]}px,${-K_DREH[1]}px)`;
       if (wand) wand.classList.toggle("licht-aus", !zustand.an);
@@ -1073,6 +1099,12 @@
       zustand.an = !zustand.an; speichern(); zeichnen();
     });
     griff.addEventListener("pointerdown", () => griff.classList.remove("per-tastatur"));
+    // Mausrad ueber dem Lampenkopf dreht das Kopfgelenk (die Seite scrollt dabei nicht)
+    griff.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      zustand.dreh = Math.min(70, Math.max(-70, (zustand.dreh || 0) + (e.deltaY > 0 ? 5 : -5)));
+      speichern(); zeichnen();
+    }, { passive: false });
     griff.addEventListener("keydown", (e) => {
       griff.classList.add("per-tastatur");
       const schritt = { ArrowLeft: [-25, 0], ArrowRight: [25, 0], ArrowUp: [0, -25], ArrowDown: [0, 25] }[e.key];
@@ -1085,6 +1117,10 @@
     window.addEventListener("scroll", spaeter, { passive: true });
     window.addEventListener("resize", spaeter);
     const img = bild.querySelector("img"); if (img && !img.complete) img.addEventListener("load", spaeter);
+    // Kopf- und Fusszeile werden nachgeladen und verschieben die Seite ohne
+    // Scroll-Ereignis: bei jeder Groessenaenderung der Seite neu zeichnen
+    window.addEventListener("load", spaeter);
+    if (window.ResizeObserver) new ResizeObserver(spaeter).observe(document.body);
     zeichnen();
   })();
   </script>
