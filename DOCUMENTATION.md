@@ -3307,6 +3307,15 @@ Winter das normale Symbol. Das `logo` in den strukturierten Daten der
 Startseite bleibt bewusst das normale Symbol. Quelle des Weihnachtssymbols:
 `img/webicon_weihnachten.png` (zugeschnitten auf 192 × 192).
 
+### Speicher im Browser: nur der Webshop (Stand 23.12.2026)
+Die Website setzt keine Cookies. Einziger lokaler Speicher ist „Ihre Auswahl“
+im Webshop (`localStorage`), technisch notwendig für die vom Besucher
+genutzte Funktion; deshalb kein Cookie-Banner. Cookie-Richtlinie und
+Datenschutzerklärung nennen das als „technisch notwendige Cookies (Webshop)“.
+Die Blog-Lampe speichert ihre Stellung bewusst nicht mehr (früherer Eintrag
+`blogLampe3` wird beim Laden gelöscht). Jede neue Speicherung im Browser
+vorher rechtlich prüfen (§ 25 TDDDG), sonst kann ein Banner nötig werden.
+
 ### Dateien für KI-Suchdienste
 `llms.txt` und `sitemap.xml` erzeugt `assets/tools/generate-ki-index.mjs`
 (läuft am Ende von `generate-blog-feed.mjs` mit). Es liest Bücher, Autoren,

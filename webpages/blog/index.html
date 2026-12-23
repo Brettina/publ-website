@@ -1050,7 +1050,8 @@
   // Schreibtischlampe: Lampenkopf ueberall hin ziehen, Unterarm und Scherenarm
   // folgen per inverser Kinematik (zwei Gelenke; ist das Ziel weiter weg,
   // zieht sich die Schere auseinander). Licht faellt aus dem Schirm nach unten.
-  // Stellung bleibt beim Scrollen und wird im Browser gemerkt (localStorage).
+  // Stellung bleibt beim Scrollen; sie wird bewusst nicht im Browser gespeichert
+  // (kein lokaler Speicher ausser dem Webshop, siehe Cookie-Richtlinie).
   (function () {
     const griff = document.getElementById("lb-lampe");
     const gelenk = document.getElementById("lb-gelenk");
@@ -1072,10 +1073,8 @@
     const ARM0 = Math.atan2(S_ENDE[1] - S_DREH[1], S_ENDE[0] - S_DREH[0]);
     const K_DREH = [10, 137], K_BIRNE = [160, 131], LICHT0 = 61 * GRAD;
 
-    const SPEICHER = "blogLampe3";
     let zustand = { x: 430, y: -40, an: true }; // Grundstellung: Kopf ueber dem Tisch
-    try { Object.assign(zustand, JSON.parse(localStorage.getItem(SPEICHER) || "{}")); } catch (e) {}
-    const speichern = () => { try { localStorage.setItem(SPEICHER, JSON.stringify(zustand)); } catch (e) {} };
+    try { localStorage.removeItem("blogLampe3"); } catch (e) {} // frueher gespeicherte Stellung entfernen
     const k = () => bild.clientWidth * 0.1286 / 133;
 
     let letzterR1 = null;
@@ -1166,10 +1165,10 @@
       zustand.x = px - versatz[0]; zustand.y = py - versatz[1];
       zeichnen();
     });
-    griff.addEventListener("pointerup", () => { ziehen = false; if (gezogen) speichern(); });
+    griff.addEventListener("pointerup", () => { ziehen = false; });
     griff.addEventListener("click", () => {
       if (gezogen) { gezogen = false; return; }
-      zustand.an = !zustand.an; speichern(); zeichnen();
+      zustand.an = !zustand.an; zeichnen();
     });
     griff.addEventListener("pointerdown", () => griff.classList.remove("per-tastatur"));
     // Kopfgelenk drehen: Mausrad ueber dem Blog-Kopf (Schreibtisch, Suche,
@@ -1177,7 +1176,7 @@
     // Der Lampenkopf liegt im Kopfbereich, daher genuegt ein Ereignis am Kopf.
     const drehen = (grad) => {
       zustand.dreh = Math.min(70, Math.max(-70, (zustand.dreh || 0) + grad));
-      speichern(); zeichnen();
+      zeichnen();
     };
     const kopfbereich = document.querySelector(".blog-head");
     kopfbereich.addEventListener("wheel", (e) => {
@@ -1202,7 +1201,7 @@
       const schritt = { ArrowLeft: [-25, 0], ArrowRight: [25, 0], ArrowUp: [0, -25], ArrowDown: [0, 25] }[e.key];
       if (!schritt) return;
       e.preventDefault();
-      zustand.x += schritt[0]; zustand.y += schritt[1]; speichern(); zeichnen();
+      zustand.x += schritt[0]; zustand.y += schritt[1]; zeichnen();
     });
     let geplant = false;
     const spaeter = () => { if (geplant) return; geplant = true; requestAnimationFrame(() => { geplant = false; zeichnen(); }); };
