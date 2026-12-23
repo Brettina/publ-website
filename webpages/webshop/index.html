@@ -1983,38 +1983,10 @@ body{
       });
     }
 
-    // Gebraucht-Wiederverkaufspreis = Überlassungspreis (was an die
-    // zurückgebende Person gezahlt wurde) + dieser feste Aufschlag — nie
-    // umgekehrt gespeichert. See buildSprachBestand in
-    // loadBooksFromWorkIndex.
-    const GEBRAUCHT_AUFSCHLAG = 2;
-
-    // Werkstattexemplar pricing (customer-facing name; legally a
-    // Mängelexemplar — one of Buchpreisbindungsgesetz's recognized
-    // exceptions, unlike a plain percent-off "sale" on a bound new book,
-    // see DOCUMENTATION.md "Buchpreisbindung"). A 30%-of-regular-price rule
-    // was tried first, but for cheaper books that undercut what the author
-    // copy itself cost — the publisher would have sold at a loss. Now:
-    //   Brutto = autorenexemplarPreis (netto) × (1 + USt%/100)
-    //   Werkstattexemplar-Preis = AUFRUNDEN(Brutto, 1 €) + 3 €
-    // VAT is deliberately included (not skipped) — the publisher actually
-    // paid it acquiring the author copy, so it belongs in the real cost
-    // before the +3 € margin is added.
-    function computeMangelexemplarPreis(cfg) {
-      // NOTE: cfg is now "specs" (autorenexemplarPreis/UstProzent only) —
-      // there is no "verfuegbar" field anymore (availability comes from
-      // bestand.werkstatt.anzahl at the call site, see buildSprachBestand
-      // in loadBooksFromWorkIndex). A stray `cfg.verfuegbar !== true`
-      // check used to live here from the old schema and made this always
-      // return null, silently killing every Werkstattexemplar price/ribbon
-      // — do not reintroduce a verfuegbar check here.
-      if (!cfg) return null;
-      const autorenpreisNetto = toNumber(cfg.autorenexemplarPreis);
-      if (autorenpreisNetto == null) return null;
-      const ustProzent = toNumber(cfg.autorenexemplarUstProzent) ?? 7;
-      const brutto = autorenpreisNetto * (1 + ustProzent / 100);
-      return Math.ceil(brutto) + 3;
-    }
+    // Werkstatt- und Gebrauchtpreise werden seit 23.12.2026 je Fassung in
+    // der meta.json eingetragen (sprachen.<Sprache>.werkstatt.preis bzw.
+    // .gebraucht[].preis); die frueheren Rechenregeln "Autorenpreis + MwSt.
+    // + 3 EUR" und "Ueberlassungspreis + 2 EUR" sind entfallen.
 
     function loadCartFromStorage() {
       try {
@@ -2434,8 +2406,9 @@ function buildZustandOptions(p, sprache) {
     // Every option shows its price, "Print neu" included — the regular
     // (possibly sale-adjusted) price, same number the price line below
     // would show if this option were selected.
-    const regulaerPreis = applySale(getVariantPrice(p, "Print"), p.sale);
-    options.push({ value: "regulaer", label: `Print neu – ${formatEUR(regulaerPreis)}`, preis: null });
+    const neuPreis = d.neuPreis ?? getVariantPrice(p, "Print");
+    const regulaerPreis = applySale(neuPreis, p.sale);
+    options.push({ value: "regulaer", label: `Print neu – ${formatEUR(regulaerPreis)}`, preis: null, neuPreis });
   }
   if (d.mangelexemplar) {
     options.push({ value: "werkstatt", label: `Werkstattexemplar – ${formatEUR(d.mangelexemplar.preis)}`, preis: d.mangelexemplar.preis });
@@ -2489,7 +2462,7 @@ function resolveModalSelection(p) {
   const zustandValue = (isBook && modalZustand) ? (modalZustand.value || "regulaer") : "regulaer";
   const zustandOption = zustandOptions.find(o => o.value === zustandValue) || null;
 
-  const basePrice = getVariantPrice(p, variant);
+  const basePrice = zustandOption?.neuPreis ?? (isBook ? (p.sprachenData?.[sprache]?.neuPreis ?? getVariantPrice(p, variant)) : getVariantPrice(p, variant));
   const usesZustandPreis = !!zustandOption && zustandOption.preis != null;
   const unitPrice = usesZustandPreis ? zustandOption.preis : applySale(basePrice, p.sale);
 
@@ -3458,7 +3431,7 @@ async function loadBooksFromWorkIndex() {
     // Shop: Artikelseite, Startseiten-Karussell und Autorenseite lesen
     // work-index.json und zeigen ohnehin keinen Preis.
     const outStr = String(meta.out || "").trim();
-    if (outStr && outStr < todayStr) return null;
+    if (w.category !== "books" && outStr && outStr < todayStr) return null;
 
     // Stock-driven availability, PER LANGUAGE — a book can well have used
     // German copies but no used English ones, so "bestand" lives UNDER
@@ -3471,48 +3444,42 @@ async function loadBooksFromWorkIndex() {
       : { "Deutsch": { bestand: meta.bestand || null } };
     const sprachen = Object.keys(sprachenRaw);
 
-    // Builds the per-language stock/price bundle. Werkstattexemplare
-    // (Mängelexemplare) — books only, Print variant only. Availability
-    // comes from bestand.werkstatt.anzahl stock, not a manual "verfuegbar"
-    // flag. Price is always computed live from "specs" (shared across
-    // languages — no per-language author-copy cost tracked yet), never
-    // stored/hand-edited, so it can't drift out of sync with the formula
-    // — see computeMangelexemplarPreis above. Gebrauchte Exemplare: one
-    // book/language can have several used copies at different prices
-    // ("Einzelfallentscheidung" per returned copy), each its own
-    // selectable option; only entries with a real price AND stock > 0 are
-    // offered.
-    function buildSprachBestand(bestandRaw) {
-      const regulaerVorrat = bestandRaw ? toNumber(bestandRaw.regulaer?.anzahl) : null;
-      const werkstattVorrat = bestandRaw ? (toNumber(bestandRaw.werkstatt?.anzahl) || 0) : 0;
-      const gebrauchtListeRaw = Array.isArray(bestandRaw?.gebraucht) ? bestandRaw.gebraucht : [];
-      const gebrauchtGesamtVorrat = gebrauchtListeRaw.reduce((sum, g) => sum + (toNumber(g?.anzahl) || 0), 0);
-
-      const mangelCfg = (w.category === "books" && meta.specs && werkstattVorrat > 0) ? meta.specs : null;
-      const mangelPreis = mangelCfg ? computeMangelexemplarPreis(mangelCfg) : null;
-      const mangelexemplar = (mangelCfg && mangelPreis != null) ? { preis: mangelPreis, vorrat: werkstattVorrat } : null;
-
-      // Gebraucht-Preis ist ein Aufschlag, kein gespeicherter Wert: jeder
-      // Eintrag speichert den Überlassungspreis (was der Verlag der Person
-      // gezahlt hat, die das Buch abgegeben hat) — der Wiederverkaufspreis
-      // an die Kundschaft ist immer 2 € mehr, live berechnet, damit nie
-      // jemand den Wiederverkaufspreis von Hand pflegen (und dabei aus
-      // Versehen falsch pflegen) muss.
-      const gebrauchtOptionen = (w.category === "books" ? gebrauchtListeRaw : [])
-        .map((g, index) => {
-          const ueberlassungspreis = toNumber(g?.ueberlassungspreis);
-          return {
-            index,
-            anzahl: toNumber(g?.anzahl) || 0,
-            preis: ueberlassungspreis != null ? ueberlassungspreis + GEBRAUCHT_AUFSCHLAG : null
-          };
-        })
+    // Buecher: je Sprache vier Fassungen, jede mit Anzahl und Endpreis
+    // (inkl. MwSt.), optional "bis" (letzter Tag des Preises), "danach"
+    // (Preis ab dem Folgetag) und "ende" (ab dem Folgetag nicht mehr
+    // angeboten):
+    //   "Deutsch": { "neu": {anzahl, preis, bis, danach, ende},
+    //                "werkstatt": {...}, "gebraucht": [{...}, ...],
+    //                "digital": {...} }
+    // "digital" ist nur vorgesehen, Buecher bekommen keine E-Book-Variante
+    // (siehe DOCUMENTATION.md). Eine Fassung ohne Preis wird nicht angeboten.
+    // "danach" ist eine dauerhafte Neufestsetzung des gebundenen Preises,
+    // keine befristete Aktion (DOCUMENTATION.md "Buchpreisbindung").
+    function fassung(f) {
+      if (!f || typeof f !== "object") return null;
+      const ende = String(f.ende || "").trim();
+      if (ende && ende < todayStr) return null; // abgelaufen: nicht mehr angeboten
+      const bis = String(f.bis || "").trim();
+      const danach = toNumber(f.danach);
+      const preis = (bis && bis < todayStr && danach != null) ? danach : toNumber(f.preis);
+      return { anzahl: f.anzahl == null ? null : (toNumber(f.anzahl) || 0), preis };
+    }
+    function buildSprachBestand(spr) {
+      if (w.category !== "books" || !spr) return { bestand: null, mangelexemplar: null, gebrauchtOptionen: [], neuPreis: null, regulaerVorrat: 0, werkstattVorrat: 0, gebrauchtGesamtVorrat: 0 };
+      const neu = fassung(spr.neu);
+      const werk = fassung(spr.werkstatt);
+      const regulaerVorrat = neu && neu.preis != null ? neu.anzahl : 0;
+      const werkstattVorrat = werk && werk.preis != null ? werk.anzahl : 0;
+      const mangelexemplar = werkstattVorrat > 0 ? { preis: werk.preis, vorrat: werkstattVorrat } : null;
+      const gebrauchtOptionen = (Array.isArray(spr.gebraucht) ? spr.gebraucht : [])
+        .map((g, index) => ({ index, ...(fassung(g) || { anzahl: 0, preis: null }) }))
         .filter(g => g.preis != null && g.anzahl > 0);
-
+      const gebrauchtGesamtVorrat = gebrauchtOptionen.reduce((sum, g) => sum + g.anzahl, 0);
       return {
-        bestand: bestandRaw ? { regulaer: regulaerVorrat, werkstatt: werkstattVorrat, gebraucht: gebrauchtGesamtVorrat } : null,
+        bestand: { regulaer: regulaerVorrat, werkstatt: werkstattVorrat, gebraucht: gebrauchtGesamtVorrat },
         mangelexemplar,
         gebrauchtOptionen,
+        neuPreis: neu ? neu.preis : null,
         regulaerVorrat: regulaerVorrat || 0,
         werkstattVorrat,
         gebrauchtGesamtVorrat
@@ -3520,7 +3487,12 @@ async function loadBooksFromWorkIndex() {
     }
 
     const sprachenData = {};
-    sprachen.forEach(s => { sprachenData[s] = buildSprachBestand(sprachenRaw[s]?.bestand || null); });
+    sprachen.forEach(s => { sprachenData[s] = buildSprachBestand(w.category === "books" ? sprachenRaw[s] : null); });
+    // Buch ganz weg, wenn keine Fassung mehr einen Preis hat (alle "ende" vorbei)
+    if (w.category === "books" && !sprachen.some(s => {
+      const d = sprachenData[s];
+      return d.neuPreis != null || d.mangelexemplar || d.gebrauchtOptionen.length;
+    }) && sprachen.some(s => sprachenRaw[s]?.neu || sprachenRaw[s]?.werkstatt)) return null;
 
     // Was: hidden entirely if unavailable. Now shown, but flagged
     // "comingSoon" (grayscale card, see renderProducts) — auto-detected
@@ -3541,7 +3513,7 @@ async function loadBooksFromWorkIndex() {
     // manual "comingSoon" flag regardless of stock. The `w.category ===
     // "books"` check below is a hard gate, not incidental — don't drop it
     // even though only books currently have "sprachen"/"bestand" data.
-    const anyBestandTracked = w.category === "books" && sprachen.some(s => !!sprachenRaw[s]?.bestand);
+    const anyBestandTracked = w.category === "books" && sprachen.some(s => !!sprachenData[s]?.bestand);
     const totalVorrat = sprachen.reduce((sum, s) => {
       const d = sprachenData[s];
       return sum + d.regulaerVorrat + d.werkstattVorrat + d.gebrauchtGesamtVorrat;
@@ -3554,24 +3526,17 @@ async function loadBooksFromWorkIndex() {
       ? (totalVorrat <= 0)
       : (!isAvailable || meta.comingSoon === true);
 
-    // Preisumstellung zum Stichtag: "until" ist der letzte Tag, an dem
-    // "price-print" gilt; ab dem Tag danach gilt "priceprint-after".
-    // Fehlt "priceprint-after", bleibt der alte Preis stehen. Das ist
-    // eine echte, dauerhafte Neufestsetzung des gebundenen Preises, KEINE
-    // befristete Aktion: der neue Preis ersetzt den alten schlicht, ohne
-    // durchgestrichenen Altpreis und ohne Ribbon (anders als die "sales"-
-    // Logik, die auf preisgebundene Bücher nicht angewandt werden darf,
-    // siehe DOCUMENTATION.md "Buchpreisbindung"). Ein späteres
-    // Zurücksetzen auf den alten Wert würde die Abfolge nachträglich zu
-    // einer unzulässigen Rabattaktion machen.
-    // Betrifft nur den regulären Neupreis. Werkstattexemplare rechnen
-    // weiter aus "specs" und gebrauchte Exemplare aus
-    // "ueberlassungspreis" + Aufschlag, beide bleiben unberührt.
+    // Neupreis: Buecher aus "neu" der ersten Sprache mit Preis (je Sprache
+    // kann er abweichen, siehe buildZustandOptions); andere Artikel wie bisher
+    // aus "price-print" mit "until"/"priceprint-after".
+    const ersterNeuPreis = sprachen.map(s => sprachenData[s].neuPreis).find(x => x != null) ?? null;
     const pricePrintAfter = toNumber(meta["priceprint-after"]);
     const priceUntilStr = String(meta.until || "").trim();
-    const pricePrint = (priceUntilStr && priceUntilStr < todayStr && pricePrintAfter != null)
-      ? pricePrintAfter
-      : toNumber(meta["price-print"] ?? meta.pricePrint ?? meta.price_print ?? meta.price);
+    const pricePrint = w.category === "books"
+      ? (ersterNeuPreis ?? sprachen.map(s => sprachenData[s].mangelexemplar?.preis ?? sprachenData[s].gebrauchtOptionen[0]?.preis).find(x => x != null) ?? null)
+      : ((priceUntilStr && priceUntilStr < todayStr && pricePrintAfter != null)
+          ? pricePrintAfter
+          : toNumber(meta["price-print"] ?? meta.pricePrint ?? meta.price_print ?? meta.price));
 const priceDigital = toNumber(meta["price-digital"] ?? meta.priceDigital ?? meta.price_digital);
 
 if (pricePrint == null && priceDigital == null) return null; // nothing sellable
@@ -3610,7 +3575,7 @@ if (Array.isArray(meta.variants) && meta.variants.length) {
 // same logic applies either way, nothing books-specific about it).
 const availablePrices = (w.category === "books")
   ? Object.values(sprachenData).flatMap(d => [
-      (!d.bestand || d.bestand.regulaer > 0) ? pricePrint : null,
+      (!d.bestand || d.bestand.regulaer > 0) ? (d.neuPreis ?? pricePrint) : null,
       d.mangelexemplar?.preis,
       ...(d.gebrauchtOptionen || []).map(g => g.preis)
     ]).filter(x => x != null)

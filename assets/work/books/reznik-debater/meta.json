@@ -1,38 +1,43 @@
 {
   "id": "reznik-debater",
-    "klappentext":"Gibt es Tage, an denen du kein gutes Haar an dir lassen kannst? Das ist der Zweifler in dir. Der Therapeut Dr. Peter S. Reznik erklärt, wie man mit ihm umgeht. Das Buch wird empfohlen für Jugendliche ab 13 Jahren. Das Werk beinhaltet religiöse Analogien.",
-
+  "klappentext": "Gibt es Tage, an denen du kein gutes Haar an dir lassen kannst? Das ist der Zweifler in dir. Der Therapeut Dr. Peter S. Reznik erklärt, wie man mit ihm umgeht. Das Buch wird empfohlen für Jugendliche ab 13 Jahren. Das Werk beinhaltet religiöse Analogien.",
   "title": "Den Zweifler in uns zähmen",
-   "author":"Peter S. Reznik, Ph.D",
-   "authorSlug": "reznik-p",
-    "published": "2026-09-04",
-
+  "author": "Peter S. Reznik, Ph.D",
+  "authorSlug": "reznik-p",
+  "published": "2026-09-04",
   "updated": "2026-08-30",
-      "eigenanteil": "Übersetzung ins Deutsche, Buchsatz, Verlegung und Marketing",
-
-    "tags": ["therapy", "guide","publishing","translation"],
-    "excerpt": "Die Hinweise eines jüdischen Therapeuten an Jugendliche und alle, die mit sich hadern.",
- "price-print":8,
-   "until": "2026-12-24",
-   "priceprint-after": 8,
-   "out": "2028-03-18",
+  "eigenanteil": "Übersetzung ins Deutsche, Buchsatz, Verlegung und Marketing",
+  "tags": [
+    "therapy",
+    "guide",
+    "publishing",
+    "translation"
+  ],
+  "excerpt": "Die Hinweise eines jüdischen Therapeuten an Jugendliche und alle, die mit sich hadern.",
   "sprachen": {
     "Deutsch": {
-      "bestand": {
-        "regulaer": { "anzahl": 10 },
-        "werkstatt": { "anzahl": 0 },
-        "gebraucht": []
-      }
+      "neu": { "anzahl": 10, "preis": 8, "bis": "2026-12-24", "danach": 8, "ende": "2028-03-18" },
+      "werkstatt": { "anzahl": 0, "preis": 8, "bis": "2026-12-24", "danach": 8, "ende": "2028-03-18" },
+      "gebraucht": [],
+      "digital": { "anzahl": 0, "preis": null }
     }
   },
   "specs": {
-    "autorenexemplarPreis": 4.5,
-    "autorenexemplarUstProzent": 7,
     "gewichtGramm": 100,
-    "masseCm": { "laenge": 10.5, "breite": 15, "hoehe": 0.7 }
+    "masseCm": {
+      "laenge": 10.5,
+      "breite": 15,
+      "hoehe": 0.7
+    }
   },
   "alsoPublished": [
-    { "label": "Autorenwebsite", "url": "https://www.drpeterreznik.com/" },
-    { "label": "Amazon", "url": "https://www.amazon.com/Taming-Debater-Within-Peter-Reznik/dp/B09MYXSPPY" }
+    {
+      "label": "Autorenwebsite",
+      "url": "https://www.drpeterreznik.com/"
+    },
+    {
+      "label": "Amazon",
+      "url": "https://www.amazon.com/Taming-Debater-Within-Peter-Reznik/dp/B09MYXSPPY"
+    }
   ]
 }

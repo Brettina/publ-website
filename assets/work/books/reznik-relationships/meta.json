@@ -1,37 +1,41 @@
 {
   "id": "reznik-relationships",
-    "klappentext":"Ein Beziehungsratgeber, gespickt mit alter Weisheit: Peter S. Reznik zeigt, welche Informationen in menschlichen Gesichtern verborgen liegen und wie Gesichtsanalyse (Menschliche Morphologie / Gesichtslesen) genutzt werden kann, um sich selbst und andere besser zu verstehen. Er erklärt anschaulich, wie Charakter, Temperament, Bedürfnisse und Beziehungsmuster im Gesicht erkennbar werden, und stützt sich dabei auf antike ägyptische, griechische und nahöstliche Traditionen. Anhand von Schritt-für-Schritt-Anleitungen, Fallbeispielen und Übungen lernt der Leser, Menschen differenzierter einzuschätzen. Das Buch hilft dabei, passende Partner zu erkennen, Missverständnisse und Machtkonflikte zu vermeiden und Kommunikation bewusster zu gestalten. Ein praxisnahes Werkzeug für alle, die Beziehungen bewusster, klarer und langfristig tragfähiger gestalten möchten. Denn wir sind nicht alle gleich, und die Unterschiede zu würdigen kann man lernen.",
-
+  "klappentext": "Ein Beziehungsratgeber, gespickt mit alter Weisheit: Peter S. Reznik zeigt, welche Informationen in menschlichen Gesichtern verborgen liegen und wie Gesichtsanalyse (Menschliche Morphologie / Gesichtslesen) genutzt werden kann, um sich selbst und andere besser zu verstehen. Er erklärt anschaulich, wie Charakter, Temperament, Bedürfnisse und Beziehungsmuster im Gesicht erkennbar werden, und stützt sich dabei auf antike ägyptische, griechische und nahöstliche Traditionen. Anhand von Schritt-für-Schritt-Anleitungen, Fallbeispielen und Übungen lernt der Leser, Menschen differenzierter einzuschätzen. Das Buch hilft dabei, passende Partner zu erkennen, Missverständnisse und Machtkonflikte zu vermeiden und Kommunikation bewusster zu gestalten. Ein praxisnahes Werkzeug für alle, die Beziehungen bewusster, klarer und langfristig tragfähiger gestalten möchten. Denn wir sind nicht alle gleich, und die Unterschiede zu würdigen kann man lernen.",
   "title": "Morphologische Geheimnisse von erfolgreichen Beziehungen",
   "author": "Peter S. Reznik, Ph.D",
   "authorSlug": "reznik-p",
   "published": "2026-02-12",
-
   "updated": "2026-01-19",
-      "eigenanteil": "Übersetzung ins Deutsche, Buchsatz, Verlegung und Marketing",
-
-    "tags": ["relationship", "facereading", "guide","publishing", "book","translation"],
-    "excerpt": "Für alle, die an die Liebe auf den ersten Blick glauben, sowie phenomenologisch Interessierte.",
-  "price-print":28,
-   "until": "2026-12-17",
-   "priceprint-after": 22,
-   "out": "2027-03-18",
+  "eigenanteil": "Übersetzung ins Deutsche, Buchsatz, Verlegung und Marketing",
+  "tags": [
+    "relationship",
+    "facereading",
+    "guide",
+    "publishing",
+    "book",
+    "translation"
+  ],
+  "excerpt": "Für alle, die an die Liebe auf den ersten Blick glauben, sowie phenomenologisch Interessierte.",
   "sprachen": {
     "Deutsch": {
-      "bestand": {
-        "regulaer": { "anzahl": 3 },
-        "werkstatt": { "anzahl": 1 },
-        "gebraucht": []
-      }
+      "neu": { "anzahl": 1, "preis": 28, "bis": "2026-12-17", "danach": 22, "ende": "2027-03-18" },
+      "werkstatt": { "anzahl": 10, "preis": 28, "bis": "2026-12-17", "danach": 22, "ende": "2027-03-18" },
+      "gebraucht": [],
+      "digital": { "anzahl": 0, "preis": null }
     }
   },
   "specs": {
-    "autorenexemplarPreis": 7.90,
-    "autorenexemplarUstProzent": 7,
     "gewichtGramm": 500,
-    "masseCm": { "laenge": 20.32, "breite": 1.27, "hoehe": 25.4 }
+    "masseCm": {
+      "laenge": 20.32,
+      "breite": 1.27,
+      "hoehe": 25.4
+    }
   },
   "alsoPublished": [
-    { "label": "Autorenwebsite", "url": "https://www.drpeterreznik.com/" }
+    {
+      "label": "Autorenwebsite",
+      "url": "https://www.drpeterreznik.com/"
+    }
   ]
 }

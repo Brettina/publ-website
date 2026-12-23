@@ -1,38 +1,36 @@
 {
-    "id": "guanzhong-reiche",
-    "klappentext": "China zerfällt im zweiten Jahrhundert, drei Mächte greifen nach dem Thron der Han. Luo Guanzhong erzählt von Brüdern, die sich im Pfirsichgarten verschwören, von Feldherren und von Verrat. Band 1 endet an dem Tag, an dem das kaiserliche Siegel einen neuen Herrn findet. Der Roman, aus dem China seine Vorstellung von Macht und Treue bezieht. Angeboten wird der erste der drei Teile für eine begrenzte Zeit in Zikadenpapier und Bambusholz verpackt oder als Softcover.",
+  "id": "guanzhong-reiche",
+  "klappentext": "China zerfällt im zweiten Jahrhundert, drei Mächte greifen nach dem Thron der Han. Luo Guanzhong erzählt von Brüdern, die sich im Pfirsichgarten verschwören, von Feldherren und von Verrat. Band 1 endet an dem Tag, an dem das kaiserliche Siegel einen neuen Herrn findet. Der Roman, aus dem China seine Vorstellung von Macht und Treue bezieht. Angeboten wird der erste der drei Teile für eine begrenzte Zeit in Zikadenpapier und Bambusholz verpackt oder als Softcover.",
   "title": "Die Saga der drei Reiche",
-  "author":"Luo Guanzhong",
+  "author": "Luo Guanzhong",
   "authorSlug": "guanzhong-l",
-    "published": "2026-12-20",
-
+  "published": "2026-12-20",
   "updated": "2026-12-20",
-      "eigenanteil": "Übersetzung ins Deutsche",
-
-      "excerpt": "Für alle Liebhaber beinahe so stattgefundener Geschichten. In edlem Bambus-Einband.",
-    "tags": ["chinese", "classic", "book","translation"],
- "price-print":22,
-  "until": "2026-12-24",
-   "priceprint-after": 22,
-      "out": "2028-03-18",
-  "price-digital":"nicht verfügbar",
+  "eigenanteil": "Übersetzung ins Deutsche",
+  "excerpt": "Für alle Liebhaber beinahe so stattgefundener Geschichten. In edlem Bambus-Einband.",
+  "tags": [
+    "chinese",
+    "classic",
+    "book",
+    "translation"
+  ],
   "coverAufpreis": 8,
   "sprachen": {
     "Deutsch": {
-      "bestand": {
-        "regulaer": { "anzahl": 0 },
-        "werkstatt": { "anzahl": 1 },
-        "gebraucht": [
-          { "anzahl": 0, "ueberlassungspreis": 5 }
-        ]
-      }
+      "neu": { "anzahl": 0, "preis": 22, "bis": "2026-12-24", "danach": 22, "ende": "2028-03-18" },
+      "werkstatt": { "anzahl": 1, "preis": 22, "bis": "2026-12-24", "danach": 22, "ende": "2028-03-18" },
+      "gebraucht": [
+        { "anzahl": 0, "preis": 7, "ende": "2028-03-18" }
+      ],
+      "digital": { "anzahl": 0, "preis": null }
     }
   },
   "specs": {
-    "autorenexemplarPreis": 10,
-    "autorenexemplarUstProzent": 7,
     "gewichtGramm": 540,
-    "masseCm": { "laenge": 14, "breite": 2.34, "hoehe": 21.01 }
+    "masseCm": {
+      "laenge": 14,
+      "breite": 2.34,
+      "hoehe": 21.01
+    }
   }
-
 }

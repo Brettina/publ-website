@@ -3199,6 +3199,38 @@ Alle Kästen stehen auf einer Linie, damit niemand hervorgehoben wirkt.
   sichtbar.
 - Bestellhinweise erscheinen als kleines Popup am Titel „Webshop“.
 
+### Buchpreise und Bestand je Fassung (seit 23.12.2026)
+
+Gilt für Bücher und ersetzt die früheren Felder `price-print`,
+`price-digital`, `until`, `priceprint-after`, `out` sowie
+`specs.autorenexemplarPreis`/`autorenexemplarUstProzent`. Andere Artikel
+(Spiele, Merch, Holz) nutzen weiter ihre bisherigen Felder.
+
+```json
+"sprachen": {
+  "Deutsch": {
+    "neu":       { "anzahl": 10, "preis": 8, "bis": "2026-12-24", "danach": 8, "ende": "2028-03-18" },
+    "werkstatt": { "anzahl": 0,  "preis": 8 },
+    "gebraucht": [ { "anzahl": 1, "preis": 7 } ],
+    "digital":   { "anzahl": 0,  "preis": null }
+  }
+}
+```
+
+- Alle Preise sind Endpreise inklusive Mehrwertsteuer.
+- `bis` = letzter Tag des Preises, `danach` = Preis ab dem Folgetag
+  (dauerhafte Neufestsetzung, keine Aktion, siehe „Buchpreisbindung“),
+  `ende` = ab dem Folgetag nicht mehr angeboten. Alle drei optional, je
+  Fassung.
+- Eine Fassung ohne Preis oder mit Anzahl 0 wird nicht angeboten. Haben
+  alle Fassungen ihr `ende` überschritten, verschwindet das Buch.
+- Der Neupreis darf je Sprache abweichen.
+- Die Regeln „Autorenpreis + MwSt. + 3 €“ (Werkstatt) und
+  „Überlassungspreis + 2 €“ (gebraucht) sind entfallen.
+- `digital` ist nur vorgesehen; Bücher bekommen weiter keine
+  E-Book-Variante.
+- Rabatte gehören weiter nur in die `sales`-Liste von `products.json`.
+
 ### Fehlende Funktionen und Fehlerseite
 - Die Anmeldeseite `/webpages/login/` und der Menüpunkt „Anmelden“ sind
   seit 23.12.2026 entfernt, bis die Mitgliedschaft gebaut ist (siehe
