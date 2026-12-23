@@ -617,8 +617,10 @@
     }
     .lb-lampe:active{ cursor: grabbing; }
     .lb-lampe:focus-visible{ outline: 4px dashed #f0d58c; outline-offset: 4px; }
+    /* Licht am Bildschirm, nicht am Artikel: Lampe bleibt beim Scrollen so
+       eingestellt, die Artikel laufen darunter durch (unter dem haftenden Kopf) */
     .lb-schatten, .lb-schein{
-      position: absolute; inset: 0; pointer-events: none; z-index: 1100;
+      position: fixed; inset: 0; pointer-events: none; z-index: 1100;
     }
     .lb-schatten{ background: radial-gradient(circle at var(--lx, 50%) var(--ly, 220px), transparent 0 190px, rgba(0,8,6,.34) 470px); }
     .lb-schein{
@@ -973,8 +975,9 @@
     const kegel = document.getElementById("lb-kegel-form");
     const verlauf = document.getElementById("lb-kegel-verlauf");
     if (!griff || !bereich || !kegel) return;
-    const SPEICHER = "blogLampe";
-    let zustand = { x: 0.5, y: 220, an: true };
+    const SPEICHER = "blogLampe2";
+    // x: Anteil der Fensterbreite, y: Abstand unter dem Blog-Kopf in Pixeln
+    let zustand = { x: 0.6, y: 160, an: true };
     try { Object.assign(zustand, JSON.parse(localStorage.getItem(SPEICHER) || "{}")); } catch (e) {}
 
     function speichern() { try { localStorage.setItem(SPEICHER, JSON.stringify(zustand)); } catch (e) {} }
@@ -988,10 +991,10 @@
     function ausrichten(fx, fy) {
       if (!gelenk) return;
       gelenk.style.setProperty("--k", (bild.clientWidth * 0.1286 / 133).toFixed(4));
-      const [jx] = mitte(document.getElementById("lb-j1"));
-      // weiter rechts liegende Ziele: Arm flacher nach rechts, sonst steiler
-      const t = Math.min(1, Math.max(0, (fx - jx) / (window.innerWidth * 0.7)));
-      const arm = -25 + 30 * t; // fast waagerecht ueber dem Tisch, damit der Kopf im Bild bleibt
+      const [jx, jy] = mitte(document.getElementById("lb-j1"));
+      // Arm schwenkt Richtung Lichtfleck, begrenzt, damit der Kopf im Bild bleibt
+      const richtung = Math.atan2(fy - jy, fx - jx) * 180 / Math.PI;
+      const arm = Math.min(20, Math.max(-50, richtung - 45));
       const a = arm - ARM0;
       gelenk.style.setProperty("--a", a.toFixed(1) + "deg");
       const [ax, ay] = mitte(document.getElementById("lb-ansatz"));
@@ -1001,18 +1004,15 @@
 
     function zeichnen() {
       bereich.classList.toggle("licht-aus", !zustand.an);
-      const b = bereich.getBoundingClientRect();
-      const lx = zustand.x * b.width, ly = Math.min(zustand.y, Math.max(b.height - 40, 40));
-      bereich.style.setProperty("--lx", lx + "px");
-      bereich.style.setProperty("--ly", ly + "px");
-      const fx = b.left + lx, fy = b.top + ly;
+      const kopfUnten = document.querySelector(".blog-head").getBoundingClientRect().bottom;
+      const fx = zustand.x * window.innerWidth;
+      const fy = Math.min(kopfUnten + zustand.y, window.innerHeight - 40);
+      bereich.style.setProperty("--lx", fx + "px");
+      bereich.style.setProperty("--ly", fy + "px");
       ausrichten(fx, fy);
       if (!zustand.an) { kegel.setAttribute("points", "0,0 0,0 0,0"); return; }
       // Kegel von der Gluehbirne zum Lichtfleck (Bildschirmkoordinaten)
       const [hx, hy] = mitte(document.getElementById("lb-birne"));
-      // Lichtfleck hinter dem Kopf (weggescrollt): keinen Kegel zeichnen
-      const kopfUnten = document.querySelector(".blog-head").getBoundingClientRect().bottom;
-      if (fy < kopfUnten) { kegel.setAttribute("points", "0,0 0,0 0,0"); return; }
       const dx = fx - hx, dy = fy - hy, laenge = Math.hypot(dx, dy) || 1;
       const nx = -dy / laenge, ny = dx / laenge, r = 150, r0 = 12;
       kegel.setAttribute("points", [
@@ -1023,9 +1023,9 @@
       verlauf.setAttribute("x2", fx); verlauf.setAttribute("y2", fy);
     }
     function setzeAus(clientX, clientY) {
-      const b = bereich.getBoundingClientRect();
-      zustand.x = Math.min(1, Math.max(0, (clientX - b.left) / b.width));
-      zustand.y = Math.max(0, clientY - b.top);
+      const kopfUnten = document.querySelector(".blog-head").getBoundingClientRect().bottom;
+      zustand.x = Math.min(1, Math.max(0, clientX / window.innerWidth));
+      zustand.y = Math.max(40, clientY - kopfUnten);
       zustand.an = true;
       zeichnen();
     }
@@ -1053,9 +1053,8 @@
       const schritt = { ArrowLeft: [-40, 0], ArrowRight: [40, 0], ArrowUp: [0, -40], ArrowDown: [0, 40] }[e.key];
       if (!schritt) return;
       e.preventDefault();
-      const b = bereich.getBoundingClientRect();
-      zustand.x = Math.min(1, Math.max(0, zustand.x + schritt[0] / b.width));
-      zustand.y = Math.max(0, zustand.y + schritt[1]);
+      zustand.x = Math.min(1, Math.max(0, zustand.x + schritt[0] / window.innerWidth));
+      zustand.y = Math.max(40, zustand.y + schritt[1]);
       zustand.an = true; speichern(); zeichnen();
     });
     let geplant = false;
