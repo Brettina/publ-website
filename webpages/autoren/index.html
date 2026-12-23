@@ -98,7 +98,7 @@
       background: #000;
     }
     .av-bild .av-rahmen{ position: relative; display: block; width: 100%; height: auto; pointer-events: none; }
-    .av-card.is-einfach .av-bild{ width: 78%; margin: 0 auto; }
+    .av-card.is-einfach .av-bild{ width: 58%; max-width: 230px; margin: 0 auto; } /* kleiner, damit Fotos nicht pixelig wirken */
     .av-text{
       margin-top: -6px;
       padding: 16px 18px 18px;
@@ -134,11 +134,11 @@
     /* Autorenwand: Galerie mit Urkunden und Ahnenbildern (autoren-wand),
        Kopf und Themenleiste als halbdurchsichtige gruene Tafeln mit Goldrand */
     body{
-      background: #1c140e url("/assets/website-elements/autoren-wand-klein.webp") center top / cover no-repeat fixed !important;
+      background: #1c140e url("/assets/website-elements/autoren-wand-klein.webp?v=2") center top / cover no-repeat fixed !important;
     }
     @media (max-width: 760px), (orientation: portrait){
       /* iPhones ignorieren "fixed": Bild in voller Breite untereinander statt riesig gestreckt */
-      body{ background: #1c140e url("/assets/website-elements/autoren-wand-mobil-klein.webp") center top / 100% auto repeat-y !important; }
+      body{ background: #1c140e url("/assets/website-elements/autoren-wand-mobil-klein.webp?v=2") center top / 100% auto repeat-y !important; }
     }
     .page-hero, .av-kopf{
       background: rgba(16,40,34,.82) !important;
