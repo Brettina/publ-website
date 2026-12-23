@@ -717,6 +717,7 @@
 #product-modal .ws-info .modal-price .ws-mwst, #product-modal .ws-info .modal-price span{ text-decoration: none; }
 /* alter, durchgestrichener Preis klein in eigener Zeile darueber */
 #product-modal .ws-info .modal-price > span[style*="line-through"]{ display: block; text-decoration: line-through !important; font-size: .5em !important; }
+#product-modal .ws-info .modal-price .ws-zusatz{ display: block; margin-top: 4px; font: 400 .82rem/1.35 "Palatino Linotype", Palatino, Georgia, serif; color: #4a3a28; }
 #product-modal .ws-info .ws-mwst{ font-size: .95rem; font-weight: 400; }
 #product-modal .ws-form{
   grid-area: form;
@@ -2626,27 +2627,27 @@ function renderModalPriceForVariant(p) {
     }
   }
 
-  if (modalPrice && sel.geschenk && sel.geschenkAufpreis) {
-    modalPrice.innerHTML += ` <span class="fineprint">+ Geschenkverpackung: ${formatEUR(sel.geschenkAufpreis)} = ${formatEUR(sel.finalUnitPrice)} ${vat}</span>`;
-  }
-  if (modalPrice && sel.isHolz && sel.holzAufpreis) {
-    modalPrice.innerHTML += ` <span class="fineprint">+ Zusatzoptionen: ${formatEUR(sel.holzAufpreis)} = ${formatEUR(sel.finalUnitPrice)} ${vat}</span>`;
+  // Zusatzoptionen: gross der Endpreis (MwSt. einmal, klein), darunter klein
+  // die Aufschluesselung
+  const zusatz = [];
+  if (sel.geschenk && sel.geschenkAufpreis) zusatz.push(`Geschenkverpackung ${formatEUR(sel.geschenkAufpreis)}`);
+  if (sel.isHolz && sel.holzAufpreis) zusatz.push(`Zusatzoptionen ${formatEUR(sel.holzAufpreis)}`);
+  if (sel.coverAdd && sel.coverAufpreis) zusatz.push(`eigenes Cover (${escapeHtmlAttr(sel.coverArt)}) ${formatEUR(sel.coverAufpreis)}`);
+  if (sel.kordelAdd && sel.kordelAufpreis) zusatz.push(`Kordel (${escapeHtmlAttr(sel.kordelArt)}) ${formatEUR(sel.kordelAufpreis)}`);
+  if (modalPrice && zusatz.length && sel.finalUnitPrice != null) {
+    modalPrice.innerHTML = `${formatEUR(sel.finalUnitPrice)} <span class="ws-mwst">${vat}</span>` +
+      `<span class="ws-zusatz">${formatEUR(sel.unitPrice ?? sel.basePrice)} + ${zusatz.join(" + ")}</span>`;
   }
   if (modalHolzPersonalisiertHinweis) {
     modalHolzPersonalisiertHinweis.style.display = sel.holzPersonalisiert ? "" : "none";
   }
-  if (modalPrice && sel.coverAdd && sel.coverAufpreis) {
-    modalPrice.innerHTML += ` <span class="fineprint">+ Eigenes Cover (${escapeHtmlAttr(sel.coverArt)}): ${formatEUR(sel.coverAufpreis)} = ${formatEUR(sel.finalUnitPrice)} ${vat}</span>`;
-  }
   if (modalCoverPersonalisiertHinweis) {
     modalCoverPersonalisiertHinweis.style.display = (sel.isCoverProdukt || sel.coverAdd) ? "" : "none";
-  }
-  if (modalPrice && sel.kordelAdd && sel.kordelAufpreis) {
-    modalPrice.innerHTML += ` <span class="fineprint">+ Kordel (${escapeHtmlAttr(sel.kordelArt)}): ${formatEUR(sel.kordelAufpreis)} = ${formatEUR(sel.finalUnitPrice)} ${vat}</span>`;
   }
 
   const priceTxt = (sel.finalUnitPrice != null) ? ` · ${formatEUR(sel.finalUnitPrice)} / ${safeUnit(p)}` : "";
   modalUnit.textContent = `Einheit: ${safeUnit(p)}${priceTxt}`;
+  wsFormAnpassen(); // Preiszeile kann laenger werden: Marmorflaeche neu vermessen
 }
 
 function escapeHtmlAttr(s) {
