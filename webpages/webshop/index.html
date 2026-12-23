@@ -438,6 +438,35 @@
   object-fit: contain;
 }
 
+/* Film im Kauf-Popup: fuellt die Bildflaeche bis an den linken und oberen Rand,
+   reicht unter die beige Flaeche rechts und die Marmorwand unten (beide liegen
+   darueber); Blaetterpfeile und Punkte bleiben vorn */
+#product-modal .modal-img{ z-index: auto !important; }
+#product-modal .ws-info, #product-modal .ws-form{ position: relative; z-index: 3; }
+#product-modal .modal-img .gallery-nav, #product-modal .modal-img .gallery-dots{ z-index: 6; }
+#product-modal .modal-img.has-video-current{
+  height: auto; min-height: min(60vh, 520px); padding: 0; align-items: stretch;
+}
+#product-modal .modal-img.has-video-current .gallery{ position: absolute; inset: 0 -8% 0 0; } /* unten frei: Steuerleiste bleibt ueber dem Marmor */
+#product-modal .modal-img.has-video-current video.gallery-img{
+  position: absolute; inset: 0; width: 100%; height: 100%; max-height: none !important;
+  object-fit: cover; border-radius: 14px 0 0 0; filter: none;
+}
+#product-modal .modal-img.has-video-current .gallery-next{ right: 12%; }
+.ws-film-links{ display: none; }
+#product-modal .hat-film .ws-film-links{
+  display: flex; flex-direction: column; gap: 10px;
+  position: absolute; left: 6%; bottom: 26%; z-index: 4;
+}
+.ws-film-links img{ width: 54px; height: 54px; object-fit: contain; filter: drop-shadow(0 4px 8px rgba(0,0,0,.6)); transition: transform .2s; }
+.ws-film-links a:hover img{ transform: scale(1.1); }
+@media (max-width: 820px){
+  #product-modal .hat-film .ws-film-links{ position: static; flex-direction: row; justify-content: center; order: 99; }
+  #product-modal .modal-img.has-video-current{ min-height: 46vh; }
+  #product-modal .modal-img.has-video-current .gallery{ inset: 0 0 -30px 0; }
+  #product-modal .modal-img.has-video-current .gallery-next{ right: 8px; }
+}
+
 /* Nur während ein (meist Hochkant-)Video die aktive Ansicht ist: größere Box,
    damit es nicht winzig/pillarboxed wirkt. Betrifft nicht die normale
    Bild-Höhe oben (.modal-img ohne diese Klasse bleibt unverändert). */
@@ -1205,7 +1234,7 @@ body{
   <header class="site-header">
     <nav class="nav" aria-label="Hauptnavigation">
       <a class="brand" href="/">
-        <img src="/assets/website-elements/logo-silbern-klein.webp" alt="" class="brand-icon" />
+        <img src="/img/webicon.png?v=3" alt="" class="brand-icon" />
         publish-Lohr
       </a>
       <ul class="nav-list">
@@ -1288,16 +1317,14 @@ body{
   <h2 id="cart" style="margin:0;">Ihre Auswahl</h2>
   <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
     <button class="btn-mini" type="button" id="cart-clear" style="display:none;">Alles leeren</button>
-    <button class="button" type="button" id="buy-btn" disabled>Anfrage senden</button>
+    <button class="button" type="button" id="buy-btn">Anfrage senden</button>
   </div>
 </div>
 
 <p class="fineprint" id="buy-hint" style="margin-top:8px; opacity:0.9;"></p>
 
 
-          <p class="fineprint" style="margin-top:6px;">
-            Klicken Sie auf ein Buch → Details → Variante/Menge → in Auswahl.
-          </p>
+        
 
           <div id="cart-items" class="cart-items"></div>
 
@@ -1310,9 +1337,8 @@ body{
             </select>
           </div>
 
-          <div id="cart-empty" class="card empty" style="margin-top:12px;">
-            <p class="fineprint" style="margin:0;">Noch nichts ausgewählt. Klicken Sie zum Hinzufügen auf einen Artikel.</p>
-          </div>
+          <!-- leere Auswahl: kein Text; Hinweis erscheint erst beim Klick auf "Anfrage senden" -->
+          <div id="cart-empty" hidden></div>
         </aside>
       </div>
     </section>
@@ -1347,6 +1373,11 @@ body{
           </div>
 
           <div class="ws-form">
+          <!-- nur bei Produkten mit Film: Verweis auf YouTube und TikTok -->
+          <div class="ws-film-links" aria-label="Filme auf unseren Kanälen">
+            <a href="https://www.youtube.com/channel/UCJCpIvlgBJ2G-fRpuPYQRJw" target="_blank" rel="noopener" aria-label="YouTube"><img src="/assets/website-elements/ws-icon-yt-klein.webp" alt="" width="64" height="64" loading="lazy" /></a>
+            <a href="https://www.tiktok.com/@lohrverlag" target="_blank" rel="noopener" aria-label="TikTok"><img src="/assets/website-elements/ws-icon-tt-klein.webp" alt="" width="64" height="64" loading="lazy" /></a>
+          </div>
           <div class="shop-row">
             <div class="field" id="modal-variant-wrap">
               <label for="modal-variant">Variante</label>
@@ -2216,7 +2247,7 @@ body{
 
     function renderCart() {
       cartWrap.innerHTML = "";
-      cartEmpty.style.display = cart.length ? "none" : "block";
+      cartEmpty.style.display = "none"; // leere Auswahl ohne Text
 
       cart.forEach((it, idx) => {
         const box = document.createElement("div");
@@ -2361,17 +2392,17 @@ body{
       // order has at least 2 items total.
       if (goodyWrap) goodyWrap.style.display = cartTotalQty() >= 2 ? "" : "none";
 
-      if (buyBtn) buyBtn.disabled = !ok;
+      if (buyBtn) buyBtn.setAttribute("aria-disabled", String(!ok));
 
       if (!ok) {
-        if (buyHint) buyHint.textContent = "Fügen Sie mindestens einen Artikel hinzu, dann können Sie Ihre Anfrage senden.";
+        if (buyHint) buyHint.textContent = "";
         return;
       }
 
       const needsPickup = cart.some(x => x.pickupRequired);
       if (buyHint) buyHint.textContent = needsPickup
         ? "Hinweis: Mindestens ein Artikel erfordert Abholung (steht in der Auswahl)."
-        : "Klicken Sie auf „Anfrage senden“, um die E-Mail zu öffnen.";
+        : "";
     }
 // The only place a variant's price is looked up — always from the
 // product's own priceByVariant map (built once when the product list
@@ -2715,7 +2746,18 @@ function openProductModal(p, opts = {}) {
     }
   }
   modalImg.innerHTML = "";
-  modalImg.appendChild(buildGallery(safeImages(p), p.name || p.id));
+  // Video zuerst: steht ein Film beim Produkt, startet er im Popup sofort (stumm,
+  // Browser erlauben selbststartende Videos nur ohne Ton)
+  const medien = safeImages(p);
+  const filme = medien.filter(isVideoPath);
+  modalImg.appendChild(buildGallery([...filme, ...medien.filter(m => !isVideoPath(m))], p.name || p.id));
+  const film = modalImg.querySelector("video.gallery-img");
+  if (filme.length && film) {
+    film.muted = true; film.loop = true; film.autoplay = true;
+    film.play().catch(() => {});
+  }
+  modalImg.closest(".modal")?.classList.toggle("hat-film", filme.length > 0);
+  modalImg.classList.toggle("has-video-current", filme.length > 0); // erste Ansicht ist der Film
 
   // status line
   modalStatus.textContent = p.updated ? `Aktualisiert: ${p.updated}` : "";
@@ -2932,6 +2974,7 @@ function openProductModal(p, opts = {}) {
 }
 
     function closeProductModal() {
+      modalBackdrop.querySelectorAll("video").forEach(v => v.pause());
       modalBackdrop.classList.remove("is-open");
       document.body.style.overflow = "";
       activeProduct = null;
@@ -3238,7 +3281,14 @@ function closeCheckoutModal() {
   document.body.style.overflow = "";
 }
 
-buyBtn?.addEventListener("click", openCheckoutModal);
+// Leere Auswahl: kurzer Hinweis am Knopf statt Dauertext im Kasten
+buyBtn?.addEventListener("click", () => {
+  if (cart.length) { openCheckoutModal(); return; }
+  if (buyHint) {
+    buyHint.textContent = "Fügen Sie mindestens einen Artikel hinzu, dann können Sie Ihre Anfrage senden.";
+    clearTimeout(buyHint._weg); buyHint._weg = setTimeout(() => { buyHint.textContent = ""; }, 4000);
+  }
+});
 
 checkoutClose?.addEventListener("click", closeCheckoutModal);
 checkoutBackdrop?.addEventListener("click", (e) => { if (e.target === checkoutBackdrop) closeCheckoutModal(); });

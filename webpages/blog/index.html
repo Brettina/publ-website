@@ -591,13 +591,24 @@
     .page-blog .blog-head.page-hero{
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 40; /* ueber der Menueleiste, damit Linus' Kopf hineinragen darf */
       padding: 0 0 12px !important;
-      background: linear-gradient(#0f2e28, #0b2420) !important;
+      /* halbdurchsichtig: weggescrollte Artikel scheinen durch */
+      background: linear-gradient(rgba(15,46,40,.62), rgba(11,36,32,.72)) !important;
       border-bottom: 2px solid #8a6a3a;
       box-shadow: 0 10px 18px rgba(0,0,0,.35);
     }
-    .page-blog .blog-head .blog-controls{ transform: none; padding: 0 12px; }
+    .page-blog .blog-head .blog-controls{ transform: none; padding: 0 12px; position: relative; z-index: 5; }
+    /* weniger Leerraum: Bild ragt oben in die Menueleiste, Suche und Filter
+       liegen ueber dem unteren Bildrand (Linus' Beine, leerer Platz unter dem Tisch) */
+    @media (min-width: 761px){
+      .page-blog .lb-kopf{ margin-top: -88px; }
+      .page-blog .blog-head.page-hero{ top: 88px; } /* beim Haften bleibt Platz fuer den hinausragenden Bildteil */
+      .page-blog .blog-head .blog-controls{ margin-top: -74px; }
+    }
+    @media (max-width: 760px){
+      .page-blog .blog-head .blog-controls{ margin-top: -26px; }
+    }
     @media (max-width: 899px){
       .page-blog .blog-head .blog-controls{ grid-template-columns: 1fr 0.8fr; gap: 8px; margin-top: 6px; }
     }
@@ -1151,7 +1162,12 @@
     // Kopf- und Fusszeile werden nachgeladen und verschieben die Seite ohne
     // Scroll-Ereignis: bei jeder Groessenaenderung der Seite neu zeichnen
     window.addEventListener("load", spaeter);
-    if (window.ResizeObserver) new ResizeObserver(spaeter).observe(document.body);
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(spaeter);
+      ["header-slot", "main"].forEach(id => { const el = document.getElementById(id); if (el) ro.observe(el); });
+      ro.observe(document.documentElement);
+    }
+    [300, 1000, 2500].forEach(ms => setTimeout(spaeter, ms)); // falls Schriften spaeter nachladen
     zeichnen();
   })();
   </script>
