@@ -613,10 +613,18 @@
       pointer-events: auto;
     }
     .lb-lampe:active{ cursor: grabbing; }
-    .lb-lampe:focus-visible{ outline: 4px dashed #f0d58c; outline-offset: 4px; }
+    .lb-lampe:focus, .lb-lampe:focus-visible{ outline: none; }
+    .lb-lampe.per-tastatur:focus-visible{ outline: 4px dashed #f0d58c; outline-offset: 4px; }
     /* Licht am Bildschirm, nicht am Artikel: Lampe bleibt beim Scrollen so
        eingestellt, die Artikel laufen darunter durch (unter dem haftenden Kopf) */
-    .lb-kegel{ position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 25; mix-blend-mode: screen; }
+    /* Licht auf der Artikelwand: Umgebung leicht abgedunkelt, warmer Schein dort,
+       wo der Kegel auftrifft (--lx/--ly setzt das Skript, Bildschirmkoordinaten) */
+    .lb-schatten, .lb-schein{ position: fixed; inset: 0; pointer-events: none; z-index: 1100; }
+    .lb-schatten{ background: radial-gradient(circle at var(--lx, 50%) var(--ly, 60%), transparent 0 200px, rgba(0,8,6,.34) 520px); }
+    .lb-schein{ background: radial-gradient(circle at var(--lx, 50%) var(--ly, 60%), rgba(255,206,130,.28) 0, rgba(255,206,130,.09) 170px, transparent 300px); mix-blend-mode: screen; }
+    .licht-aus .lb-schatten, .licht-aus .lb-schein{ display: none; }
+    /* Lichtkegel liegt im Kopfbereich direkt unter der Lampe (z-index 29 < 30) */
+    .lb-kegel{ position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 29; mix-blend-mode: screen; }
   </style>
 </head>
 
@@ -632,9 +640,18 @@
         <div class="lb-bild" id="lb-bild">
           <img src="/assets/website-elements/blog-kopf2-klein.webp" width="1400" height="572" fetchpriority="high"
                alt="Schreibtisch von Prof. Dr. Linus Springinsfeld mit Büchern, Messingschild „Blog“, Tintenfass und Teetasse; rechts Linus selbst, nachdenklich" />
+          <svg class="lb-kegel" id="lb-kegel" aria-hidden="true">
+    <defs>
+      <linearGradient id="lb-kegel-verlauf" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#ffd896" stop-opacity=".55" />
+        <stop offset="1" stop-color="#ffd896" stop-opacity=".04" />
+      </linearGradient>
+    </defs>
+    <polygon id="lb-kegel-form" fill="url(#lb-kegel-verlauf)" points="0,0 0,0 0,0" />
+  </svg>
           <div class="lb-gelenk" id="lb-gelenk">
-            <img id="lb-unterarm" src="/assets/website-elements/blog-lampe-unterarm-klein.webp" width="212" height="313" alt="" />
             <img id="lb-sockel" src="/assets/website-elements/blog-lampe-sockel-klein.webp" width="212" height="313" alt="" />
+            <img id="lb-unterarm" src="/assets/website-elements/blog-lampe-unterarm-klein.webp" width="212" height="313" alt="" />
             <img id="lb-schere" src="/assets/website-elements/blog-lampe-arm-klein.webp" width="151" height="288" alt="" />
             <div class="lb-kopfteil" id="lb-kopfteil">
               <img src="/assets/website-elements/blog-lampe-kopf-klein.webp" width="234" height="164" alt="" />
@@ -667,6 +684,8 @@
     <section class="section" aria-labelledby="posts-title">
       <h2 id="posts-title">Artikel</h2>
       <div id="posts" class="blog-list" aria-live="polite"></div>
+      <div class="lb-schatten" aria-hidden="true"></div>
+      <div class="lb-schein" aria-hidden="true"></div>
       <div id="scroll-sentinel" aria-hidden="true" style="height:1px;"></div>
 
 
@@ -677,15 +696,6 @@
       </div>
     </section>
   </main>
-  <svg class="lb-kegel" id="lb-kegel" aria-hidden="true">
-    <defs>
-      <linearGradient id="lb-kegel-verlauf" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#ffd896" stop-opacity=".55" />
-        <stop offset="1" stop-color="#ffd896" stop-opacity=".04" />
-      </linearGradient>
-    </defs>
-    <polygon id="lb-kegel-form" fill="url(#lb-kegel-verlauf)" points="0,0 0,0 0,0" />
-  </svg>
 
   <div id="footer-slot"></div>
 
@@ -961,6 +971,7 @@
     const schere = document.getElementById("lb-schere");
     const kopf = document.getElementById("lb-kopfteil");
     const kegel = document.getElementById("lb-kegel-form");
+    const wand = document.querySelector('.section[aria-labelledby="posts-title"]');
     const verlauf = document.getElementById("lb-kegel-verlauf");
     if (!griff || !gelenk || !kegel) return;
     const GRAD = Math.PI / 180;
@@ -972,7 +983,6 @@
     const L2 = Math.hypot(S_ENDE[0] - S_DREH[0], S_ENDE[1] - S_DREH[1]);
     const ARM0 = Math.atan2(S_ENDE[1] - S_DREH[1], S_ENDE[0] - S_DREH[0]);
     const K_DREH = [10, 137], K_BIRNE = [160, 131], LICHT0 = 61 * GRAD;
-    const KOPF_W = Math.PI / 2 - LICHT0; // Schirm zeigt nach unten
 
     const SPEICHER = "blogLampe3";
     let zustand = { x: 430, y: -40, an: true }; // Grundstellung: Kopf ueber dem Tisch
@@ -981,15 +991,22 @@
     const k = () => bild.clientWidth * 0.1286 / 133;
 
     function loesen(tx, ty) {
-      let dx = tx - J0[0], dy = ty - J0[1], d = Math.hypot(dx, dy);
-      const dMin = Math.abs(L2 - L1) + 1;
-      if (d < dMin) { dx *= dMin / (d || 1); dy *= dMin / (d || 1); d = dMin; }
+      // Arme werden nie gestreckt: weiter entfernte Ziele erreicht der Kopf nur
+      // bis zur vollen Armlaenge. Sehr nahe Ziele stauchen die Schere (Perspektive).
+      let dx = tx - J0[0], dy = ty - J0[1], d = Math.hypot(dx, dy) || 1;
       const th = Math.atan2(dy, dx);
+      const dMax = L1 + L2 - 0.5;
+      if (d > dMax) { dx *= dMax / d; dy *= dMax / d; d = dMax; }
       let r1, r2, dehnung = 1;
-      if (d >= L1 + L2) {
-        r1 = r2 = th; dehnung = Math.min(6, (d - L1) / L2);
-      } else {
-        const a = Math.acos((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d));
+      const dMin = L2 - L1 + 1;
+      if (d < dMin) {
+        // Schere so weit stauchen, dass das Dreieck wieder schliesst (hoechstens auf 45 %)
+        dehnung = Math.max(0.45, (d + L1 * 0.9) / L2);
+      }
+      const l2 = L2 * dehnung;
+      {
+        const c = Math.min(1, Math.max(-1, (L1 * L1 + d * d - l2 * l2) / (2 * L1 * d)));
+        const a = Math.acos(c);
         const kand = [th - a, th + a].map(w => [w, J0[1] + L1 * Math.sin(w)]);
         r1 = kand[0][1] <= kand[1][1] ? kand[0][0] : kand[1][0]; // Ellbogen oben
         const j1x = J0[0] + L1 * Math.cos(r1), j1y = J0[1] + L1 * Math.sin(r1);
@@ -1005,17 +1022,29 @@
       const ende = [j1[0] + L2 * dehnung * Math.cos(r2), j1[1] + L2 * dehnung * Math.sin(r2)];
       unterarm.style.transform = `translate(${J0[0]}px,${J0[1]}px) rotate(${r1 - R1_0}rad) translate(${-J0[0]}px,${-J0[1]}px)`;
       schere.style.transform = `translate(${j1[0]}px,${j1[1]}px) rotate(${r2 + Math.PI / 2}rad) scaleY(${dehnung}) rotate(${-(ARM0 + Math.PI / 2)}rad) translate(${-S_DREH[0]}px,${-S_DREH[1]}px)`;
-      kopf.style.transform = `translate(${ende[0]}px,${ende[1]}px) rotate(${KOPF_W}rad) translate(${-K_DREH[0]}px,${-K_DREH[1]}px)`;
-      // Lichtkegel aus der Gluehbirne senkrecht nach unten
-      if (!zustand.an) { kegel.setAttribute("points", "0,0 0,0 0,0"); return; }
+      // Kopf neigt sich vom Seitenmittelpunkt weg: links stehend leuchtet er
+      // die linke Artikelwand an, rechts die rechte
       const g = gelenk.getBoundingClientRect(), s = k();
+      const px = g.left + ende[0] * s, py = g.top + ende[1] * s;
+      const mitte = wand ? wand.getBoundingClientRect() : { left: 0, width: window.innerWidth };
+      const cx = mitte.left + mitte.width / 2;
+      const lang = Math.max(300, window.innerHeight * 0.5);
+      let phi = Math.atan2(lang, (px - cx) * 0.9);
+      phi = Math.min(150 * GRAD, Math.max(30 * GRAD, phi));
+      const kopfW = phi - LICHT0;
+      kopf.style.transform = `translate(${ende[0]}px,${ende[1]}px) rotate(${kopfW}rad) translate(${-K_DREH[0]}px,${-K_DREH[1]}px)`;
+      if (wand) wand.classList.toggle("licht-aus", !zustand.an);
+      if (!zustand.an) { kegel.setAttribute("points", "0,0 0,0 0,0"); return; }
       const bx = K_BIRNE[0] - K_DREH[0], by = K_BIRNE[1] - K_DREH[1];
-      const hx = g.left + (ende[0] + bx * Math.cos(KOPF_W) - by * Math.sin(KOPF_W)) * s;
-      const hy = g.top + (ende[1] + bx * Math.sin(KOPF_W) + by * Math.cos(KOPF_W)) * s;
-      const lang = Math.max(260, window.innerHeight * 0.45), breit = 150, r0 = 40 * s;
-      kegel.setAttribute("points", `${hx - r0},${hy} ${hx + r0},${hy} ${hx + breit},${hy + lang} ${hx - breit},${hy + lang}`);
+      const hx = px + (bx * Math.cos(kopfW) - by * Math.sin(kopfW)) * s;
+      const hy = py + (bx * Math.sin(kopfW) + by * Math.cos(kopfW)) * s;
+      const fx = hx + Math.cos(phi) * lang, fy = hy + Math.sin(phi) * lang;
+      const nx = -Math.sin(phi), ny = Math.cos(phi), breit = 160, r0 = 36 * s;
+      kegel.setAttribute("points", [[hx + nx * r0, hy + ny * r0], [fx + nx * breit, fy + ny * breit],
+        [fx - nx * breit, fy - ny * breit], [hx - nx * r0, hy - ny * r0]].map(p => p.map(Math.round).join(",")).join(" "));
       verlauf.setAttribute("x1", hx); verlauf.setAttribute("y1", hy);
-      verlauf.setAttribute("x2", hx); verlauf.setAttribute("y2", hy + lang);
+      verlauf.setAttribute("x2", fx); verlauf.setAttribute("y2", fy);
+      if (wand) { wand.style.setProperty("--lx", fx + "px"); wand.style.setProperty("--ly", fy + "px"); }
     }
 
     let ziehen = false, gezogen = false, versatz = [0, 0], start = [0, 0];
@@ -1043,7 +1072,9 @@
       if (gezogen) { gezogen = false; return; }
       zustand.an = !zustand.an; speichern(); zeichnen();
     });
+    griff.addEventListener("pointerdown", () => griff.classList.remove("per-tastatur"));
     griff.addEventListener("keydown", (e) => {
+      griff.classList.add("per-tastatur");
       const schritt = { ArrowLeft: [-25, 0], ArrowRight: [25, 0], ArrowUp: [0, -25], ArrowDown: [0, 25] }[e.key];
       if (!schritt) return;
       e.preventDefault();
