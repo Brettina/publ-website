@@ -229,15 +229,13 @@
     /* Gelenklampe aus drei Teilen (blog-lampe-fuss/-arm/-kopf), Koordinaten in
        Pixeln der Teilbilder; --k skaliert auf die Bildbreite, --a dreht den Arm,
        --h den Kopf (setzt das Skript). Standort aus dem Vergleichsbild mit Lampe. */
+    /* Gelenklampe: Sockel fest, Unterarm, Scherenarm und Kopf positioniert das
+       Skript (inverse Kinematik); Koordinaten in Pixeln der Teilbilder, --k skaliert */
     .lb-gelenk{ position: absolute; left: 2.31%; top: 23.9%; width: 212px; height: 313px;
-      transform-origin: 0 0; transform: scale(var(--k, .5)); pointer-events: none; z-index: 2; }
-    .lb-gelenk img{ position: absolute; display: block; max-width: none; }
-    .lb-gelenk .lb-fuss{ left: 0; top: 0; }
-    .lb-arm{ position: absolute; left: 164px; top: -253px; width: 151px; height: 288px;
-      transform-origin: 21px 268px; transform: rotate(var(--a, 20deg)); }
-    .lb-kopfteil{ position: absolute; left: 118px; top: -117px; width: 234px; height: 164px;
-      transform-origin: 10px 137px; transform: rotate(var(--h, 0deg)); }
-    .lb-punkt{ position: absolute; width: 0; height: 0; }
+      transform-origin: 0 0; transform: scale(var(--k, .5)); pointer-events: none; z-index: 30; }
+    .lb-gelenk > *{ position: absolute; left: 0; top: 0; display: block; max-width: none; transform-origin: 0 0; }
+    .lb-kopfteil{ width: 234px; height: 164px; }
+    .lb-kopfteil img{ display: block; }
     .blog-head .blog-controls{ grid-column: 1 / -1; transform: rotate(.6deg); margin-top: 14px; }
     .blog-head .field label{ color: #f1e6cc; font-size: .95rem; }
     .blog-head input, .blog-head select{
@@ -316,16 +314,24 @@
     }
     .page-blog .post-paper{ cursor: pointer; }
     /* Lesesymbol unten rechts: hier geht es weiter */
+    /* Weiterlesen: Messingplakette mit Buch, ragt ueber die Ecke unten rechts */
     .page-blog .post-lesen{
       position: absolute;
-      right: 2px;
-      bottom: -6px;
-      width: 30px;
-      height: 30px;
-      fill: rgba(239,227,196,.6);
-      stroke: #6b3a14;
-      stroke-width: 1.4;
+      right: calc(var(--b, 100) * var(--sr, 30) / 248 * -1cqw - 16px);
+      bottom: calc(var(--b, 100) * var(--bb, var(--sb, 40)) / 248 * -1cqw - 16px);
+      width: 54px;
+      height: 54px;
+      padding: 11px;
+      box-sizing: border-box;
+      border-radius: 50%;
+      border: 2px solid #6b4a1c;
+      background: radial-gradient(circle at 35% 30%, #f3d98c, #c49a45 55%, #7a5a22);
+      box-shadow: 0 4px 10px rgba(0,0,0,.45), inset 0 1px 2px rgba(255,255,255,.5);
+      fill: rgba(255,246,220,.85);
+      stroke: #3d2a0e;
+      stroke-width: 1.5;
       stroke-linejoin: round;
+      z-index: 3;
       transition: transform .25s;
     }
     .page-blog .post-paper:hover .post-lesen{ transform: scale(1.15) rotate(-4deg); }
@@ -339,7 +345,7 @@
     .page-blog .post{ container-type: inline-size; }
     .page-blog .post-paper{
       --b: 100;
-      --st: 100; --sr: 30; --sb: 45; --sl: 30;
+      --st: 105; --sr: 30; --sb: 40; --sl: 30; --bt: 34; --bb: 36; /* Urkunde: Text ab Innenrahmen, unter dem Stempel */
       --bild: url("/assets/website-elements/blog-karte-zier-klein.webp");
       position: relative;
       z-index: 1;
@@ -347,8 +353,10 @@
       padding: 2px 12px 4px;
       color: #24180c;
       border-style: solid;
-      border-width: calc(var(--b) * var(--st) / 248 * 1cqw) calc(var(--b) * var(--sr) / 248 * 1cqw)
-                    calc(var(--b) * var(--sb) / 248 * 1cqw) calc(var(--b) * var(--sl) / 248 * 1cqw);
+      /* Randdicke (--bt/--bb) kann kleiner sein als der Bildschnitt: dann laeuft
+         der Text unter Zierelementen wie dem Stempel hindurch */
+      border-width: calc(var(--b) * var(--bt, var(--st)) / 248 * 1cqw) calc(var(--b) * var(--sr) / 248 * 1cqw)
+                    calc(var(--b) * var(--bb, var(--sb)) / 248 * 1cqw) calc(var(--b) * var(--sl) / 248 * 1cqw);
       border-image-source: var(--bild);
       border-image-slice: var(--st) var(--sr) var(--sb) var(--sl) fill;
       border-image-width: calc(var(--b) * var(--st) / 248 * 1cqw) calc(var(--b) * var(--sr) / 248 * 1cqw)
@@ -358,9 +366,9 @@
       transform: rotate(var(--blatt, 1.5deg));
       filter: drop-shadow(0 10px 14px rgba(0,0,0,.5));
     }
-    .page-blog .post:nth-child(4n+2) .post-paper{ --st: 50; --sr: 40; --sb: 100; --sl: 40; --bild: url("/assets/website-elements/blog-karte-siegel-klein.webp"); }
-    .page-blog .post:nth-child(4n+3) .post-paper{ --st: 110; --sr: 20; --sb: 110; --sl: 20; --bild: url("/assets/website-elements/blog-karte-liniert-klein.webp"); }
-    .page-blog .post:nth-child(4n+4) .post-paper{ --st: 75; --sr: 35; --sb: 40; --sl: 35; --bild: url("/assets/website-elements/blog-karte-klammer-klein.webp"); }
+    .page-blog .post:nth-child(4n+2) .post-paper{ --st: 50; --sr: 40; --sb: 100; --sl: 40; --bt: initial; --bb: initial; --bild: url("/assets/website-elements/blog-karte-siegel-klein.webp"); }
+    .page-blog .post:nth-child(4n+3) .post-paper{ --st: 110; --sr: 20; --sb: 110; --sl: 20; --bt: initial; --bb: initial; --bild: url("/assets/website-elements/blog-karte-liniert-klein.webp"); }
+    .page-blog .post:nth-child(4n+4) .post-paper{ --st: 75; --sr: 35; --sb: 40; --sl: 35; --bt: initial; --bb: initial; --bild: url("/assets/website-elements/blog-karte-klammer-klein.webp"); }
     /* lange Texte auf der Karte kuerzen, ganzer Text im Artikelfenster */
     .page-blog .post-content{ max-height: 15em; overflow: hidden; }
     .page-blog .post-content.is-gekuerzt{
@@ -466,17 +474,6 @@
       .page-blog .post:first-child:focus-within .post-content{ opacity: 1; }
     }
     .page-blog .post:first-child .post-title{ font-size: clamp(1.4rem, 2.4vw, 1.9rem); }
-    .page-blog .post:first-child::after{
-      content: "";
-      position: absolute;
-      right: 1%;
-      bottom: -22px;
-      width: 70px;
-      height: 118px;
-      background: url("/assets/website-elements/linus-siegel-klein.webp") center / contain no-repeat;
-      transform: rotate(12deg);
-      z-index: 3;
-    }
     .page-blog .post:first-child::before{
       content: "";
       position: absolute;
@@ -619,16 +616,7 @@
     .lb-lampe:focus-visible{ outline: 4px dashed #f0d58c; outline-offset: 4px; }
     /* Licht am Bildschirm, nicht am Artikel: Lampe bleibt beim Scrollen so
        eingestellt, die Artikel laufen darunter durch (unter dem haftenden Kopf) */
-    .lb-schatten, .lb-schein{
-      position: fixed; inset: 0; pointer-events: none; z-index: 1100;
-    }
-    .lb-schatten{ background: radial-gradient(circle at var(--lx, 50%) var(--ly, 220px), transparent 0 190px, rgba(0,8,6,.34) 470px); }
-    .lb-schein{
-      background: radial-gradient(circle at var(--lx, 50%) var(--ly, 220px), rgba(255,206,130,.30) 0, rgba(255,206,130,.10) 150px, transparent 280px);
-      mix-blend-mode: screen;
-    }
     .lb-kegel{ position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 25; mix-blend-mode: screen; }
-    .licht-aus .lb-schatten, .licht-aus .lb-schein{ display: none; }
   </style>
 </head>
 
@@ -645,17 +633,13 @@
           <img src="/assets/website-elements/blog-kopf2-klein.webp" width="1400" height="572" fetchpriority="high"
                alt="Schreibtisch von Prof. Dr. Linus Springinsfeld mit Büchern, Messingschild „Blog“, Tintenfass und Teetasse; rechts Linus selbst, nachdenklich" />
           <div class="lb-gelenk" id="lb-gelenk">
-            <img class="lb-fuss" src="/assets/website-elements/blog-lampe-fuss-klein.webp" width="212" height="313" alt="" />
-            <span class="lb-punkt" id="lb-j1" style="left:185px; top:15px;"></span>
-            <div class="lb-arm">
-              <img src="/assets/website-elements/blog-lampe-arm-klein.webp" width="151" height="288" alt="" />
-              <span class="lb-punkt" id="lb-ansatz" style="left:128px; top:20px;"></span>
-              <div class="lb-kopfteil">
-                <img src="/assets/website-elements/blog-lampe-kopf-klein.webp" width="234" height="164" alt="" />
-                <span class="lb-punkt" id="lb-birne" style="left:160px; top:131px;"></span>
-                <button type="button" class="lb-lampe" id="lb-lampe"
-                        aria-label="Schreibtischlampe: ziehen, um einen Artikel zu beleuchten; antippen zum Ein- und Ausschalten; mit Pfeiltasten verschieben"></button>
-              </div>
+            <img id="lb-unterarm" src="/assets/website-elements/blog-lampe-unterarm-klein.webp" width="212" height="313" alt="" />
+            <img id="lb-sockel" src="/assets/website-elements/blog-lampe-sockel-klein.webp" width="212" height="313" alt="" />
+            <img id="lb-schere" src="/assets/website-elements/blog-lampe-arm-klein.webp" width="151" height="288" alt="" />
+            <div class="lb-kopfteil" id="lb-kopfteil">
+              <img src="/assets/website-elements/blog-lampe-kopf-klein.webp" width="234" height="164" alt="" />
+              <button type="button" class="lb-lampe" id="lb-lampe"
+                      aria-label="Schreibtischlampe: Lampenkopf ziehen, antippen zum Ein- und Ausschalten, mit Pfeiltasten verschieben"></button>
             </div>
           </div>
         </div>
@@ -685,8 +669,6 @@
       <div id="posts" class="blog-list" aria-live="polite"></div>
       <div id="scroll-sentinel" aria-hidden="true" style="height:1px;"></div>
 
-      <div class="lb-schatten" aria-hidden="true"></div>
-      <div class="lb-schein" aria-hidden="true"></div>
 
       <div id="empty" class="card empty" style="display:none;">
         <p class="fineprint" style="margin:0;">
@@ -967,101 +949,111 @@
     })();
   </script>
   <script>
-  // Schreibtischlampe: Lichtfleck ziehen und abstellen, Licht ein/aus.
-  // Position wird im Browser gemerkt (localStorage, nicht uebertragen).
+  // Schreibtischlampe: Lampenkopf ueberall hin ziehen, Unterarm und Scherenarm
+  // folgen per inverser Kinematik (zwei Gelenke; ist das Ziel weiter weg,
+  // zieht sich die Schere auseinander). Licht faellt aus dem Schirm nach unten.
+  // Stellung bleibt beim Scrollen und wird im Browser gemerkt (localStorage).
   (function () {
     const griff = document.getElementById("lb-lampe");
-    const bereich = document.querySelector('.section[aria-labelledby="posts-title"]');
-    const kegel = document.getElementById("lb-kegel-form");
-    const verlauf = document.getElementById("lb-kegel-verlauf");
-    if (!griff || !bereich || !kegel) return;
-    const SPEICHER = "blogLampe2";
-    // x: Anteil der Fensterbreite, y: Abstand unter dem Blog-Kopf in Pixeln
-    let zustand = { x: 0.6, y: 160, an: true };
-    try { Object.assign(zustand, JSON.parse(localStorage.getItem(SPEICHER) || "{}")); } catch (e) {}
-
-    function speichern() { try { localStorage.setItem(SPEICHER, JSON.stringify(zustand)); } catch (e) {} }
-
-    // Gelenklampe auf den Lichtfleck ausrichten. Winkel in Grad; Grundstellung
-    // der Teilbilder: Arm zeigt -66.7 Grad, Lichtrichtung des Kopfes 61 Grad.
     const gelenk = document.getElementById("lb-gelenk");
     const bild = document.getElementById("lb-bild");
-    const ARM0 = -66.7, LICHT0 = 61;
-    const mitte = (el) => { const r = el.getBoundingClientRect(); return [r.left, r.top]; };
-    function ausrichten(fx, fy) {
-      if (!gelenk) return;
-      gelenk.style.setProperty("--k", (bild.clientWidth * 0.1286 / 133).toFixed(4));
-      const [jx, jy] = mitte(document.getElementById("lb-j1"));
-      // Arm schwenkt Richtung Lichtfleck, begrenzt, damit der Kopf im Bild bleibt
-      const richtung = Math.atan2(fy - jy, fx - jx) * 180 / Math.PI;
-      const arm = Math.min(20, Math.max(-50, richtung - 45));
-      const a = arm - ARM0;
-      gelenk.style.setProperty("--a", a.toFixed(1) + "deg");
-      const [ax, ay] = mitte(document.getElementById("lb-ansatz"));
-      const licht = Math.atan2(fy - ay, fx - ax) * 180 / Math.PI;
-      gelenk.style.setProperty("--h", (licht - LICHT0 - a).toFixed(1) + "deg");
+    const unterarm = document.getElementById("lb-unterarm");
+    const schere = document.getElementById("lb-schere");
+    const kopf = document.getElementById("lb-kopfteil");
+    const kegel = document.getElementById("lb-kegel-form");
+    const verlauf = document.getElementById("lb-kegel-verlauf");
+    if (!griff || !gelenk || !kegel) return;
+    const GRAD = Math.PI / 180;
+    // Masse aus den Teilbildern (halbe Originalgroesse)
+    const J0 = [60, 155], J1_0 = [187, 15];
+    const L1 = Math.hypot(J1_0[0] - J0[0], J1_0[1] - J0[1]);
+    const R1_0 = Math.atan2(J1_0[1] - J0[1], J1_0[0] - J0[0]);
+    const S_DREH = [21, 268], S_ENDE = [128, 20];
+    const L2 = Math.hypot(S_ENDE[0] - S_DREH[0], S_ENDE[1] - S_DREH[1]);
+    const ARM0 = Math.atan2(S_ENDE[1] - S_DREH[1], S_ENDE[0] - S_DREH[0]);
+    const K_DREH = [10, 137], K_BIRNE = [160, 131], LICHT0 = 61 * GRAD;
+    const KOPF_W = Math.PI / 2 - LICHT0; // Schirm zeigt nach unten
+
+    const SPEICHER = "blogLampe3";
+    let zustand = { x: 430, y: -40, an: true }; // Grundstellung: Kopf ueber dem Tisch
+    try { Object.assign(zustand, JSON.parse(localStorage.getItem(SPEICHER) || "{}")); } catch (e) {}
+    const speichern = () => { try { localStorage.setItem(SPEICHER, JSON.stringify(zustand)); } catch (e) {} };
+    const k = () => bild.clientWidth * 0.1286 / 133;
+
+    function loesen(tx, ty) {
+      let dx = tx - J0[0], dy = ty - J0[1], d = Math.hypot(dx, dy);
+      const dMin = Math.abs(L2 - L1) + 1;
+      if (d < dMin) { dx *= dMin / (d || 1); dy *= dMin / (d || 1); d = dMin; }
+      const th = Math.atan2(dy, dx);
+      let r1, r2, dehnung = 1;
+      if (d >= L1 + L2) {
+        r1 = r2 = th; dehnung = Math.min(6, (d - L1) / L2);
+      } else {
+        const a = Math.acos((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d));
+        const kand = [th - a, th + a].map(w => [w, J0[1] + L1 * Math.sin(w)]);
+        r1 = kand[0][1] <= kand[1][1] ? kand[0][0] : kand[1][0]; // Ellbogen oben
+        const j1x = J0[0] + L1 * Math.cos(r1), j1y = J0[1] + L1 * Math.sin(r1);
+        r2 = Math.atan2(J0[1] + dy - j1y, J0[0] + dx - j1x);
+      }
+      return { r1, r2, dehnung };
     }
 
     function zeichnen() {
-      bereich.classList.toggle("licht-aus", !zustand.an);
-      const kopfUnten = document.querySelector(".blog-head").getBoundingClientRect().bottom;
-      const fx = zustand.x * window.innerWidth;
-      const fy = Math.min(kopfUnten + zustand.y, window.innerHeight - 40);
-      bereich.style.setProperty("--lx", fx + "px");
-      bereich.style.setProperty("--ly", fy + "px");
-      ausrichten(fx, fy);
+      gelenk.style.setProperty("--k", k().toFixed(4));
+      const { r1, r2, dehnung } = loesen(zustand.x, zustand.y);
+      const j1 = [J0[0] + L1 * Math.cos(r1), J0[1] + L1 * Math.sin(r1)];
+      const ende = [j1[0] + L2 * dehnung * Math.cos(r2), j1[1] + L2 * dehnung * Math.sin(r2)];
+      unterarm.style.transform = `translate(${J0[0]}px,${J0[1]}px) rotate(${r1 - R1_0}rad) translate(${-J0[0]}px,${-J0[1]}px)`;
+      schere.style.transform = `translate(${j1[0]}px,${j1[1]}px) rotate(${r2 + Math.PI / 2}rad) scaleY(${dehnung}) rotate(${-(ARM0 + Math.PI / 2)}rad) translate(${-S_DREH[0]}px,${-S_DREH[1]}px)`;
+      kopf.style.transform = `translate(${ende[0]}px,${ende[1]}px) rotate(${KOPF_W}rad) translate(${-K_DREH[0]}px,${-K_DREH[1]}px)`;
+      // Lichtkegel aus der Gluehbirne senkrecht nach unten
       if (!zustand.an) { kegel.setAttribute("points", "0,0 0,0 0,0"); return; }
-      // Kegel von der Gluehbirne zum Lichtfleck (Bildschirmkoordinaten)
-      const [hx, hy] = mitte(document.getElementById("lb-birne"));
-      const dx = fx - hx, dy = fy - hy, laenge = Math.hypot(dx, dy) || 1;
-      const nx = -dy / laenge, ny = dx / laenge, r = 150, r0 = 12;
-      kegel.setAttribute("points", [
-        [hx + nx * r0, hy + ny * r0], [fx + nx * r, fy + ny * r],
-        [fx - nx * r, fy - ny * r], [hx - nx * r0, hy - ny * r0]
-      ].map(p => p.map(Math.round).join(",")).join(" "));
+      const g = gelenk.getBoundingClientRect(), s = k();
+      const bx = K_BIRNE[0] - K_DREH[0], by = K_BIRNE[1] - K_DREH[1];
+      const hx = g.left + (ende[0] + bx * Math.cos(KOPF_W) - by * Math.sin(KOPF_W)) * s;
+      const hy = g.top + (ende[1] + bx * Math.sin(KOPF_W) + by * Math.cos(KOPF_W)) * s;
+      const lang = Math.max(260, window.innerHeight * 0.45), breit = 150, r0 = 40 * s;
+      kegel.setAttribute("points", `${hx - r0},${hy} ${hx + r0},${hy} ${hx + breit},${hy + lang} ${hx - breit},${hy + lang}`);
       verlauf.setAttribute("x1", hx); verlauf.setAttribute("y1", hy);
-      verlauf.setAttribute("x2", fx); verlauf.setAttribute("y2", fy);
-    }
-    function setzeAus(clientX, clientY) {
-      const kopfUnten = document.querySelector(".blog-head").getBoundingClientRect().bottom;
-      zustand.x = Math.min(1, Math.max(0, clientX / window.innerWidth));
-      zustand.y = Math.max(40, clientY - kopfUnten);
-      zustand.an = true;
-      zeichnen();
+      verlauf.setAttribute("x2", hx); verlauf.setAttribute("y2", hy + lang);
     }
 
-    let ziehen = false, gezogen = false, start = null;
+    let ziehen = false, gezogen = false, versatz = [0, 0], start = [0, 0];
+    const lokal = (cx, cy) => { const g = gelenk.getBoundingClientRect(), s = k(); return [(cx - g.left) / s, (cy - g.top) / s]; };
     griff.addEventListener("pointerdown", (e) => {
       ziehen = true; gezogen = false; start = [e.clientX, e.clientY];
+      const [px, py] = lokal(e.clientX, e.clientY);
+      const { r1, r2, dehnung } = loesen(zustand.x, zustand.y);
+      const j1 = [J0[0] + L1 * Math.cos(r1), J0[1] + L1 * Math.sin(r1)];
+      const ende = [j1[0] + L2 * dehnung * Math.cos(r2), j1[1] + L2 * dehnung * Math.sin(r2)];
+      versatz = [px - ende[0], py - ende[1]];
+      zustand.x = ende[0]; zustand.y = ende[1];
       griff.setPointerCapture(e.pointerId);
     });
     griff.addEventListener("pointermove", (e) => {
       if (!ziehen) return;
-      if (!gezogen && Math.hypot(e.clientX - start[0], e.clientY - start[1]) < 6) return;
+      if (!gezogen && Math.hypot(e.clientX - start[0], e.clientY - start[1]) < 5) return;
       gezogen = true;
-      setzeAus(e.clientX, e.clientY);
+      const [px, py] = lokal(e.clientX, e.clientY);
+      zustand.x = px - versatz[0]; zustand.y = py - versatz[1];
+      zeichnen();
     });
-    griff.addEventListener("pointerup", () => {
-      ziehen = false;
-      if (gezogen) speichern();
-    });
+    griff.addEventListener("pointerup", () => { ziehen = false; if (gezogen) speichern(); });
     griff.addEventListener("click", () => {
-      if (gezogen) { gezogen = false; return; } // war ein Ziehen, kein Antippen
+      if (gezogen) { gezogen = false; return; }
       zustand.an = !zustand.an; speichern(); zeichnen();
     });
     griff.addEventListener("keydown", (e) => {
-      const schritt = { ArrowLeft: [-40, 0], ArrowRight: [40, 0], ArrowUp: [0, -40], ArrowDown: [0, 40] }[e.key];
+      const schritt = { ArrowLeft: [-25, 0], ArrowRight: [25, 0], ArrowUp: [0, -25], ArrowDown: [0, 25] }[e.key];
       if (!schritt) return;
       e.preventDefault();
-      zustand.x = Math.min(1, Math.max(0, zustand.x + schritt[0] / window.innerWidth));
-      zustand.y = Math.max(40, zustand.y + schritt[1]);
-      zustand.an = true; speichern(); zeichnen();
+      zustand.x += schritt[0]; zustand.y += schritt[1]; speichern(); zeichnen();
     });
     let geplant = false;
     const spaeter = () => { if (geplant) return; geplant = true; requestAnimationFrame(() => { geplant = false; zeichnen(); }); };
     window.addEventListener("scroll", spaeter, { passive: true });
     window.addEventListener("resize", spaeter);
-    if (window.ResizeObserver) new ResizeObserver(spaeter).observe(bereich);
+    const img = bild.querySelector("img"); if (img && !img.complete) img.addEventListener("load", spaeter);
     zeichnen();
   })();
   </script>
