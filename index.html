@@ -825,7 +825,7 @@
       .ew .ew-frage { flex-basis: auto; width: 100%; font-size: .92rem; }
     }
     .ew-trenner { clear: both; display: flex; align-items: center; gap: 14px; margin: 22px 0 18px; }
-    .ew-trenner::before, .ew-trenner::after { content: ""; flex: 1; height: 1px; background: var(--elli-gold); opacity: .7; }
+    .ew-trenner { justify-content: center; } /* nur das Buchsymbol, ohne Linie */
     .ew-trenner img { width: 44px; height: auto; }
     .ew-unsichtbar { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .ew-spalten { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
