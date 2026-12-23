@@ -582,6 +582,49 @@
       .page-blog .article-modal .post-meta{ padding-left: 8px; }
       .page-blog .post:not(:first-child){ margin-top: -50px; }
     }
+
+    /* Kopf mit Suche und Filter bleibt beim Scrollen oben stehen
+       (die Menueleiste scrollt auf dieser Seite mit weg) */
+    .page-blog .blog-head.page-hero{
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      padding: 0 0 12px !important;
+      background: linear-gradient(#0f2e28, #0b2420) !important;
+      border-bottom: 2px solid #8a6a3a;
+      box-shadow: 0 10px 18px rgba(0,0,0,.35);
+    }
+    .page-blog .blog-head .blog-controls{ transform: none; padding: 0 12px; }
+    @media (max-width: 899px){
+      .page-blog .blog-head .blog-controls{ grid-template-columns: 1fr 0.8fr; gap: 8px; margin-top: 6px; }
+    }
+    /* Artikelstapel in eigener Ebene, damit die Karten (z-index bis 1000)
+       nicht ueber den haftenden Kopf geraten */
+    .page-blog .section[aria-labelledby="posts-title"]{ position: relative; z-index: 1; }
+
+    /* Schreibtischlampe: Lampenkopf im Kopfbild ist ein Griff; ziehen setzt
+       den Lichtfleck auf einen Artikel, antippen schaltet das Licht um */
+    .lb-lampe{
+      position: absolute;
+      left: 12%; top: 10%; width: 13%; height: 40%;
+      border: 0; border-radius: 40%;
+      background: transparent;
+      cursor: grab;
+      touch-action: none;
+    }
+    .lb-lampe:active{ cursor: grabbing; }
+    .lb-lampe:focus-visible{ outline: 2px dashed #f0d58c; outline-offset: 2px; }
+    @media (max-width: 760px){ .lb-lampe{ left: 13%; top: 0; width: 19%; height: 55%; } }
+    .lb-schatten, .lb-schein{
+      position: absolute; inset: 0; pointer-events: none; z-index: 1100;
+    }
+    .lb-schatten{ background: radial-gradient(circle at var(--lx, 50%) var(--ly, 220px), transparent 0 190px, rgba(0,8,6,.34) 470px); }
+    .lb-schein{
+      background: radial-gradient(circle at var(--lx, 50%) var(--ly, 220px), rgba(255,206,130,.30) 0, rgba(255,206,130,.10) 150px, transparent 280px);
+      mix-blend-mode: screen;
+    }
+    .lb-kegel{ position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 25; mix-blend-mode: screen; }
+    .licht-aus .lb-schatten, .licht-aus .lb-schein{ display: none; }
   </style>
 </head>
 
@@ -599,6 +642,8 @@
                alt="Schreibtisch von Prof. Dr. Linus Springinsfeld mit Lampe, Büchern, Luftschiffskizze und Tasse; rechts Linus selbst, nachdenklich" />
         </picture>
         <h1>Blog</h1>
+        <button type="button" class="lb-lampe" id="lb-lampe"
+                aria-label="Schreibtischlampe: ziehen, um einen Artikel zu beleuchten; antippen zum Ein- und Ausschalten; mit Pfeiltasten verschieben"></button>
       </div>
 
       <div class="blog-controls">
@@ -625,6 +670,9 @@
       <div id="posts" class="blog-list" aria-live="polite"></div>
       <div id="scroll-sentinel" aria-hidden="true" style="height:1px;"></div>
 
+      <div class="lb-schatten" aria-hidden="true"></div>
+      <div class="lb-schein" aria-hidden="true"></div>
+
       <div id="empty" class="card empty" style="display:none;">
         <p class="fineprint" style="margin:0;">
           Keine Beiträge gefunden. (Wenn alles leer ist: prüfen, ob <code>/assets/work/blog/blog-index.json</code> existiert und Einträge enthält — <code>node assets/tools/generate-blog-feed.mjs</code> ausführen.)
@@ -632,6 +680,15 @@
       </div>
     </section>
   </main>
+  <svg class="lb-kegel" id="lb-kegel" aria-hidden="true">
+    <defs>
+      <linearGradient id="lb-kegel-verlauf" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#ffd896" stop-opacity=".55" />
+        <stop offset="1" stop-color="#ffd896" stop-opacity=".04" />
+      </linearGradient>
+    </defs>
+    <polygon id="lb-kegel-form" fill="url(#lb-kegel-verlauf)" points="0,0 0,0 0,0" />
+  </svg>
 
   <div id="footer-slot"></div>
 
@@ -893,6 +950,87 @@
       allItems.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
       render({ reset: true });
     })();
+  </script>
+  <script>
+  // Schreibtischlampe: Lichtfleck ziehen und abstellen, Licht ein/aus.
+  // Position wird im Browser gemerkt (localStorage, nicht uebertragen).
+  (function () {
+    const griff = document.getElementById("lb-lampe");
+    const bereich = document.querySelector('.section[aria-labelledby="posts-title"]');
+    const kegel = document.getElementById("lb-kegel-form");
+    const verlauf = document.getElementById("lb-kegel-verlauf");
+    if (!griff || !bereich || !kegel) return;
+    const SPEICHER = "blogLampe";
+    let zustand = { x: 0.5, y: 220, an: true };
+    try { Object.assign(zustand, JSON.parse(localStorage.getItem(SPEICHER) || "{}")); } catch (e) {}
+
+    function speichern() { try { localStorage.setItem(SPEICHER, JSON.stringify(zustand)); } catch (e) {} }
+    function zeichnen() {
+      bereich.classList.toggle("licht-aus", !zustand.an);
+      const b = bereich.getBoundingClientRect();
+      const lx = zustand.x * b.width, ly = Math.min(zustand.y, Math.max(b.height - 40, 40));
+      bereich.style.setProperty("--lx", lx + "px");
+      bereich.style.setProperty("--ly", ly + "px");
+      if (!zustand.an) { kegel.setAttribute("points", "0,0 0,0 0,0"); return; }
+      // Kegel vom Lampenkopf zum Lichtfleck (Bildschirmkoordinaten)
+      const g = griff.getBoundingClientRect();
+      const hx = g.left + g.width / 2, hy = g.top + g.height * 0.75;
+      const fx = b.left + lx, fy = b.top + ly;
+      // Lichtfleck hinter dem Kopf (weggescrollt): keinen Kegel zeichnen
+      const kopfUnten = document.querySelector(".blog-head").getBoundingClientRect().bottom;
+      if (fy < kopfUnten) { kegel.setAttribute("points", "0,0 0,0 0,0"); return; }
+      const dx = fx - hx, dy = fy - hy, laenge = Math.hypot(dx, dy) || 1;
+      const nx = -dy / laenge, ny = dx / laenge, r = 150, r0 = 12;
+      kegel.setAttribute("points", [
+        [hx + nx * r0, hy + ny * r0], [fx + nx * r, fy + ny * r],
+        [fx - nx * r, fy - ny * r], [hx - nx * r0, hy - ny * r0]
+      ].map(p => p.map(Math.round).join(",")).join(" "));
+      verlauf.setAttribute("x1", hx); verlauf.setAttribute("y1", hy);
+      verlauf.setAttribute("x2", fx); verlauf.setAttribute("y2", fy);
+    }
+    function setzeAus(clientX, clientY) {
+      const b = bereich.getBoundingClientRect();
+      zustand.x = Math.min(1, Math.max(0, (clientX - b.left) / b.width));
+      zustand.y = Math.max(0, clientY - b.top);
+      zustand.an = true;
+      zeichnen();
+    }
+
+    let ziehen = false, gezogen = false, start = null;
+    griff.addEventListener("pointerdown", (e) => {
+      ziehen = true; gezogen = false; start = [e.clientX, e.clientY];
+      griff.setPointerCapture(e.pointerId);
+    });
+    griff.addEventListener("pointermove", (e) => {
+      if (!ziehen) return;
+      if (!gezogen && Math.hypot(e.clientX - start[0], e.clientY - start[1]) < 6) return;
+      gezogen = true;
+      setzeAus(e.clientX, e.clientY);
+    });
+    griff.addEventListener("pointerup", () => {
+      ziehen = false;
+      if (gezogen) speichern();
+    });
+    griff.addEventListener("click", () => {
+      if (gezogen) { gezogen = false; return; } // war ein Ziehen, kein Antippen
+      zustand.an = !zustand.an; speichern(); zeichnen();
+    });
+    griff.addEventListener("keydown", (e) => {
+      const schritt = { ArrowLeft: [-40, 0], ArrowRight: [40, 0], ArrowUp: [0, -40], ArrowDown: [0, 40] }[e.key];
+      if (!schritt) return;
+      e.preventDefault();
+      const b = bereich.getBoundingClientRect();
+      zustand.x = Math.min(1, Math.max(0, zustand.x + schritt[0] / b.width));
+      zustand.y = Math.max(0, zustand.y + schritt[1]);
+      zustand.an = true; speichern(); zeichnen();
+    });
+    let geplant = false;
+    const spaeter = () => { if (geplant) return; geplant = true; requestAnimationFrame(() => { geplant = false; zeichnen(); }); };
+    window.addEventListener("scroll", spaeter, { passive: true });
+    window.addEventListener("resize", spaeter);
+    if (window.ResizeObserver) new ResizeObserver(spaeter).observe(bereich);
+    zeichnen();
+  })();
   </script>
 </body>
 </html>
