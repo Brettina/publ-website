@@ -864,12 +864,56 @@
     }
     .hero-intro .hero-text::after { content: ""; display: block; clear: both; }
 
-    /* Verlegerin: Foto mit Goldrand, Zitat hervorgehoben */
-    .hero[aria-label="Die Verlegerin"] .avatar { border: 3px solid var(--elli-gold); }
-    .hero[aria-label="Die Verlegerin"] h2 {
-      padding-left: 14px;
-      border-left: 3px solid var(--elli-gold);
+    /* Verlegerin (Elli-Stil): Bordeaux, rundes Foto mit Goldrand und Bluetenzweig,
+       Auszeichnungen als Goldplaketten, Zitat auf Ellis Papierstreifen */
+    .page-home .hero.vl {
+      display: grid;
+      grid-template-columns: 210px minmax(0, 1fr);
+      align-items: center;
+      gap: 6px 34px;
+      background: radial-gradient(ellipse at 18% 30%, #561c29, #2c0f16 72%) !important;
+    }
+    .vl-bild { position: relative; justify-self: center; grid-row: 1 / span 2; }
+    .vl-bild .avatar {
+      display: block; width: 190px; height: 190px; object-fit: cover; border-radius: 50%;
+      border: 4px solid var(--elli-gold);
+      box-shadow: 0 0 0 7px rgba(184,149,85,.22), 0 14px 26px rgba(0,0,0,.5);
+    }
+    .vl-blueten { position: absolute; right: -34px; bottom: -18px; width: 100px; height: auto; transform: rotate(-14deg); pointer-events: none; }
+    .vl-kicker { margin: 0; color: var(--elli-gold); font: 600 .8rem/1.2 system-ui, sans-serif; letter-spacing: .25em; text-transform: uppercase; }
+    .vl-name { margin: 2px 0 10px; color: var(--elli-gold); font-size: clamp(1.7rem, 3vw, 2.3rem); font-style: italic; }
+    .vl-fakten { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; }
+    .vl-fakten li {
+      padding: 5px 14px; border: 1px solid var(--elli-gold); border-radius: 999px;
+      background: rgba(0,0,0,.22); font-size: .9rem; line-height: 1.35;
+    }
+    .vl-text p { margin: 0; line-height: 1.65; }
+    .vl-text strong { color: var(--elli-creme); }
+    .vl-text em { color: #e6cf95; }
+    .vl-gold { font-family: "Papyrus", serif; font-size: 1.12em; font-style: normal; }
+    .page-home .vl .vl-zitat {
+      grid-column: 2;
+      justify-self: center;
+      width: min(540px, 100%);
+      aspect-ratio: 900 / 352;
+      display: grid;
+      align-content: center;
+      margin: 2px -8px -6px 0;
+      padding: 4.3% 30% 5.9% 10%;
+      border: 0;
+      background: url("/assets/website-elements/elli-werkstatt-textfeld-klein.webp") center / 100% 100% no-repeat;
+      color: #5a1e2c !important;
       font-style: italic;
+      font-size: clamp(1rem, 1.6vw, 1.28rem);
+      line-height: 1.3;
+      transform: rotate(-1.5deg);
+    }
+    @media (max-width: 760px) {
+      .page-home .hero.vl { grid-template-columns: minmax(0, 1fr); text-align: center; }
+      .vl-bild { grid-row: auto; }
+      .vl-fakten { justify-content: center; }
+      .vl-text p { text-align: left; }
+      .page-home .vl .vl-zitat { grid-column: 1; justify-self: center; margin: 8px 0 0; font-size: 1rem; text-align: left; }
     }
 
     @media (max-width: 760px) {
@@ -1515,39 +1559,25 @@ Bei unseren Einzelanfertigungen muss jedes Detail stimmen, und bis ein Buch gena
       </p>
       <p style="margin:0; text-align:right;"><a class="button" href="#contact">Interesse? Schreiben Sie mir eine Mail</a></p>
     </section>
-    <section class="hero" aria-label="Die Verlegerin">
-      <div class="hero-media">
-        <img
-          class="avatar"
-          src="/img/profile.png"
-          alt="Profilfoto von Bettina Lohr"
-          loading="eager"
-          decoding="async"
-          style="object-fit: cover;"
-        />
+    <section class="hero vl" aria-label="Die Verlegerin">
+      <div class="vl-bild">
+        <img class="avatar" src="/img/profile.png" alt="Profilfoto von Bettina Lohr" loading="lazy" decoding="async" />
+        <img class="vl-blueten" src="/assets/website-elements/popup-blueten-klein.webp" alt="" loading="lazy" />
       </div>
-      <div class="hero-text">
-        <h3>Die Verlegerin</h3>
-        <p>Bettina Lohr ist IT-Beraterin, Gewinnerin des Jungautorenwettbewerbs 2025
-  und Trägerin der
-  <a href="https://faucherpreis.info/" target="_blank" rel="noopener">Julius-Faucher-Medaille</a>,
-  die von der Zeitschrift „eigentümlich frei“ verliehen wird. Sie hat unter anderem Gamedesign und
-  Politik/Journalismus studiert, einige Zeit (noch vor KI) als Softwareentwicklerin im Ausland gearbeitet und lässt ihre Offenheit und Leidenschaft für das Lesen, Experimentieren und
-  Basteln in ihre Arbeit einfließen. 
-  <br> 
-        </p>
-                    <div style="margin-top:14px;">
-         <br></br>
-
-             <h2>Info vorab: "Gendern" ist, wenn der Sachse mit dem Boot umkippt.</h2>
-
-            <div style="margin-top:14px;">
-         <br></br>
-
-             
-        </div>
+      <div class="vl-text">
+        <p class="vl-kicker">Die Verlegerin</p>
+        <h3 class="vl-name">Bettina Lohr</h3>
+        <ul class="vl-fakten">
+          <li><strong>IT-Beraterin</strong></li>
+          <li>Gewinnerin des <strong>Jungautorenwettbewerbs 2025</strong></li>
+          <li>Trägerin der <a href="https://faucherpreis.info/" target="_blank" rel="noopener">Julius-Faucher-Medaille</a>,
+            die von der Zeitschrift <em>„eigentümlich frei“</em> verliehen wird</li>
+        </ul>
+        <p>Sie hat unter anderem <strong>Gamedesign</strong> und <strong>Politik/Journalismus</strong> studiert,
+          einige Zeit <em>(noch vor KI)</em> als <strong>Softwareentwicklerin im Ausland</strong> gearbeitet und lässt ihre
+          Offenheit und Leidenschaft für das <em class="vl-gold">Lesen, Experimentieren und Basteln</em> in ihre Arbeit einfließen.</p>
       </div>
-      </div>
+      <h2 class="vl-zitat">Info vorab: „Gendern“ ist, wenn der Sachse mit dem Boot umkippt.</h2>
     </section>
 
     <!-- PROFILE & PRÄSENZ (kept) -->
