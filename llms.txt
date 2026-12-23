@@ -39,7 +39,6 @@ Bestellungen im Webshop sind Anfragen per E-Mail; auf der Webseite wird nicht be
 
 ## Beiträge
 
-- [Wohlfühlmesse Gelsenkirchen am 7. März 2027](https://publish-lohr.com/assets/work/articles/wohlfuehlmesse-2027/article.html) (2026-12-23): Am 7. März 2027 öffnet die Wohlfühlmesse im Wissenschaftspark Gelsenkirchen wieder ihre Türen. Termin, Eintritt und was Sie dort erwartet.
 - [Agents sind tot, es leben die Agenten!](https://publish-lohr.com/assets/work/articles/agents-sind-tot/article.html) (2026-12-19): Werden Vermittler überflüssig, wenn jeder selbst senden kann? Ein Blick auf die Zahlen.
 - [Warum Romane uns klüger machen könnten als Sachbücher](https://publish-lohr.com/assets/work/articles/romane-machen-klueger/article.html) (2026-09-22): Ein Psychologe empfiehlt in einem aktuellen Video Romane statt Sachbücher zum Abschalten. Was die Forschung zu Belletristik, Empathie und Wortschatz tatsächlich zeigt.
 - [Eindrücke von der EF-Konferenz](https://publish-lohr.com/assets/work/articles/ef-konferenz-2026/article.html) (2026-01-19): Eindrücke vom Samstagvormittag der EF-Konferenz: Vorträge über Wahrheit, Medienmacht und die libertäre Bewegung.
