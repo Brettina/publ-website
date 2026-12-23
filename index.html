@@ -569,6 +569,21 @@
   .bm-next{ right: 4px; }
 }
 
+/* Kalender: Verlagssymbol an Tagen mit Termin. Desktop gross ueber der
+   Zelle; auf dem Handy (schmale Zellen) klein unten rechts, die Zahl bleibt
+   oben links frei, der Tag ist zusaetzlich durch Rand und Grund markiert. */
+#cal-grid .cal-icon{
+  position: absolute; left: 50%; top: 56%; height: 180%; width: auto; max-width: none;
+  transform: translate(-50%, -50%); filter: drop-shadow(0 2px 4px rgba(0,0,0,.6));
+  pointer-events: none; z-index: 0;
+}
+@media (max-width: 600px){
+  /* Zahl oben links, Symbol darunter unten rechts: getrennte Haelften der Zelle */
+  #cal-grid .cal-icon{ left: auto; top: auto; right: 2px; bottom: 2px; height: 46%; transform: none; }
+  #cal-grid button[data-date]:has(.cal-icon){ border-color: #D3B564 !important; background: rgba(107,31,46,.55) !important; }
+  #cal-grid button[data-date]:has(.cal-icon) > div{ position: absolute !important; left: 4px; top: 3px; }
+}
+
 #cal-lightbox::backdrop {
   background: rgba(0,0,0,0.75);
 }
@@ -1982,7 +1997,7 @@ Bei unseren Einzelanfertigungen muss jedes Detail stimmen, und bis ein Buch gena
           "
           aria-label="${key}${has ? " (Termine vorhanden)" : ""}"
         >
-          ${has ? `<img src="/img/webicon.png?v=3" alt="" style="position:absolute; left:50%; top:56%; height:180%; width:auto; max-width:none; transform:translate(-50%,-50%); filter:drop-shadow(0 2px 4px rgba(0,0,0,.6)); pointer-events:none; z-index:0;" />` : ``}
+          ${has ? `<img class="cal-icon" src="/img/webicon.png?v=3" alt="" />` : ``}
           <div style="position:relative; z-index:1; display:flex; justify-content:space-between; align-items:baseline;">
             <strong style="white-space:nowrap; ${has ? "background:rgba(0,0,0,0.6); color:#fff; padding:1px 5px; border-radius:6px;" : ""}">${day}</strong>
             ${isToday ? `<span class="fineprint" style="${has ? "background:rgba(0,0,0,0.6); color:#fff; padding:1px 6px; border-radius:6px;" : ""}">heute</span>` : ``}
