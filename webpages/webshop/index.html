@@ -734,7 +734,11 @@
 }
 #product-modal input[type="checkbox"]{ accent-color: #C5A04A; }
 #product-modal .field.checkbox{ padding: 8px 0; border-top: 1px solid rgba(197,160,74,.35); }
-#product-modal .modal-actions{ margin-top: 6px; }
+#product-modal .modal-actions{ margin-top: 6px; justify-content: flex-end; gap: 18px; }
+#product-modal #modal-unit{ text-align: right; }
+#product-modal .ws-gesamt-label{ font-size: .9rem; color: #cdbf9a; }
+#product-modal .ws-gesamt{ font: 700 1.7rem "Palatino Linotype", Palatino, Georgia, serif; color: #f0d58c; }
+#product-modal .ws-gesamt-stk{ display: block; font-size: .8rem; color: #cdbf9a; }
 #product-modal #modal-add{
   min-width: 260px;
   padding: 18px 48px;
@@ -2421,13 +2425,13 @@ function buildZustandOptions(p, sprache) {
     // would show if this option were selected.
     const neuPreis = d.neuPreis ?? getVariantPrice(p, "Print");
     const regulaerPreis = applySale(neuPreis, p.sale);
-    options.push({ value: "regulaer", label: `Print neu – ${formatEUR(regulaerPreis)}`, preis: null, neuPreis });
+    options.push({ value: "regulaer", label: `Print neu – ${formatEUR(regulaerPreis)}`, preis: null, neuPreis, vorher: d.neuVorher });
   }
   if (d.mangelexemplar) {
-    options.push({ value: "werkstatt", label: `Werkstattexemplar – ${formatEUR(d.mangelexemplar.preis)}`, preis: d.mangelexemplar.preis });
+    options.push({ value: "werkstatt", label: `Werkstattexemplar – ${formatEUR(d.mangelexemplar.preis)}`, preis: d.mangelexemplar.preis, vorher: d.mangelexemplar.vorher });
   }
   (d.gebrauchtOptionen || []).forEach(g => {
-    options.push({ value: `gebraucht:${g.index}`, label: `Gebraucht – ${formatEUR(g.preis)}`, preis: g.preis });
+    options.push({ value: `gebraucht:${g.index}`, label: `Gebraucht – ${formatEUR(g.preis)}`, preis: g.preis, vorher: g.vorher });
   });
   return options;
 }
@@ -2536,7 +2540,7 @@ function resolveModalSelection(p) {
   const finalUnitPrice = unitPrice != null ? unitPrice + verpackungAufpreis + geschenkAufpreis + holzAufpreis + coverAufpreis + kordelAufpreis : null;
 
   return {
-    isBook, variant, sprache, spracheForCart, zustandOptions, zustandValue, zustandLabel,
+    isBook, variant, sprache, spracheForCart, zustandOptions, zustandOption, zustandValue, zustandLabel,
     basePrice, unitPrice, usesZustandPreis,
     verpackung, verpackungAufpreis, geschenk, geschenkAufpreis, farbschnittHintergrund, farbschnittSchrift, farbschnittText,
     isHolz, holzPersonalisiert, holzGlitzer, holzBemalt, holzAufpreis,
@@ -2546,6 +2550,7 @@ function resolveModalSelection(p) {
   };
 }
 
+const isBookSel = (sel) => sel.isBook && Array.isArray(sel.zustandOptions) && sel.zustandOptions.length > 0;
 function renderModalPriceForVariant(p) {
   // Merged dropdown per explicit user request: books never have a real
   // E-Book edition, so "Variante" was pure clutter for them (always just
@@ -2602,12 +2607,14 @@ function renderModalPriceForVariant(p) {
   if (modalPrice) {
     if (sel.basePrice == null) {
       modalPrice.textContent = "";
-    } else if (sel.usesZustandPreis) {
-      // Werkstatt/gebraucht: alter Preis nur durchgestrichen, wenn wirklich guenstiger
-      const guenstiger = sel.unitPrice < sel.basePrice;
+    } else if (isBookSel(sel)) {
+      // Buecher: alter Preis nur durchgestrichen, wenn diese Fassung in den
+      // letzten 3 Monaten teurer war (fassung() -> vorher), nie im Vergleich
+      // zwischen neu, Werkstatt und gebraucht
+      const vorher = sel.zustandOption?.vorher;
       modalPrice.innerHTML =
-        (guenstiger ? `<span style="text-decoration:line-through; opacity:0.6; font-weight:400; font-size:0.75em;">${formatEUR(sel.basePrice)} ${vat}</span> ` : "") +
-        `${formatEUR(sel.unitPrice)} <span class="ws-mwst">${vat} · ${escapeHtmlAttr(sel.zustandLabel)}</span>`;
+        (vorher != null ? `<span style="text-decoration:line-through; opacity:0.6; font-weight:400; font-size:0.75em;">${formatEUR(vorher)} ${vat}</span> ` : "") +
+        `${formatEUR(sel.unitPrice)} <span class="ws-mwst">${vat}${sel.zustandLabel ? " · " + escapeHtmlAttr(sel.zustandLabel) : ""}</span>`;
     } else if (sel.unitPrice !== sel.basePrice) {
       modalPrice.innerHTML =
         `<span style="text-decoration:line-through; opacity:0.6; font-weight:400; font-size:0.75em;">${formatEUR(sel.basePrice)} ${vat}</span> ` +
@@ -2647,8 +2654,11 @@ function renderModalPriceForVariant(p) {
     }
   }
 
-  const priceTxt = (sel.finalUnitPrice != null) ? ` · ${formatEUR(sel.finalUnitPrice)} / ${safeUnit(p)}` : "";
-  modalUnit.textContent = `Einheit: ${safeUnit(p)}${priceTxt}`;
+  const menge = Math.max(1, parseInt(modalQty?.value, 10) || 1);
+  modalUnit.innerHTML = sel.finalUnitPrice != null
+    ? `<span class="ws-gesamt-label">Gesamt</span> <strong class="ws-gesamt">${formatEUR(sel.finalUnitPrice * menge)}</strong>` +
+      (menge > 1 ? ` <span class="ws-gesamt-stk">(${menge} × ${formatEUR(sel.finalUnitPrice)})</span>` : "")
+    : "";
   wsFormAnpassen(); // Preiszeile kann laenger werden: Marmorflaeche neu vermessen
 }
 
@@ -2865,6 +2875,7 @@ function openProductModal(p, opts = {}) {
     modalVerpackung.checked = false;
     modalVerpackung.onchange = () => renderModalPriceForVariant(p);
   }
+  if (modalQty) modalQty.oninput = () => renderModalPriceForVariant(p); // Gesamtpreis folgt der Menge
   if (modalVerpackungLabel) modalVerpackungLabel.textContent = `Als Geschenk verpacken (+${formatEUR(geschenkverpackung.preis)})`;
   if (modalGeschenkFields) modalGeschenkFields.style.display = "none";
   if (modalFarbschnittText) modalFarbschnittText.value = "";
@@ -3498,8 +3509,14 @@ async function loadBooksFromWorkIndex() {
       if (ende && ende < todayStr) return null; // abgelaufen: nicht mehr angeboten
       const bis = String(f.bis || "").trim();
       const danach = toNumber(f.danach);
-      const preis = (bis && bis < todayStr && danach != null) ? danach : toNumber(f.preis);
-      return { anzahl: f.anzahl == null ? null : (toNumber(f.anzahl) || 0), preis };
+      const umgestellt = bis && bis < todayStr && danach != null;
+      const preis = umgestellt ? danach : toNumber(f.preis);
+      // frueherer Preis dieser Fassung nur, wenn er in den letzten 3 Monaten
+      // galt und hoeher war (dann wird er durchgestrichen gezeigt)
+      const vor3Monaten = new Date(Date.now() - 92 * 864e5).toISOString().slice(0, 10);
+      const alt = toNumber(f.preis);
+      const vorher = (umgestellt && bis >= vor3Monaten && alt != null && alt > preis) ? alt : null;
+      return { anzahl: f.anzahl == null ? null : (toNumber(f.anzahl) || 0), preis, vorher };
     }
     function buildSprachBestand(spr) {
       if (w.category !== "books" || !spr) return { bestand: null, mangelexemplar: null, gebrauchtOptionen: [], neuPreis: null, regulaerVorrat: 0, werkstattVorrat: 0, gebrauchtGesamtVorrat: 0 };
@@ -3507,7 +3524,7 @@ async function loadBooksFromWorkIndex() {
       const werk = fassung(spr.werkstatt);
       const regulaerVorrat = neu && neu.preis != null ? neu.anzahl : 0;
       const werkstattVorrat = werk && werk.preis != null ? werk.anzahl : 0;
-      const mangelexemplar = werkstattVorrat > 0 ? { preis: werk.preis, vorrat: werkstattVorrat } : null;
+      const mangelexemplar = werkstattVorrat > 0 ? { preis: werk.preis, vorher: werk.vorher, vorrat: werkstattVorrat } : null;
       const gebrauchtOptionen = (Array.isArray(spr.gebraucht) ? spr.gebraucht : [])
         .map((g, index) => ({ index, ...(fassung(g) || { anzahl: 0, preis: null }) }))
         .filter(g => g.preis != null && g.anzahl > 0);
@@ -3517,6 +3534,7 @@ async function loadBooksFromWorkIndex() {
         mangelexemplar,
         gebrauchtOptionen,
         neuPreis: neu ? neu.preis : null,
+        neuVorher: neu ? neu.vorher : null,
         regulaerVorrat: regulaerVorrat || 0,
         werkstattVorrat,
         gebrauchtGesamtVorrat
