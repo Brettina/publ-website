@@ -180,17 +180,19 @@
         }
       }
 
-      // Rahmen je Avatar: Fotofenster in Prozent des Rahmenbildes (gemessen
-      // an assets/website-elements/autoren.png). "figur" = Kasten mit Avatar.
+      // Rahmen je Avatar: Fotofenster in Prozent des Rahmenbildes. "figur" =
+      // Kasten mit Avatar. Elli gemessen an autoren.png; Milo, Linus und
+      // Viktoria seit 23.12.2026 an autoren+.png (weisse Saeume bereinigt),
+      // Fenster rundum 1,5 % groesser, damit das Foto unter den Rahmen greift.
       const RAHMEN = {
         "elli":           { l: 26.83, t: 16.34, w: 50.14, h: 60.04 },
-        "milo":           { l: 23.77, t: 15.65, w: 53.33, h: 61.0 },
-        "linus":          { l: 22.83, t: 17.15, w: 54.05, h: 60.36 },
-        "viktoria":       { l: 19.89, t: 16.16, w: 51.14, h: 58.41 },
+        "milo":           { l: 14.06, t: 12.66, w: 71.33, h: 74.67 },
+        "linus":          { l: 11.83, t: 8.70, w: 77.44, h: 82.18 },
+        "viktoria":       { l: 12.39, t: 9.29, w: 75.50, h: 81.43 },
         "elli-figur":     { l: 43.72, t: 41.67, w: 40.31, h: 41.67 },
-        "milo-figur":     { l: 43.5,  t: 42.5,  w: 42.18, h: 41.92 },
-        "linus-figur":    { l: 37.23, t: 44.05, w: 44.68, h: 41.26 },
-        "viktoria-figur": { l: 34.7,  t: 43.58, w: 43.44, h: 40.22 }
+        "milo-figur":     { l: 38.50, t: 38.88, w: 53.38, h: 53.41 },
+        "linus-figur":    { l: 36.96, t: 42.87, w: 56.65, h: 52.31 },
+        "viktoria-figur": { l: 29.27, t: 44.42, w: 62.23, h: 50.46 }
       };
 
       function authorCardHtml(author, mitFigur) {
