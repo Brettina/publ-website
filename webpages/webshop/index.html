@@ -717,7 +717,6 @@
 #product-modal .ws-info .modal-price .ws-mwst, #product-modal .ws-info .modal-price span{ text-decoration: none; }
 /* alter, durchgestrichener Preis klein in eigener Zeile darueber */
 #product-modal .ws-info .modal-price > span[style*="line-through"]{ display: block; text-decoration: line-through !important; font-size: .5em !important; }
-#product-modal .ws-info .modal-price .ws-zusatz{ display: block; margin-top: 4px; font: 400 .82rem/1.35 "Palatino Linotype", Palatino, Georgia, serif; color: #4a3a28; }
 #product-modal .ws-info .ws-mwst{ font-size: .95rem; font-weight: 400; }
 #product-modal .ws-form{
   grid-area: form;
@@ -739,6 +738,8 @@
 #product-modal .ws-gesamt-label{ font-size: .9rem; color: #cdbf9a; }
 #product-modal .ws-gesamt{ font: 700 1.7rem "Palatino Linotype", Palatino, Georgia, serif; color: #f0d58c; }
 #product-modal .ws-gesamt-stk{ display: block; font-size: .8rem; color: #cdbf9a; }
+#product-modal .ws-rechnung{ display: block; margin-bottom: 4px; padding-bottom: 4px; border-bottom: 1px solid rgba(197,160,74,.35); font-size: .82rem; color: #cdbf9a; }
+#product-modal .ws-rechnung-zeile{ display: flex; justify-content: space-between; gap: 18px; }
 #product-modal #modal-add{
   min-width: 260px;
   padding: 18px 48px;
@@ -2634,18 +2635,16 @@ function renderModalPriceForVariant(p) {
     }
   }
 
-  // Zusatzoptionen: gross der Endpreis (MwSt. einmal, klein), darunter klein
-  // die Aufschluesselung
+  // Oben steht nur der Preis des Produkts selbst (gewaehlte Fassung/Variante).
+  // Zusatzoptionen erscheinen nur unten in der Rechnung beim Gesamtpreis.
   const zusatz = [];
-  if (sel.verpackung && sel.verpackungAufpreis) zusatz.push(`Geschenkverpackung ${formatEUR(sel.verpackungAufpreis)}`);
-  if (sel.geschenk && sel.geschenkAufpreis) zusatz.push(`Farbschnitt ${formatEUR(sel.geschenkAufpreis)}`);
-  if (sel.isHolz && sel.holzAufpreis) zusatz.push(`Zusatzoptionen ${formatEUR(sel.holzAufpreis)}`);
-  if (sel.coverAdd && sel.coverAufpreis) zusatz.push(`eigenes Cover (${escapeHtmlAttr(sel.coverArt)}) ${formatEUR(sel.coverAufpreis)}`);
-  if (sel.kordelAdd && sel.kordelAufpreis) zusatz.push(`Kordel (${escapeHtmlAttr(sel.kordelArt)}) ${formatEUR(sel.kordelAufpreis)}`);
-  if (modalPrice && zusatz.length && sel.finalUnitPrice != null) {
-    modalPrice.innerHTML = `${formatEUR(sel.finalUnitPrice)} <span class="ws-mwst">${vat}</span>` +
-      `<span class="ws-zusatz">${formatEUR(sel.unitPrice ?? sel.basePrice)} + ${zusatz.join(" + ")}</span>`;
-  }
+  if (sel.verpackung && sel.verpackungAufpreis) zusatz.push(["Geschenkverpackung", sel.verpackungAufpreis]);
+  if (sel.geschenk && sel.geschenkAufpreis) zusatz.push(["Farbschnitt mit Personalisierung", sel.geschenkAufpreis]);
+  if (sel.holzPersonalisiert && holzschmuck.personalisiert.preis) zusatz.push(["Personalisiert", holzschmuck.personalisiert.preis]);
+  if (sel.holzGlitzer && holzschmuck.glitzer.preis) zusatz.push(["Mit Glitzer verziert", holzschmuck.glitzer.preis]);
+  if (sel.holzBemalt && holzschmuck.bemalt.preis) zusatz.push(["Bemalt", holzschmuck.bemalt.preis]);
+  if (sel.coverAdd && sel.coverAufpreis) zusatz.push([`Eigenes Cover (${escapeHtmlAttr(sel.coverArt)})`, sel.coverAufpreis]);
+  if (sel.kordelAdd && sel.kordelAufpreis) zusatz.push([`Kordel (${escapeHtmlAttr(sel.kordelArt)})`, sel.kordelAufpreis]);
   if (modalHolzPersonalisiertHinweis) {
     modalHolzPersonalisiertHinweis.style.display = sel.holzPersonalisiert ? "" : "none";
   }
@@ -2665,10 +2664,24 @@ function renderModalPriceForVariant(p) {
   }
 
   const menge = Math.max(1, parseInt(modalQty?.value, 10) || 1);
-  modalUnit.innerHTML = sel.finalUnitPrice != null
-    ? `<span class="ws-gesamt-label">Gesamt</span> <strong class="ws-gesamt">${formatEUR(sel.finalUnitPrice * menge)}</strong> <span class="ws-gesamt-label">${vatNote(p.vatRate)}</span>` +
-      (menge > 1 ? ` <span class="ws-gesamt-stk">(${menge} × ${formatEUR(sel.finalUnitPrice)})</span>` : "")
-    : "";
+  // Rechnung: Produkt, Zusaetze, ggf. Menge, Gesamt, enthaltene MwSt.
+  let rechnung = "";
+  if (sel.finalUnitPrice != null) {
+    const gesamt = sel.finalUnitPrice * menge;
+    const zeile = (text, betrag) => `<span class="ws-rechnung-zeile"><span>${text}</span><span>${formatEUR(betrag)}</span></span>`;
+    if (zusatz.length || menge > 1) {
+      rechnung += zeile(escapeHtmlAttr(sel.zustandLabel || p.name), sel.unitPrice ?? sel.basePrice);
+      zusatz.forEach(([text, betrag]) => { rechnung += zeile("+ " + text, betrag); });
+      if (menge > 1) rechnung += zeile(`Stückpreis × ${menge}`, sel.finalUnitPrice);
+    }
+    const satz = Number(p.vatRate);
+    const mwst = Number.isFinite(satz) && satz > 0 ? gesamt * satz / (100 + satz) : null;
+    rechnung =
+      (rechnung ? `<span class="ws-rechnung">${rechnung}</span>` : "") +
+      `<span class="ws-gesamt-label">Gesamt</span> <strong class="ws-gesamt">${formatEUR(gesamt)}</strong>` +
+      (mwst != null ? `<span class="ws-gesamt-stk">darin ${satz}% MwSt.: ${formatEUR(mwst)}</span>` : "");
+  }
+  modalUnit.innerHTML = rechnung;
   wsFormAnpassen(); // Preiszeile kann laenger werden: Marmorflaeche neu vermessen
 }
 
