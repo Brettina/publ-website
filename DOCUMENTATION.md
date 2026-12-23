@@ -3234,8 +3234,9 @@ Gilt für Bücher und ersetzt die früheren Felder `price-print`,
 ### Fehlende Funktionen und Fehlerseite
 - Die Anmeldeseite `/webpages/login/` und der Menüpunkt „Anmelden“ sind
   seit 23.12.2026 entfernt, bis die Mitgliedschaft gebaut ist (siehe
-  `TODO-archiv-ki-suche.md`). Die Mitglieder-Variante im Webshop führt zu
-  „Mitglied werden“ auf der Startseite (`/#mitglied-werden`).
+  `TODO-archiv-ki-suche.md`). Der Abschnitt „Mitglied werden“ auf der
+  Startseite ist ebenfalls entfernt; die Mitglieder-Variante im Webshop
+  führt zum Kontaktkasten (`/#contact`).
 - Wo eine Funktion noch fehlt (Archiv-Suche), steht
   nur das Bild `bald-verfuegbar-klein.webp` (Klasse `.bald-verfuegbar` in
   `assets/styles.css`), keine Erklärtexte wie „noch im Aufbau“. Das

@@ -1069,6 +1069,11 @@ body{
   animation: ws-von-rechts .9s .15s cubic-bezier(.2,.8,.2,1) both;
 }
 #product-modal.is-open .ws-form{ animation: ws-auftauchen .7s .3s cubic-bezier(.2,.8,.2,1) both; }
+/* kein Ruckeln am Ende der Einblendung: Platz fuer die Scrollleiste immer
+   frei (sonst springt die Breite, wenn sie verschwindet) und die Ebenen der
+   animierten Teile bleiben bestehen (sonst springt die Schrift beim Wechsel) */
+#product-modal .modal{ scrollbar-gutter: stable; }
+#product-modal .modal-img, #product-modal .ws-info, #product-modal .ws-form{ will-change: transform, opacity; }
 #product-modal .ws-form{
   position: relative;
   margin-top: -40px;
@@ -2982,11 +2987,11 @@ function openProductModal(p, opts = {}) {
   // price must be updated AFTER variants exist / selected. Special case:
   // a "Variante" whose label mentions "Mitglied" (currently just the
   // morphology tool's "Als Mitglied kaufen") isn't a cart item at all.
-  // Anmeldeseite seit 23.12.2026 entfernt: fuehrt zum Abschnitt
-  // "Mitglied werden" auf der Startseite.
+  // Anmeldeseite und Abschnitt "Mitglied werden" entfernt (23.12.2026):
+  // fuehrt zum Kontaktkasten der Startseite.
   modalVariant.onchange = () => {
     if (String(modalVariant.value || "").toLowerCase().includes("mitglied")) {
-      window.location.href = "/#mitglied-werden";
+      window.location.href = "/#contact"; // Mitgliedschaft noch nicht verfuegbar: Kontakt
       return;
     }
     renderModalPriceForVariant(p);
