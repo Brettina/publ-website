@@ -925,6 +925,11 @@
       .page-home .rabatt .rabatt-karte { padding-bottom: 64px; }
       .page-home .rabatt .rabatt-karte::after { width: 130px; }
     }
+    /* Handy: kein Zweig, damit der Kasten nicht unnoetig laenger wird */
+    @media (max-width: 760px) {
+      .page-home .rabatt .rabatt-karte { padding-bottom: 0; }
+      .page-home .rabatt .rabatt-karte::after { display: none; }
+    }
     .page-home .rabatt .rabatt-karte strong { color: #5a1e2c; font-size: 1.1rem; }
     .page-home .rabatt .rabatt-karte p, .page-home .rabatt .rabatt-karte li { color: #3a2418 !important; }
     .page-home .rabatt .rabatt-karte .service-body { display: block; padding-top: 6px; }
