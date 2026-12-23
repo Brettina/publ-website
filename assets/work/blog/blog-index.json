@@ -1,6 +1,37 @@
 {
-  "generatedAt": "2026-12-19T13:11:07.496Z",
+  "generatedAt": "2026-12-23T11:41:18.752Z",
   "items": [
+    {
+      "slug": "wohlfuehlmesse-2027",
+      "title": "Wohlfühlmesse Gelsenkirchen am 7. März 2027",
+      "date": "2026-12-23",
+      "excerpt": "Am 7. März 2027 öffnet die Wohlfühlmesse im Wissenschaftspark Gelsenkirchen wieder ihre Türen. Termin, Eintritt und was Sie dort erwartet.",
+      "tags": [
+        "publishing",
+        "fair",
+        "article"
+      ],
+      "cover": "",
+      "contentUrl": "/assets/work/blog/wohlfuehlmesse-2027/article.html",
+      "sourceUrl": "/assets/work/articles/wohlfuehlmesse-2027/article.html",
+      "sourceCategory": "articles"
+    },
+    {
+      "slug": "drei-reiche",
+      "title": "Die Saga der drei Reiche",
+      "date": "2026-12-20",
+      "excerpt": "Für alle Liebhaber von beinahe so stattgefundener Geschichten. In edlem Bambus-Einband.",
+      "tags": [
+        "chinese",
+        "classic",
+        "book",
+        "translation"
+      ],
+      "cover": "/assets/work/books/drei-reiche/buch_hero.jpg",
+      "contentUrl": "/assets/work/blog/drei-reiche/article.html",
+      "sourceUrl": "/assets/work/books/drei-reiche/article.html",
+      "sourceCategory": "books"
+    },
     {
       "slug": "agents-sind-tot",
       "title": "Agents sind tot, es leben die Agenten!",

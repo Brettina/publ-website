@@ -1,6 +1,6 @@
 # publish-Lohr (Lohr Verlag)
 
-> Unser Lohr Verlag bzw. Publish-Lohr ist ein unabhängiger Verlag aus Ostdeutschland für Experimente und neue Perspektiven; für die, die eigene Wege gehen. Wir entwickeln gemeinsam mit Autoren, Experten und Künstlern maßgeschneiderte Publikationen vom ersten Konzept bis zu druckfertigen Daten oder sorgen selbst für eine Verlegung in kleiner Auflage.
+> Unser Lohr Verlag bzw. Publish-Lohr ist ein unabhängiger Verlag aus Ostdeutschland für Experimente und neue Perspektiven; für die, die eigene Wege gehen. Wir entwickeln gemeinsam mit Autoren, Experten und Künstlern maßgeschneiderte Publikationen vom ersten Konzept bis zu druckfertigen Daten, wobei wir zielgruppengerechtes Marketing immer mitdenken.
 
 Sitz: Thalheimer Str. 14, 09387 Jahnsdorf, Deutschland. Kontakt: anfrage@publish-lohr.com.
 Bestellungen im Webshop sind Anfragen per E-Mail; auf der Webseite wird nicht bezahlt.
@@ -27,7 +27,7 @@ Bestellungen im Webshop sind Anfragen per E-Mail; auf der Webseite wird nicht be
 
 ## Bücher
 
-- [Die Saga der drei Reiche](https://publish-lohr.com/webpages/webshop/?p=drei-reiche) von Luo Guanzhong: Für alle Liebhaber von beinahe so stattgefundener Geschichten. In edlem Bambus-Einband. (Themen: Chinesisch, Klassiker, Übersetzung)
+- [Die Saga der drei Reiche](https://publish-lohr.com/webpages/webshop/?p=drei-reiche) von Luo Guanzhong: Für alle Liebhaber beinahe so stattgefundener Geschichten. In edlem Bambus-Einband. (Themen: Chinesisch, Klassiker, Übersetzung)
 - [Ein Lichtstrahl seiner Liebe](https://publish-lohr.com/webpages/webshop/?p=jung-lichtstrahl) von Angela Jung: Eine ehemalige Bürgerin der DDR berichtet von ihren Erlebnissen mit Jesus. (Themen: Christlich, Biografie, Übersetzung)
 - [Den Zweifler in uns zähmen](https://publish-lohr.com/webpages/webshop/?p=reznik-debater) von Peter S. Reznik, Ph.D: Die Hinweise eines jüdischen Therapeuten an Jugendliche und alle, die mit sich hadern. (Themen: Heilung, Ratgeber, Verlagswesen, Übersetzung)
 - [Morphologische Geheimnisse von erfolgreichen Beziehungen](https://publish-lohr.com/webpages/webshop/?p=reznik-relationships) von Peter S. Reznik, Ph.D: Für alle, die an die Liebe auf den ersten Blick glauben, sowie phenomenologisch Interessierte. (Themen: Beziehung, Gesichtslesen, Ratgeber, Verlagswesen, Übersetzung)
@@ -40,6 +40,7 @@ Bestellungen im Webshop sind Anfragen per E-Mail; auf der Webseite wird nicht be
 
 ## Beiträge
 
+- [Wohlfühlmesse Gelsenkirchen am 7. März 2027](https://publish-lohr.com/assets/work/articles/wohlfuehlmesse-2027/article.html) (2026-12-23): Am 7. März 2027 öffnet die Wohlfühlmesse im Wissenschaftspark Gelsenkirchen wieder ihre Türen. Termin, Eintritt und was Sie dort erwartet.
 - [Agents sind tot, es leben die Agenten!](https://publish-lohr.com/assets/work/articles/agents-sind-tot/article.html) (2026-12-19): Werden Vermittler überflüssig, wenn jeder selbst senden kann? Ein Blick auf die Zahlen.
 - [Warum Romane uns klüger machen könnten als Sachbücher](https://publish-lohr.com/assets/work/articles/romane-machen-klueger/article.html) (2026-09-22): Ein Psychologe empfiehlt in einem aktuellen Video Romane statt Sachbücher zum Abschalten. Was die Forschung zu Belletristik, Empathie und Wortschatz tatsächlich zeigt.
 - [Eindrücke von der EF-Konferenz](https://publish-lohr.com/assets/work/articles/ef-konferenz-2026/article.html) (2026-01-19): Eindrücke vom Samstagvormittag der EF-Konferenz: Vorträge über Wahrheit, Medienmacht und die libertäre Bewegung.
@@ -59,4 +60,4 @@ Bestellungen im Webshop sind Anfragen per E-Mail; auf der Webseite wird nicht be
 - [Datenschutz](https://publish-lohr.com/regulation/privacy/)
 - [Widerrufsbelehrung](https://publish-lohr.com/regulation/withdrawal/)
 
-Stand: 2026-12-22
+Stand: 2026-12-23

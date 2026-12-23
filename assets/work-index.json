@@ -138,6 +138,27 @@
     },
     {
       "type": "work",
+      "category": "articles",
+      "slug": "wohlfuehlmesse-2027",
+      "title": "Wohlfühlmesse Gelsenkirchen am 7. März 2027",
+      "published": "2026-12-23",
+      "updated": "2026-12-23",
+      "eigenanteil": "",
+      "hidden": false,
+      "tags": [
+        "publishing",
+        "fair",
+        "article"
+      ],
+      "excerpt": "Am 7. März 2027 öffnet die Wohlfühlmesse im Wissenschaftspark Gelsenkirchen wieder ihre Türen. Termin, Eintritt und was Sie dort erwartet.",
+      "description": "",
+      "images": [],
+      "cover": "",
+      "contentUrl": "/assets/work/articles/wohlfuehlmesse-2027/article.html",
+      "metaUrl": "/assets/work/articles/wohlfuehlmesse-2027/meta.json"
+    },
+    {
+      "type": "work",
       "category": "books",
       "slug": "drei-reiche",
       "title": "Die Saga der drei Reiche",
@@ -151,7 +172,7 @@
         "book",
         "translation"
       ],
-      "excerpt": "Für alle Liebhaber von beinahe so stattgefundener Geschichten. In edlem Bambus-Einband.",
+      "excerpt": "Für alle Liebhaber beinahe so stattgefundener Geschichten. In edlem Bambus-Einband.",
       "description": "",
       "images": [
         "/assets/work/books/drei-reiche/buch_hero.jpg"

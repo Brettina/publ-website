@@ -249,7 +249,7 @@
           <div class="av-card av-${avatar} ${mitFigur ? "is-figur" : "is-einfach"}" data-tags="${(author.tags || []).join(" ")}">
             <a class="av-bild" href="${href}" aria-label="Zum Profil von ${escapeHtml(name)}">
               <img class="av-foto" style="${fotoStyle}" src="${photo.replace(/\.(png|jpe?g)$/i, (m, e) => `-${e.toLowerCase()}-klein.webp`)}" data-original="${photo}" alt="${escapeHtml(name)}" loading="lazy" decoding="async" onerror="if(this.dataset.original&&!this.dataset.versucht){this.dataset.versucht=1;this.src=this.dataset.original}else{this.src='/img/webicon.png'}" />
-              <img class="av-rahmen" src="/assets/website-elements/rahmen-${key}-klein.webp" alt="" loading="lazy" />
+              <img class="av-rahmen" src="/assets/website-elements/rahmen-${key}-klein.webp?v=3" alt="" loading="lazy" />
             </a>
             <details class="av-text">
               <summary>
