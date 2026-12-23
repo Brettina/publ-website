@@ -1130,19 +1130,20 @@ body{
 }
 
 /* Symbole bei Geschenk und eigenem Cover */
-#modal-geschenk-label, #modal-cover-add-label{
+#modal-verpackung-label, #modal-geschenk-label, #modal-cover-add-label{
   display: inline-flex;
   align-items: center;
   gap: 10px;
 }
-#modal-geschenk-label::before, #modal-cover-add-label::before{
+#modal-verpackung-label::before, #modal-geschenk-label::before, #modal-cover-add-label::before{
   content: "";
   width: 26px;
   height: 26px;
   flex: none;
   background: center / contain no-repeat;
 }
-#modal-geschenk-label::before{ background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C5A04A' stroke-width='1.6'%3E%3Crect x='3' y='8' width='18' height='4'/%3E%3Cpath d='M5 12v9h14v-9M12 8v13M12 8c-2-4-6-4-6-1s6 1 6 1c2-4 6-4 6-1s-6 1-6 1'/%3E%3C/svg%3E"); }
+#modal-geschenk-label::before{ background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C5A04A' stroke-width='1.6'%3E%3Cpath d='M4 4h11v16H4zM15 6l4 1v12l-4 1M7 8h5M7 11h5'/%3E%3C/svg%3E"); }
+#modal-verpackung-label::before{ background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C5A04A' stroke-width='1.6'%3E%3Crect x='3' y='8' width='18' height='4'/%3E%3Cpath d='M5 12v9h14v-9M12 8v13M12 8c-2-4-6-4-6-1s6 1 6 1c2-4 6-4 6-1s-6 1-6 1'/%3E%3C/svg%3E"); }
 #modal-cover-add-label::before{ background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C5A04A' stroke-width='1.6'%3E%3Crect x='5' y='3' width='14' height='18' rx='1.5'/%3E%3Cpath d='M8 3v18M11 9h5M11 12h5'/%3E%3C/svg%3E"); }
 
 
@@ -1405,6 +1406,10 @@ body{
 
           <p class="fineprint" id="modal-zustand-info" style="margin:0; display:none;"></p>
 
+          <div class="field checkbox" id="modal-verpackung-wrap" style="display:none;">
+            <input id="modal-verpackung" type="checkbox" />
+            <label for="modal-verpackung" id="modal-verpackung-label">Als Geschenk verpacken</label>
+          </div>
           <div class="field checkbox" id="modal-geschenk-wrap" style="display:none;">
             <input id="modal-geschenk" type="checkbox" />
             <label for="modal-geschenk" id="modal-geschenk-label">Als Geschenk verpacken</label>
@@ -1709,6 +1714,9 @@ body{
     const modalGeschenk = $("#modal-geschenk");
     const modalGeschenkLabel = $("#modal-geschenk-label");
     const modalGeschenkFields = $("#modal-geschenk-fields");
+    const modalVerpackungWrap = $("#modal-verpackung-wrap");
+    const modalVerpackung = $("#modal-verpackung");
+    const modalVerpackungLabel = $("#modal-verpackung-label");
     const modalFarbschnittHintergrund = $("#modal-farbschnitt-hintergrund");
     const modalFarbschnittSchrift = $("#modal-farbschnitt-schrift");
     const modalFarbschnittText = $("#modal-farbschnitt-text");
@@ -1740,6 +1748,7 @@ body{
     let cart = []; // {id, name, image, variant, qty, unit, pickupRequired}
     let activeProduct = null;
     let farbschnitt = { farben: [], preis: 0 }; // loaded from products.json in init()
+    let geschenkverpackung = { preis: 0 }; // eigene Option, getrennt vom Farbschnitt
     let holzschmuck = { personalisiert: { preis: 0 }, glitzer: { preis: 0 }, bemalt: { preis: 0 } }; // loaded from products.json in init()
     let coverZugabe = { arten: [], preis: 0, preiseByArt: {} }; // "Eigenes Cover" als Zugabe zu einem Buch — loaded from products.json in init()
     let kordel = { arten: [], preis: 0 }; // "Mit Kordel"-Option fürs Lesezeichen — loaded from products.json in init()
@@ -2261,9 +2270,13 @@ body{
           meta.appendChild(document.createTextNode("•"));
           meta.appendChild(document.createTextNode(it.zustandLabel));
         }
+        if (it.verpackung) {
+          meta.appendChild(document.createTextNode("•"));
+          meta.appendChild(document.createTextNode("Geschenkverpackung"));
+        }
         if (it.geschenk) {
           meta.appendChild(document.createTextNode("•"));
-          meta.appendChild(document.createTextNode(`Geschenk: ${it.farbschnittHintergrund}/${it.farbschnittSchrift}, „${it.farbschnittText || "—"}“`));
+          meta.appendChild(document.createTextNode(`Farbschnitt: ${it.farbschnittHintergrund}/${it.farbschnittSchrift}, „${it.farbschnittText || "—"}“`));
         }
         if (it.holzPersonalisiert || it.holzGlitzer || it.holzBemalt) {
           const holzOptionen = [it.holzPersonalisiert && "Personalisiert", it.holzGlitzer && "Glitzer", it.holzBemalt && "Acryl-/Wasserfarbe"].filter(Boolean);
@@ -2475,6 +2488,10 @@ function resolveModalSelection(p) {
   // gewünscht. Eigenes additives Feld statt in unitPrice/sale verwoben,
   // damit die Sale-Badge-Logik unten unberührt bleibt (ein Aufpreis ist
   // kein Rabatt).
+  // "geschenk" = Farbschnitt mit Personalisierung (Feldname historisch);
+  // die Geschenkverpackung ist seit 23.12.2026 eine eigene Option
+  const verpackung = isBook && !!modalVerpackung?.checked;
+  const verpackungAufpreis = verpackung ? (geschenkverpackung.preis || 0) : 0;
   const geschenk = isBook && !!modalGeschenk?.checked;
   const geschenkAufpreis = geschenk ? (farbschnitt.preis || 0) : 0;
   const farbschnittHintergrund = geschenk ? (modalFarbschnittHintergrund?.value || "") : "";
@@ -2516,12 +2533,12 @@ function resolveModalSelection(p) {
   const kordelArt = kordelAdd ? (modalKordelArt?.value || kordel.arten[0] || "") : "";
   const kordelAufpreis = kordelAdd ? (kordel.preis || 0) : 0;
 
-  const finalUnitPrice = unitPrice != null ? unitPrice + geschenkAufpreis + holzAufpreis + coverAufpreis + kordelAufpreis : null;
+  const finalUnitPrice = unitPrice != null ? unitPrice + verpackungAufpreis + geschenkAufpreis + holzAufpreis + coverAufpreis + kordelAufpreis : null;
 
   return {
     isBook, variant, sprache, spracheForCart, zustandOptions, zustandValue, zustandLabel,
     basePrice, unitPrice, usesZustandPreis,
-    geschenk, geschenkAufpreis, farbschnittHintergrund, farbschnittSchrift, farbschnittText,
+    verpackung, verpackungAufpreis, geschenk, geschenkAufpreis, farbschnittHintergrund, farbschnittSchrift, farbschnittText,
     isHolz, holzPersonalisiert, holzGlitzer, holzBemalt, holzAufpreis,
     coverAdd, coverArt, coverAufpreis, isCoverProdukt, coverHoehe, coverBreite, coverTiefe,
     kordelAdd, kordelArt, kordelAufpreis,
@@ -2603,7 +2620,8 @@ function renderModalPriceForVariant(p) {
   // Zusatzoptionen: gross der Endpreis (MwSt. einmal, klein), darunter klein
   // die Aufschluesselung
   const zusatz = [];
-  if (sel.geschenk && sel.geschenkAufpreis) zusatz.push(`Geschenkverpackung ${formatEUR(sel.geschenkAufpreis)}`);
+  if (sel.verpackung && sel.verpackungAufpreis) zusatz.push(`Geschenkverpackung ${formatEUR(sel.verpackungAufpreis)}`);
+  if (sel.geschenk && sel.geschenkAufpreis) zusatz.push(`Farbschnitt ${formatEUR(sel.geschenkAufpreis)}`);
   if (sel.isHolz && sel.holzAufpreis) zusatz.push(`Zusatzoptionen ${formatEUR(sel.holzAufpreis)}`);
   if (sel.coverAdd && sel.coverAufpreis) zusatz.push(`eigenes Cover (${escapeHtmlAttr(sel.coverArt)}) ${formatEUR(sel.coverAufpreis)}`);
   if (sel.kordelAdd && sel.kordelAufpreis) zusatz.push(`Kordel (${escapeHtmlAttr(sel.kordelArt)}) ${formatEUR(sel.kordelAufpreis)}`);
@@ -2616,6 +2634,17 @@ function renderModalPriceForVariant(p) {
   }
   if (modalCoverPersonalisiertHinweis) {
     modalCoverPersonalisiertHinweis.style.display = (sel.isCoverProdukt || sel.coverAdd) ? "" : "none";
+  }
+  // Eigenes Cover gibt es nicht zum Werkstattexemplar
+  if (modalCoverWrap && p.category === "books") {
+    const werkstatt = sel.zustandValue === "werkstatt";
+    modalCoverWrap.style.display = werkstatt ? "none" : "";
+    if (werkstatt && modalCoverAdd?.checked) {
+      modalCoverAdd.checked = false;
+      if (modalCoverArtWrap) modalCoverArtWrap.style.display = "none";
+      if (modalCoverMasseWrap) modalCoverMasseWrap.style.display = "none";
+      return renderModalPriceForVariant(p);
+    }
   }
 
   const priceTxt = (sel.finalUnitPrice != null) ? ` · ${formatEUR(sel.finalUnitPrice)} / ${safeUnit(p)}` : "";
@@ -2831,10 +2860,16 @@ function openProductModal(p, opts = {}) {
     modalGeschenkWrap.style.display = p.category === "books" ? "" : "none";
   }
   if (modalGeschenk) modalGeschenk.checked = false;
+  if (modalVerpackungWrap) modalVerpackungWrap.style.display = p.category === "books" ? "" : "none";
+  if (modalVerpackung) {
+    modalVerpackung.checked = false;
+    modalVerpackung.onchange = () => renderModalPriceForVariant(p);
+  }
+  if (modalVerpackungLabel) modalVerpackungLabel.textContent = `Als Geschenk verpacken (+${formatEUR(geschenkverpackung.preis)})`;
   if (modalGeschenkFields) modalGeschenkFields.style.display = "none";
   if (modalFarbschnittText) modalFarbschnittText.value = "";
   if (modalGeschenkLabel) {
-    modalGeschenkLabel.textContent = `Als Geschenk verpacken (Farbschnitt + Personalisierung, +${formatEUR(farbschnitt.preis)})`;
+    modalGeschenkLabel.textContent = `Farbschnitt mit Personalisierung (+${formatEUR(farbschnitt.preis)})`;
   }
   [modalFarbschnittHintergrund, modalFarbschnittSchrift].forEach(sel => {
     if (!sel) return;
@@ -2993,7 +3028,7 @@ function openProductModal(p, opts = {}) {
       const sel = resolveModalSelection(activeProduct);
 
       const existing = cart.find(x => x.id === activeProduct.id && x.variant === sel.variant && (x.zustand || "regulaer") === sel.zustandValue && (x.sprache || null) === sel.spracheForCart
-        && !!x.geschenk === sel.geschenk && (x.farbschnittHintergrund || "") === sel.farbschnittHintergrund
+        && !!x.verpackung === sel.verpackung && !!x.geschenk === sel.geschenk && (x.farbschnittHintergrund || "") === sel.farbschnittHintergrund
         && (x.farbschnittSchrift || "") === sel.farbschnittSchrift && (x.farbschnittText || "") === sel.farbschnittText
         && !!x.holzPersonalisiert === sel.holzPersonalisiert && !!x.holzGlitzer === sel.holzGlitzer && !!x.holzBemalt === sel.holzBemalt
         && !!x.coverAdd === sel.coverAdd && (x.coverArt || "") === sel.coverArt
@@ -3013,6 +3048,7 @@ function openProductModal(p, opts = {}) {
           zustand: sel.zustandValue,
           zustandLabel: sel.zustandLabel,
           sprache: sel.spracheForCart,
+          verpackung: sel.verpackung,
           geschenk: sel.geschenk,
           farbschnittHintergrund: sel.farbschnittHintergrund,
           farbschnittSchrift: sel.farbschnittSchrift,
@@ -3179,7 +3215,8 @@ function cartLinesText() {
     const preis = typeof it.unitPrice === "number" ? `: ${formatEUR(it.unitPrice)}` : "";
     details.push(`${it.variant}${zustand}${preis}`);
     if (it.sprache) details.push(`Sprache: ${it.sprache}`);
-    if (it.geschenk) details.push(`Geschenkverpackung: Farbschnitt Hintergrund ${it.farbschnittHintergrund}, Schrift ${it.farbschnittSchrift}, Text „${it.farbschnittText || ""}“`);
+    if (it.verpackung) details.push("Als Geschenk verpacken");
+    if (it.geschenk) details.push(`Farbschnitt mit Personalisierung: Hintergrund ${it.farbschnittHintergrund}, Schrift ${it.farbschnittSchrift}, Text „${it.farbschnittText || ""}“`);
     const holzOptionen = [it.holzPersonalisiert && "Personalisiert (Bild bitte als Anhang mitschicken!)", it.holzGlitzer && "Glitzer", it.holzBemalt && "Acryl-/Wasserfarbe"].filter(Boolean);
     if (holzOptionen.length) details.push(`Zusatzoptionen: ${holzOptionen.join(", ")}`);
     if (it.coverAdd) details.push(`Eigenes Cover: ${it.coverArt} (Design bitte als Anhang mitschicken oder in den Notizen beschreiben!)`);
@@ -3660,6 +3697,7 @@ async function loadMerchProducts() {
   // globale Konfiguration (Farben + ein Aufpreis) für alle Bücher — lebt
   // deshalb als eigener Top-Level-Schlüssel in products.json, nicht
   // dupliziert pro Buch. Gleicher Fetch, kein zweiter Request.
+  if (data?.geschenkverpackung) geschenkverpackung = { preis: toNumber(data.geschenkverpackung.preis) || 0 };
   if (data?.farbschnitt) {
     farbschnitt = {
       farben: Array.isArray(data.farbschnitt.farben) ? data.farbschnitt.farben : [],

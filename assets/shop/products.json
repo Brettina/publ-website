@@ -190,6 +190,7 @@
     "preis": 25,
     "preiseByArt": { "eigene Idee": 40 }
   },
+  "geschenkverpackung": { "preis": 2 },
   "farbschnitt": {
     "farben": ["Silber", "Glitzerorange"],
     "preis": 5
