@@ -1615,11 +1615,6 @@ body{
           <textarea id="co-notes" name="notes" rows="2" placeholder="Sonderwünsche, Alternativen, etc."></textarea>
         </div>
 
-        <div class="field checkbox">
-          <input id="co-consent" name="consent" type="checkbox" required />
-          <label for="co-consent">Ich stimme zu, dass meine Daten zur Beantwortung meiner Anfrage verwendet werden.</label>
-        </div>
-
         <p class="fineprint">
           Alle Preise inkl. der gesetzlichen Mehrwertsteuer, ggf. zzgl. Versand-/Abholkosten nach Absprache.
         </p>
@@ -1627,7 +1622,8 @@ body{
           Werkstattexemplare (frühere, second-hand oder experimentelle Ausgaben; rechtlich Mängelexemplare) sind als solche gekennzeichnet und liegen außerhalb der Buchpreisbindung.
         </p>
         <p class="fineprint">
-          Siehe <a href="/regulation/privacy/">Datenschutz</a>, <a href="/regulation/cookies/">Cookies</a>, <a href="/regulation/withdrawal/">Widerrufsbelehrung</a>, <a href="/regulation/imprint/">Impressum</a>.
+          Ihre Angaben verwende ich nur zur Beantwortung Ihrer Anfrage.
+          Siehe <a href="/regulation/privacy/">Datenschutz</a>, <a href="/regulation/withdrawal/">Widerrufsbelehrung</a>, <a href="/regulation/imprint/">Impressum</a>.
         </p>
 
         <div class="modal-actions">
@@ -3391,9 +3387,6 @@ checkoutForm?.addEventListener("submit", (e) => {
   if (honey && honey.value.trim() !== "") return;
 
   if (!cart.length) return;
-
-  const consent = checkoutForm.querySelector("#co-consent");
-  if (consent && !consent.checked) return;
 
   if (!checkoutForm.reportValidity()) return;
 

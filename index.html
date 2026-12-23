@@ -1650,7 +1650,7 @@ Bei unseren Einzelanfertigungen muss jedes Detail stimmen, und bis ein Buch gena
     </section>
 
     <!-- PROFILE & PRÄSENZ (kept) -->
-    <section class="section" aria-labelledby="profiles">
+    <section class="section" id="contact" aria-labelledby="profiles"><!-- Ziel aller Links /#contact (Footer, Impressum, Webshop, Knopf oben) -->
       <h2 id="profiles"> Kontaktieren Sie mich!</h2>
 
       <div class="cards">
@@ -1706,7 +1706,7 @@ Bei unseren Einzelanfertigungen muss jedes Detail stimmen, und bis ein Buch gena
         </article>
 
         <article class="card" id="contact-card">
-          <h3 id="contact">... oder klassisch per Mail.</h3>
+          <h3>... oder klassisch per Mail.</h3>
 
           <p class="fineprint">
             E-Mail: <a data-email-link href="#">anfrage[[at]]publish-lohr.com</a>
@@ -1734,13 +1734,10 @@ Bei unseren Einzelanfertigungen muss jedes Detail stimmen, und bis ein Buch gena
               ></textarea>
             </div>
 
-            <div class="field checkbox" id="contact-consent-feld">
-              <input id="contact-consent" name="consent" type="checkbox" required />
-              <label for="contact-consent">Ich stimme zu, dass meine Daten zur Beantwortung meiner Anfrage verwendet werden.</label>
-            </div>
-
+            <!-- keine Zustimmung noetig: das Formular oeffnet nur einen E-Mail-Entwurf -->
             <p class="fineprint">
-              Siehe <a href="/regulation/privacy/">Datenschutz</a>, <a href="/regulation/cookies/">Cookies</a>, <a href="/regulation/imprint/">Impressum</a>.
+              Ihre Angaben verwende ich nur zur Beantwortung Ihrer Anfrage.
+              Siehe <a href="/regulation/privacy/">Datenschutz</a>, <a href="/regulation/imprint/">Impressum</a>.
             </p>
 
             <button class="button" type="submit" id="contact-submit">E-Mail-Entwurf öffnen</button>
@@ -1769,11 +1766,7 @@ Bei unseren Einzelanfertigungen muss jedes Detail stimmen, und bis ein Buch gena
         if (!form) return;
         const submitBtn = document.getElementById("sub-submit");
 
-        // Only gated on this form's own fields being valid — NOT on the
-        // consent checkbox in the "... oder klassisch per Mail" form on the
-        // right. Consent is enforced where it actually matters: that form's
-        // own required checkbox blocks its own submit button (opening the
-        // mail draft), so gating this prefill step too would be redundant.
+        // Only gated on this form's own fields being valid.
         function updateEnabled() {
           submitBtn.disabled = !form.checkValidity();
         }
@@ -1782,9 +1775,8 @@ Bei unseren Einzelanfertigungen muss jedes Detail stimmen, und bis ein Buch gena
 
         // Doesn't send anything itself — prefills Name + Nachricht in the
         // "... oder klassisch per Mail" form on the right, which has the
-        // actual send flow (attachContactFormHandler in assets/site.js) and
-        // its own consent checkbox guarding that. The visitor still has to
-        // click that form's own submit button themselves.
+        // actual send flow (attachContactFormHandler in assets/site.js).
+        // The visitor still has to click that form's own submit button themselves.
         form.addEventListener("submit", (e) => {
           e.preventDefault();
           if (!form.checkValidity()) return;
@@ -1811,9 +1803,9 @@ Bei unseren Einzelanfertigungen muss jedes Detail stimmen, und bis ein Buch gena
 
           // Draw attention to the card + its submit button so people
           // actually notice they still need to click through.
-          // Kasten, Zustimmungshaekchen und Absendeknopf blinken; der Leuchtrand
+          // Kasten und Absendeknopf blinken; der Leuchtrand
           // bleibt, bis die E-Mail geoeffnet wurde (siehe unten)
-          ["contact-card", "contact-consent-feld", "contact-submit"].forEach(id => {
+          ["contact-card", "contact-submit"].forEach(id => {
             const el = document.getElementById(id);
             if (!el) return;
             el.classList.remove("attention-blink");
@@ -2104,7 +2096,7 @@ Bei unseren Einzelanfertigungen muss jedes Detail stimmen, und bis ein Buch gena
         if (honey && honey.value.trim() !== "") return;
 
         if (!form.reportValidity()) {
-          if (hint) hint.textContent = "Bitte Name, Nachricht und Zustimmung ausfüllen.";
+          if (hint) hint.textContent = "Bitte Name und Nachricht ausfüllen.";
           return;
         }
 

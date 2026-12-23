@@ -3316,6 +3316,15 @@ Die Blog-Lampe speichert ihre Stellung bewusst nicht mehr (früherer Eintrag
 `blogLampe3` wird beim Laden gelöscht). Jede neue Speicherung im Browser
 vorher rechtlich prüfen (§ 25 TDDDG), sonst kann ein Banner nötig werden.
 
+Kontaktformular und Webshop-Anfrage haben seit 23.12.2026 kein
+Zustimmungshäkchen mehr: Beide öffnen nur einen E-Mail-Entwurf im
+Mailprogramm der Besucher, die Website speichert oder sendet nichts; die
+Beantwortung einer Anfrage braucht keine Einwilligung. Stattdessen der
+Hinweis „Ihre Angaben verwende ich nur zur Beantwortung Ihrer Anfrage“ mit
+Link auf Datenschutz und Impressum (der Cookie-Link entfällt dort). Die
+Datenschutzerklärung stützt das Kontaktformular nicht auf eine Einwilligung.
+Anker `#contact` sitzt auf dem ganzen Abschnitt „Kontaktieren Sie mich!“.
+
 ### Dateien für KI-Suchdienste
 `llms.txt` und `sitemap.xml` erzeugt `assets/tools/generate-ki-index.mjs`
 (läuft am Ende von `generate-blog-feed.mjs` mit). Es liest Bücher, Autoren,
