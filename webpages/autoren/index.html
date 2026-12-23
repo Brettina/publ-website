@@ -7,7 +7,7 @@
   <script src="/assets/site.js" defer></script>
 
   <meta name="description" content="Autoren von publish-Lohr - Bücher, Werkzeuge und mehr auf einen Blick." />
-  <link rel="stylesheet" href="/assets/styles.css?v=8" />
+  <link rel="stylesheet" href="/assets/styles.css?v=9" />
   <script src="/assets/tags.js"></script>
   <link rel="icon" href="/img/webicon.png?v=3" type="image/png" />
   <link rel="apple-touch-icon" href="/img/webicon.png?v=3" />
@@ -197,7 +197,7 @@
 
       async function fetchJson(url) {
         try {
-          const res = await fetch(url, { cache: "no-store" });
+          const res = await fetch(url); // Browser-Zwischenspeicher erlaubt (schneller beim zweiten Besuch)
           if (!res.ok) return null;
           return await res.json();
         } catch {
@@ -235,7 +235,7 @@
         return `
           <a class="av-card av-${avatar} ${mitFigur ? "is-figur" : "is-einfach"}" href="${href}" data-tags="${(author.tags || []).join(" ")}">
             <span class="av-bild">
-              <img class="av-foto" style="${fotoStyle}" src="${photo}" alt="${escapeHtml(name)}" loading="lazy" onerror="this.src='/img/webicon.png';" />
+              <img class="av-foto" style="${fotoStyle}" src="${photo.replace(/\.(png|jpe?g)$/i, (m, e) => `-${e.toLowerCase()}-klein.webp`)}" data-original="${photo}" alt="${escapeHtml(name)}" loading="lazy" decoding="async" onerror="if(this.dataset.original&&!this.dataset.versucht){this.dataset.versucht=1;this.src=this.dataset.original}else{this.src='/img/webicon.png'}" />
               <img class="av-rahmen" src="/assets/website-elements/rahmen-${key}-klein.webp" alt="" loading="lazy" />
             </span>
             <div class="av-text">
@@ -247,6 +247,9 @@
         `;
       }
 
+      // alle Daten gleichzeitig anfordern statt nacheinander
+      const buchAvatarAbruf = fetchJson("/assets/author/buch-avatare.json");
+      const werkeAbruf = fetchJson("/assets/work-index.json");
       const authorIndex = await fetchJson("/assets/author-index.json");
       const slugs = Array.isArray(authorIndex?.authors) ? authorIndex.authors : [];
 
@@ -263,7 +266,7 @@
       // (assets/author/buch-avatare.json, eine Zeile pro Buch). Autoren mit
       // nur einer Moeglichkeit zuerst; wer mehrere hat, bekommt einen noch
       // freien Avatar, sonst den haeufigsten seiner Buecher. Ohne Angabe: Elli.
-      const buchAvatar = (await fetchJson("/assets/author/buch-avatare.json")) || {};
+      const buchAvatar = (await buchAvatarAbruf) || {};
       const kandidaten = a => {
         const liste = ((a.works && a.works.books) || []).map(b => buchAvatar[b]).filter(v => RAHMEN[v]);
         const zaehl = {};
@@ -281,7 +284,7 @@
 
       // Themen der Autoren aus den Tags ihrer Buecher (work-index.json), kein
       // eigenes Taggen der Autoren noetig
-      const werke = (await fetchJson("/assets/work-index.json")) || { items: [] };
+      const werke = (await werkeAbruf) || { items: [] };
       const tagsJeBuch = Object.fromEntries((werke.items || []).map(w => [w.slug, w.tags || []]));
       authors.forEach(a => {
         a.tags = [...new Set(((a.works && a.works.books) || []).flatMap(b => tagsJeBuch[b] || []).map(t => String(t).toLowerCase()))]

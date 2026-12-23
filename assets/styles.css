@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Papyrus";
-  src: url("/assets/PAPYRUS.TTF") format("truetype");
+  src: url("/assets/PAPYRUS.woff2") format("woff2"), url("/assets/PAPYRUS.TTF") format("truetype"); /* woff2: halb so gross */
   font-display: swap;
 }
 
