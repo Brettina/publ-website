@@ -3297,6 +3297,16 @@ Gilt für Bücher und ersetzt die früheren Felder `price-print`,
   Foto und Blatt einzeln. Ein Foto kann so auch auf der Weiterlesen-Plakette
   der Karte darüber liegen.
 
+### Saisonales Verlagssymbol (Weihnachten)
+Vom 1. Dezember bis einschließlich 1. Februar ersetzt `assets/saison.js`
+überall das Symbol `/img/webicon.png` durch `/img/webicon-weihnachten.png`
+(Browser-Tab, Kopf- und Fußzeile, Kalender, Ersatzbilder; auch später per
+Skript eingesetzte Bilder). Das Skript steht in jeder Seite direkt nach den
+Favicon-Zeilen. Neue Seiten brauchen diese Zeile, sonst zeigen sie im
+Winter das normale Symbol. Das `logo` in den strukturierten Daten der
+Startseite bleibt bewusst das normale Symbol. Quelle des Weihnachtssymbols:
+`img/webicon_weihnachten.png` (zugeschnitten auf 192 × 192).
+
 ### Dateien für KI-Suchdienste
 `llms.txt` und `sitemap.xml` erzeugt `assets/tools/generate-ki-index.mjs`
 (läuft am Ende von `generate-blog-feed.mjs` mit). Es liest Bücher, Autoren,
