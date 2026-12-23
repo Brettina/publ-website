@@ -483,7 +483,28 @@
   max-height: calc(92vh - 94px);
   max-height: calc(92dvh - 94px);
   overflow: auto;
-  padding-right: 8px;
+  padding-right: 26px; /* Platz fuer die Schal-Leiste */
+}
+/* Eigene Scrollleiste: Ellis Schal als Schiene (Knoten oben, Fransen unten,
+   Mitte wiederholt sich statt sich zu dehnen), Bluete als Griff. Selbst
+   gezeichnet, damit sie auch auf dem Handy erscheint; die Browser-Leiste
+   ist ausgeblendet. Skript: bmLeiste() */
+.bm-text, .bm-inner{ scrollbar-width: none; }
+.bm-text::-webkit-scrollbar, .bm-inner::-webkit-scrollbar{ display: none; }
+.bm-leiste{
+  position: absolute; z-index: 4;
+  right: 14px; top: 66px; bottom: 64px; width: 22px;
+  border-style: solid; border-width: 58px 0 48px;
+  border-image: url("/assets/website-elements/elli-scroll-schal-klein.webp") 117 0 96 fill / 58px 0 48px round;
+  touch-action: none; cursor: pointer;
+}
+.bm-leiste[hidden]{ display: none; }
+.bm-griff{
+  position: absolute; left: 50%; top: 0;
+  width: 30px; height: 39px; margin-left: -15px;
+  background: url("/assets/website-elements/elli-scroll-bluete-klein.webp") center / contain no-repeat;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,.6));
+  cursor: grab;
 }
 .bm-text .blog-modal-title{
   font-size: clamp(1.5rem, 2.6vw, 2.2rem);
@@ -531,7 +552,7 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
     overflow: auto;
-    padding: 72px 18px 80px; /* Platz fuer Schal oben und Buch/Welle unten */
+    padding: 72px 34px 80px 18px; /* Platz fuer Schal oben, Buch/Welle unten, Leiste rechts */
   }
   .bm-inner{ max-height: 92vh; max-height: 92dvh; }
   /* Reihenfolge wie Vorlage: Titel, Tags, Bilder, Kurztext, Artikel */
@@ -1136,6 +1157,7 @@
    
 <dialog class="blog-modal" id="blog-modal" aria-label="Blogartikel">
   <button class="blog-modal-close" type="button" data-blog-close aria-label="Schließen">×</button>
+  <div class="bm-leiste" aria-hidden="true"><div class="bm-griff"></div></div>
   <div class="bm-inner">
     <div class="bm-text">
       <div class="bm-media" id="blog-modal-media" hidden>
@@ -2113,6 +2135,38 @@ Bei unseren Einzelanfertigungen muss jedes Detail stimmen, und bis ein Buch gena
   const modalLinks = document.getElementById("blog-modal-links");
   const modalBody = document.getElementById("blog-modal-body");
 
+  // Schal-Scrollleiste: folgt dem Behaelter, der gerade scrollt (Desktop
+  // .bm-text, Handy .bm-inner); Griff ziehen oder auf die Schiene tippen
+  const leiste = dialog?.querySelector(".bm-leiste");
+  const griff = leiste?.querySelector(".bm-griff");
+  const bmText = dialog?.querySelector(".bm-text");
+  const bmInner = dialog?.querySelector(".bm-inner");
+  const scroller = () => (bmText && getComputedStyle(bmText).display !== "contents") ? bmText : bmInner;
+  function bmLeiste() {
+    if (!leiste || !griff || !dialog?.open) return;
+    const sc = scroller();
+    const rest = sc.scrollHeight - sc.clientHeight;
+    leiste.hidden = rest <= 2;
+    if (leiste.hidden) return;
+    const bahn = leiste.clientHeight - griff.offsetHeight;
+    griff.style.top = `${Math.round(bahn * (sc.scrollTop / rest))}px`;
+  }
+  function leisteZiehen(e) {
+    const sc = scroller();
+    const r = leiste.getBoundingClientRect();
+    const innen = r.height - (leiste.offsetHeight - leiste.clientHeight); // ohne Schal-Enden
+    const y = e.clientY - r.top - (leiste.offsetHeight - leiste.clientHeight) / 2 - griff.offsetHeight / 2;
+    const anteil = Math.min(1, Math.max(0, y / Math.max(1, innen - griff.offsetHeight)));
+    sc.scrollTop = anteil * (sc.scrollHeight - sc.clientHeight);
+  }
+  if (leiste) {
+    leiste.addEventListener("pointerdown", (e) => { leiste.setPointerCapture(e.pointerId); leisteZiehen(e); e.preventDefault(); });
+    leiste.addEventListener("pointermove", (e) => { if (leiste.hasPointerCapture(e.pointerId)) leisteZiehen(e); });
+    [bmText, bmInner].forEach(el => el?.addEventListener("scroll", bmLeiste, { passive: true }));
+    window.addEventListener("resize", bmLeiste);
+    if (window.ResizeObserver) new ResizeObserver(bmLeiste).observe(modalBody || bmText);
+  }
+
   const fallbackItems = [
     { cover: "/img/concept_leistungen.png", title: "Work", updated: "", excerpt: "", metaUrl: "", contentUrl: "" },
     { cover: "/img/concept.png",           title: "Work", updated: "", excerpt: "", metaUrl: "", contentUrl: "" },
@@ -2335,6 +2389,7 @@ async function openCurrent() {
 
     // NOW open
     if (!dialog.open) dialog.showModal();
+    requestAnimationFrame(bmLeiste);
 
     const ct = (aRes.headers.get("content-type") || "").toLowerCase();
 

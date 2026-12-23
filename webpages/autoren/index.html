@@ -222,14 +222,14 @@
       // Kasten mit Avatar. Gemessen (23.12.2026) an autoren-elli-rahmen.png,
       // autoren-elli-nur-rahmen.png, autoren_linus.png,
       // autoren_linus_nur-rahmen.png, autoren_milo+.png,
-      // autoren_milo-nur rahmen.png und autoren_viktoria.png
-      // (Viktoria einzeln noch aus autoren++.png),
+      // autoren_milo-nur rahmen.png, autoren_viktoria.png und
+      // autoren-viktoria-nur-rahmen.png,
       // Fenster rundum 1,5 % groesser, damit das Foto unter den Rahmen greift.
       const RAHMEN = {
         "elli":           { l: 22.53, t: 14.87, w: 57.38, h: 63.43 },
         "milo":           { l: 14.44, t: 13.47, w: 70.52, h: 73.42 },
         "linus":          { l: 11.31, t: 8.87, w: 77.09, h: 81.74 },
-        "viktoria":       { l: 12.11, t: 9.86, w: 76.33, h: 80.73 },
+        "viktoria":       { l: 13.44, t: 10.2, w: 73.03, h: 78.95 },
         "elli-figur":     { l: 41.8, t: 38.7, w: 43.08, h: 44.6 },
         "milo-figur":     { l: 40.05, t: 38.5, w: 49.66, h: 52.33 },
         "linus-figur":    { l: 39.01, t: 41.58, w: 54.09, h: 48.44 },
@@ -252,7 +252,7 @@
           <div class="av-card av-${avatar} ${mitFigur ? "is-figur" : "is-einfach"}" data-tags="${(author.tags || []).join(" ")}">
             <a class="av-bild" href="${href}" aria-label="Zum Profil von ${escapeHtml(name)}">
               <img class="av-foto" style="${fotoStyle}" src="${photo.replace(/\.(png|jpe?g)$/i, (m, e) => `-${e.toLowerCase()}-klein.webp`)}" data-original="${photo}" alt="${escapeHtml(name)}" loading="lazy" decoding="async" onerror="if(this.dataset.original&&!this.dataset.versucht){this.dataset.versucht=1;this.src=this.dataset.original}else{this.src='/img/webicon.png'}" />
-              <img class="av-rahmen" src="/assets/website-elements/rahmen-${key}-klein.webp?v=5" alt="" loading="lazy" />
+              <img class="av-rahmen" src="/assets/website-elements/rahmen-${key}-klein.webp?v=6" alt="" loading="lazy" />
             </a>
             <details class="av-text">
               <summary>
