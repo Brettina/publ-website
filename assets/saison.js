@@ -9,7 +9,7 @@
   if (!weihnachtszeit) return;
 
   const NORMAL = "/img/webicon.png";
-  const SAISON = "/img/webicon-weihnachten.png";
+  const SAISON = "/img/webicon-weihnachten.png?v=2";
 
   function tauschen(el) {
     const attr = el.tagName === "LINK" ? "href" : "src";
