@@ -511,31 +511,53 @@
       color: #2a1606;
       background: transparent;
       border-style: solid;
-      /* unterer Rahmenteil umfasst Zahnraeder und eingerollte Ecke: der Text endet darueber */
-      /* Schnittkanten so, dass eingerollte Ecken, Manometer, Laterne und
-         Zahnraeder in den festen Randteilen liegen und nicht mitwachsen */
-      border-width: 149px 75px 238px 82px;
-      border-image: url("/assets/website-elements/blog-popup-rahmen-klein.webp") 200 100 320 110 fill / 149px 75px 238px 82px stretch;
+      /* Karte mit dunkelgruenem Rand und Messingecken (blog9.png), Rand und
+         Ecken fest, die Papiermitte passt sich der Fenstergroesse an */
+      border-width: 36px;
+      border-image: url("/assets/website-elements/blog-fenster-gruen-klein.webp") 40 fill / 36px stretch;
       border-radius: 0;
       box-shadow: none;
       filter: drop-shadow(0 30px 50px rgba(0,0,0,.7));
     }
     .page-blog .article-modal::backdrop{ background: rgba(5,20,18,.75); backdrop-filter: blur(3px); }
-    /* Innenabstand: Manometer, eingerollte Ecken und Zahnraeder des Rahmens
-       ragen in die Flaeche hinein, der Text bleibt davon frei */
-    .page-blog .article-modal-head{ align-items: flex-start; padding: 0 8px 0 12px; }
-    .page-blog .article-modal .post-meta{ padding-left: 12px; }
-    .page-blog .article-modal-body{ padding: 0 18px 6px 12px; }
+    .page-blog .article-modal-head{ align-items: center; padding: 16px 14px 0 22px; }
+    .page-blog .article-modal .post-meta{ padding: 4px 22px 0; }
+    .page-blog .article-modal-body{ padding: 0 14px 18px 22px; margin-right: 8px; }
     .page-blog .article-modal h3{ color: #3a1a08; font-size: clamp(1.3rem, 2.6vw, 1.8rem); transform: rotate(-1deg); }
     .page-blog .article-modal-body{
-      max-height: calc(94dvh - 480px);
+      max-height: calc(94dvh - 210px);
       font: 1.02rem/1.6 "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
       text-shadow: 0 0 1px rgba(70,35,10,.3);
     }
+    /* Schliessen: gruenes Emailleschild (Schrift ist im Bild, Text nur fuer
+       Vorleseprogramme), auf dem Handy der runde Knopf mit X */
     .page-blog .article-modal #article-modal-close{
-      border: 1.5px solid #8a4a22;
-      background: #3a2a17;
-      color: #efe3c4;
+      flex: none;
+      width: 150px;
+      height: 62px;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: url("/assets/website-elements/blog-schliessen-emaille-klein.webp") center / contain no-repeat;
+      color: transparent;
+      font-size: 0;
+      cursor: pointer;
+      transition: transform .2s, filter .2s;
+    }
+    .page-blog .article-modal #article-modal-close:hover{ transform: scale(1.05); filter: brightness(1.1); }
+    .page-blog .article-modal #article-modal-close:focus-visible{ outline: 3px solid #c9a24a; outline-offset: 2px; }
+    /* Scrollleiste: gruene Schiene mit Messinggriff (blog-scroll-*); Firefox
+       bekommt passende Farben, weil es keine Bilder in Scrollleisten kennt */
+    .page-blog .article-modal-body::-webkit-scrollbar{ width: 20px; }
+    .page-blog .article-modal-body::-webkit-scrollbar-track{
+      background: url("/assets/website-elements/blog-scroll-schiene-klein.webp") center / 100% 100% no-repeat;
+    }
+    .page-blog .article-modal-body::-webkit-scrollbar-thumb{
+      background: url("/assets/website-elements/blog-scroll-griff-klein.webp") center / 100% 100% no-repeat;
+      min-height: 60px;
+    }
+    @supports not selector(::-webkit-scrollbar){
+      .page-blog .article-modal-body{ scrollbar-color: #b08a4a #1f3a30; scrollbar-width: thin; }
     }
 
     .page-blog .article-modal .post-meta{ color: #6b4a2a; }
@@ -552,13 +574,14 @@
       .page-blog .post:first-child .post-cover{ max-height: 230px; border-width: 14px; margin: 0 0 -20px; }
       .page-blog .post:first-child .post-paper{ --b: 100; margin-top: -20px; }
       .page-blog .post::after, .page-blog .post::before{ display: none; }
-      .page-blog .article-modal{
-        border-width: 100px 50px 160px 55px;
-        border-image-width: 100px 50px 160px 55px;
+      .page-blog .article-modal{ border-width: 26px; border-image-width: 26px; }
+      .page-blog .article-modal-body{ max-height: calc(94dvh - 190px); padding: 0 8px 14px 12px; margin-right: 2px; }
+      .page-blog .article-modal-head{ padding: 10px 6px 0 12px; }
+      .page-blog .article-modal .post-meta{ padding: 4px 12px 0; }
+      .page-blog .article-modal #article-modal-close{
+        width: 46px; height: 46px;
+        background-image: url("/assets/website-elements/blog-schliessen-rund-klein.webp");
       }
-      .page-blog .article-modal-body{ max-height: calc(94dvh - 370px); padding: 0 10px 6px 8px; }
-      .page-blog .article-modal-head{ padding: 0 4px 0 8px; }
-      .page-blog .article-modal .post-meta{ padding-left: 8px; }
       .page-blog .post:not(:first-child){ margin-top: -50px; }
     }
 
@@ -687,7 +710,7 @@
   <dialog class="article-modal" id="article-modal" aria-label="Artikel">
     <div class="article-modal-head">
       <h3 id="article-modal-title" style="margin:0;"></h3>
-      <button class="button button-secondary" type="button" id="article-modal-close">Schließen</button>
+      <button class="button button-secondary" type="button" id="article-modal-close" aria-label="Schließen">Schließen</button>
     </div>
     <div class="post-meta" id="article-modal-meta"></div>
     <div class="article-modal-body prose" id="article-modal-body"></div>
