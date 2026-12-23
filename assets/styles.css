@@ -202,7 +202,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 @media (max-width: 520px){
   .footer-inner{ grid-template-columns: minmax(0, 1fr); }
   .footer-col{ padding: 10px 0 0; border-left: 0; border-top: 1px solid var(--ft-linie); }
-  .site-header::before{ width: 46px; height: 57px; }
+  .site-header::before{ top: 0; width: 52px; height: 64px; }
 }
 
 
@@ -265,8 +265,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .nav-list a{ display: block; }
   /* Handy: Menue als eine wischbare Zeile statt drei Zeilen Pillen, damit die
      mitlaufende Kopfzeile nicht ein Viertel des Bildschirms belegt */
-  .site-header .nav-list{ flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .site-header .nav-list a{ white-space: nowrap; font-size: .95rem; padding: 6px 10px; }
+  /* Handy: alle Reiter sichtbar in einer Zeile (bei sehr schmalen Geraeten
+     notfalls zwei), kein Wischen; Platz links fuer den Schal */
+  .site-header .nav{ padding-left: 0; }
+  .site-header .brand{ margin-left: 50px; }
+  .site-header .nav-list{ flex-wrap: wrap; justify-content: center; gap: 4px; }
+  .site-header .nav-list a{ white-space: nowrap; font-size: clamp(.8rem, 3.7vw, .95rem); padding: 5px 8px; }
 }
 
 .hero{
