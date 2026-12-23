@@ -20,7 +20,7 @@
     "Deutsch": {
       "bestand": {
         "regulaer": { "anzahl": 10 },
-        "werkstatt": { "anzahl": 1 },
+        "werkstatt": { "anzahl": 0 },
         "gebraucht": []
       }
     }

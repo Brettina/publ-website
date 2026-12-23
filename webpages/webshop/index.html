@@ -2612,8 +2612,10 @@ function renderModalPriceForVariant(p) {
     if (sel.basePrice == null) {
       modalPrice.textContent = "";
     } else if (sel.usesZustandPreis) {
+      // Werkstatt/gebraucht: alter Preis nur durchgestrichen, wenn wirklich guenstiger
+      const guenstiger = sel.unitPrice < sel.basePrice;
       modalPrice.innerHTML =
-        `<span style="text-decoration:line-through; opacity:0.6; font-weight:400; font-size:0.75em;">${formatEUR(sel.basePrice)} ${vat}</span> ` +
+        (guenstiger ? `<span style="text-decoration:line-through; opacity:0.6; font-weight:400; font-size:0.75em;">${formatEUR(sel.basePrice)} ${vat}</span> ` : "") +
         `${formatEUR(sel.unitPrice)} <span class="ws-mwst">${vat} · ${escapeHtmlAttr(sel.zustandLabel)}</span>`;
     } else if (sel.unitPrice !== sel.basePrice) {
       modalPrice.innerHTML =
@@ -2764,7 +2766,7 @@ function openProductModal(p, opts = {}) {
   modalImg.classList.toggle("has-video-current", filme.length > 0); // erste Ansicht ist der Film
 
   // status line
-  modalStatus.textContent = p.updated ? `Aktualisiert: ${p.updated}` : "";
+  modalStatus.textContent = ""; // "Aktualisiert" wird nicht mehr angezeigt
 
   // tags
   if (modalTags) {
