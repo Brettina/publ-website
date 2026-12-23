@@ -966,14 +966,14 @@ body{
 
 /* ===== Edle Uebergaenge im Webshop: Verlaeufe von links nach rechts,
    weiches Einblenden, Goldschimmer. Bei "Bewegung reduzieren" ohne Animation. ===== */
-@keyframes ws-auftauchen{ from{ opacity: 0; transform: translateY(18px); } to{ opacity: 1; transform: none; } }
-@keyframes ws-von-links{ from{ opacity: 0; transform: translateX(-24px); } to{ opacity: 1; transform: none; } }
-@keyframes ws-von-rechts{
-  from{ opacity: 0; transform: translateX(40px); -webkit-mask-position: 100% 0; mask-position: 100% 0; }
-  to{ opacity: 1; transform: none; -webkit-mask-position: 0 0; mask-position: 0 0; }
-}
+@keyframes ws-auftauchen{ from{ opacity: 0; transform: translate3d(0,18px,0); } to{ opacity: 1; transform: translate3d(0,0,0); } }
+@keyframes ws-von-links{ from{ opacity: 0; transform: translate3d(-24px,0,0); } to{ opacity: 1; transform: translate3d(0,0,0); } }
+/* nur Verschieben und Einblenden (laufen auf der Grafikkarte); kein
+   Skalieren und keine Masken-Animation, die am Ende ein Nachruckeln der
+   Schrift ausloesen */
+@keyframes ws-von-rechts{ from{ opacity: 0; transform: translate3d(40px,0,0); } to{ opacity: 1; transform: translate3d(0,0,0); } }
 @keyframes ws-karte{ from{ opacity: 0; transform: skewX(-5deg) translateY(18px); } to{ opacity: 1; transform: skewX(-5deg); } }
-@keyframes ws-popup{ from{ opacity: 0; transform: translateY(14px) scale(.98); } to{ opacity: 1; transform: none; } }
+@keyframes ws-popup{ from{ opacity: 0; transform: translate3d(0,14px,0); } to{ opacity: 1; transform: translate3d(0,0,0); } }
 @keyframes ws-hintergrund{ from{ opacity: 0; } to{ opacity: 1; } }
 
 /* Seitenleiste laeuft weich in den hellen Marmor aus, schraege Goldlinie */
@@ -1061,13 +1061,7 @@ body{
 #product-modal.is-open{ animation: ws-hintergrund .35s ease both; }
 #product-modal.is-open .modal{ animation: ws-popup .5s cubic-bezier(.2,.8,.2,1) both; }
 #product-modal.is-open .modal-img{ animation: ws-von-links .7s .1s cubic-bezier(.2,.8,.2,1) both; }
-#product-modal.is-open .ws-info{
-  -webkit-mask-image: linear-gradient(90deg, #000 60%, transparent 100%);
-  mask-image: linear-gradient(90deg, #000 60%, transparent 100%);
-  -webkit-mask-size: 250% 100%;
-  mask-size: 250% 100%;
-  animation: ws-von-rechts .9s .15s cubic-bezier(.2,.8,.2,1) both;
-}
+#product-modal.is-open .ws-info{ animation: ws-von-rechts .6s .12s cubic-bezier(.25,.8,.3,1) both; }
 #product-modal.is-open .ws-form{ animation: ws-auftauchen .7s .3s cubic-bezier(.2,.8,.2,1) both; }
 /* kein Ruckeln am Ende der Einblendung: Platz fuer die Scrollleiste immer
    frei (sonst springt die Breite, wenn sie verschwindet) und die Ebenen der
@@ -2661,7 +2655,7 @@ function renderModalPriceForVariant(p) {
 
   const menge = Math.max(1, parseInt(modalQty?.value, 10) || 1);
   modalUnit.innerHTML = sel.finalUnitPrice != null
-    ? `<span class="ws-gesamt-label">Gesamt</span> <strong class="ws-gesamt">${formatEUR(sel.finalUnitPrice * menge)}</strong>` +
+    ? `<span class="ws-gesamt-label">Gesamt</span> <strong class="ws-gesamt">${formatEUR(sel.finalUnitPrice * menge)}</strong> <span class="ws-gesamt-label">${vatNote(p.vatRate)}</span>` +
       (menge > 1 ? ` <span class="ws-gesamt-stk">(${menge} × ${formatEUR(sel.finalUnitPrice)})</span>` : "")
     : "";
   wsFormAnpassen(); // Preiszeile kann laenger werden: Marmorflaeche neu vermessen
@@ -3139,7 +3133,7 @@ function openProductModal(p, opts = {}) {
       if (goody) bodyLines.push(`• Gratis-Goody: ${goody}`);
       bodyLines.push(
         "",
-        `Summe (ohne Versand): ${formatEUR(total)}`,
+        `Summe (inkl. MwSt., ohne Versand): ${formatEUR(total)}`,
         `Versandweg: ${shipping || "(nicht angegeben)"}`,
         "",
         "LIEFERADRESSE",
