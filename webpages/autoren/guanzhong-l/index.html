@@ -62,6 +62,16 @@
       opacity: 0.85;
       white-space: nowrap;
     }
+    /* Ahnenwand wie auf der Autorenuebersicht, Kasten als gruene Glastafel */
+    body{ background: #1c140e url("/assets/website-elements/autoren-wand-klein.webp?v=2") center top / cover no-repeat fixed !important; }
+    @media (max-width: 760px), (orientation: portrait){
+      body{ background: #1c140e url("/assets/website-elements/autoren-wand-mobil-klein.webp?v=2") center top / 100% auto repeat-y !important; }
+    }
+    .section, .page-hero, .card{
+      background: rgba(16,40,34,.86) !important;
+      border: 1px solid rgba(197,160,74,.7) !important;
+      box-shadow: 0 10px 26px rgba(0,0,0,.45);
+    }
   </style>
 </head>
 <body class="page-autoren-detail">
