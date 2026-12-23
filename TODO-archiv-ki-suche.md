@@ -6,8 +6,9 @@ Stand: 22.12.2026. Teil 1 ist die Voraussetzung für Teil 2.
 
 ## Ziel
 
-„Mitglied werden“ (Startseite) und „Anmelden“ (`/webpages/login/`) als echte
-Funktion. Kein festes Passwort: Bei jeder Anmeldung kommt ein neuer
+„Mitglied werden“ (Startseite) und „Anmelden“ als echte Funktion. Beides
+ist seit Dezember 2026 von der Seite entfernt (Sektion, Menüpunkt und
+`/webpages/login/`) und kommt erst mit der Umsetzung zurück. Kein festes Passwort: Bei jeder Anmeldung kommt ein neuer
 Einmal-Code bzw. Anmeldelink per Mail (15 Minuten gültig). Danach merkt sich
 der Browser die Anmeldung in einem technisch notwendigen Cookie.
 Erstes Mitgliederangebot: Zugang zum Morphologie-Werkzeug (ersetzt das
@@ -207,7 +208,7 @@ Antwort + Quellenangaben
 
 # Teil 3: Weitere offene Punkte der Webseite
 
-Stand: 23.12.2026. Vorerst zurückgestellt, nichts davon ist begonnen.
+Stand: 23.12.2026 (abgeglichen am Ende des Tages). Vorerst zurückgestellt.
 
 ## Entscheidungen und Angaben von Bettina
 
@@ -216,11 +217,17 @@ Stand: 23.12.2026. Vorerst zurückgestellt, nichts davon ist begonnen.
 - [ ] Steuerberater fragen: Welcher Mehrwertsteuersatz gilt für Zusätze zu
       Büchern (eigenes Cover, Farbschnitt mit Personalisierung,
       Geschenkverpackung)? Derzeit laufen sie mit dem Satz des Buches (7 %).
-- [ ] Wohlfühlmesse Gelsenkirchen (7.3.2027): eigener Stand? Danach den
-      Artikel anpassen. Das Artikelbild fehlt noch.
-- [ ] Footer „Unsere Partner“: Webadresse von Miteinandersein sowie Logos
-      oder Webadressen von Tischlerei Lohr und Kluges Gaststätte, falls
-      gewünscht.
+- [ ] Wohlfühlmesse Gelsenkirchen (7.3.2027): Der Artikel ist als Entwurf
+      zurückgezogen (`"hidden": true` in seiner `meta.json`). Nach der Messe
+      überarbeitet Bettina ihn; zum Veröffentlichen die Zeile löschen und
+      die Generatoren laufen lassen. Bekommt er ein Bild, steht die Messe
+      im Karussell zweimal (Artikel und Termin), falls der Termin dann noch
+      ansteht.
+- [ ] Kalenderbild Wohlfühlmesse liegt nur in 355 × 110 Pixeln vor
+      (eingefügtes Chatbild). Original nachreichen, dann
+      `img/kalender/2027-03-07/wohlfuehlmesse.jpg` ersetzen.
+- [ ] Footer „Unsere Partner“: Logo oder Webadresse der Tischlerei Lohr,
+      falls gewünscht (Miteinandersein und Kluges Gaststätte sind verlinkt).
 
 ## Vorschläge, die auf Freigabe warten
 
@@ -229,12 +236,19 @@ Stand: 23.12.2026. Vorerst zurückgestellt, nichts davon ist begonnen.
       Suche, Tag und Sortierung in einem zugeklappten Bereich „Filter“.
       Desktop bleibt unverändert.
 - [ ] Schwibbogen-Video (11 MB) und Schwibbogen-Bild (234 KB) verkleinern,
-      wie beim Baumanhänger-Video (18 auf 4,6 MB).
+      wie beim Baumanhänger-Video (18 auf 4,6 MB, mit dem ffmpeg aus dem
+      Icecream Media Converter).
+- [ ] Kalender-Tagespanel: Fotos des Termins wieder anzeigen (Vorschau und
+      Großansicht). Das war früher dokumentiert, ist im Code aber nicht mehr
+      vorhanden; derzeit erscheint das Foto nur im Karussell.
 
 ## Prüfen
 
 - [ ] Rechtsprüfung (legal-check) für die neuen Buchpreise je Fassung, die
       3-Monats-Regel beim Streichpreis und die neue Rechnungsanzeige im
       Kauf-Popup nachholen.
-- [ ] Ruckeln beim Öffnen des Kauf-Popups (u. a. Morphologie): nach dem
-      Push im echten Browser ansehen, ob es weg ist.
+- [ ] Nach dem Push von test im echten Browser ansehen:
+      Ruckeln beim Öffnen des Kauf-Popups (u. a. Morphologie), Springen in
+      der Video-Zeitleiste, Blätterpfeile bei Fotos.
+- [ ] Blog: Ein Foto kann jetzt auf der Weiterlesen-Plakette der Karte
+      darüber liegen. Bei neuen Bildformaten darauf achten.

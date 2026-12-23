@@ -989,7 +989,14 @@ Pflege-Methode haben sich geändert.
 **Falle für später:** Bilder werden jetzt NICHT mehr automatisch aus dem
 Ordner erkannt. Ein neues Foto in `assets/shop/<slug>/` taucht erst im Shop
 auf, wenn sein Pfad manuell ins `images[]`-Array in
-`assets/shop/products.json` eingetragen wird.
+`assets/shop/products.json` eingetragen wird. Das gilt auch für Videos
+(`.mp4` in `images[]`, z. B. Schwibbogen und Baumanhänger).
+
+**`published` je Produkt (seit 23.12.2026):** Jedes Produkt hat ein
+Erscheinungsdatum wie die Bücher. Die vorhandenen Daten stammen aus dem
+Git-Verlauf (Tag, an dem das Produkt in die Datei kam). Das Startseiten-
+Karussell wählt danach das neueste Produkt aus; ein neues Produkt ohne
+`published` erscheint dort nicht.
 
 ### Kalender-Fotos: Datums-Ordner + manuelles `photos`-Array statt Auto-Scan
 
@@ -999,9 +1006,13 @@ Hand eingetragen, nicht automatisch erkannt). Stattdessen: Ordner
 `img/kalender/<datum>/` angelegt und ein `"photos": []`-Array pro Event in
 `assets/calendar/calendar-index.json`. Sobald Fotos in einen Datums-Ordner
 gelegt werden, müssen ihre Pfade **von Hand** ins `photos`-Array der
-jeweiligen Kalender-Zeile eingetragen werden. Diese Fotos werden im
-Kalender-Tagespanel als Thumbnail-Grid gezeigt; Klick öffnet ein Lightbox-
-Popup (`#cal-lightbox`, eigenes `<dialog>`).
+jeweiligen Kalender-Zeile eingetragen werden.
+
+**Stand 23.12.2026:** Das erste Foto dient als Bild des Termins im
+Startseiten-Karussell. Das Kalender-Tagespanel zeigt derzeit **keine** Fotos;
+das früher beschriebene Vorschauraster mit Lightbox ist im Code nicht mehr
+vorhanden (nur die CSS-Regel für `#cal-lightbox` ist übrig). Ob es
+zurückkommt, ist offen (`TODO-archiv-ki-suche.md`, Teil 3).
 
 Warum nicht automatisch scannen? `calendar-index.json` ist die einzige von
 Hand gepflegte Datei im ganzen Projekt — ein Auto-Scan hätte eine
@@ -1009,14 +1020,28 @@ Merge-Logik gebraucht (Ordner scannen, aber Titel/Notizen/Tags nicht
 überschreiben). Für den aktuellen Umfang war das Mehraufwand ohne
 sofortigen Nutzen.
 
-### "Neues"-Galerie auf der Startseite: fest 3 Werke + 1 vergangenes Event
+### "Neues aus der Werkstatt" (Karussell der Startseite): je ein Platz pro Art
 
-Auf Wunsch begrenzt: die letzten 3 `work-index.json`-Einträge (nach
-`updated` sortiert) plus das chronologisch nächstliegende **vergangene**
-Kalender-Event (Datum ≤ heute) mit Titel/Notiz/erstem Foto als Cover. Klick
-auf die Event-Karte öffnet **nicht** das Artikel-Modal (das für Werke gedacht
-ist), sondern springt zum Kalender-Abschnitt und öffnet dort automatisch den
-passenden Tag.
+Seit 23.12.2026 vier feste Plätze, jeweils nach Erscheinungsdatum
+(`published`, nicht `updated`; Einträge mit `hidden` oder zukünftigem
+Datum fallen weg):
+
+1. **Artikel:** neuester Eintrag der Kategorie `articles` mit Bild. Ein
+   Artikel ohne Bild wird übersprungen.
+2. **Buch:** neuestes Buch (`books`).
+3. **Webshop-Produkt:** neuestes Produkt aus `assets/shop/products.json`
+   (Feld `published`, mit Bild, `out` nicht überschritten). Klick öffnet
+   `/webpages/webshop/?p=<id>` mit dem Kauf-Popup.
+4. **Termin:** der nächste kommende Kalendertermin; erst wenn keiner
+   ansteht, der letzte vergangene. Bild ist das erste Foto aus `photos`,
+   sonst das Verlagssymbol. Klick öffnet **nicht** das Artikel-Modal,
+   sondern springt zum Kalender-Abschnitt und öffnet dort den Tag.
+
+Artikel und Buch öffnen das Artikel-Popup: Bild bzw. Bildkarussell links,
+der Text fließt darum herum (Handy: untereinander).
+
+**Bekannte Konsequenz:** Hat ein Artikel denselben Anlass wie der nächste
+Termin (z. B. eine Messe), kann beides gleichzeitig im Karussell stehen.
 
 Technisch verbindet ein globaler Hook die beiden unabhängigen `<script>`-
 Blöcke (Kalender-IIFE und Galerie-IIFE), die sonst keinen gemeinsamen Scope
@@ -1025,9 +1050,6 @@ gesetzt und von der Galerie aufgerufen. Nach demselben Muster löst
 `window.openWorkModal(item)` (siehe nächster Abschnitt) das Problem in die
 andere Richtung.
 
-**Bekannte Konsequenz:** Falls kein Event-Datum in der Vergangenheit liegt,
-zeigt die Galerie nur 3 Werke, keine Event-Karte. Das ist kein Bug, sondern
-Ergebnis der "nur vergangene Events"-Logik.
 
 ### Kalender-Projektlinks: Titel + korrekter Pfad (Feature ging verloren, zweimal gefixt)
 
@@ -3191,7 +3213,13 @@ Alle Kästen stehen auf einer Linie, damit niemand hervorgehoben wirkt.
 ### Webshop
 - Kauf-Popup nach Entwurf: Besprechungsraum hinter dem Buch, Marmorfläche
   mit Infos, Formular auf dunklem Marmor mit schräger Goldkante.
-- Preis groß, Mehrwertsteuer klein (`.ws-mwst`).
+- Oben steht nur der Preis des Produkts selbst (gewählte Fassung oder
+  Variante), Mehrwertsteuer klein (`.ws-mwst`). Zusatzoptionen erscheinen
+  nur unten beim Gesamtpreis: Aufstellung (Produkt, Zusätze, Stückpreis ×
+  Menge), Gesamt und enthaltene Mehrwertsteuer als Betrag.
+- Ein Film beim Produkt kommt im Popup zuerst, startet stumm und läuft
+  einmal (keine Schleife). Zeitleiste und Blätterpfeile liegen frei, auch
+  bei Fotos und auf dem Handy.
 - Bewusst beibehalten: „In Auswahl“ und „Anfrage senden“ statt
   „In den Warenkorb“/„Kaufen“, siehe „Rechtsstatus des Webshops“.
 - Bänder (Werkstattexemplar, gebraucht, Angebot) im Goldknopf-Stil; der
@@ -3264,6 +3292,10 @@ Gilt für Bücher und ersetzt die früheren Felder `price-print`,
 - Vorschauen als Stapel, neuester oben. Den Link „Vollständigen Artikel
   lesen“ bzw. „Mehr zum Buch“ entfernt das Skript beim Laden; das Blatt
   selbst öffnet den vollen Artikel, ein Lesesymbol unten rechts zeigt das an.
+- Alle Fotos liegen über allen Blättern; die Blätter sind nach Alter
+  gestapelt (`--stapel`). Deshalb ist nicht die ganze Karte gedreht, sondern
+  Foto und Blatt einzeln. Ein Foto kann so auch auf der Weiterlesen-Plakette
+  der Karte darüber liegen.
 
 ### Dateien für KI-Suchdienste
 `llms.txt` und `sitemap.xml` erzeugt `assets/tools/generate-ki-index.mjs`
@@ -3274,20 +3306,15 @@ Klassen erhalten.
 
 ## Offene Punkte
 
-- **Mitgliedschaft mit Anmeldung und KI-Suche im Archiv**: Stand, offene
-  Entscheidungen und Arbeitsschritte in `TODO-archiv-ki-suche.md`
-  (22.12.2026: D1-Datenbank angelegt und verbunden, Mailversand und
-  Entscheidungen offen, noch kein Code).
+- **Aktuelle offene Punkte** (Mitgliedschaft, KI-Suche im Archiv und
+  weitere Punkte der Webseite) stehen in `TODO-archiv-ki-suche.md`. Dort
+  pflegen, nicht hier.
 
-- **Ladezeiten durch große Inhaltsbilder** (gemessen 22.12.2026): Blog lädt
-  etwa 15 MB (Webshop inzwischen gelöst, siehe „Webshop-Bilder“; vorher etwa 12 MB), fast alles Inhaltsbilder (z. B.
-  Kalenderfoto 12000 × 9000 Pixel mit 9 MB, Flyer-PNG 6,5 MB). 32 Bilder über
-  300 KB, zusammen 69 MB. Die Gestaltungsbilder sind klein. Verkleinern der
-  Inhaltsbilder ist noch nicht entschieden.
+- **Ladezeiten:** Seit den verkleinerten Bildern (`-klein.webp`) liegen alle
+  Seiten unter etwa 1,3 MB (gemessen 23.12.2026; Blog vorher 15 MB). Videos
+  laden erst beim Öffnen des Popups.
 - **Webshop-Kopfbild** (drei Bücher auf Marmor) fehlt noch.
-- **Seiten ohne Avatar-Gestaltung**: Archiv, Anmelden/Verein,
-  Impressum/Datenschutz/Cookies, Morphologie-Werkzeug, einzelne
-  Autorenprofile.
+- **Seiten ohne Avatar-Gestaltung**: Impressum, Morphologie-Werkzeug.
 
 - **Bestandszahlen (`sprachen.<Sprache>.bestand.regulaer.anzahl`/
   `werkstatt.anzahl`/`gebraucht`) waren anfangs Platzhalter** — werden
@@ -3297,25 +3324,15 @@ Klassen erhalten.
   `jung-lichtstrahl`s "Englisch"-Eintrag steht aktuell komplett auf 0
   (Platzhalter — es gibt eine englische Ausgabe, aber noch keine echten
   Stückzahlen dafür).
-- **Mängelexemplar-USt-Satz für Österreich/Schweiz nicht verifiziert.**
-  `autorenexemplarUstProzent` in einem Buch-`meta.json` wird aktuell
-  überall mit 7% (Deutschland) gepflegt. Falls Autorenexemplare je aus
-  Österreich (10%) oder der Schweiz (vermutlich anderer reduzierter Satz)
-  bezogen werden, muss das Feld für das betroffene Buch entsprechend
-  angepasst werden — siehe "Werkstattexemplare" weiter oben.
 - **`GAME_PASSWORD_MORPHOLOGY` muss noch im Cloudflare-Dashboard gesetzt
   werden.** Ohne diese Umgebungsvariable (Settings → Environment
   variables im Cloudflare-Pages-Projekt) bleibt `/api/game-access` für
   jeden Versuch geschlossen, egal welches Passwort eingegeben wird — siehe
   "Echter Passwortschutz fürs Morphologie-Werkzeug" weiter oben.
-- **Login/Mitgliedschaft ist reiner Info-Inhalt, keine echte Funktion.**
-  `webpages/login/index.html`, die "Mitglied werden"-Sektion auf der
-  Startseite und der Login-Hinweis im Morphologie-Werkzeug beschreiben ein
-  geplantes Konto- + nutzungsbasiertes Abrechnungsmodell, ohne dass echtes
-  Login oder echte Zahlungsabwicklung existiert (bewusst so — siehe
-  "Mitgliedschaft/Login" weiter oben, Sicherheitsbedenken bei einem
-  Schein-Login-/Zahlungsformular). Sobald das wirklich gebaut werden soll,
-  braucht es einen echten Zahlungsdienstleister + Nutzerverwaltung.
+- **Login/Mitgliedschaft gibt es derzeit nicht.** `webpages/login/`, der
+  Menüpunkt „Anmelden“ und die Startseiten-Sektion „Mitglied werden“ sind
+  entfernt (Dezember 2026). Die geplante echte Mitgliedschaft steht in
+  `TODO-archiv-ki-suche.md`, Teil 1.
 - **"Archiv"-Suche ist bewusst unangeschlossen.** `webpages/archiv/index.html`
   (umbenannt von "Entdecken", siehe "Neue Nav-Seite Archiv") hat nur
   Suchfeld + Button, keine funktionierende Suche dahinter (eine erste
