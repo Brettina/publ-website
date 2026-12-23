@@ -268,11 +268,13 @@
        liegt oben (z-index aus der Reihenfolge im Skript) */
     .blog-list{
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0 10px;
+      gap: 0 26px;
       align-items: start;
       padding: 14px 6px 60px;
     }
-    .page-blog .post:not(:first-child){ margin-top: -110px; }
+    /* Karten liegen geordneter als die frueheren Pergamentfetzen: weniger
+       Ueberlappung, halbe Schieflage, kaum seitlicher Versatz */
+    .page-blog .post:not(:first-child){ margin-top: -50px; }
     .page-blog .post:nth-child(2), .page-blog .post:nth-child(3), .page-blog .post:nth-child(4){ margin-top: -40px; }
     .page-blog .post:hover, .page-blog .post:focus-within{ z-index: 2000 !important; }
     .page-blog .post{
@@ -286,10 +288,10 @@
       border-radius: 0;
       box-shadow: none;
       background: transparent !important;
-      transform: rotate(var(--rot, -2deg)) translate(var(--hor, 0), var(--ver, 0));
+      transform: rotate(calc(var(--rot, -2deg) * .5)) translate(calc(var(--hor, 0px) * .3), var(--ver, 0));
       transition: transform .2s;
     }
-    .page-blog .post:hover{ transform: rotate(0deg) translate(var(--hor, 0), var(--ver, 0)) scale(1.03); z-index: 3; }
+    .page-blog .post:hover{ transform: rotate(0deg) translate(calc(var(--hor, 0px) * .3), var(--ver, 0)) scale(1.03); z-index: 3; }
     /* wechselnde Schieflage und Versatz: wirkt zufaellig, Reihenfolge bleibt */
     .page-blog .post:nth-child(5n+2){ --rot: 5deg;    --ver: 30px; --hor: 24px;  --foto: -8deg; --blatt: 3deg; }
     .page-blog .post:nth-child(5n+3){ --rot: -6deg;   --ver: -10px; --hor: -18px; --foto: 6deg; --blatt: -4deg; }
@@ -326,57 +328,39 @@
       stroke-linejoin: round;
       transition: transform .25s;
     }
-    .page-blog .post:first-child .post-lesen{ right: 11%; bottom: 13%; } /* grosses Pergament: Ecke unten rechts ist eingerollt */
     .page-blog .post-paper:hover .post-lesen{ transform: scale(1.15) rotate(-4deg); }
     .page-blog .post-paper:focus-visible{ outline: 3px solid #D6C6A1; outline-offset: 4px; }
-    /* Hochkant-Schnipsel als 9-teiliger Rahmen: eingerollte Ecken und
-       Zahnraeder bleiben unverzerrt, nur die glatte Mitte waechst mit dem Text */
+    /* Artikelkarten (blog-karte-*, Bogen blog8.png) als 9-teiliger Rahmen.
+       Randbreiten wachsen im selben Verhaeltnis wie die Kartenbreite (cqw der
+       Karte), daher werden Stempel, Siegel, Beschlaege und Klammer nie verzerrt;
+       die Mitte wiederholt sich nach unten (round), Linien behalten ihren Abstand.
+       --st/--sr/--sb/--sl: Schnittkanten in Pixeln des Kartenbildes (248 breit),
+       --b: Kartenbreite in Prozent der Beitragsbreite. */
+    .page-blog .post{ container-type: inline-size; }
     .page-blog .post-paper{
+      --b: 100;
+      --st: 100; --sr: 30; --sb: 45; --sl: 30;
+      --bild: url("/assets/website-elements/blog-karte-zier-klein.webp");
       position: relative;
       z-index: 1;
-      width: 100%;
-      padding: 0 4px;
+      width: calc(var(--b) * 1cqw);
+      padding: 2px 12px 4px;
       color: #24180c;
-      /* gleicher Massstab (0,8) fuer Breite und Hoehe der Raender: Ecken,
-         Rollen und Zahnraeder werden nicht gestaucht; breite Raender oben/unten */
       border-style: solid;
-      border-width: 190px 54px 168px 58px;
-      border-image: url("/assets/website-elements/blog-schnipsel-1-klein.webp") 240 68 212 73 fill / 190px 54px 168px 58px stretch;
-      margin: -70px 0 0;
+      border-width: calc(var(--b) * var(--st) / 248 * 1cqw) calc(var(--b) * var(--sr) / 248 * 1cqw)
+                    calc(var(--b) * var(--sb) / 248 * 1cqw) calc(var(--b) * var(--sl) / 248 * 1cqw);
+      border-image-source: var(--bild);
+      border-image-slice: var(--st) var(--sr) var(--sb) var(--sl) fill;
+      border-image-width: calc(var(--b) * var(--st) / 248 * 1cqw) calc(var(--b) * var(--sr) / 248 * 1cqw)
+                          calc(var(--b) * var(--sb) / 248 * 1cqw) calc(var(--b) * var(--sl) / 248 * 1cqw);
+      border-image-repeat: stretch round;
+      margin: -18px 0 0; /* Foto ragt nur wenig auf die Karte, Titel bleibt frei */
       transform: rotate(var(--blatt, 1.5deg));
       filter: drop-shadow(0 10px 14px rgba(0,0,0,.5));
     }
-    .page-blog .post:nth-child(4n+3) .post-paper{ border-image-source: url("/assets/website-elements/blog-schnipsel-2-klein.webp"); }
-    .page-blog .post:nth-child(4n+4) .post-paper{ border-image-source: url("/assets/website-elements/blog-schnipsel-3-klein.webp"); }
-    .page-blog .post:nth-child(4n+5) .post-paper{ border-image-source: url("/assets/website-elements/blog-schnipsel-4-klein.webp"); }
-    /* Abstaende, damit kein Text auf eingerollten Ecken, Zahnraedern oder dem
-       Anhaenger liegt (Lage im jeweiligen Bild gemessen) */
-    .page-blog .post-paper{ padding: 34px 4px 44px; }
-    .page-blog .post:nth-child(4n+5) .post-paper{ padding-bottom: 60px; }
-    .page-blog .post:nth-child(7n+3) .post-paper{ padding: 90px 4px 30px; }
-    .page-blog .post:nth-child(7n+5) .post-paper{ padding: 0 4px; }
-    .page-blog .post:nth-child(7n+6) .post-paper{ padding: 0 4px; }
-    .page-blog .post:nth-child(7n+7) .post-paper{ padding: 70px 4px 0; }
-    .page-blog .post:nth-child(7n+3) .post-paper{
-      border-width: 82px 30px 90px 38px;
-      border-image: url("/assets/website-elements/blog-blatt-1-klein.webp") 110 40 120 50 fill / 82px 30px 90px 38px stretch;
-      margin-top: -20px;
-    }
-    .page-blog .post:nth-child(7n+5) .post-paper{
-      border-width: 68px 38px 60px 34px;
-      border-image: url("/assets/website-elements/blog-blatt-2-klein.webp") 90 50 80 45 fill / 68px 38px 60px 34px stretch;
-      margin-top: -20px;
-    }
-    .page-blog .post:nth-child(7n+7) .post-paper{
-      border-width: 82px 68px 140px 34px;
-      border-image: url("/assets/website-elements/blog-blatt-3-klein.webp") 110 90 190 45 fill / 82px 68px 140px 34px stretch;
-      margin-top: -20px;
-    }
-    .page-blog .post:nth-child(7n+6) .post-paper{
-      border-width: 100px 48px 110px 60px;
-      border-image: url("/assets/website-elements/blog-blatt-liniert-klein.webp") 180 85 200 110 fill / 100px 48px 110px 60px stretch;
-      margin-top: -20px;
-    }
+    .page-blog .post:nth-child(4n+2) .post-paper{ --st: 50; --sr: 40; --sb: 100; --sl: 40; --bild: url("/assets/website-elements/blog-karte-siegel-klein.webp"); }
+    .page-blog .post:nth-child(4n+3) .post-paper{ --st: 110; --sr: 20; --sb: 110; --sl: 20; --bild: url("/assets/website-elements/blog-karte-liniert-klein.webp"); }
+    .page-blog .post:nth-child(4n+4) .post-paper{ --st: 75; --sr: 35; --sb: 40; --sl: 35; --bild: url("/assets/website-elements/blog-karte-klammer-klein.webp"); }
     /* lange Texte auf der Karte kuerzen, ganzer Text im Artikelfenster */
     .page-blog .post-content{ max-height: 15em; overflow: hidden; }
     .page-blog .post-content.is-gekuerzt{
@@ -457,19 +441,18 @@
       max-height: 330px;
       margin: 0 -30px 0 0;
       justify-self: center;
-      border: 20px solid transparent;
-      border-image: url("/assets/website-elements/linus-rahmen-klein.webp") 34 stretch;
-      background: #1a1410;
-      transform: rotate(-4.5deg);
+      border: 24px solid transparent;
+      border-image: url("/assets/website-elements/blog-karte-rahmen-klein.webp") 40 stretch; /* gruener Prunkrahmen */
+      background: #10241f;
+      transform: rotate(-3deg);
       z-index: 2;
     }
+    .page-blog .post:first-child{ grid-template-columns: minmax(0, 1fr) 56cqw !important; }
     .page-blog .post:first-child .post-paper{
+      --b: 56; /* Zierkarte, 56 % der Beitragsbreite */
       grid-column: 2;
-      padding: 8% 11% 19% 13%; /* unten links rollt sich das Pergament ein */
-      border: 0;
-      border-image: none;
-      background: url("/assets/website-elements/linus-pergament-klein.webp") center / 100% 100% no-repeat;
-      transform: rotate(2deg);
+      margin: 0;
+      transform: rotate(1.5deg);
     }
     .page-blog .post:first-child .post-content{ max-height: none; -webkit-mask-image: none; mask-image: none; }
     /* Grosser Artikel: erst blass, beim Darueberfahren voll lesbar (nur mit Maus;
@@ -567,13 +550,7 @@
       .page-blog .post{ --hor: 0px !important; --ver: 0px !important; }
       .page-blog .post:first-child{ display: flex; }
       .page-blog .post:first-child .post-cover{ max-height: 230px; border-width: 14px; margin: 0 0 -20px; }
-      .page-blog .post:first-child .post-paper{
-        padding: 0 4px;
-        border-style: solid;
-        border-width: 190px 54px 168px 58px;
-        border-image: url("/assets/website-elements/blog-schnipsel-1-klein.webp") 240 68 212 73 fill / 190px 54px 168px 58px stretch;
-        background: none;
-      }
+      .page-blog .post:first-child .post-paper{ --b: 100; margin-top: -20px; }
       .page-blog .post::after, .page-blog .post::before{ display: none; }
       .page-blog .article-modal{
         border-width: 100px 50px 160px 55px;
