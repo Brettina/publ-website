@@ -8,8 +8,8 @@
   <meta name="description" content="Laden. Anfrage per E-Mail." />
   <link rel="stylesheet" href="/assets/styles.css?v=8" />
   <script src="/assets/tags.js"></script>
-  <link rel="icon" href="/img/webicon.png" type="image/png" />
-  <link rel="apple-touch-icon" href="/img/webicon.png" />
+  <link rel="icon" href="/img/webicon.png?v=2" type="image/png" />
+  <link rel="apple-touch-icon" href="/img/webicon.png?v=2" />
   <meta name="color-scheme" content="light dark" />
 
   <style>
@@ -1214,7 +1214,6 @@ body{
         <li><a href="/webpages/archiv/">Archiv</a></li>
         <li><a href="/webpages/webshop/" aria-current="page">Webshop</a></li>
         <li><a href="/webpages/autoren/">Autoren</a></li>
-        <li><a href="/webpages/login/">Anmelden</a></li>
         <li>
           <a href="#cart" class="cart-link" aria-label="Zum Warenkorb">
             <span aria-hidden="true">🛒</span>
@@ -2914,12 +2913,12 @@ function openProductModal(p, opts = {}) {
 
   // price must be updated AFTER variants exist / selected. Special case:
   // a "Variante" whose label mentions "Mitglied" (currently just the
-  // morphology tool's "Als Mitglied kaufen") isn't a cart item at all —
-  // membership needs a real login, so selecting it sends the visitor
-  // straight to the login page instead of showing a price/add-to-cart.
+  // morphology tool's "Als Mitglied kaufen") isn't a cart item at all.
+  // Anmeldeseite seit 23.12.2026 entfernt: fuehrt zum Abschnitt
+  // "Mitglied werden" auf der Startseite.
   modalVariant.onchange = () => {
     if (String(modalVariant.value || "").toLowerCase().includes("mitglied")) {
-      window.location.href = "/webpages/login/";
+      window.location.href = "/#mitglied-werden";
       return;
     }
     renderModalPriceForVariant(p);

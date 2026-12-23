@@ -3200,7 +3200,11 @@ Alle Kästen stehen auf einer Linie, damit niemand hervorgehoben wirkt.
 - Bestellhinweise erscheinen als kleines Popup am Titel „Webshop“.
 
 ### Fehlende Funktionen und Fehlerseite
-- Wo eine Funktion noch fehlt (Login/Mitgliedschaft, Archiv-Suche), steht
+- Die Anmeldeseite `/webpages/login/` und der Menüpunkt „Anmelden“ sind
+  seit 23.12.2026 entfernt, bis die Mitgliedschaft gebaut ist (siehe
+  `TODO-archiv-ki-suche.md`). Die Mitglieder-Variante im Webshop führt zu
+  „Mitglied werden“ auf der Startseite (`/#mitglied-werden`).
+- Wo eine Funktion noch fehlt (Archiv-Suche), steht
   nur das Bild `bald-verfuegbar-klein.webp` (Klasse `.bald-verfuegbar` in
   `assets/styles.css`), keine Erklärtexte wie „noch im Aufbau“. Das
   Suchformular des Archivs ist dafür entfernt; das Skript mit dem

@@ -63,8 +63,11 @@ gemeinsame Passwort aus `functions/api/game-access.js`).
        erraten kann; Anfragen je Adresse begrenzen.
 3. [ ] Function `/api/login` (Code prüfen, einmalig entwerten, Anmelde-Cookie
        HttpOnly, Secure, SameSite=Lax) und `/api/logout`.
-4. [ ] Login-Seite: Feld E-Mail, dann Feld Code; Bild „bald verfügbar“
-       entfernen.
+4. [ ] Login-Seite `/webpages/login/` neu anlegen (am 23.12.2026 samt
+       Menüpunkt „Anmelden“ entfernt): Feld E-Mail, dann Feld Code.
+       Menüpunkt in `assets/partials/header.html` und in der eigenen
+       Kopfzeile von `webpages/webshop/index.html` wieder einfügen; die
+       Mitglieder-Variante im Webshop wieder auf die Login-Seite leiten.
 5. [ ] Morphologie-Werkzeug über die Anmeldung schützen.
 6. [ ] Datenschutzerklärung (Mitgliederdaten, Speicherdauer, Mailversand)
        und Cookie-Richtlinie (Anmelde-Cookie) ergänzen.
