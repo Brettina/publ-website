@@ -967,14 +967,12 @@
     .vl-text strong { color: var(--elli-creme); }
     .vl-text em { color: #e6cf95; }
     .vl-gold { font-family: "Papyrus", serif; font-size: 1.12em; font-style: normal; }
-    .page-home .vl .vl-zitat {
-      grid-column: 2;
-      justify-self: center;
+    .page-home .vl .vl-zitat { /* steht in .vl-text zwischen Fakten und Text */
       width: min(640px, 100%);
       aspect-ratio: 1000 / 296;
       display: grid;
       align-content: center;
-      margin: 6px 0 -6px;
+      margin: 10px 0 6px;
       position: relative;
       padding: 0; /* Text liegt in .vl-zitat-text (Prozent des Streifens selbst) */
       border: 0;
@@ -992,7 +990,7 @@
       .vl-bild { grid-row: auto; }
       .vl-fakten { justify-content: center; }
       .vl-text p { text-align: left; }
-      .page-home .vl .vl-zitat { grid-column: 1; justify-self: center; margin: 8px 0 0; font-size: .82rem; text-align: left; }
+      .page-home .vl .vl-zitat { margin: 10px auto 6px; font-size: .82rem; text-align: left; }
     }
 
     @media (max-width: 760px) {
@@ -1644,11 +1642,11 @@ Bei unseren Einzelanfertigungen muss jedes Detail stimmen, und bis ein Buch gena
           <li>Trägerin der <a href="https://faucherpreis.info/" target="_blank" rel="noopener">Julius-Faucher-Medaille</a>,
             die von der Zeitschrift <em>„eigentümlich frei“</em> verliehen wird</li>
         </ul>
-        <p>Sie hat unter anderem <strong>Gamedesign</strong> und <strong>Politik/Journalismus</strong> studiert,
+        <h2 class="vl-zitat"><span class="vl-zitat-text">Info vorab: „Gendern“ ist, wenn der Sachse mit dem Boot umkippt.</span></h2>
+        <p>Bettina Lohr hat unter anderem <strong>Gamedesign</strong> und <strong>Politik/Journalismus</strong> studiert,
           einige Zeit <em>(noch vor KI-Zeiten)</em> als <strong>Softwareentwicklerin im Ausland</strong> gearbeitet und lässt ihre
           Offenheit und Leidenschaft für das <em class="vl-gold">Lesen, Experimentieren und Basteln</em> in ihre Arbeit einfließen.</p>
       </div>
-      <h2 class="vl-zitat"><span class="vl-zitat-text">Info vorab: „Gendern“ ist, wenn der Sachse mit dem Boot umkippt.</span></h2>
     </section>
 
     <!-- PROFILE & PRÄSENZ (kept) -->
