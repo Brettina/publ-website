@@ -875,6 +875,20 @@
       background: rgba(255,252,246,.72) !important;
       border: 1px solid #b9ac98;
       color: #3a2418;
+      position: relative;
+    }
+    /* dezenter Bluetenzweig (aus karussell.png) in der unteren rechten Ecke, hinter dem Text */
+    .page-home .rabatt .rabatt-karte::after {
+      content: ""; position: absolute; right: 10px; bottom: 8px;
+      width: clamp(110px, 22%, 210px); aspect-ratio: 420 / 201;
+      background: url("/assets/website-elements/karussell-bluete-klein.webp") center / contain no-repeat;
+      opacity: .45; pointer-events: none;
+    }
+    .page-home .rabatt .rabatt-karte > * { position: relative; z-index: 1; }
+    /* schmaler: Zweig unter den Text statt daneben */
+    @media (max-width: 1100px) {
+      .page-home .rabatt .rabatt-karte { padding-bottom: 64px; }
+      .page-home .rabatt .rabatt-karte::after { width: 130px; }
     }
     .page-home .rabatt .rabatt-karte strong { color: #5a1e2c; font-size: 1.1rem; }
     .page-home .rabatt .rabatt-karte p, .page-home .rabatt .rabatt-karte li { color: #3a2418 !important; }
@@ -1082,18 +1096,18 @@
           <div class="ew-spalte">
             <img src="/assets/website-elements/elli-werkstatt-buecher-icon-klein.webp" alt="" width="160" height="99" loading="lazy" />
             <h3>Beratung &amp; Konzept</h3>
-            <p>Wir beraten, lektorieren und entwickeln mit Ihnen die beste Form für Ihre Idee.</p>
+            <p>Wir entwickeln mit Ihnen die beste Form für Ihre Idee.</p>
             <div class="leistungs-chips">
-              <span class="chip">Beratung</span>
-              <span class="chip">Übersetzung &amp; Lektorat</span>
+              <span class="chip">Kostenlose Erstberatung</span>
+              <span class="chip">Konzeptionierung &amp; Angebot</span>
             </div>
           </div>
           <div class="ew-spalte">
             <img src="/assets/website-elements/elli-werkstatt-feder-klein.webp" alt="" width="120" height="135" loading="lazy" />
-            <h3>Gestaltung &amp; Herstellung</h3>
+            <h3>Herstellung</h3>
             <p>Wir gestalten, setzen und produzieren Ihr Werk, einschließlich anspruchsvoller Farb- und Bildgestaltung.</p>
             <div class="leistungs-chips">
-              <span class="chip">Gestaltung</span>
+              <span class="chip">Übersetzung &amp; Lektorat</span>
               <span class="chip">Einzelanfertigungen &amp; Rebindings</span>
               <span class="chip">Druck, Produktion &amp; Verlegung</span>
               <span class="chip">Webdesign &amp; Programmierung</span>
@@ -1104,10 +1118,9 @@
             <h3>Veröffentlichung &amp; Vermarktung</h3>
             <p>Wir begleiten Ihr Werk als Buch, in kleiner Auflage, digital oder in besonderen Formaten und unterstützen bei Marketing und Vertrieb.</p>
             <div class="leistungs-chips">
-              <span class="chip">Marketing</span>
-              <span class="chip">Vertrieb &amp; Online-Shop</span>
+              <span class="chip">Marketing &amp; Vertrieb</span>
               <span class="chip">Netzwerk &amp; Kooperationen</span>
-              <span class="chip">Seminare &amp; Vorträge</span>
+              <span class="chip">Messen, Seminare &amp; Vorträge</span>
             </div>
           </div>
         </div>
