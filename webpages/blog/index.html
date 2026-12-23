@@ -610,11 +610,14 @@
       .page-blog .lb-kopf{ margin-top: -88px; pointer-events: none; }
       .page-blog .blog-head.page-hero{ top: 88px; } /* beim Haften bleibt Platz fuer den hinausragenden Bildteil */
       .page-blog .blog-head.page-hero::before{
-        content: ""; position: absolute; left: 0; right: 0; top: -88px; bottom: 0; z-index: -1;
+        content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: -1;
         border-radius: 0 0 14px 14px;
         background: linear-gradient(rgba(11,36,32,.94) 0, rgba(11,36,32,.86) 45%, rgba(11,36,32,.15) 100%);
         pointer-events: none;
       }
+      /* erst beim Haften reicht die Wand bis zum oberen Rand (verdeckt dann die
+         weggescrollten Artikel); oben auf der Seite bleibt die Menueleiste frei */
+      .page-blog .blog-head.page-hero.haftet::before{ top: -88px; border-radius: 0 0 14px 14px; }
       .page-blog .blog-head .blog-controls{ margin-top: -74px; }
     }
     @media (max-width: 760px){
@@ -1010,6 +1013,15 @@
     })();
   </script>
   <script>
+  // Kopf haftet oben: Klasse "haftet" fuer die bis oben reichende Wand
+  (function () {
+    const kopf = document.querySelector(".blog-head");
+    if (!kopf) return;
+    const pruefen = () => kopf.classList.toggle("haftet", window.scrollY > 20 && kopf.getBoundingClientRect().top <= 89);
+    window.addEventListener("scroll", pruefen, { passive: true });
+    pruefen();
+  })();
+
   // Schreibtischlampe: Lampenkopf ueberall hin ziehen, Unterarm und Scherenarm
   // folgen per inverser Kinematik (zwei Gelenke; ist das Ziel weiter weg,
   // zieht sich die Schere auseinander). Licht faellt aus dem Schirm nach unten.
