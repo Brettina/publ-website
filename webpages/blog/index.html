@@ -607,15 +607,14 @@
       box-shadow: none !important;
     }
     /* Gruener Verlauf ueber die volle Bildschirmbreite: von der Kopfzeile
-       (--bis-header, setzt das Skript) bis zur goldenen Linie unter Suche und
-       Filter; kein Kasten, keine Ecken. Haftet der Kopf, reicht er bis zum
+       (--bis-header, setzt das Skript) bis unter Suche und Filter; ohne Linie,
+       kein Kasten, keine Ecken. Haftet der Kopf, reicht er bis zum
        oberen Bildschirmrand (--haft-oben = Abstand beim Haften). */
     body.page-blog{ overflow-x: clip; }
     .page-blog .blog-head.page-hero::before{
       content: ""; position: absolute; z-index: -1; pointer-events: none;
       left: calc(50% - 50vw); right: calc(50% - 50vw);
       top: calc(-1 * var(--bis-header, 0px)); bottom: 0;
-      border-bottom: 2px solid #8a6a3a;
       background: linear-gradient(rgba(11,36,32,.94) 0, rgba(11,36,32,.86) 45%, rgba(11,36,32,.15) 100%);
     }
     .page-blog .blog-head.page-hero.haftet::before{ top: calc(-1 * var(--haft-oben, 0px)); }
