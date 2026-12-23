@@ -286,10 +286,14 @@
       border-radius: 0;
       box-shadow: none;
       background: transparent !important;
-      transform: rotate(calc(var(--rot, -2deg) * .5)) translate(calc(var(--hor, 0px) * .3), var(--ver, 0));
+      /* keine Drehung der ganzen Karte: sie wuerde eine eigene Ebene bilden und
+         das Foto unter die Karte darueber zwingen. Bild und Papier drehen
+         einzeln (--rot), Versatz ueber left/top */
+      left: calc(var(--hor, 0px) * .3);
+      top: var(--ver, 0);
       transition: transform .2s;
     }
-    .page-blog .post:hover{ transform: rotate(0deg) translate(calc(var(--hor, 0px) * .3), var(--ver, 0)) scale(1.03); z-index: 3; }
+    .page-blog .post:hover{ transform: scale(1.03); z-index: 3; }
     /* wechselnde Schieflage und Versatz: wirkt zufaellig, Reihenfolge bleibt */
     .page-blog .post:nth-child(5n+2){ --rot: 5deg;    --ver: 30px; --hor: 24px;  --foto: -8deg; --blatt: 3deg; }
     .page-blog .post:nth-child(5n+3){ --rot: -6deg;   --ver: -10px; --hor: -18px; --foto: 6deg; --blatt: -4deg; }
@@ -299,7 +303,7 @@
     /* Bilder in ihrem eigenen Format, ohne Rahmen und ohne Rechteck-Schablone */
     .page-blog .post-cover{
       position: relative;
-      z-index: 2;
+      z-index: calc(var(--stapel, 0) + 1000);
       display: block;
       width: auto;
       height: auto;
@@ -309,7 +313,7 @@
       border: 0;
       border-radius: 3px;
       background: none;
-      transform: rotate(var(--foto, -4deg));
+      transform: rotate(calc(var(--foto, -4deg) + var(--rot, -2deg) * .5));
       filter: drop-shadow(0 8px 12px rgba(0,0,0,.55));
     }
     .page-blog .post-paper{ cursor: pointer; }
@@ -348,7 +352,7 @@
       --st: 105; --sr: 30; --sb: 40; --sl: 30; --bt: 34; --bb: 36; /* Urkunde: Text ab Innenrahmen, unter dem Stempel */
       --bild: url("/assets/website-elements/blog-karte-zier-klein.webp");
       position: relative;
-      z-index: 1;
+      z-index: var(--stapel, 1);
       width: calc(var(--b) * 1cqw);
       padding: 2px 12px 4px;
       color: #24180c;
@@ -363,7 +367,7 @@
                           calc(var(--b) * var(--sb) / 248 * 1cqw) calc(var(--b) * var(--sl) / 248 * 1cqw);
       border-image-repeat: stretch round;
       margin: -18px 0 0; /* Foto ragt nur wenig auf die Karte, Titel bleibt frei */
-      transform: rotate(var(--blatt, 1.5deg));
+      transform: rotate(calc(var(--blatt, 1.5deg) + var(--rot, -2deg) * .5));
       filter: drop-shadow(0 10px 14px rgba(0,0,0,.5));
     }
     .page-blog .post:nth-child(4n+2) .post-paper{ --st: 50; --sr: 40; --sb: 100; --sl: 40; --bt: initial; --bb: initial; --bild: url("/assets/website-elements/blog-karte-siegel-klein.webp"); }
@@ -890,7 +894,8 @@
       const post = document.createElement("article");
       post.className = "card post";
       // Stapel: der neueste Beitrag liegt oben
-      post.style.zIndex = String(1000 - allItems.indexOf(item));
+      // Papier nach Alter gestapelt, alle Fotos liegen ueber allen Papieren
+      post.style.setProperty("--stapel", String(1000 - allItems.indexOf(item)));
 
       const head = document.createElement("div");
       head.className = "post-head";

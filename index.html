@@ -427,13 +427,12 @@
   pointer-events: none;
 }
 .bm-inner{
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: 28px;
   max-height: inherit;
   padding: 34px 34px 60px;
 }
-.bm-media{ display: flex; flex-direction: column; align-items: center; gap: 10px; min-height: 0; }
+/* Bilder links im Text, der Artikel fliesst darum herum */
+.bm-media{ float: left; width: 46%; margin: 0 28px 14px 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.bm-ornament, .bm-text #blog-modal-excerpt{ display: flow-root; } /* Linien nur neben dem Bild, nicht darunter */
 .bm-stage{
   position: relative;
   width: 100%;
@@ -453,8 +452,8 @@
 }
 .bm-stage .bm-blueten{ /* Zierde an der unteren linken Ecke, waechst mit dem Rahmen */
   position: absolute;
-  left: -6%;
-  bottom: -9%;
+  left: -4%;
+  bottom: -3%; /* sitzt auf der Rahmenecke unten links */
   width: clamp(64px, 26%, 150px);
   height: auto;
   pointer-events: none;
@@ -528,6 +527,7 @@
   .blog-modal{ width: calc(100vw - 16px); }
   .blog-modal::before{ left: -8px; top: -10px; width: 58px; height: 72px; }
   .bm-inner{
+    display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
     overflow: auto;
@@ -537,12 +537,12 @@
   /* Reihenfolge wie Vorlage: Titel, Tags, Bilder, Kurztext, Artikel */
   .bm-text{ display: contents; }
   .bm-text > *{ order: 1; }
-  .bm-media{ order: 2; }
+  .bm-media{ order: 2; float: none; width: auto; margin: 0; }
   .bm-text > #blog-modal-excerpt,
   .bm-text > #blog-modal-links,
   .bm-text > .blog-modal-body{ order: 3; }
   .bm-stage #bm-img{ max-height: min(45vh, 360px); }
-  .bm-stage .bm-blueten{ left: -3%; bottom: -7%; width: clamp(56px, 22%, 100px); }
+  .bm-stage .bm-blueten{ left: -3%; bottom: -3%; width: clamp(56px, 22%, 100px); }
   .bm-prev{ left: 4px; }
   .bm-next{ right: 4px; }
 }
@@ -1132,17 +1132,16 @@
 <dialog class="blog-modal" id="blog-modal" aria-label="Blogartikel">
   <button class="blog-modal-close" type="button" data-blog-close aria-label="Schließen">×</button>
   <div class="bm-inner">
-    <div class="bm-media" id="blog-modal-media" hidden>
-      <figure class="bm-stage">
-        <img id="bm-img" src="" alt="" />
-        <button class="bm-arrow bm-prev" type="button" data-bm-prev aria-label="Vorheriges Bild">‹</button>
-        <button class="bm-arrow bm-next" type="button" data-bm-next aria-label="Nächstes Bild">›</button>
-        <img class="bm-blueten" src="/assets/website-elements/popup-blueten-klein.webp" alt="" />
-      </figure>
-      <div class="bm-dots" id="bm-dots" aria-hidden="true"></div>
-    </div>
-
     <div class="bm-text">
+      <div class="bm-media" id="blog-modal-media" hidden>
+        <figure class="bm-stage">
+          <img id="bm-img" src="" alt="" />
+          <button class="bm-arrow bm-prev" type="button" data-bm-prev aria-label="Vorheriges Bild">‹</button>
+          <button class="bm-arrow bm-next" type="button" data-bm-next aria-label="Nächstes Bild">›</button>
+          <img class="bm-blueten" src="/assets/website-elements/popup-blueten-klein.webp" alt="" />
+        </figure>
+        <div class="bm-dots" id="bm-dots" aria-hidden="true"></div>
+      </div>
       <h3 class="blog-modal-title" id="blog-modal-title" style="margin:0;">Titel</h3>
       <div class="bm-ornament" aria-hidden="true"></div>
       <p class="fineprint" id="blog-modal-meta" style="margin:0;"></p>
