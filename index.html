@@ -812,9 +812,8 @@
     /* Textbereich in Prozent des Papierfelds selbst: rechts der Blueten, vor dem Goldstrich */
     /* Textbereich nach Vorgabe (Prozent des Papierfelds): deutlich rechts der
        Blueten bis kurz vor den Goldstrich; linke Kante schraeg (oben weiter links) */
-    .ew-frage-text { position: absolute; left: 8%; right: 13%; top: 15%; bottom: 17%; display: block; }
-    /* rechte Kante schraeg an den Blueten entlang (oben weiter rechts) */
-    .ew-frage-text::before { content: ""; float: right; width: 22%; height: 100%; shape-outside: polygon(100% 0, 100% 0, 100% 100%, 0 100%); }
+    /* senkrecht mittig auf dem Papier, rechts vor den Blueten */
+    .ew-frage-text { position: absolute; left: 8%; right: 30%; top: 12%; bottom: 16%; display: flex; align-items: center; }
     .ew .ew-frage::before {
       content: "";
       position: absolute; inset: 0; z-index: -1;
@@ -933,7 +932,7 @@
       transform: rotate(-1.5deg);
     }
     /* Textbereich: rechts vom Goldstrich bis vor die Rosen, etwas unter der Mitte */
-    .vl-zitat-text { position: absolute; left: 12%; right: 19%; top: 24%; bottom: 20%; display: flex; align-items: center; }
+    .vl-zitat-text { position: absolute; left: 12%; right: 30%; top: 16%; bottom: 22%; display: flex; align-items: center; } /* endet vor den Rosen */
     @media (max-width: 760px) {
       .page-home .hero.vl { grid-template-columns: minmax(0, 1fr); text-align: center; }
       .vl-bild { grid-row: auto; }
