@@ -583,7 +583,7 @@
       .page-blog .post-paper{ width: calc(var(--b) * .92cqw); }
       .page-blog .post-lesen{ right: 4px; bottom: 4px; width: 46px; height: 46px; }
       .page-blog .post-paper{ padding-bottom: 44px; } /* Platz fuer die Weiterlesen-Plakette, kein Text darunter */
-      .page-blog main{ overflow-x: clip; }
+      .page-blog main{ overflow: clip; overflow-clip-margin: var(--gap); } /* bis zum Bildschirmrand malen, damit der Kopf-Verlauf volle Breite hat (clip-margin wirkt nur, wenn beide Achsen clip sind) */
       .page-blog .article-modal{ border-width: 26px; border-image-width: 26px; }
       .page-blog .article-modal-body{ max-height: calc(94dvh - 190px); padding: 0 8px 14px 12px; margin-right: 2px; }
       .page-blog .article-modal-head{ padding: 10px 6px 0 12px; }
@@ -602,11 +602,23 @@
       top: 0;
       z-index: 40; /* ueber der Menueleiste, damit Linus' Kopf hineinragen darf */
       padding: 0 0 12px !important;
-      /* gruene Wand reicht bis ganz nach oben und wird nach unten durchsichtig */
       background: transparent !important;
-      border-bottom: 2px solid #8a6a3a;
-      box-shadow: 0 10px 18px rgba(0,0,0,.35);
+      border: 0 !important;
+      box-shadow: none !important;
     }
+    /* Gruener Verlauf ueber die volle Bildschirmbreite: von der Kopfzeile
+       (--bis-header, setzt das Skript) bis zur goldenen Linie unter Suche und
+       Filter; kein Kasten, keine Ecken. Haftet der Kopf, reicht er bis zum
+       oberen Bildschirmrand (--haft-oben = Abstand beim Haften). */
+    body.page-blog{ overflow-x: clip; }
+    .page-blog .blog-head.page-hero::before{
+      content: ""; position: absolute; z-index: -1; pointer-events: none;
+      left: calc(50% - 50vw); right: calc(50% - 50vw);
+      top: calc(-1 * var(--bis-header, 0px)); bottom: 0;
+      border-bottom: 2px solid #8a6a3a;
+      background: linear-gradient(rgba(11,36,32,.94) 0, rgba(11,36,32,.86) 45%, rgba(11,36,32,.15) 100%);
+    }
+    .page-blog .blog-head.page-hero.haftet::before{ top: calc(-1 * var(--haft-oben, 0px)); }
     .page-blog .blog-head .blog-controls{ transform: none; padding: 0 12px; position: relative; z-index: 5; }
     /* weniger Leerraum: Bild ragt oben in die Menueleiste, Suche und Filter
        liegen ueber dem unteren Bildrand (Linus' Beine, leerer Platz unter dem Tisch) */
@@ -615,20 +627,10 @@
          die Menuelinks (nur der Lampenkopf bleibt greifbar) */
       .page-blog .lb-kopf{ margin-top: -88px; pointer-events: none; }
       .page-blog .blog-head.page-hero{ top: 88px; } /* beim Haften bleibt Platz fuer den hinausragenden Bildteil */
-      .page-blog .blog-head.page-hero::before{
-        content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: -1;
-        border-radius: 0 0 14px 14px;
-        background: linear-gradient(rgba(11,36,32,.94) 0, rgba(11,36,32,.86) 45%, rgba(11,36,32,.15) 100%);
-        pointer-events: none;
-      }
-      /* erst beim Haften reicht die Wand bis zum oberen Rand (verdeckt dann die
-         weggescrollten Artikel); oben auf der Seite bleibt die Menueleiste frei */
-      .page-blog .blog-head.page-hero.haftet::before{ top: -88px; border-radius: 0 0 14px 14px; }
       .page-blog .blog-head .blog-controls{ margin-top: -74px; }
     }
     @media (max-width: 760px){
       .page-blog .blog-head .blog-controls{ margin-top: -26px; }
-      .page-blog .blog-head.page-hero{ background: linear-gradient(rgba(11,36,32,.94), rgba(11,36,32,.15)) !important; }
     }
     @media (max-width: 899px){
       .page-blog .blog-head .blog-controls{ grid-template-columns: 1fr 0.8fr; gap: 8px; margin-top: 6px; }
@@ -662,7 +664,10 @@
     .lb-schein{ background: radial-gradient(circle at var(--lx, 50%) var(--ly, 60%), rgba(255,206,130,.28) 0, rgba(255,206,130,.09) 170px, transparent 300px); mix-blend-mode: screen; }
     .licht-aus .lb-schatten, .licht-aus .lb-schein{ display: none; }
     /* Lichtkegel liegt im Kopfbereich direkt unter der Lampe (z-index 29 < 30) */
-    .lb-kegel{ position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 29; mix-blend-mode: screen; }
+    /* Kegel haengt am Lampenbild (nicht am Bildschirm), damit er beim Scrollen
+       immer mit der Lampe zusammen laeuft; Koordinaten relativ zu .lb-bild,
+       die Form ragt ueber den 1-Pixel-Rahmen hinaus (overflow: visible) */
+    .lb-kegel{ position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; z-index: 29; mix-blend-mode: screen; }
   </style>
 </head>
 
@@ -1025,6 +1030,19 @@
     const kopf = document.querySelector(".blog-head");
     if (!kopf) return;
     const pruefen = () => kopf.classList.toggle("haftet", window.scrollY > 20 && kopf.getBoundingClientRect().top <= 89);
+    // Verlauf bis zur Kopfzeile: Abstand zwischen Kopfzeile und Blog-Kopf
+    const vermessen = () => {
+      const kopfzeile = document.querySelector(".site-header");
+      const haft = parseFloat(getComputedStyle(kopf).top) || 0;
+      kopf.style.setProperty("--haft-oben", haft + "px");
+      if (!kopfzeile || kopf.classList.contains("haftet")) return;
+      const abstand = kopf.getBoundingClientRect().top - kopfzeile.getBoundingClientRect().bottom;
+      kopf.style.setProperty("--bis-header", Math.max(0, abstand) + "px");
+    };
+    window.addEventListener("resize", vermessen);
+    window.addEventListener("load", vermessen);
+    new MutationObserver(vermessen).observe(document.getElementById("header-slot") || document.body, { childList: true });
+    vermessen();
     window.addEventListener("scroll", pruefen, { passive: true });
     pruefen();
   })();
@@ -1120,10 +1138,11 @@
       const hy = py + (bx * Math.sin(kopfW) + by * Math.cos(kopfW)) * s;
       const fx = hx + Math.cos(phi) * lang, fy = hy + Math.sin(phi) * lang;
       const nx = -Math.sin(phi), ny = Math.cos(phi), breit = 160, r0 = 36 * s;
+      const b = bild.getBoundingClientRect(); // Kegel-Koordinaten relativ zum Lampenbild
       kegel.setAttribute("points", [[hx + nx * r0, hy + ny * r0], [fx + nx * breit, fy + ny * breit],
-        [fx - nx * breit, fy - ny * breit], [hx - nx * r0, hy - ny * r0]].map(p => p.map(Math.round).join(",")).join(" "));
-      verlauf.setAttribute("x1", hx); verlauf.setAttribute("y1", hy);
-      verlauf.setAttribute("x2", fx); verlauf.setAttribute("y2", fy);
+        [fx - nx * breit, fy - ny * breit], [hx - nx * r0, hy - ny * r0]].map(p => [p[0] - b.left, p[1] - b.top].map(Math.round).join(",")).join(" "));
+      verlauf.setAttribute("x1", hx - b.left); verlauf.setAttribute("y1", hy - b.top);
+      verlauf.setAttribute("x2", fx - b.left); verlauf.setAttribute("y2", fy - b.top);
       if (wand) { wand.style.setProperty("--lx", fx + "px"); wand.style.setProperty("--ly", fy + "px"); }
     }
 
