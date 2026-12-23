@@ -802,13 +802,15 @@
       display: grid;
       align-content: center;
       margin: 0;
-      padding: 0 11% 0 30%; /* links Blueten, rechts Goldstrich */
+      padding: 0;
       background: none;
       color: #5a1e2c !important; /* allgemeine Ueberschriftenfarbe (Gold) waere auf Papier unlesbar */
       font-style: italic;
-      font-size: clamp(13px, 1.25vw, 1.08rem);
-      line-height: 1.3;
+      font-size: clamp(12px, 1.1vw, 1rem);
+      line-height: 1.25;
     }
+    /* Textbereich in Prozent des Papierfelds selbst: rechts der Blueten, vor dem Goldstrich */
+    .ew-frage-text { position: absolute; left: 26%; right: 20%; top: 14%; bottom: 16%; display: flex; align-items: center; }
     .ew .ew-frage::before {
       content: "";
       position: absolute; inset: 0; z-index: -1;
@@ -1055,13 +1057,11 @@
           für <strong>die, die eigene Wege gehen.</strong>
         </p>
         <p class="lead">
-          Wir entwickeln gemeinsam mit Autoren, Experten und Künstlern maßgeschneiderte Publikationen <strong>vom ersten Konzept bis zu druckfertigen Daten oder sorgen selbst für eine Verlegung in kleiner Auflage.</strong>
+          Wir entwickeln gemeinsam mit Autoren, Experten und Künstlern maßgeschneiderte Publikationen <strong>vom ersten Konzept bis zu druckfertigen Daten, wobei wir zielgruppengerechtes Marketing immer mitdenken.</strong>
         </p>
 
         <div class="ew-reihe">
-          <h2 class="ew-frage">
-            Suchen Sie eine sichtbare und individuelle Lösung für Ihr Buch, jenseits des klassischen Verlagsmodells?
-          </h2>
+          <h2 class="ew-frage"><span class="ew-frage-text">Suchen Sie eine sichtbare und individuelle Lösung für Ihr Buch, jenseits klassischer Angebote?</span></h2>
           <h2 class="ew-ruf">Dann kommen Sie zu uns!</h2>
         </div>
 
