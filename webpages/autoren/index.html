@@ -108,7 +108,7 @@
       background: var(--av-grund, #4a1a26);
       box-shadow: 0 12px 26px rgba(0,0,0,.45);
     }
-    .av-card.is-figur .av-text{ margin-left: 30%; }
+    .av-card.is-figur .av-text{ margin-left: 0; } /* Textkasten so breit wie Figur samt Rahmen */
     .av-card:hover .av-text, .av-card:focus-visible .av-text{ border-color: var(--av-akzent, #E6CF95); }
     .av-text h3{ margin: 0 0 8px; color: var(--av-text, #F3E7D8); font-size: 1.35rem; }
     .av-card .author-genres .chip{ border-color: var(--av-linie, #B89555); color: var(--av-text, #F3E7D8); opacity: 1; }
@@ -131,6 +131,29 @@
     @media (max-width: 600px){
       .av-card.is-figur .av-text{ margin-left: 0; }
     }
+    /* Autorenwand: Galerie mit Urkunden und Ahnenbildern (autoren-wand),
+       Kopf und Themenleiste als halbdurchsichtige gruene Tafeln mit Goldrand */
+    body{
+      background: #1c140e url("/assets/website-elements/autoren-wand-klein.webp") center top / cover no-repeat fixed !important;
+    }
+    @media (max-width: 760px), (orientation: portrait){
+      /* iPhones ignorieren "fixed": Bild in voller Breite untereinander statt riesig gestreckt */
+      body{ background: #1c140e url("/assets/website-elements/autoren-wand-mobil-klein.webp") center top / 100% auto repeat-y !important; }
+    }
+    .page-hero, .av-kopf{
+      background: rgba(16,40,34,.82) !important;
+      border: 1px solid rgba(197,160,74,.7) !important;
+      border-radius: 10px;
+      box-shadow: 0 10px 26px rgba(0,0,0,.45);
+      backdrop-filter: blur(2px);
+    }
+    .page-hero h1, .av-kopf h2{ font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; color: #E6CF95; }
+    .av-kopf{ padding: 14px 18px 4px; margin: 0 0 26px; }
+    .section[aria-labelledby="autoren-title"]{
+      background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important;
+    }
+    .av-text{ background: color-mix(in srgb, var(--av-grund, #4a1a26) 94%, transparent); }
+    .av-text h3{ font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; }
   </style>
 </head>
 <body class="page-autoren">
@@ -147,8 +170,10 @@
     </header>
 
     <section class="section" aria-labelledby="autoren-title">
-      <h2 id="autoren-title" style="margin:0 0 12px;">Alle Autoren</h2>
-      <div class="av-tags" id="autoren-tags" aria-label="Nach Themen ordnen"></div>
+      <div class="av-kopf">
+        <h2 id="autoren-title" style="margin:0 0 12px;">Alle Autoren</h2>
+        <div class="av-tags" id="autoren-tags" aria-label="Nach Themen ordnen"></div>
+      </div>
       <div id="autoren-grid" class="av-grid" aria-live="polite"></div>
       <div id="autoren-empty" class="card empty" style="display:none; margin-top:14px;">
         <p class="fineprint" style="margin:0;">Aktuell sind keine Autoren hinterlegt.</p>
@@ -187,11 +212,11 @@
       const RAHMEN = {
         "elli":           { l: 26.83, t: 16.34, w: 50.14, h: 60.04 },
         "milo":           { l: 14.33, t: 13.42, w: 71.06, h: 73.59 },
-        "linus":          { l: 11.00, t: 8.87, w: 78.28, h: 82.05 },
-        "viktoria":       { l: 12.11, t: 9.66, w: 76.33, h: 80.90 },
+        "linus":          { l: 11.00, t: 8.82, w: 78.28, h: 81.92 },
+        "viktoria":       { l: 12.11, t: 9.86, w: 76.33, h: 80.73 },
         "elli-figur":     { l: 43.72, t: 41.67, w: 40.31, h: 41.67 },
         "milo-figur":     { l: 39.08, t: 38.72, w: 52.23, h: 53.07 },
-        "linus-figur":    { l: 37.15, t: 42.93, w: 55.88, h: 52.24 },
+        "linus-figur":    { l: 36.96, t: 42.79, w: 55.69, h: 52.11 },
         "viktoria-figur": { l: 29.27, t: 44.29, w: 62.04, h: 50.05 }
       };
 
