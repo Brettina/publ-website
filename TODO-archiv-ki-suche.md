@@ -204,3 +204,37 @@ Antwort + Quellenangaben
 
 - Bonsai: https://huggingface.co/prism-ml/Bonsai-8B-gguf ,
   https://www.hpcwire.com/2026/04/03/prismml-emerges-from-stealth-with-1-bit-llm-family/
+
+# Teil 3: Weitere offene Punkte der Webseite
+
+Stand: 23.12.2026. Vorerst zurückgestellt, nichts davon ist begonnen.
+
+## Entscheidungen und Angaben von Bettina
+
+- [ ] Saga der drei Reiche: Werkstattpreis 32 € (bis 24.12., danach 22 €)
+      liegt über dem Neupreis von 22 €. Tippfehler oder gewollt?
+- [ ] Steuerberater fragen: Welcher Mehrwertsteuersatz gilt für Zusätze zu
+      Büchern (eigenes Cover, Farbschnitt mit Personalisierung,
+      Geschenkverpackung)? Derzeit laufen sie mit dem Satz des Buches (7 %).
+- [ ] Wohlfühlmesse Gelsenkirchen (7.3.2027): eigener Stand? Danach den
+      Artikel anpassen. Das Artikelbild fehlt noch.
+- [ ] Footer „Unsere Partner“: Webadresse von Miteinandersein sowie Logos
+      oder Webadressen von Tischlerei Lohr und Kluges Gaststätte, falls
+      gewünscht.
+
+## Vorschläge, die auf Freigabe warten
+
+- [ ] Webshop auf dem Handy (bis 900 px): Das erste Produkt beginnt erst
+      bei etwa 1185 px. Vorschlag: Kategorien als waagerechte Knopfreihe,
+      Suche, Tag und Sortierung in einem zugeklappten Bereich „Filter“.
+      Desktop bleibt unverändert.
+- [ ] Schwibbogen-Video (11 MB) und Schwibbogen-Bild (234 KB) verkleinern,
+      wie beim Baumanhänger-Video (18 auf 4,6 MB).
+
+## Prüfen
+
+- [ ] Rechtsprüfung (legal-check) für die neuen Buchpreise je Fassung, die
+      3-Monats-Regel beim Streichpreis und die neue Rechnungsanzeige im
+      Kauf-Popup nachholen.
+- [ ] Ruckeln beim Öffnen des Kauf-Popups (u. a. Morphologie): nach dem
+      Push im echten Browser ansehen, ob es weg ist.
