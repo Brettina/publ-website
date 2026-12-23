@@ -154,6 +154,17 @@
     .av-kopf h1{ margin: 0 0 2px; font: 600 1.6rem "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; color: #E6CF95; }
     .av-kopf .lead{ font-size: .92rem; opacity: .85; }
     .av-kopf .av-tags{ margin: 10px 0 6px; }
+    /* Themenleiste standardmaessig eingeklappt */
+    .av-themen{ margin: 10px 0 6px; }
+    .av-themen > summary{
+      display: inline-flex; align-items: center; gap: 6px; cursor: pointer; list-style: none;
+      padding: 4px 12px; border: 1px solid #B89555; border-radius: 999px;
+      color: #F3E7D8; font-size: .88rem;
+    }
+    .av-themen > summary::-webkit-details-marker{ display: none; }
+    .av-themen > summary::after{ content: "▾"; transition: transform .2s; }
+    .av-themen[open] > summary::after{ transform: rotate(180deg); }
+    .av-themen > summary:hover{ background: rgba(184,149,85,.2); }
     .section[aria-labelledby="autoren-title"]{
       background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important;
     }
@@ -184,7 +195,10 @@
     <header class="page-hero av-kopf">
       <h1 id="autoren-title">Autoren</h1>
       <p class="lead" style="margin:0;">Die Menschen hinter den Büchern, Werkzeugen und Projekten von publish-Lohr.</p>
-      <div class="av-tags" id="autoren-tags" aria-label="Nach Themen ordnen"></div>
+      <details class="av-themen" id="autoren-themen">
+        <summary>Nach Themen ordnen</summary>
+        <div class="av-tags" id="autoren-tags" aria-label="Nach Themen ordnen"></div>
+      </details>
     </header>
 
     <section class="section" aria-labelledby="autoren-title">
@@ -342,7 +356,9 @@
           const b = e.target.closest("button");
           if (b) filtern(b.dataset.tag || "");
         });
-        filtern(new URLSearchParams(location.search).get("tag") || "");
+        const startTag = new URLSearchParams(location.search).get("tag") || "";
+        filtern(startTag);
+        if (startTag) document.getElementById("autoren-themen").open = true; // per Link gewaehltes Thema sichtbar machen
       }
     })();
   </script>
