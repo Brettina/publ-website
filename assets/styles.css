@@ -263,14 +263,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .nav{ display: block; padding: 10px 0; }
   .nav-list{ margin-top: 8px; gap: 6px 8px; }
   .nav-list a{ display: block; }
-  /* Handy: Menue als eine wischbare Zeile statt drei Zeilen Pillen, damit die
-     mitlaufende Kopfzeile nicht ein Viertel des Bildschirms belegt */
-  /* Handy: alle Reiter sichtbar in einer Zeile (bei sehr schmalen Geraeten
-     notfalls zwei), kein Wischen; Platz links fuer den Schal */
+  /* Handy: alle Reiter immer in EINER Zeile, ohne Wischen und ohne Umbruch.
+     Schrift, Innenabstand und Luecken wachsen mit der Bildschirmbreite (vw),
+     nicht mit der eingestellten Systemschrift, damit es immer passt.
+     Platz links fuer den Schal. */
   .site-header .nav{ padding-left: 0; }
   .site-header .brand{ margin-left: 50px; }
-  .site-header .nav-list{ flex-wrap: wrap; justify-content: center; gap: 4px; }
-  .site-header .nav-list a{ white-space: nowrap; font-size: clamp(.8rem, 3.7vw, .95rem); padding: 5px 8px; }
+  .site-header .nav-list{ flex-wrap: nowrap; justify-content: center; gap: .8vw; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  .site-header .nav-list a{ white-space: nowrap; font-size: min(15px, 3.25vw); padding: .4em .5em; }
+  .site-header .nav-list .cart-link{ gap: .3em; }
+  .site-header .nav-list .cart-count{ min-width: 1.5em; height: 1.5em; padding: 0 .3em; }
 }
 
 .hero{
