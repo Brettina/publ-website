@@ -797,8 +797,8 @@
     .ew .ew-frage {
       position: relative;
       isolation: isolate; /* Papierbild (::before) bleibt hinter dem Text, aber sichtbar */
-      flex: 0 0 min(400px, 58%);
-      aspect-ratio: 900 / 352;
+      flex: 0 0 min(540px, 64%);
+      aspect-ratio: 1000 / 308; /* flacher Streifen "elli werkstatt text": Goldstrich links, Blueten rechts */
       display: grid;
       align-content: center;
       margin: 0;
@@ -806,24 +806,24 @@
       background: none;
       color: #5a1e2c !important; /* allgemeine Ueberschriftenfarbe (Gold) waere auf Papier unlesbar */
       font-style: italic;
-      font-size: clamp(12px, 1.2vw, 1.05rem);
-      line-height: 1.3;
+      font-size: clamp(14px, 1.45vw, 1.22rem);
+      line-height: 1.28;
     }
     /* Textbereich in Prozent des Papierfelds selbst: rechts der Blueten, vor dem Goldstrich */
     /* Textbereich nach Vorgabe (Prozent des Papierfelds): deutlich rechts der
        Blueten bis kurz vor den Goldstrich; linke Kante schraeg (oben weiter links) */
-    .ew-frage-text { position: absolute; left: 30%; right: 12%; top: 16%; bottom: 17%; display: block; }
-    .ew-frage-text::before { content: ""; float: left; width: 14%; height: 100%; shape-outside: polygon(0 0, 0 0, 100% 100%, 0 100%); }
+    .ew-frage-text { position: absolute; left: 8%; right: 13%; top: 15%; bottom: 17%; display: block; }
+    /* rechte Kante schraeg an den Blueten entlang (oben weiter rechts) */
+    .ew-frage-text::before { content: ""; float: right; width: 22%; height: 100%; shape-outside: polygon(100% 0, 100% 0, 100% 100%, 0 100%); }
     .ew .ew-frage::before {
       content: "";
       position: absolute; inset: 0; z-index: -1;
-      background: url("/assets/website-elements/elli-werkstatt-textfeld-klein.webp") center / 100% 100% no-repeat;
-      transform: scaleX(-1);
+      background: url("/assets/website-elements/elli-werkstatt-textfeld-flach2-klein.webp") center / 100% 100% no-repeat;
     }
     .ew-ruf { margin: 0; color: var(--elli-gold); font-style: italic; font-size: clamp(1.5rem, 3vw, 2.1rem); }
     @media (max-width: 760px) {
       .ew-reihe { flex-direction: column; align-items: flex-start; }
-      .ew .ew-frage { flex-basis: auto; width: 100%; font-size: .86rem; }
+      .ew .ew-frage { flex-basis: auto; width: 100%; font-size: .92rem; }
     }
     .ew-trenner { clear: both; display: flex; align-items: center; gap: 14px; margin: 22px 0 18px; }
     .ew-trenner::before, .ew-trenner::after { content: ""; flex: 1; height: 1px; background: var(--elli-gold); opacity: .7; }
