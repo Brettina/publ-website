@@ -140,20 +140,34 @@
       /* iPhones ignorieren "fixed": Bild in voller Breite untereinander statt riesig gestreckt */
       body{ background: #1c140e url("/assets/website-elements/autoren-wand-mobil-klein.webp?v=2") center top / 100% auto repeat-y !important; }
     }
-    .page-hero, .av-kopf{
-      background: rgba(16,40,34,.82) !important;
-      border: 1px solid rgba(197,160,74,.7) !important;
+    /* Kopf tritt zurueck: duenne, sehr durchsichtige Tafel */
+    .page-hero.av-kopf{
+      background: rgba(16,40,34,.45) !important;
+      border: 1px solid rgba(197,160,74,.35) !important;
       border-radius: 10px;
-      box-shadow: 0 10px 26px rgba(0,0,0,.45);
+      box-shadow: none;
       backdrop-filter: blur(2px);
+      padding: 12px 18px 6px !important;
+      margin: 0 0 26px;
     }
-    .page-hero h1, .av-kopf h2{ font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; color: #E6CF95; }
-    .av-kopf{ padding: 14px 18px 4px; margin: 0 0 26px; }
+    .av-kopf h1{ margin: 0 0 2px; font: 600 1.6rem "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; color: #E6CF95; }
+    .av-kopf .lead{ font-size: .92rem; opacity: .85; }
+    .av-kopf .av-tags{ margin: 10px 0 6px; }
     .section[aria-labelledby="autoren-title"]{
       background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important;
     }
     .av-text{ background: color-mix(in srgb, var(--av-grund, #4a1a26) 94%, transparent); }
     .av-text h3{ font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; }
+    /* Textkasten aufklappbar, zu sieht man nur Name und Tags (eine Zeile) */
+    .av-text > summary{ list-style: none; cursor: pointer; }
+    .av-text > summary::-webkit-details-marker{ display: none; }
+    .av-text > summary::after{ content: "⌄"; display: block; margin-top: 2px; color: var(--av-akzent, #E6CF95); transition: transform .25s; }
+    .av-text[open] > summary::after{ transform: rotate(180deg); }
+    .av-text .author-genres{ display: flex; flex-wrap: nowrap; justify-content: center; gap: 5px; overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
+    .av-text .author-genres .chip{ flex: none; font-size: .78rem; padding: 2px 9px; white-space: nowrap; }
+    .av-profil{ display: inline-block; margin-top: 10px; color: var(--av-akzent, #E6CF95); font-size: .9rem; }
+    .av-card.is-figur .av-bild{ width: 88%; max-width: 340px; margin: 0 auto; }
   </style>
 </head>
 <body class="page-autoren">
@@ -162,18 +176,14 @@
   <div id="header-slot"></div>
 
   <main id="main" class="container">
-    <header class="page-hero">
-      <h1>Autoren</h1>
-      <p class="lead" style="margin:0;">
-        Die Menschen hinter den Büchern, Werkzeugen und Projekten von publish-Lohr.
-      </p>
+    <!-- ein gemeinsamer, zurueckhaltender Kopf: Titel, Satz und Themenleiste -->
+    <header class="page-hero av-kopf">
+      <h1 id="autoren-title">Autoren</h1>
+      <p class="lead" style="margin:0;">Die Menschen hinter den Büchern, Werkzeugen und Projekten von publish-Lohr.</p>
+      <div class="av-tags" id="autoren-tags" aria-label="Nach Themen ordnen"></div>
     </header>
 
     <section class="section" aria-labelledby="autoren-title">
-      <div class="av-kopf">
-        <h2 id="autoren-title" style="margin:0 0 12px;">Alle Autoren</h2>
-        <div class="av-tags" id="autoren-tags" aria-label="Nach Themen ordnen"></div>
-      </div>
       <div id="autoren-grid" class="av-grid" aria-live="polite"></div>
       <div id="autoren-empty" class="card empty" style="display:none; margin-top:14px;">
         <p class="fineprint" style="margin:0;">Aktuell sind keine Autoren hinterlegt.</p>
@@ -233,17 +243,20 @@
         const fotoStyle = `left:${f.l - 1}%;top:${f.t - 1}%;width:${f.w + 2}%;height:${f.h + 2}%;`;
 
         return `
-          <a class="av-card av-${avatar} ${mitFigur ? "is-figur" : "is-einfach"}" href="${href}" data-tags="${(author.tags || []).join(" ")}">
-            <span class="av-bild">
+          <div class="av-card av-${avatar} ${mitFigur ? "is-figur" : "is-einfach"}" data-tags="${(author.tags || []).join(" ")}">
+            <a class="av-bild" href="${href}" aria-label="Zum Profil von ${escapeHtml(name)}">
               <img class="av-foto" style="${fotoStyle}" src="${photo.replace(/\.(png|jpe?g)$/i, (m, e) => `-${e.toLowerCase()}-klein.webp`)}" data-original="${photo}" alt="${escapeHtml(name)}" loading="lazy" decoding="async" onerror="if(this.dataset.original&&!this.dataset.versucht){this.dataset.versucht=1;this.src=this.dataset.original}else{this.src='/img/webicon.png'}" />
               <img class="av-rahmen" src="/assets/website-elements/rahmen-${key}-klein.webp" alt="" loading="lazy" />
-            </span>
-            <div class="av-text">
-              <h3>${escapeHtml(name)}</h3>
-              ${genres.length ? `<div class="author-genres">${genres.map(g => `<span class="chip">${escapeHtml(g)}</span>`).join("")}</div>` : ""}
+            </a>
+            <details class="av-text">
+              <summary>
+                <h3>${escapeHtml(name)}</h3>
+                ${genres.length ? `<div class="author-genres">${genres.map(g => `<span class="chip">${escapeHtml(g)}</span>`).join("")}</div>` : ""}
+              </summary>
               ${author.kurz ? `<p class="av-kurz">${escapeHtml(author.kurz)}</p>` : ""}
-            </div>
-          </a>
+              <a class="av-profil" href="${href}">Zum Profil</a>
+            </details>
+          </div>
         `;
       }
 
@@ -293,7 +306,17 @@
 
       // Seit 23.12.2026 nur schlichte Rahmen ohne Figur (mit Figuren vor der
       // Galeriewand zu ueberladen). Die Figur-Rahmen bleiben im Code verfuegbar.
-      grid.innerHTML = authors.map(a => authorCardHtml(a, false)).join("");
+      // Avatar mit Figur: je Avatar der Autor mit dem neuesten veroeffentlichten
+      // Buch (published aus work-index.json), weitere Autoren desselben Avatars
+      // bekommen den schlichten Rahmen
+      const heute = new Date().toISOString().slice(0, 10);
+      const erscheinen = Object.fromEntries((werke.items || []).map(w => [w.slug, w.published || ""]));
+      const neuestes = a => ((a.works && a.works.books) || []).map(b => erscheinen[b] || "").filter(d => d && d <= heute).sort().pop() || "";
+      const mitFigur = new Set();
+      [...authors].sort((x, y) => neuestes(y).localeCompare(neuestes(x))).forEach(a => {
+        if (neuestes(a) && !mitFigur.has(a.avatar)) { mitFigur.add(a.avatar); a.figur = true; }
+      });
+      grid.innerHTML = authors.map(a => authorCardHtml(a, !!a.figur)).join("");
 
       // Themenleiste: Klick ordnet die Autoren nach Thema (auch per ?tag=…)
       const leiste = document.getElementById("autoren-tags");
