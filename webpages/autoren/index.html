@@ -220,17 +220,19 @@
 
       // Rahmen je Avatar: Fotofenster in Prozent des Rahmenbildes. "figur" =
       // Kasten mit Avatar. Elli gemessen an autoren.png; Milo, Linus und
-      // Viktoria seit 23.12.2026 an autoren++.png,
+      // Viktoria mit Figur sowie Milo einzeln seit 23.12.2026 an
+      // autoren_milo+.png, autoren_linus.png, autoren_viktoria.png und
+      // autoren_milo.png (Linus und Viktoria einzeln noch aus autoren++.png),
       // Fenster rundum 1,5 % groesser, damit das Foto unter den Rahmen greift.
       const RAHMEN = {
         "elli":           { l: 26.83, t: 16.34, w: 50.14, h: 60.04 },
-        "milo":           { l: 14.33, t: 13.42, w: 71.06, h: 73.59 },
+        "milo":           { l: 14.89, t: 14.08, w: 69.39, h: 71.99 },
         "linus":          { l: 11.00, t: 8.82, w: 78.28, h: 81.92 },
         "viktoria":       { l: 12.11, t: 9.86, w: 76.33, h: 80.73 },
         "elli-figur":     { l: 43.72, t: 41.67, w: 40.31, h: 41.67 },
-        "milo-figur":     { l: 39.08, t: 38.72, w: 52.23, h: 53.07 },
-        "linus-figur":    { l: 36.96, t: 42.79, w: 55.69, h: 52.11 },
-        "viktoria-figur": { l: 29.27, t: 44.29, w: 62.04, h: 50.05 }
+        "milo-figur":     { l: 40.05, t: 38.5, w: 49.66, h: 52.33 },
+        "linus-figur":    { l: 39.01, t: 41.58, w: 54.09, h: 48.44 },
+        "viktoria-figur": { l: 29.34, t: 43.74, w: 61.57, h: 50.43 }
       };
 
       function authorCardHtml(author, mitFigur) {
@@ -249,7 +251,7 @@
           <div class="av-card av-${avatar} ${mitFigur ? "is-figur" : "is-einfach"}" data-tags="${(author.tags || []).join(" ")}">
             <a class="av-bild" href="${href}" aria-label="Zum Profil von ${escapeHtml(name)}">
               <img class="av-foto" style="${fotoStyle}" src="${photo.replace(/\.(png|jpe?g)$/i, (m, e) => `-${e.toLowerCase()}-klein.webp`)}" data-original="${photo}" alt="${escapeHtml(name)}" loading="lazy" decoding="async" onerror="if(this.dataset.original&&!this.dataset.versucht){this.dataset.versucht=1;this.src=this.dataset.original}else{this.src='/img/webicon.png'}" />
-              <img class="av-rahmen" src="/assets/website-elements/rahmen-${key}-klein.webp?v=3" alt="" loading="lazy" />
+              <img class="av-rahmen" src="/assets/website-elements/rahmen-${key}-klein.webp?v=4" alt="" loading="lazy" />
             </a>
             <details class="av-text">
               <summary>

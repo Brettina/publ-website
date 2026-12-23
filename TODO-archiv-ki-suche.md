@@ -229,6 +229,11 @@ Stand: 23.12.2026 (abgeglichen am Ende des Tages). Vorerst zurückgestellt.
 - [ ] Footer „Unsere Partner“: Logo oder Webadresse der Tischlerei Lohr,
       falls gewünscht (Miteinandersein und Kluges Gaststätte sind verlinkt).
 
+- [ ] Autoren: Einzelrahmen (ohne Figur) für Linus und Viktoria in hoher
+      Auflösung fehlen noch; sie stammen weiter aus dem pixeligen
+      `autoren++.png`. Derzeit nicht sichtbar, weil jeder Avatar nur einen
+      Autor hat und dieser mit Figur erscheint.
+
 ## Vorschläge, die auf Freigabe warten
 
 - [ ] Webshop auf dem Handy (bis 900 px): Das erste Produkt beginnt erst
