@@ -238,9 +238,6 @@ Stand: 23.12.2026 (abgeglichen am Ende des Tages). Vorerst zurückgestellt.
 - [ ] Schwibbogen-Video (11 MB) und Schwibbogen-Bild (234 KB) verkleinern,
       wie beim Baumanhänger-Video (18 auf 4,6 MB, mit dem ffmpeg aus dem
       Icecream Media Converter).
-- [ ] Kalender-Tagespanel: Fotos des Termins wieder anzeigen (Vorschau und
-      Großansicht). Das war früher dokumentiert, ist im Code aber nicht mehr
-      vorhanden; derzeit erscheint das Foto nur im Karussell.
 
 ## Prüfen
 

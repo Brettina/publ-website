@@ -1011,8 +1011,8 @@ jeweiligen Kalender-Zeile eingetragen werden.
 **Stand 23.12.2026:** Das erste Foto dient als Bild des Termins im
 Startseiten-Karussell. Das Kalender-Tagespanel zeigt derzeit **keine** Fotos;
 das früher beschriebene Vorschauraster mit Lightbox ist im Code nicht mehr
-vorhanden (nur die CSS-Regel für `#cal-lightbox` ist übrig). Ob es
-zurückkommt, ist offen (`TODO-archiv-ki-suche.md`, Teil 3).
+vorhanden (nur die CSS-Regel für `#cal-lightbox` ist übrig). Entscheidung
+23.12.2026: bleibt so, keine Fotos im Tagespanel.
 
 Warum nicht automatisch scannen? `calendar-index.json` ist die einzige von
 Hand gepflegte Datei im ganzen Projekt — ein Auto-Scan hätte eine
