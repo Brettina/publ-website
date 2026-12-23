@@ -66,6 +66,13 @@
       text-decoration: none;
     }
     .archiv-hit .fineprint { margin: 4px 0 0; }
+    /* Baustelle: Messingschild haengt an Ketten ueber Linus' Werktisch */
+    .ar-szene{ position: relative; max-width: 1000px; margin: 10px auto 0; text-align: center; }
+    .ar-szene .ar-schild{ position: relative; z-index: 2; display: block; width: min(560px, 82%); height: auto; margin: 0 auto -6%;
+      filter: drop-shadow(0 12px 18px rgba(0,0,0,.55)); transform-origin: 50% 0; animation: ar-pendeln 6s ease-in-out infinite; }
+    .ar-szene .bald-verfuegbar{ margin: 0 auto; }
+    @keyframes ar-pendeln{ 0%,100%{ transform: rotate(-1.2deg); } 50%{ transform: rotate(1.2deg); } }
+    @media (prefers-reduced-motion: reduce){ .ar-szene .ar-schild{ animation: none; } }
   </style>
 </head>
 <body class="page-archiv">
@@ -76,14 +83,17 @@
   <main id="main" class="container">
     <header class="page-hero">
       <h1>Archiv</h1>
-      <p class="lead" style="margin:0;">Hier entsteht etwas Neues für Sie!</p>
     </header>
 
     <!-- Suche folgt (KI-gestuetzt, siehe DOCUMENTATION.md "Archiv-Suche"); bis dahin das
          gemeinsame Bild fuer fehlende Funktionen. Suchformular und Ergebnisliste
          (data-archiv-search, #archiv-q, #archiv-results) beim Anschliessen wieder einsetzen. -->
-    <img class="bald-verfuegbar" src="/assets/website-elements/bald-verfuegbar-klein.webp" width="1100" height="520"
-           alt="Bald verfügbar: Prof. Linus Springinsfeld baut noch daran, die Werkstatt ist abgesperrt." />
+    <div class="ar-szene">
+      <img class="ar-schild" src="/assets/website-elements/etwas-neues-schild-klein.webp" width="488" height="319"
+           alt="Hier entsteht etwas Neues für Sie!" />
+      <img class="bald-verfuegbar" src="/assets/website-elements/bald-verfuegbar-klein.webp" width="1100" height="552"
+           alt="Prof. Linus Springinsfeld baut an seinem Werktisch an einer neuen Apparatur." />
+    </div>
   </main>
 
   <div id="footer-slot"></div>
