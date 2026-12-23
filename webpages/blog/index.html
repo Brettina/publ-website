@@ -546,12 +546,15 @@
     /* Scrollleiste: gruene Schiene mit Messinggriff (blog-scroll-*); Firefox
        bekommt passende Farben, weil es keine Bilder in Scrollleisten kennt */
     .page-blog .article-modal-body::-webkit-scrollbar{ width: 20px; }
+    /* Schiene: Enden fest, Mitte wiederholt sich statt sich zu dehnen */
     .page-blog .article-modal-body::-webkit-scrollbar-track{
-      background: url("/assets/website-elements/blog-scroll-schiene-klein.webp") center / 100% 100% no-repeat;
+      border-style: solid; border-width: 22px 0;
+      border-image: url("/assets/website-elements/blog-scroll-schiene-klein.webp") 40 0 fill / 22px 0 round;
     }
+    /* Griff in Eigengroesse mittig, nicht gestreckt (Flaeche drumherum durchsichtig) */
     .page-blog .article-modal-body::-webkit-scrollbar-thumb{
-      background: url("/assets/website-elements/blog-scroll-griff-klein.webp") center / 100% 100% no-repeat;
-      min-height: 60px;
+      background: url("/assets/website-elements/blog-scroll-griff-klein.webp") center / 18px auto no-repeat;
+      min-height: 64px;
     }
     @supports not selector(::-webkit-scrollbar){
       .page-blog .article-modal-body{ scrollbar-color: #b08a4a #1f3a30; scrollbar-width: thin; }
@@ -593,8 +596,8 @@
       top: 0;
       z-index: 40; /* ueber der Menueleiste, damit Linus' Kopf hineinragen darf */
       padding: 0 0 12px !important;
-      /* halbdurchsichtig: weggescrollte Artikel scheinen durch */
-      background: linear-gradient(rgba(15,46,40,.62), rgba(11,36,32,.72)) !important;
+      /* gruene Wand reicht bis ganz nach oben und wird nach unten durchsichtig */
+      background: transparent !important;
       border-bottom: 2px solid #8a6a3a;
       box-shadow: 0 10px 18px rgba(0,0,0,.35);
     }
@@ -602,12 +605,21 @@
     /* weniger Leerraum: Bild ragt oben in die Menueleiste, Suche und Filter
        liegen ueber dem unteren Bildrand (Linus' Beine, leerer Platz unter dem Tisch) */
     @media (min-width: 761px){
-      .page-blog .lb-kopf{ margin-top: -88px; }
+      /* Bild ragt in die Menueleiste; Klicks gehen durch das Bild hindurch auf
+         die Menuelinks (nur der Lampenkopf bleibt greifbar) */
+      .page-blog .lb-kopf{ margin-top: -88px; pointer-events: none; }
       .page-blog .blog-head.page-hero{ top: 88px; } /* beim Haften bleibt Platz fuer den hinausragenden Bildteil */
+      .page-blog .blog-head.page-hero::before{
+        content: ""; position: absolute; left: 0; right: 0; top: -88px; bottom: 0; z-index: -1;
+        border-radius: 0 0 14px 14px;
+        background: linear-gradient(rgba(11,36,32,.94) 0, rgba(11,36,32,.86) 45%, rgba(11,36,32,.15) 100%);
+        pointer-events: none;
+      }
       .page-blog .blog-head .blog-controls{ margin-top: -74px; }
     }
     @media (max-width: 760px){
       .page-blog .blog-head .blog-controls{ margin-top: -26px; }
+      .page-blog .blog-head.page-hero{ background: linear-gradient(rgba(11,36,32,.94), rgba(11,36,32,.15)) !important; }
     }
     @media (max-width: 899px){
       .page-blog .blog-head .blog-controls{ grid-template-columns: 1fr 0.8fr; gap: 8px; margin-top: 6px; }
@@ -815,8 +827,8 @@
       host.replaceChildren(Object.assign(document.createElement("span"), {
         className: "fineprint", textContent: formatDate(item.date)
       }));
-      // Kategorie als Text, Tags als Links in den Webshop (tagLinkHtml aus
-      // tags.js). Dubletten raus: Kategorie "articles" und Tag "article"
+      // Kategorie und Tags als reiner Text (keine Links: viele Blog-Tags haben
+      // keine Produkte im Webshop, der Link fuehrte ins Leere). Dubletten raus: Kategorie "articles" und Tag "article"
       // heissen beide "Artikel" und stuenden sonst zweimal nebeneinander.
       const kat = CATEGORY_LABELS[item.sourceCategory];
       if (kat) host.appendChild(Object.assign(document.createElement("span"), { className: "post-pill", textContent: kat }));
@@ -824,7 +836,7 @@
       (item.tags || []).forEach(t => {
         if (gesehen.has(tagLabel(t))) return;
         gesehen.add(tagLabel(t));
-        host.insertAdjacentHTML("beforeend", tagLinkHtml(t, "post-pill"));
+        host.appendChild(Object.assign(document.createElement("span"), { className: "post-pill", textContent: tagLabel(t) }));
       });
     }
 

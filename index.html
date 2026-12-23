@@ -781,41 +781,45 @@
     .ew .hero-text { position: relative; padding-bottom: 10px; }
     .ew-elli {
       float: right;
-      width: clamp(150px, 34%, 360px);
+      width: clamp(150px, 30%, 320px);
       height: auto;
-      margin: -6px -10px 10px 16px;
+      margin: 18px 8px 10px 24px; /* mehr Luft zum Rand */
       shape-outside: url("/assets/website-elements/elli-werkstatt-figur-klein.webp");
       shape-image-threshold: .3;
-      shape-margin: 12px;
+      shape-margin: 14px;
     }
     .ew-titel { margin: 0 0 14px; padding-top: 14px; position: relative; }
     .ew-titel::before { content: ""; position: absolute; top: 0; left: 0; width: 70px; height: 2px; background: var(--elli-gold); }
     .ew-titel em { color: var(--elli-gold); }
     .ew .lead { margin: 0 0 10px; }
-    /* Frage auf dem Textfeld (Konzept "elli werkstatt text"): festes
-       Seitenverhaeltnis, nichts wird verzerrt; Text links der Bluete */
+    /* Frage und Ruf nebeneinander: Papierfeld gespiegelt (Blueten links), kleiner */
+    .ew-reihe { display: flex; align-items: center; gap: 22px; margin: 18px 0 14px; }
     .ew .ew-frage {
-      display: flow-root; /* steht neben Elli statt unter ihr */
+      position: relative;
+      isolation: isolate; /* Papierbild (::before) bleibt hinter dem Text, aber sichtbar */
+      flex: 0 0 min(400px, 58%);
       aspect-ratio: 900 / 352;
-      margin: 18px 0 14px -10px;
-      /* Textflaeche nach Vorgabe (rot markiert): oben 22 %, unten 24 % der
-         Hoehe frei (Werte hier in Prozent der Breite), links Goldstrich */
-      padding: 8.6% 4% 9.4% 11%;
-      background: url("/assets/website-elements/elli-werkstatt-textfeld-klein.webp") center / 100% 100% no-repeat;
+      display: grid;
+      align-content: center;
+      margin: 0;
+      padding: 0 11% 0 30%; /* links Blueten, rechts Goldstrich */
+      background: none;
       color: #5a1e2c !important; /* allgemeine Ueberschriftenfarbe (Gold) waere auf Papier unlesbar */
       font-style: italic;
-      font-size: clamp(13px, 1.55vw, 1.25rem);
+      font-size: clamp(13px, 1.25vw, 1.08rem);
       line-height: 1.3;
     }
-    /* rechts schraeg an der Bluete entlang: oben bis 72 %, unten bis 52 % der Breite */
     .ew .ew-frage::before {
       content: "";
-      float: right;
-      width: 100%;
-      height: 100%;
-      shape-outside: polygon(72% 0, 100% 0, 100% 100%, 48% 100%);
+      position: absolute; inset: 0; z-index: -1;
+      background: url("/assets/website-elements/elli-werkstatt-textfeld-klein.webp") center / 100% 100% no-repeat;
+      transform: scaleX(-1);
     }
-    .ew-ruf { margin: 0 0 10px; color: var(--elli-gold); font-style: italic; font-size: clamp(1.5rem, 3vw, 2.1rem); }
+    .ew-ruf { margin: 0; color: var(--elli-gold); font-style: italic; font-size: clamp(1.5rem, 3vw, 2.1rem); }
+    @media (max-width: 760px) {
+      .ew-reihe { flex-direction: column; align-items: flex-start; }
+      .ew .ew-frage { flex-basis: auto; width: 100%; font-size: 1rem; }
+    }
     .ew-trenner { clear: both; display: flex; align-items: center; gap: 14px; margin: 22px 0 18px; }
     .ew-trenner::before, .ew-trenner::after { content: ""; flex: 1; height: 1px; background: var(--elli-gold); opacity: .7; }
     .ew-trenner img { width: 44px; height: auto; }
@@ -875,7 +879,6 @@
       .ew-spalten { grid-template-columns: minmax(0, 1fr); gap: 18px; }
       .ew-spalte + .ew-spalte { border-left: 0; border-top: 1px solid color-mix(in srgb, var(--elli-gold) 60%, transparent); padding-top: 16px; }
       .ew-buecher { display: none; }
-      .ew .ew-frage { margin-left: 0; }
     }
     .hero-intro .hero-text::after { content: ""; display: block; clear: both; }
 
@@ -1055,10 +1058,12 @@
           Wir entwickeln gemeinsam mit Autoren, Experten und Künstlern maßgeschneiderte Publikationen <strong>vom ersten Konzept bis zu druckfertigen Daten oder sorgen selbst für eine Verlegung in kleiner Auflage.</strong>
         </p>
 
-        <h2 class="ew-frage">
-          Lässt sich Ihr Werk nicht klar in etablierte Genres einordnen, ist das klassische Verlagsmodell nichts für Sie oder suchen Sie eine individuelle Vertragslösung?
-        </h2>
-        <h2 class="ew-ruf">Dann kommen Sie zu uns!</h2>
+        <div class="ew-reihe">
+          <h2 class="ew-frage">
+            Suchen Sie eine sichtbare und individuelle Lösung für Ihr Buch, jenseits des klassischen Verlagsmodells?
+          </h2>
+          <h2 class="ew-ruf">Dann kommen Sie zu uns!</h2>
+        </div>
 
         <p><strong>Sie sind bei uns richtig,</strong> wenn Sie eine Idee haben und Unterstützung bei ihrer Umsetzung suchen, wenn Sie neue oder ungewöhnliche Perspektiven vertreten oder wenn Sie für Ihr Werk eine individuelle Lösung in Gestaltung, Produktion und Vertrieb brauchen.</p>
         <p>Unser Programm ist offen für unterschiedliche Themen, Perspektiven und Formen. Wir veröffentlichen Bücher und arbeiten auch mit digitalen und gamifizierten Inhalten, immer mit Blick auf die Idee und darauf, welche Form ihr am besten gerecht wird.</p>

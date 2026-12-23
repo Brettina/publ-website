@@ -2134,16 +2134,20 @@ body{
         const sprachBestaende = p.sprachenData ? Object.values(p.sprachenData) : [];
         const hasMangel = sprachBestaende.some(d => d.mangelexemplar);
         const hasGebraucht = sprachBestaende.some(d => Array.isArray(d.gebrauchtOptionen) && d.gebrauchtOptionen.length > 0);
+        // Werkstatt-/Gebraucht-Band nur, wenn es KEIN neues Exemplar gibt
+        // (gleiche Regel wie die Neu-Variante im Kauf-Popup: kein Bestand
+        // erfasst oder regulaerer Bestand > 0 = neu verfuegbar).
+        // Werkstatt und gebraucht zugleich: Werkstattexemplar-Band.
+        const neuVerfuegbar = sprachBestaende.length === 0 || sprachBestaende.some(d => !d.bestand || d.bestand.regulaer > 0);
         let ribbonLabel = null;
-        if (hasMangel && hasGebraucht) ribbonLabel = "Werkstatt/gebraucht verfügbar";
-        else if (hasMangel) ribbonLabel = "Werkstattexemplar verfügbar";
-        else if (hasGebraucht) ribbonLabel = "Gebraucht verfügbar";
+        if (!neuVerfuegbar && hasMangel) ribbonLabel = "Werkstattexemplar verfügbar";
+        else if (!neuVerfuegbar && hasGebraucht) ribbonLabel = "Gebraucht verfügbar";
         else if (activeSale) ribbonLabel = saleRibbonLabel(p.sale);
 
         if (ribbonLabel) {
           const ribbon = document.createElement("div");
           // nur gebraucht: silbernes Band, sonst Gold
-          ribbon.className = "sale-ribbon" + (hasGebraucht && !hasMangel ? " ist-gebraucht" : "");
+          ribbon.className = "sale-ribbon" + (ribbonLabel === "Gebraucht verfügbar" ? " ist-gebraucht" : "");
           ribbon.textContent = ribbonLabel;
           img.appendChild(ribbon);
         }
