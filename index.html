@@ -1894,15 +1894,16 @@ Bei unseren Einzelanfertigungen muss jedes Detail stimmen, und bis ein Buch gena
             cursor:pointer;
             opacity:${has ? 1 : 0.65};
             position:relative;
-            overflow:hidden;
+            overflow:${has ? "visible" : "hidden"};
+            z-index:${has ? 2 : "auto"};
             text-align:left;
             min-height:44px;
           "
           aria-label="${key}${has ? " (Termine vorhanden)" : ""}"
         >
-          ${has ? `<img src="/img/library_moldy.png" alt="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0.9; pointer-events:none; z-index:0;" />` : ``}
+          ${has ? `<img src="/img/webicon.png?v=2" alt="" style="position:absolute; left:50%; top:50%; height:150%; width:auto; max-width:none; transform:translate(-50%,-50%); filter:drop-shadow(0 2px 4px rgba(0,0,0,.6)); pointer-events:none; z-index:0;" />` : ``}
           <div style="position:relative; z-index:1; display:flex; justify-content:space-between; align-items:baseline;">
-            <strong style="${has ? "background:rgba(0,0,0,0.6); color:#fff; padding:1px 7px; border-radius:6px;" : ""}">${day}</strong>
+            <strong style="white-space:nowrap; ${has ? "background:rgba(0,0,0,0.6); color:#fff; padding:1px 5px; border-radius:6px;" : ""}">${day}</strong>
             ${isToday ? `<span class="fineprint" style="${has ? "background:rgba(0,0,0,0.6); color:#fff; padding:1px 6px; border-radius:6px;" : ""}">heute</span>` : ``}
           </div>
         </button>
