@@ -2401,20 +2401,36 @@ async function openCurrent() {
     return `${y}-${m}-${day}`;
   }
 
-  async function loadMostRecentPastEvent() {
+  // neuestes Produkt/Werkstatterzeugnis aus dem Webshop (published in products.json)
+  async function loadNewestProduct() {
+    try {
+      const res = await fetch("/assets/shop/products.json", { cache: "no-store" });
+      if (!res.ok) throw new Error("products.json missing");
+      const data = await res.json();
+      const todayStr = todayYmd();
+      const p = (Array.isArray(data.products) ? data.products : [])
+        .filter(x => x && x.id && x.image && x.published && x.published <= todayStr && !(x.out && x.out < todayStr))
+        .sort((a, b) => String(b.published).localeCompare(String(a.published)))[0];
+      if (!p) return null;
+      return { type: "product", slug: p.id, title: p.name || p.id, published: p.published, excerpt: p.description || "", cover: p.image };
+    } catch {
+      return null;
+    }
+  }
+
+  async function loadEventItem() {
     try {
       const res = await fetch("/assets/calendar/calendar-index.json", { cache: "no-store" });
       if (!res.ok) throw new Error("calendar-index.json missing");
       const data = await res.json();
       const todayStr = todayYmd();
 
-      const past = (Array.isArray(data.items) ? data.items : [])
-        .filter(e => e && e.date && String(e.date) <= todayStr)
-        .sort((a, b) => String(b.date).localeCompare(String(a.date)));
-
-      if (!past.length) return null;
-
-      const ev = past[0];
+      const alle = (Array.isArray(data.items) ? data.items : []).filter(e => e && e.date);
+      // naechster kommender Termin; erst wenn keiner ansteht, der letzte vergangene
+      const kommend = alle.filter(e => String(e.date) >= todayStr).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+      const vergangen = alle.filter(e => String(e.date) < todayStr).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+      const ev = kommend[0] || vergangen[0];
+      if (!ev) return null;
       const photos = Array.isArray(ev.photos) ? ev.photos.filter(Boolean) : [];
 
       return {
@@ -2444,6 +2460,10 @@ async function openCurrent() {
       goToCalendarEvent(cur.dateStr);
       return;
     }
+    if (cur && cur.type === "product") {
+      location.href = `/webpages/webshop/?p=${encodeURIComponent(cur.slug)}`;
+      return;
+    }
     openCurrent();
   }
 
@@ -2462,11 +2482,12 @@ async function openCurrent() {
         // appearing on its own the day it's reached (see the matching
         // logic in webpages/webshop/index.html's loadBooksFromWorkIndex).
         .filter(x => x && x.type === "work" && x.hidden !== true && !(x.published && x.published > todayStr))
-        .sort((a, b) => String(b.updated || "").localeCompare(String(a.updated || "")))
+        .sort((a, b) => String(b.published || "").localeCompare(String(a.published || "")))
         .map(x => {
           const slug = String(x.slug || "").trim();
           return {
             slug,
+            category: x.category || "",
             title: x.title || slug || "Work",
             updated: x.updated || "",
             published: x.published || "",
@@ -2481,13 +2502,16 @@ async function openCurrent() {
             contentUrl: x.contentUrl || ""
           };
         })
-        .filter(x => x.contentUrl && x.cover)
-        .slice(0, 3);
+        .filter(x => x.contentUrl && x.cover);
+      // je ein Platz: neuester Artikel, neuestes Buch (nach Erscheinungsdatum)
+      list = ["articles", "books"].map(k => list.find(x => x.category === k)).filter(Boolean);
     } catch {
       list = [];
     }
 
-    const eventItem = await loadMostRecentPastEvent();
+    const produkt = await loadNewestProduct();
+    if (produkt) list.push(produkt);
+    const eventItem = await loadEventItem();
 
     items = list.length ? list.slice() : fallbackItems.slice();
     if (eventItem) items.push(eventItem);

@@ -3,6 +3,7 @@
   "products": [
     {
       "id": "bademantel",
+      "published": "2026-08-30",
       "page": "webshop",
       "comingSoon": true,
       "name": "Überziehmode",
@@ -26,6 +27,7 @@
     },
     {
       "id": "partner",
+      "published": "2026-08-30",
       "page": "webshop",
       "name": "T-Shirts - auch als Partneredition",
       "description": "Zurzeit Wikinger-Kreuzritter Motive noch erhältlich. Kleine Auflage.",
@@ -53,6 +55,7 @@
     },
     {
       "id": "socken",
+      "published": "2026-08-30",
       "page": "webshop",
       "name": "kurze und lange Socken",
       "description": "auch gern links und rechts mit unterschiedlichem Motiv.",
@@ -85,6 +88,7 @@
     },
     {
       "id": "lichterhaus",
+      "published": "2026-11-19",
       "tags": ["christmas"],
       "category": "holz",
       "page": "webshop",
@@ -103,6 +107,7 @@
     },
     {
       "id": "schwibbogen",
+      "published": "2026-11-19",
       "tags": ["christmas"],
       "category": "holz",
       "page": "webshop",
@@ -122,6 +127,7 @@
     },
     {
       "id": "baumanhaenger",
+      "published": "2026-11-19",
       "tags": ["christmas"],
       "category": "holz",
       "page": "webshop",
@@ -140,6 +146,7 @@
     },
      {
       "id": "lesezeichen",
+      "published": "2026-11-22",
       "category": "holz",
       "page": "webshop",
       "name": "Lesezeichen",
@@ -157,6 +164,7 @@
     },
     {
       "id": "eigenes-cover",
+      "published": "2026-11-19",
       "category": "cover",
       "page": "webshop",
       "name": "Eigenes Cover",
