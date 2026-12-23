@@ -220,21 +220,24 @@
       border: 0;
       box-shadow: none;
     }
-    /* Kopf nach Konzept 2: Linus' Schreibtisch, Schriftzug auf dem Schild.
-       Lage des Schilds in Prozent des Bildes (blog-kopf / blog-kopf-mobil). */
-    .lb-kopf{ grid-column: 1 / -1; position: relative; container-type: inline-size; }
-    .lb-kopf img{ display: block; width: 100%; height: auto; }
-    .lb-kopf h1{
-      position: absolute;
-      left: 22.6%;
-      top: 62%;
-      transform: translate(-50%, -50%) rotate(-4deg); /* Schild steigt nach rechts an */
-      margin: 0;
-      color: #4a2410;
-      font-size: 5cqw;
-      line-height: 1;
-      text-shadow: 0 1px 0 rgba(255,240,210,.6);
-    }
+    /* Kopf: Linus' Schreibtisch (Schild "Blog" ist im Bild), darauf die
+       bewegliche Gelenklampe. Bildhoehe begrenzt, weil der Kopf beim Scrollen stehen bleibt. */
+    .lb-kopf{ grid-column: 1 / -1; position: relative; text-align: center; }
+    .lb-bild{ position: relative; display: inline-block; vertical-align: top; }
+    .lb-bild > img{ display: block; width: auto; height: auto; max-width: 100%; max-height: min(32vh, 300px); }
+    .lb-kopf h1{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+    /* Gelenklampe aus drei Teilen (blog-lampe-fuss/-arm/-kopf), Koordinaten in
+       Pixeln der Teilbilder; --k skaliert auf die Bildbreite, --a dreht den Arm,
+       --h den Kopf (setzt das Skript). Standort aus dem Vergleichsbild mit Lampe. */
+    .lb-gelenk{ position: absolute; left: 2.31%; top: 23.9%; width: 212px; height: 313px;
+      transform-origin: 0 0; transform: scale(var(--k, .5)); pointer-events: none; z-index: 2; }
+    .lb-gelenk img{ position: absolute; display: block; max-width: none; }
+    .lb-gelenk .lb-fuss{ left: 0; top: 0; }
+    .lb-arm{ position: absolute; left: 164px; top: -253px; width: 151px; height: 288px;
+      transform-origin: 21px 268px; transform: rotate(var(--a, 20deg)); }
+    .lb-kopfteil{ position: absolute; left: 118px; top: -117px; width: 234px; height: 164px;
+      transform-origin: 10px 137px; transform: rotate(var(--h, 0deg)); }
+    .lb-punkt{ position: absolute; width: 0; height: 0; }
     .blog-head .blog-controls{ grid-column: 1 / -1; transform: rotate(.6deg); margin-top: 14px; }
     .blog-head .field label{ color: #f1e6cc; font-size: .95rem; }
     .blog-head input, .blog-head select{
@@ -559,7 +562,6 @@
     }
     @media (max-width: 760px){
       .blog-head.page-hero{ grid-template-columns: minmax(0, 1fr); }
-      .lb-kopf h1{ left: 33.5%; top: 68%; font-size: 8cqw; }
       .blog-list{ grid-template-columns: minmax(0, 1fr); gap: 40px; }
       /* mobil weniger Versatz, damit nichts ueberlappt; Schieflage bleibt */
       .page-blog .post{ --hor: 0px !important; --ver: 0px !important; }
@@ -606,15 +608,15 @@
        den Lichtfleck auf einen Artikel, antippen schaltet das Licht um */
     .lb-lampe{
       position: absolute;
-      left: 12%; top: 10%; width: 13%; height: 40%;
+      left: 60px; top: 0; width: 174px; height: 164px;
       border: 0; border-radius: 40%;
       background: transparent;
       cursor: grab;
       touch-action: none;
+      pointer-events: auto;
     }
     .lb-lampe:active{ cursor: grabbing; }
-    .lb-lampe:focus-visible{ outline: 2px dashed #f0d58c; outline-offset: 2px; }
-    @media (max-width: 760px){ .lb-lampe{ left: 13%; top: 0; width: 19%; height: 55%; } }
+    .lb-lampe:focus-visible{ outline: 4px dashed #f0d58c; outline-offset: 4px; }
     .lb-schatten, .lb-schein{
       position: absolute; inset: 0; pointer-events: none; z-index: 1100;
     }
@@ -636,14 +638,25 @@
   <main id="main" class="container">
     <header class="page-hero blog-head">
       <div class="lb-kopf">
-        <picture>
-          <source media="(max-width: 760px)" srcset="/assets/website-elements/blog-kopf-mobil-klein.webp" width="760" height="184" />
-          <img src="/assets/website-elements/blog-kopf-klein.webp" width="1400" height="303" fetchpriority="high"
-               alt="Schreibtisch von Prof. Dr. Linus Springinsfeld mit Lampe, Büchern, Luftschiffskizze und Tasse; rechts Linus selbst, nachdenklich" />
-        </picture>
         <h1>Blog</h1>
-        <button type="button" class="lb-lampe" id="lb-lampe"
-                aria-label="Schreibtischlampe: ziehen, um einen Artikel zu beleuchten; antippen zum Ein- und Ausschalten; mit Pfeiltasten verschieben"></button>
+        <div class="lb-bild" id="lb-bild">
+          <img src="/assets/website-elements/blog-kopf2-klein.webp" width="1400" height="572" fetchpriority="high"
+               alt="Schreibtisch von Prof. Dr. Linus Springinsfeld mit Büchern, Messingschild „Blog“, Tintenfass und Teetasse; rechts Linus selbst, nachdenklich" />
+          <div class="lb-gelenk" id="lb-gelenk">
+            <img class="lb-fuss" src="/assets/website-elements/blog-lampe-fuss-klein.webp" width="212" height="313" alt="" />
+            <span class="lb-punkt" id="lb-j1" style="left:185px; top:15px;"></span>
+            <div class="lb-arm">
+              <img src="/assets/website-elements/blog-lampe-arm-klein.webp" width="151" height="288" alt="" />
+              <span class="lb-punkt" id="lb-ansatz" style="left:128px; top:20px;"></span>
+              <div class="lb-kopfteil">
+                <img src="/assets/website-elements/blog-lampe-kopf-klein.webp" width="234" height="164" alt="" />
+                <span class="lb-punkt" id="lb-birne" style="left:160px; top:131px;"></span>
+                <button type="button" class="lb-lampe" id="lb-lampe"
+                        aria-label="Schreibtischlampe: ziehen, um einen Artikel zu beleuchten; antippen zum Ein- und Ausschalten; mit Pfeiltasten verschieben"></button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="blog-controls">
@@ -965,17 +978,38 @@
     try { Object.assign(zustand, JSON.parse(localStorage.getItem(SPEICHER) || "{}")); } catch (e) {}
 
     function speichern() { try { localStorage.setItem(SPEICHER, JSON.stringify(zustand)); } catch (e) {} }
+
+    // Gelenklampe auf den Lichtfleck ausrichten. Winkel in Grad; Grundstellung
+    // der Teilbilder: Arm zeigt -66.7 Grad, Lichtrichtung des Kopfes 61 Grad.
+    const gelenk = document.getElementById("lb-gelenk");
+    const bild = document.getElementById("lb-bild");
+    const ARM0 = -66.7, LICHT0 = 61;
+    const mitte = (el) => { const r = el.getBoundingClientRect(); return [r.left, r.top]; };
+    function ausrichten(fx, fy) {
+      if (!gelenk) return;
+      gelenk.style.setProperty("--k", (bild.clientWidth * 0.1286 / 133).toFixed(4));
+      const [jx] = mitte(document.getElementById("lb-j1"));
+      // weiter rechts liegende Ziele: Arm flacher nach rechts, sonst steiler
+      const t = Math.min(1, Math.max(0, (fx - jx) / (window.innerWidth * 0.7)));
+      const arm = -25 + 30 * t; // fast waagerecht ueber dem Tisch, damit der Kopf im Bild bleibt
+      const a = arm - ARM0;
+      gelenk.style.setProperty("--a", a.toFixed(1) + "deg");
+      const [ax, ay] = mitte(document.getElementById("lb-ansatz"));
+      const licht = Math.atan2(fy - ay, fx - ax) * 180 / Math.PI;
+      gelenk.style.setProperty("--h", (licht - LICHT0 - a).toFixed(1) + "deg");
+    }
+
     function zeichnen() {
       bereich.classList.toggle("licht-aus", !zustand.an);
       const b = bereich.getBoundingClientRect();
       const lx = zustand.x * b.width, ly = Math.min(zustand.y, Math.max(b.height - 40, 40));
       bereich.style.setProperty("--lx", lx + "px");
       bereich.style.setProperty("--ly", ly + "px");
-      if (!zustand.an) { kegel.setAttribute("points", "0,0 0,0 0,0"); return; }
-      // Kegel vom Lampenkopf zum Lichtfleck (Bildschirmkoordinaten)
-      const g = griff.getBoundingClientRect();
-      const hx = g.left + g.width / 2, hy = g.top + g.height * 0.75;
       const fx = b.left + lx, fy = b.top + ly;
+      ausrichten(fx, fy);
+      if (!zustand.an) { kegel.setAttribute("points", "0,0 0,0 0,0"); return; }
+      // Kegel von der Gluehbirne zum Lichtfleck (Bildschirmkoordinaten)
+      const [hx, hy] = mitte(document.getElementById("lb-birne"));
       // Lichtfleck hinter dem Kopf (weggescrollt): keinen Kegel zeichnen
       const kopfUnten = document.querySelector(".blog-head").getBoundingClientRect().bottom;
       if (fy < kopfUnten) { kegel.setAttribute("points", "0,0 0,0 0,0"); return; }
