@@ -18,9 +18,9 @@
   "sprachen": {
     "Deutsch": {
       "neu": { "anzahl": 0, "preis": 22, "bis": "2026-12-24", "danach": 22, "ende": "2028-03-18" },
-      "werkstatt": { "anzahl": 1, "preis": 22, "bis": "2026-12-24", "danach": 22, "ende": "2028-03-18" },
+      "werkstatt": { "anzahl": 1, "preis": 32, "bis": "2026-12-24", "danach": 22, "ende": "2028-03-18" },
       "gebraucht": [
-        { "anzahl": 0, "preis": 7, "ende": "2028-03-18" }
+        { "anzahl": 0, "preis": 12, "ende": "2028-03-18" }
       ],
       "digital": { "anzahl": 0, "preis": null }
     }
