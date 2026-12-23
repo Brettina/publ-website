@@ -824,9 +824,7 @@
       .ew-reihe { flex-direction: column; align-items: flex-start; }
       .ew .ew-frage { flex-basis: auto; width: 100%; font-size: .92rem; }
     }
-    .ew-trenner { clear: both; display: flex; align-items: center; gap: 14px; margin: 22px 0 18px; }
-    .ew-trenner { justify-content: center; } /* nur das Buchsymbol, ohne Linie */
-    .ew-trenner img { width: 44px; height: auto; }
+    .ew-trenner { clear: both; margin: 22px 0 18px; } /* nur Abstand, ohne Linie und Symbol */
     .ew-unsichtbar { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .ew-spalten { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .ew-spalte {
@@ -1087,9 +1085,7 @@
         <p><strong>Sie sind bei uns richtig,</strong> wenn Sie eine Idee haben und Unterstützung bei ihrer Umsetzung suchen, wenn Sie neue oder ungewöhnliche Perspektiven vertreten oder wenn Sie für Ihr Werk eine individuelle Lösung in Gestaltung, Produktion und Vertrieb brauchen.</p>
         <p>Unser Programm ist offen für unterschiedliche Themen, Perspektiven und Formen. Wir veröffentlichen Bücher und arbeiten auch mit digitalen und gamifizierten Inhalten, immer mit Blick auf die Idee und darauf, welche Form ihr am besten gerecht wird.</p>
 
-        <div class="ew-trenner" aria-hidden="true">
-          <img src="/assets/website-elements/elli-werkstatt-buch-icon-klein.webp" alt="" width="90" height="52" loading="lazy" />
-        </div>
+        <div class="ew-trenner" aria-hidden="true"></div>
 
         <h2 class="ew-unsichtbar">Leistungsbereiche</h2>
         <div class="ew-spalten">
