@@ -617,6 +617,8 @@
       pointer-events: auto;
     }
     .lb-lampe:active{ cursor: grabbing; }
+    /* senkrechtes Wischen scrollt die Seite, waagerechtes dreht die Lampe */
+    .page-blog .blog-head{ touch-action: pan-y; }
     .lb-lampe:focus, .lb-lampe:focus-visible{ outline: none; }
     .lb-lampe.per-tastatur:focus-visible{ outline: 4px dashed #f0d58c; outline-offset: 4px; }
     /* Licht am Bildschirm, nicht am Artikel: Lampe bleibt beim Scrollen so
@@ -1109,12 +1111,31 @@
       zustand.an = !zustand.an; speichern(); zeichnen();
     });
     griff.addEventListener("pointerdown", () => griff.classList.remove("per-tastatur"));
-    // Mausrad ueber dem Lampenkopf dreht das Kopfgelenk (die Seite scrollt dabei nicht)
-    griff.addEventListener("wheel", (e) => {
-      e.preventDefault();
-      zustand.dreh = Math.min(70, Math.max(-70, (zustand.dreh || 0) + (e.deltaY > 0 ? 5 : -5)));
+    // Kopfgelenk drehen: Mausrad ueber dem Blog-Kopf (Schreibtisch, Suche,
+    // Filter) oder ueber dem Lampenkopf, die Seite scrollt dort nicht.
+    // Der Lampenkopf liegt im Kopfbereich, daher genuegt ein Ereignis am Kopf.
+    const drehen = (grad) => {
+      zustand.dreh = Math.min(70, Math.max(-70, (zustand.dreh || 0) + grad));
       speichern(); zeichnen();
+    };
+    const kopfbereich = document.querySelector(".blog-head");
+    kopfbereich.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      drehen(e.deltaY > 0 ? 5 : -5);
     }, { passive: false });
+    // Handy: waagerecht ueber den Kopf wischen dreht die Lampe, senkrecht scrollt
+    let wisch = null;
+    kopfbereich.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "touch" || e.target.closest("input, select, .lb-lampe")) return;
+      wisch = { x: e.clientX, y: e.clientY, aktiv: false };
+    });
+    kopfbereich.addEventListener("pointermove", (e) => {
+      if (!wisch || e.pointerType !== "touch") return;
+      const dx = e.clientX - wisch.x, dy = e.clientY - wisch.y;
+      if (!wisch.aktiv && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy)) wisch.aktiv = true;
+      if (wisch.aktiv) { drehen(dx * 0.4); wisch.x = e.clientX; wisch.y = e.clientY; }
+    });
+    ["pointerup", "pointercancel"].forEach(t => kopfbereich.addEventListener(t, () => { wisch = null; }));
     griff.addEventListener("keydown", (e) => {
       griff.classList.add("per-tastatur");
       const schritt = { ArrowLeft: [-25, 0], ArrowRight: [25, 0], ArrowUp: [0, -25], ArrowDown: [0, 25] }[e.key];
