@@ -2342,7 +2342,7 @@ body{
         edit.addEventListener("click", () => {
           const p = products.find(x => x.id === it.id) || null;
           if (p) {
-            openProductModal(p, { preselectVariant: it.variant, presetQty: it.qty, preselectZustand: it.zustand, preselectSprache: it.sprache });
+            openProductModal(p, { preselectVariant: it.variant, presetQty: it.qty, preselectZustand: it.zustand, preselectSprache: it.sprache, bearbeiten: it });
           } else {
             const newQty = prompt("Menge:", String(it.qty));
             const parsed = Math.max(1, parseInt(newQty || String(it.qty), 10) || it.qty);
@@ -2443,6 +2443,7 @@ function buildZustandOptions(p, sprache) {
 // the just-opened product's options exist before we try to select one
 // (editing a cart item needs to preselect its saved Zustand).
 let pendingZustandPreselect = null;
+let bearbeiteterEintrag = null;
 
 // Aufpreis für "Eigenes Cover" als Zugabe zu einem Buch. Normalfall ist
 // die globale Zugabe aus products.json (coverZugabe), je Cover-Art. Ein
@@ -2858,6 +2859,7 @@ function openProductModal(p, opts = {}) {
   // Zustand: preselect if editing a cart item, consumed by
   // renderModalPriceForVariant below once it has built the option list.
   pendingZustandPreselect = opts.preselectZustand || null;
+  bearbeiteterEintrag = opts.bearbeiten || null; // "Ändern": Eintrag wird ersetzt, nicht verdoppelt
 
   // "Zurückgeben" — books only (see meta.json "category" set in
   // loadBooksFromWorkIndex; merch/games don't get this button).
@@ -3003,6 +3005,7 @@ function openProductModal(p, opts = {}) {
 }
 
     function closeProductModal() {
+      bearbeiteterEintrag = null;
       modalBackdrop.querySelectorAll("video").forEach(v => v.pause());
       modalBackdrop.classList.remove("is-open");
       document.body.style.overflow = "";
@@ -3041,6 +3044,12 @@ function openProductModal(p, opts = {}) {
       // to cart" can never disagree with what was shown on screen.
       const sel = resolveModalSelection(activeProduct);
 
+      // Beim Aendern den alten Eintrag zuerst entfernen, dann neu einsortieren
+      if (bearbeiteterEintrag) {
+        const alt = cart.indexOf(bearbeiteterEintrag);
+        if (alt >= 0) cart.splice(alt, 1);
+        bearbeiteterEintrag = null;
+      }
       const existing = cart.find(x => x.id === activeProduct.id && x.variant === sel.variant && (x.zustand || "regulaer") === sel.zustandValue && (x.sprache || null) === sel.spracheForCart
         && !!x.verpackung === sel.verpackung && !!x.geschenk === sel.geschenk && (x.farbschnittHintergrund || "") === sel.farbschnittHintergrund
         && (x.farbschnittSchrift || "") === sel.farbschnittSchrift && (x.farbschnittText || "") === sel.farbschnittText
