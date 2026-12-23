@@ -949,7 +949,7 @@ body{
 /* Band diagonal ueber der Bildecke: Mitte auf der Diagonale, ragt oben und
    links gleich weit ueber (unabhaengig von der Textlaenge) */
 .ws-shop .shop-grid{ position: relative; z-index: 2; } /* Baender liegen ueber dem Kasten darueber */
-.ws-shop .sale-ribbon{ left: 6px; top: 6px; transform: translate(-50%, -50%) rotate(-45deg); transform-origin: 50% 50%; }
+.ws-shop .sale-ribbon{ left: 22px; top: 22px; transform: translate(-50%, -50%) rotate(-45deg); transform-origin: 50% 50%; }
 .ws-shop .sale-ribbon.ist-gebraucht{
   background:
     linear-gradient(100deg, transparent 35%, rgba(255,255,255,.8) 50%, transparent 65%) -150% 0 / 60% 100% no-repeat,
@@ -1219,12 +1219,18 @@ body{
   /* oben: schraege Goldlinie; darunter deckt Schwarz den Marmor rechts der
      Linie ab; ganz unten der schwarze Marmor */
   background:
-    linear-gradient(115deg, transparent 0 22%, #C5A04A 22% calc(22% + 1.5px), #0d0d10 calc(22% + 1.5px)),
-    url("/assets/website-elements/webshop-marmor-schwarz-klein.webp") left top / 360px auto repeat,
+    /* Goldlinie immer rechts hinter dem Logo: Lage aus der Inhaltsbreite
+       (Logo beginnt am Container-Rand), nicht in Prozent der Fensterbreite */
+    linear-gradient(115deg, transparent 0 var(--ws-linie), #C5A04A var(--ws-linie) calc(var(--ws-linie) + 1.5px), #0d0d10 calc(var(--ws-linie) + 1.5px)),
+    /* Marmor als ein Bild, keine Wiederholung (sonst Dopplung beim Herauszoomen) */
+    url("/assets/website-elements/webshop-marmor-dunkel-klein.webp") left center / cover no-repeat,
     #0d0d10;
   border-top: 0;
   border-bottom: 1.5px solid #C5A04A;
+  --ws-linie: max(300px, calc((100% - min(1100px, 100% - 32px)) / 2 + 300px));
 }
+/* schmale Fenster: Menue bricht unter das Logo, dort ganz Marmor ohne Linie */
+@media (max-width: 900px){ .page-webshop .site-header{ --ws-linie: 200%; } }
 .page-webshop .site-header::before{ display: none; }
 .page-webshop .site-header .nav{ padding-left: 0; }
 .page-webshop .site-header .brand{ color: #EEE6D6; }
@@ -2996,6 +3002,27 @@ function openProductModal(p, opts = {}) {
     }
     renderModalPriceForVariant(p);
   };
+
+  // "Ändern": gespeicherte Zusatzoptionen des Eintrags wieder vorbelegen
+  const it = opts.bearbeiten;
+  if (it) {
+    const setze = (el, wert) => { if (el && wert != null && wert !== "") el.value = wert; };
+    const haken = (el, an) => { if (el && an) { el.checked = true; el.dispatchEvent(new Event("change")); } };
+    haken(modalVerpackung, it.verpackung);
+    haken(modalGeschenk, it.geschenk);
+    setze(modalFarbschnittHintergrund, it.farbschnittHintergrund);
+    setze(modalFarbschnittSchrift, it.farbschnittSchrift);
+    setze(modalFarbschnittText, it.farbschnittText);
+    haken(modalHolzPersonalisiert, it.holzPersonalisiert);
+    haken(modalHolzGlitzer, it.holzGlitzer);
+    haken(modalHolzBemalt, it.holzBemalt);
+    haken(modalCoverAdd, it.coverAdd);
+    setze(modalCoverArt, it.coverArt);
+    if (modalCoverArt && it.coverArt) modalCoverArt.dispatchEvent(new Event("change"));
+    setze(modalCoverHoehe, it.coverHoehe); setze(modalCoverBreite, it.coverBreite); setze(modalCoverTiefe, it.coverTiefe);
+    haken(modalKordelAdd, it.kordelAdd);
+    setze(modalKordelArt, it.kordelArt);
+  }
   renderModalPriceForVariant(p);
 
   modalBackdrop.classList.add("is-open");
