@@ -227,7 +227,7 @@ Stand: 23.12.2026 (abgeglichen am Ende des Tages). Vorerst zurückgestellt.
       (eingefügtes Chatbild). Original nachreichen, dann
       `img/kalender/2027-03-07/wohlfuehlmesse.jpg` ersetzen.
 - [ ] Footer „Unsere Partner“: Logo oder Webadresse der Tischlerei Lohr,
-      falls gewünscht (Miteinandersein und Kluges Gaststätte sind verlinkt).
+      falls gewünscht (Miteinandersein und Freisassen sind mit Logo verlinkt).
 
 
 ## Vorschläge, die auf Freigabe warten
