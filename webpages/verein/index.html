@@ -31,13 +31,22 @@ header{
     background-size:cover;
     background-position:center;
     color:white;
-        padding: 110px 24px 80px;
+        padding: 50px 24px 80px;
     text-align:center;
+}
+
+/* Vereinslogo ueber dem Namen */
+header .logo{
+    display:block;
+    width:auto;
+    height:120px;
+    margin:0 auto 14px;
+    filter:drop-shadow(0 4px 12px rgba(0,0,0,.5));
 }
 
 header h1{
     margin:0;
-    margin-top:-60px;
+    line-height:1.1;
     font-size:4rem;
     letter-spacing:-2px;
 }
@@ -205,6 +214,9 @@ footer{
 }
 
 @media(max-width:700px){
+    header .logo{
+        height:90px;
+    }
     .cal-grid{
         gap:4px;
     }
@@ -420,6 +432,8 @@ window.addEventListener("DOMContentLoaded", () => { loadCalendar(); loadNews(); 
 <body>
 
 <header>
+
+    <img class="logo" src="pics/favicon-neu.webp" alt="" width="218" height="256">
 
     <h1>Freisassen e.V.</h1>
 
