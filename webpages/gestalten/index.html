@@ -95,6 +95,12 @@
     .gs-rechts{ left: calc(var(--w) / 2); top: 0; width: calc(var(--w) / 2); height: var(--h); transform: translateZ(1px); }
     .gs-stapel{ inset: 0; transform: translateZ(calc(var(--d) / -2)); background: #e6dfd2; }
     .gs-unterlage{ inset: -6px; transform: translateZ(calc(var(--d) * -1)); backface-visibility: visible !important; border-radius: 4px; }
+    /* aufgeschlagen: Deckel links/rechts unter den Seiten, darueber der Seitenstapel; je Haelfte maskierbar */
+    .gs-deckel{ top: -6px; height: calc(var(--h) + 12px); width: calc(var(--w) / 2 + 6px); transform: translateZ(calc(var(--d) * -1));
+      backface-visibility: visible !important; }
+    .gs-deckel-l{ left: -6px; border-radius: 4px 0 0 4px; } .gs-deckel-r{ left: calc(var(--w) / 2); border-radius: 0 4px 4px 0; }
+    .gs-stapel-h{ top: 0; width: calc(var(--w) / 2); height: var(--h); transform: translateZ(calc(var(--d) / -2)); background: #e6dfd2; }
+    .gs-stapel-l{ left: 0; } .gs-stapel-r{ left: calc(var(--w) / 2); }
     .gs-falz{ left: calc(var(--w) / 2 - 14px); top: 0; width: 28px; height: var(--h); transform: translateZ(2px); pointer-events: none;
       background: linear-gradient(90deg, transparent, rgba(0,0,0,.2) 45%, rgba(0,0,0,.28) 50%, rgba(0,0,0,.2) 55%, transparent); }
     .gs-ecken-rund .gs-links{ border-radius: 16px 0 0 16px; } .gs-ecken-rund .gs-rechts{ border-radius: 0 16px 16px 0; }
@@ -229,7 +235,7 @@
         <li>Buch drehen: mit Maus oder Finger ziehen.</li>
         <li>Bearbeiten: Werkzeug wählen, das Buch dreht sich gerade.</li>
         <li>Fotos auf Umschlag oder Seite ziehen und dort verschieben. Am Foto (beim Darüberfahren): × entfernen, Griff unten rechts für die Größe, Pfeil oben zum Drehen, unten links nach vorne oder hinten. Text, Stift und Kalender frei setzen.</li>
-        <li>Schere: mit gedrückter Maustaste über Umschlag oder Seite fahren, beim Loslassen wird geschnitten (von Rand zu Rand fällt das kleinere Stück weg). Sie schneidet, was vor Ihnen liegt. Zugeklappt den Umschlag, aufgeklappt diese oder alle Seiten, sonst das ausgewählte Foto. Freihand, Form, Buchstaben oder Muster; Form behalten oder ausschneiden. Zurücksetzen jederzeit.</li>
+        <li>Schere: von außen ansetzen und mit gedrückter Maustaste über Umschlag oder Seite fahren, beim Loslassen wird geschnitten (von Rand zu Rand fällt das kleinere Stück weg). „Gerade Linie“ oder Umschalttaste für gerade Schnitte. Sie schneidet, was vor Ihnen liegt. Zugeklappt den Umschlag, aufgeklappt diese oder alle Seiten, sonst das ausgewählte Foto. Freihand, Form, Buchstaben oder Muster; Form behalten oder ausschneiden. Zurücksetzen jederzeit.</li>
         <li>Material und Bindung: Symbole in der Werkzeugleiste. Zugeklappt wählen Sie das Umschlagmaterial, aufgeschlagen das Papier. Eigene Bindung mit Beschreibung möglich.</li>
         <li>Seiten mit + und − hinten anfügen oder entfernen. Rückgängig: Pfeil in der Werkzeugleiste oder Strg+Z.</li>
         <li>Alles erscheint unten rechts im Preisfeld und lässt sich dort ändern, dazu Seiten, Format und Ecken.</li>
@@ -513,7 +519,7 @@
         return `M${q(.5,.92)} C${q(.12,.62)} ${q(0,.36)} ${q(.14,.2)} C${q(.3,.04)} ${q(.5,.14)} ${q(.5,.3)} C${q(.5,.14)} ${q(.7,.04)} ${q(.86,.2)} C${q(1,.36)} ${q(.88,.62)} ${q(.5,.92)} Z`; };
       const stern = (cx, cy, ra, ri, sx = 1, sy = 1) => Array.from({ length: 10 }, (_, k) => {
         const r = k % 2 ? ri : ra, a = -Math.PI / 2 + k * Math.PI / 5; return `${(cx + Math.cos(a) * r * sx).toFixed(1)},${(cy + Math.sin(a) * r * sy).toFixed(1)}`; }).join(" ");
-      if (z.art === "frei") return ["", `<polygon points="${(z.p || []).map(([x, y]) => P2(x, y)).join(" ")}" fill="${fill}"/>`];
+      if (z.art === "frei" || z.art === "gerade") return ["", `<polygon points="${(z.p || []).map(([x, y]) => P2(x, y)).join(" ")}" fill="${fill}"/>`];
       if (z.art === "form") return ["", {
         oval: `<ellipse cx="500" cy="${H / 2}" rx="480" ry="${H / 2 - H * 0.02}" fill="${fill}"/>`,
         abgerundet: `<rect x="0" y="0" width="1000" height="${H}" rx="120" fill="${fill}"/>`,
@@ -662,7 +668,14 @@
           : el("div", { class: "gs-fl gs-leer " + klasse });
         const l = seite(ansicht * 2, "gs-links"), r = seite(ansicht * 2 + 1, "gs-rechts");
         [l, r].forEach((s, k) => { if (s.dataset.f) s.append(el("span", { class: "gs-nr", text: ansicht * 2 + k + 1 })); });
-        b.append(el("div", { class: "gs-unterlage", "data-mat": mat }), el("div", { class: "gs-stapel" }), l, r, el("div", { class: "gs-falz" }));
+        const deckelL = el("div", { class: "gs-deckel gs-deckel-l", "data-mat": mat }), deckelR = el("div", { class: "gs-deckel gs-deckel-r", "data-mat": mat });
+        const stapelL = el("div", { class: "gs-stapel-h gs-stapel-l" }), stapelR = el("div", { class: "gs-stapel-h gs-stapel-r" });
+        // Umschlag aufgeschlagen: links der Vorderdeckel von innen (gespiegelt), rechts der Rueckdeckel von innen
+        const cu = schnittFuer("vorne");
+        if (cu) { maskeSetzen(deckelL, cu.z, 1000 / v, true); maskeSetzen(deckelR, cu.z, 1000 / v, false); }
+        const ca = P.inhalt.an && !P.aus.zuschnittS && P.schnitte.alle;
+        if (ca) { maskeSetzen(stapelL, ca, 1000 / v, true); maskeSetzen(stapelR, ca, 1000 / v, false); }
+        b.append(deckelL, deckelR, stapelL, stapelR, l, r, el("div", { class: "gs-falz" }));
       }
       b.querySelectorAll(".gs-fl[data-f]").forEach(fl => {
         const sch = schnittFuer(fl.dataset.f);
@@ -718,7 +731,8 @@
       return z;
     }
     function zielPruefen() { const z = zielListe().map(x => x[0]); if (!z.includes(schnittZiel)) schnittZiel = z[0]; }
-    const entwurfFertig = () => entwurf.art === "frei" ? !!(entwurf.p && entwurf.p.length > 2) : entwurf.art === "text" ? !!entwurf.text.trim() : true;
+    const istZiehSchnitt = () => entwurf.art === "frei" || entwurf.art === "gerade";
+    const entwurfFertig = () => istZiehSchnitt() ? !!(entwurf.p && entwurf.p.length > 2) : entwurf.art === "text" ? !!entwurf.text.trim() : true;
     function schnittVorschau(b, v) {
       if (!entwurfFertig()) return;
       const flaechen = schnittZiel === "umschlag" ? ["vorne", "hinten"] : schnittZiel === "seite" ? [aktiveFlaeche()] : schnittZiel === "alle" ? [...b.querySelectorAll(".gs-seite[data-f]")].map(x => x.dataset.f) : [sel.f];
@@ -741,7 +755,7 @@
         sl.addEventListener("change", () => { setzen(sl.value); zeichnen(); }); return sl; };
       box.append(
         auswahl(zielListe(), schnittZiel, v => { schnittZiel = v; }, "Was schneiden"),
-        auswahl([["frei", "Freihand"], ["form", "Form"], ["text", "Buchstaben"], ["muster", "Muster"]], entwurf.art, v => { entwurf.art = v; }, "Schnittart"));
+        auswahl([["frei", "Freihand"], ["gerade", "Gerade Linie"], ["form", "Form"], ["text", "Buchstaben"], ["muster", "Muster"]], entwurf.art, v => { entwurf.art = v; }, "Schnittart"));
       if (entwurf.art === "form") box.append(auswahl(Object.entries(FORMEN), entwurf.form, v => { entwurf.form = v; }, "Form"));
       if (entwurf.art === "muster") box.append(auswahl(Object.entries(MUSTER), entwurf.muster, v => { entwurf.muster = v; }, "Muster"));
       if (entwurf.art === "text") {
@@ -749,15 +763,17 @@
         t.addEventListener("input", () => { entwurf.text = t.value; zeichnenBuch(); schnittKnopf.disabled = !entwurfFertig(); });
         box.append(t);
       }
-      if (entwurf.art === "frei") box.append(el("span", { class: "gs-klein", text: "Mit gedrückter Maustaste schneiden" }));
+      if (entwurf.art === "frei" || entwurf.art === "gerade") box.append(el("span", { class: "gs-klein", style: schnittHinweis ? "color:#f0b8c4;" : "", text: schnittHinweis ? (() => { const t = schnittHinweis; schnittHinweis = ""; return t; })() : entwurf.art === "gerade" ? "Von außen ansetzen und gerade durchziehen" : "Mit gedrückter Maustaste schneiden, auch von außen (Umschalttaste: gerade)" }));
       box.append(auswahl([["behalten", "Form behalten"], ["aus", "Ausschneiden (Loch)"]], entwurf.modus, v => { entwurf.modus = v; }, "Schnittweise"));
       const schnittKnopf = el("button", { type: "button", text: "Schneiden", disabled: !entwurfFertig(), onclick: schneiden });
-      if (entwurf.art !== "frei") box.append(schnittKnopf);   // freihand wird beim Loslassen geschnitten
+      if (!istZiehSchnitt()) box.append(schnittKnopf);   // freihand und gerade werden beim Loslassen geschnitten
       box.append(el("button", { type: "button", text: "Zurücksetzen", onclick: () => zuruecksetzen(schnittZiel) }));
       if (ansicht !== "zu") box.append(el("button", { type: "button", text: "Alle Seiten zurücksetzen", onclick: () => zuruecksetzen("alle") }));
     }
     // Freihand: beginnt und endet die Linie am Rand, wird sie entlang des Randes
     // geschlossen und das groessere Stueck bleibt (wie mit der Schere abgeschnitten).
+    let schnittHinweis = "";   // einmaliger Hinweis in der Zeile der Schere
+    const meldungOben = t => { schnittHinweis = t; };
     function freihandForm(punkte) {
       const NAH = 0.08, amRand = ([x, y]) => Math.min(x, y, 1 - x, 1 - y) < NAH;
       if (punkte.length < 3) return null;
@@ -783,9 +799,29 @@
       const B = [...punkte, randPunkt(tz), ...weg(tz, ta, -1), randPunkt(ta)];
       return flaeche(A) >= flaeche(B) ? A : B;
     }
+    // Ziehschnitt starten: auch ausserhalb des Buchs; die Zielflaeche ergibt sich aus der Auswahl oben
+    function ziehSchnittStart(e, flEl) {
+      let f, box;
+      if (schnittZiel === "foto" && sel && gewaehltesFoto()) {
+        f = sel.f; const img = szene.querySelector(`.gs-fl[data-f="${f}"] [data-i="${sel.i}"]`); box = img && img.getBoundingClientRect();
+      } else if (ansicht === "zu") {
+        f = zeigtRueckseite() ? "hinten" : "vorne";
+      } else {
+        const sichtbar = [...szene.querySelectorAll(".gs-seite[data-f]")];
+        const unter = flEl && flEl.classList.contains("gs-seite") ? flEl : null;
+        const naechste = unter || sichtbar.reduce((best, x) => { const r = x.getBoundingClientRect(), d = Math.abs(e.clientX - (r.left + r.width / 2));
+          return !best || d < best.d ? { x, d } : best; }, null)?.x;
+        if (!naechste) return;
+        f = naechste.dataset.f;
+      }
+      if (!box) { const fl = szene.querySelector(`.gs-fl[data-f="${f}"]`); if (!fl) return; box = fl.getBoundingClientRect(); }
+      aktiv = f;
+      zug = { art: "schnittfrei", r: box, f, punkte: [], gerade: entwurf.art === "gerade" || e.shiftKey };
+      pointerFangen(e);
+    }
     function schneiden() {
       if (!entwurfFertig()) return;
-      const z = { art: entwurf.art, modus: entwurf.modus };
+      const z = { art: istZiehSchnitt() ? "frei" : entwurf.art, modus: entwurf.modus };
       if (z.art === "frei") z.p = entwurf.p; if (z.art === "form") z.form = entwurf.form;
       if (z.art === "text") z.text = entwurf.text.trim(); if (z.art === "muster") z.muster = entwurf.muster;
       const S = P.schnitte;
@@ -1048,6 +1084,7 @@
         aktiv = f; pointerFangen(e); e.preventDefault(); return;
       }
       klickStart = [e.clientX, e.clientY];
+      if (wz === "schneiden" && istZiehSchnitt()) { ziehSchnittStart(e, flEl); return; }
       if (wz === "drehen" || !flEl) {
         zug = { art: "drehen", x: e.clientX, y: e.clientY, rx, ry };
         szene.classList.add("am-drehen"); pointerFangen(e); return;
@@ -1076,13 +1113,7 @@
       } else if (wz === "foto") { fotoWaehlen(f, [x, y]); return; }
       else if (wz === "schneiden") {
         const objEl = e.target.closest("[data-i]"), o = objEl && liste(f)[Number(objEl.dataset.i)];
-        if (entwurf.art === "frei") {
-          // Umriss zeichnen: auf dem gewaehlten Foto (Ziel Foto) oder auf der Flaeche
-          let box = r;
-          if (schnittZiel === "foto" && sel && sel.f === f) { const img = flEl.querySelector(`[data-i="${sel.i}"]`); if (img) box = img.getBoundingClientRect(); }
-          else if (schnittZiel === "foto") schnittZiel = ansicht === "zu" ? "umschlag" : "seite";
-          zug = { art: "schnittfrei", r: box, f, punkte: [] };
-        } else {
+        {
           if (o && o.t === "bild") { sel = { f, i: Number(objEl.dataset.i) }; schnittZiel = "foto"; }
           else { sel = null; if (schnittZiel === "foto") schnittZiel = ansicht === "zu" ? "umschlag" : "seite"; }
           zeichnen(); return;
@@ -1111,7 +1142,9 @@
       }
       const x = (e.clientX - zug.r.left) / zug.r.width, y = (e.clientY - zug.r.top) / zug.r.height;
       if (zug.art === "schnittfrei") {
-        zug.punkte.push([Math.round(Math.min(1, Math.max(0, x)) * 1000) / 1000, Math.round(Math.min(1, Math.max(0, y)) * 1000) / 1000]);
+        // Punkte ausserhalb der Flaeche liegen auf dem Rand: so kann man von aussen ansetzen
+        const pkt = [Math.round(Math.min(1, Math.max(0, x)) * 1000) / 1000, Math.round(Math.min(1, Math.max(0, y)) * 1000) / 1000];
+        if (zug.gerade || e.shiftKey) zug.punkte = [zug.punkte[0] || pkt, pkt]; else zug.punkte.push(pkt);
         // gespeichert wird in der Ausrichtung der rechten Seite bzw. der Vorderseite
         const spiegeln = (schnittZiel === "alle" && Number(zug.f.slice(1)) % 2 === 0) || (schnittZiel === "umschlag" && zug.f === "hinten");
         entwurf.p = zug.punkte.map(([a, b]) => [spiegeln ? 1 - a : a, b]);
@@ -1138,7 +1171,10 @@
       if (!zug) return;
       const art = zug.art; zug = null; szene.classList.remove("am-drehen");
       if (art === "schnittfrei") {   // freihand: beim Loslassen schneiden
-        const form = entwurf.p && entwurf.p.length > 4 ? freihandForm(entwurf.p) : null;
+        let p = entwurf.p || [];
+        if (p.length === 2) p = [p[0], [(p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2], p[1]];   // gerade Linie
+        const form = p.length >= 3 && (p.length > 4 || p.length === 3) ? freihandForm(p) : null;
+        if (form === p && p.length === 3) { entwurf.p = null; meldungOben("Eine gerade Linie muss von Rand zu Rand gehen."); zeichnen(); return; }
         if (form) { entwurf.p = form.map(([a, b]) => [Math.round(a * 1000) / 1000, Math.round(b * 1000) / 1000]); schneiden(); }
         else { entwurf.p = null; zeichnen(); }
         return;

@@ -3368,7 +3368,14 @@ vorgegebene Seitenaufteilung.
   beim Loslassen wird geschnitten (kein vorgegebenes Oval). Beginnt und endet
   die Linie am Rand (8 %), wird sie entlang des Randes geschlossen und das
   größere Stück bleibt (`freihandForm`); sonst gilt die Linie als Umriss.
-  Form, Buchstaben und Muster weiter mit „Schneiden“.
+  Form, Buchstaben und Muster weiter mit „Schneiden“. Der Schnitt darf
+  außerhalb des Buchs beginnen (Punkte außerhalb liegen auf dem Rand);
+  Zielfläche: Umschlag (Vorder- oder Rückseite, je nach Ansicht), bei Seiten
+  die Seite unter dem Zeiger bzw. die nächstgelegene. „Gerade Linie“ (oder
+  Umschalttaste) zieht gerade; sie muss von Rand zu Rand gehen.
+- Aufgeschlagen tragen die Deckel unter den Seiten den Umschlagschnitt
+  (links gespiegelt, rechts wie vorne), der Seitenstapel den Schnitt „Alle
+  Seiten“; so sieht man geschnittene und ungeschnittene Teile in 3D.
 - Schere (Zuschnitt): schneidet, was vorliegt. Zugeklappt den Umschlag (vorne
   und hinten gespiegelt), aufgeklappt „Diese Seite“ oder „Alle Seiten“ (linke
   Seiten gespiegelt, damit der Falz gerade bleibt), bei ausgewähltem Foto das
