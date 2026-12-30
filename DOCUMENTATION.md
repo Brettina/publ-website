@@ -3332,26 +3332,35 @@ Datenschutzerklärung stützt das Kontaktformular nicht auf eine Einwilligung.
 Anker `#contact` sitzt auf dem ganzen Abschnitt „Kontaktieren Sie mich!“.
 
 ### Tab „Gestalten“ (`/webpages/gestalten/`, seit 30.12.2026)
-Buch-Editor für Fotobuch, Kalender und Umschlag. Ein Buch statt Untertabs:
-aufgeschlagen werden Seiten (Foto, Foto mit Text, Text, Kalender), Papier,
-Ecken, Bindung und Format eingestellt; zugeklappt (auch durch Weiterblättern
-nach der letzten Seite) Umschlag-Material, Form, Bindung, Titelbild und Titel.
-- Preis unten rechts aus den Tabellen am Anfang des Skripts (`FORMATE`,
-  `MATERIAL`, `FORM`, `BINDUNG`, `PAPIER`, `ECKEN`, `SEITE_GRUND`). **Noch
-  Platzhalterpreise**, keine Arbeitszeit eingerechnet. Fotobücher fallen
-  nicht unter die Buchpreisbindung; Umsatzsteuer (vermutlich 19 %) mit dem
-  Steuerberater klären.
-- „Abschließen und senden“: Posten unter Umschlag und Inhalt mit Häkchen.
-  Ein abgehakter Posten fällt auf den Standard zurück (`STANDARD`), abgehakter
-  Umschlag = Softcover, abgehakter Inhalt = nur Umschlag (Seiten und Bindung 0 €).
-- Speicherung nur im Browser (IndexedDB), kein Server. Abschluss: Projekt als
-  ZIP herunterladen (`projekt.json` mit Einstellungen und Preis, `bilder/`),
-  dann E-Mail-Entwurf an anfrage@publish-lohr.com; die Kunden hängen die ZIP
-  an oder schicken einen Link aus ihrer eigenen Cloud. „Projekt öffnen“ lädt
-  eine solche ZIP wieder, auch für den Verlag zur Ansicht.
+Freier Buch-Editor für Fotobuch, Kalender und Umschlag, bewusst ohne
+vorgegebene Seitenaufteilung.
+- Ein Buch in Halb-3D (CSS 3D), mit Maus oder Finger drehbar. Zugeklappt:
+  Vorder- und Rückseite; aufgeschlagen: Doppelseiten; nach der letzten Seite
+  klappt „Weiter“ das Buch zu. Auf jeder Fläche beliebig viele Fotos (auch
+  hineinziehen), Texte, Striche und Kalenderblätter (`P.flaechen`, Lage in
+  Anteilen der Fläche). Sie haften auf der Fläche und drehen mit. Zum
+  Bearbeiten richtet sich das Buch gerade aus.
+- Einstellungen nur im Preisfeld unten rechts, Gruppen Umschlag und Inhalt
+  standardmäßig eingeklappt. Häkchen je Posten und je Gruppe: abgehakt =
+  Standard (`STANDARD`), Umschlag abgehakt = Softcover, Inhalt abgehakt = nur
+  Umschlag. Preise aus den Tabellen am Skriptanfang, **noch Platzhalter**,
+  ohne Arbeitszeit. Fotobücher fallen nicht unter die Buchpreisbindung.
+- Erklärung nur im Infofenster (i hinter „Gestalten“).
+- Entwurf im Browser (IndexedDB „gestalten“), höchstens 2 GB Fotos.
+- Senden: Beim Senden werden alle Flächen in 300 dpi gerendert (gleiche
+  Auflösung je Seite, `druck/`), dazu `projekt.json` und die Originalfotos
+  (`bilder/`) in einer ZIP. Zwei Wege:
+  1. „Sicher hochladen“ (Regelfall, bis 1 GB): `functions/api/gestalten-upload.js`
+     lädt die ZIP in 50-MB-Teilen in den privaten R2-Speicher
+     `gestalten-projekte` (Binding `GESTALTEN`, Speicherort EU). Danach
+     öffnet sich eine E-Mail mit Projektnummer. Abholen im Cloudflare-
+     Dashboard unter R2 → gestalten-projekte → `projekte/<Datum>/`.
+     Lebenszyklus-Regel löscht nach 90 Tagen.
+  2. Ausnahme: herunterladen und per Link aus der eigenen Cloud schicken.
+  „Projekt öffnen“ lädt eine solche ZIP wieder (auch für den Verlag).
 - Bleibt eine Anfrage wie der Webshop (keine Bestellung, keine Zahlung).
-- Cloudflare R2 ist im Konto aktiviert (30.12.2026), wird vom Tab aber noch
-  nicht benutzt; eine Ablage dort braucht AVV, Datenschutztext und Löschfrist.
+- Vor dem Live-Gang: Absatz zum Upload in der Datenschutzerklärung
+  (Wortlaut von Bettina freigeben lassen), legal-check.
 
 ### Dateien für KI-Suchdienste
 `llms.txt` und `sitemap.xml` erzeugt `assets/tools/generate-ki-index.mjs`
