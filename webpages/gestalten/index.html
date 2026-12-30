@@ -50,7 +50,18 @@
     .gs-auswahl button{ border: 1px solid var(--border); border-radius: 999px; background: rgba(0,0,0,.35); color: var(--text); padding: 5px 12px; cursor: pointer; font: inherit; font-size: .86rem; }
     .gs-auswahl input{ background: #120c08; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 5px 6px; font: inherit; font-size: .85rem; }
     .gs-arbeitsflaeche{ position: relative; }
-    .gs-pop{ position: absolute; left: 54px; top: 0; z-index: 20; width: min(280px, 80vw); padding: 12px 14px; border: 1.5px solid #C5A04A;
+    /* obere Leiste: Material und Bindung, Auswahlfenster darunter */
+    .gs-oberleiste{ position: relative; display: flex; justify-content: center; gap: 8px; margin-bottom: 6px; }
+    .gs-ober-knopf{ display: flex; align-items: center; gap: 6px; border: 1px solid var(--border); border-radius: 999px; background: rgba(0,0,0,.35);
+      color: var(--text); padding: 6px 14px; cursor: pointer; font: inherit; font-size: .9rem; }
+    .gs-ober-knopf svg{ width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .gs-seitenfarbe{ display: flex; align-items: center; gap: 6px; padding: 3px 6px 3px 12px; border: 1px solid var(--border); border-radius: 999px; background: rgba(0,0,0,.35); font-size: .88rem; }
+    .gs-seitenfarbe[hidden]{ display: none; }
+    .gs-seitenfarbe input[type="color"]{ width: 28px; height: 26px; padding: 0; border: 1px solid var(--border); border-radius: 6px; background: none; cursor: pointer; }
+    .gs-seitenfarbe button{ border: 1px solid var(--border); border-radius: 999px; background: rgba(0,0,0,.3); color: var(--text); padding: 3px 9px; cursor: pointer; font: inherit; font-size: .8rem; }
+    .gs-oberleiste{ flex-wrap: wrap; }
+    .gs-ober-knopf[aria-expanded="true"]{ border-color: var(--gold); background: rgba(184,149,85,.3); }
+    .gs-pop{ position: absolute; left: 50%; top: calc(100% + 6px); transform: translateX(-50%); z-index: 20; width: min(280px, 80vw); padding: 12px 14px; border: 1.5px solid #C5A04A;
       border-radius: 12px; background: #1a110b; box-shadow: 0 10px 26px rgba(0,0,0,.6); display: grid; gap: 6px; }
     .gs-pop[hidden]{ display: none; }
     .gs-pop strong{ color: var(--gold); }
@@ -118,9 +129,12 @@
     .gs-o.bild{ display: block; object-fit: cover; }
     .gs-o.text{ white-space: pre; line-height: 1.25; font-family: Georgia, "Times New Roman", serif; outline: none; }
     .gs-o.kal{ background: rgba(255,255,255,.85); color: #2a1d12; font-family: Georgia, serif; padding: 0; }
-    .gs-o.kal b{ display: block; text-align: center; line-height: 1.6em; }
-    .gs-o.kal div{ display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; line-height: 1.6em; }
-    .gs-o.kal span:nth-child(-n+7){ font-weight: 700; }
+    .gs-o.kal .kal-kopf{ display: flex; align-items: center; line-height: 1.6em; padding: 0 .35em; font-weight: 700; }
+    .gs-o.kal .kal-jahr{ margin-left: auto; }   /* Jahr immer oben rechts */
+    .gs-o.kal .kal-pfeil{ border: 0; background: none; font: inherit; color: #8c2f3e; cursor: pointer; padding: 0 .25em; visibility: hidden; }
+    .gs-o.kal:hover .kal-pfeil, .gs-o.kal.gew .kal-pfeil{ visibility: visible; }
+    .gs-o.kal .kal-raster{ display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; line-height: 1.6em; }
+    .gs-o.kal .kal-raster span:nth-child(-n+7){ font-weight: 700; }
     .gs-strich{ position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
     .gs-strich polyline{ fill: none; stroke-linecap: round; stroke-linejoin: round; }
     .gs-szene[data-wz="auswahl"] .gs-strich polyline{ pointer-events: stroke; cursor: move; }
@@ -139,7 +153,7 @@
       background: rgba(197,160,74,.28); color: #3a2a12; font-weight: 700; font-size: clamp(11px, 5cqw, 20px); pointer-events: none; }
     /* Knoepfe am Foto: entfernen, Groesse, drehen, Ebene. Beim Darueberfahren bzw. am ausgewaehlten Foto */
     .gs-knoepfe{ position: absolute; inset: 0; pointer-events: none; z-index: 3; display: none; }
-    .gs-o.bild:hover + .gs-knoepfe, .gs-knoepfe:hover, .gs-o.bild.gew + .gs-knoepfe{ display: block; }
+    .gs-o.bild:hover + .gs-knoepfe, .gs-o.kal:hover + .gs-knoepfe, .gs-knoepfe:hover, .gs-o.bild.gew + .gs-knoepfe, .gs-o.kal.gew + .gs-knoepfe{ display: block; }
     .gs-szene.am-drehen .gs-knoepfe{ display: none !important; }
     .gs-knoepfe > *{ position: absolute; pointer-events: auto; transform: translate(-50%, -50%); }
     .gs-kb{ width: 24px; height: 24px; display: grid; place-items: center; padding: 0; border: 1.5px solid #fff; border-radius: 50%;
@@ -214,7 +228,7 @@
       .gs-preis{ font-size: 1rem; }
       .gs-preis small{ font-size: .6rem; }
       .gs-kasse-leiste .button{ padding: 8px 12px; font-size: .85rem; }
-      .gs-pop{ left: 0; right: 0; width: auto; }
+      .gs-pop{ left: 0; right: 0; width: auto; transform: none; }
     }
   </style>
 </head>
@@ -236,7 +250,9 @@
         <li>Bearbeiten: Werkzeug wählen, das Buch dreht sich gerade.</li>
         <li>Fotos auf Umschlag oder Seite ziehen und dort verschieben. Am Foto (beim Darüberfahren): × entfernen, Griff unten rechts für die Größe, Pfeil oben zum Drehen, unten links nach vorne oder hinten. Text, Stift und Kalender frei setzen.</li>
         <li>Schere: von außen ansetzen und mit gedrückter Maustaste über Umschlag oder Seite fahren, beim Loslassen wird geschnitten (von Rand zu Rand fällt das kleinere Stück weg). „Gerade Linie“ oder Umschalttaste für gerade Schnitte. Sie schneidet, was vor Ihnen liegt. Zugeklappt den Umschlag, aufgeklappt diese oder alle Seiten, sonst das ausgewählte Foto. Freihand, Form, Buchstaben oder Muster; Form behalten oder ausschneiden. Zurücksetzen jederzeit.</li>
-        <li>Material und Bindung: Symbole in der Werkzeugleiste. Zugeklappt wählen Sie das Umschlagmaterial, aufgeschlagen das Papier. Eigene Bindung mit Beschreibung möglich.</li>
+        <li>Kalenderblatt: Kalendersymbol legt ein Blatt auf die Seite, erneuter Klick entfernt es. Monat mit ‹ › auf dem Blatt oder oben wählen, das Jahr steht oben rechts.</li>
+        <li>Seitenfarbe (aufgeschlagen, über dem Buch): färbt die gewählte Seite, „Weiß“ setzt zurück. Farbige Seiten kosten 0,50 € Aufschlag je Seite.</li>
+        <li>Material und Bindung: Knöpfe über dem Buch. Zugeklappt wählen Sie das Umschlagmaterial, aufgeschlagen das Papier. Eigene Bindung mit Beschreibung möglich.</li>
         <li>Seiten mit + und − hinten anfügen oder entfernen. Rückgängig: Pfeil in der Werkzeugleiste oder Strg+Z.</li>
         <li>Alles erscheint unten rechts im Preisfeld und lässt sich dort ändern, dazu Seiten, Format und Ecken.</li>
         <li>Lieferzeit ca. 2 Wochen.</li>
@@ -252,6 +268,19 @@
     </dialog>
 
     <section aria-label="Buch gestalten">
+      <div class="gs-oberleiste">
+          <button type="button" class="gs-ober-knopf" id="gs-material-knopf" title="Material wählen (Umschlag oder Papier)" aria-label="Material wählen" aria-haspopup="true" aria-expanded="false">
+            <svg viewBox="0 0 24 24"><path d="M4 7l8-4 8 4-8 4z"/><path d="M4 12l8 4 8-4"/><path d="M4 17l8 4 8-4"/></svg><span>Material</span></button>
+          <button type="button" class="gs-ober-knopf" id="gs-bindung-knopf" title="Bindung wählen" aria-label="Bindung wählen" aria-haspopup="true" aria-expanded="false">
+            <svg viewBox="0 0 24 24"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6"/><path d="M6 3v18"/><path d="M4 6h4M4 10h4M4 14h4M4 18h4"/></svg><span>Bindung</span></button>
+        <span class="gs-seitenfarbe" id="gs-seitenfarbe" title="Hintergrundfarbe der gewählten Seite">
+          <label for="gs-farbe-seite">Seitenfarbe</label>
+          <input type="color" id="gs-farbe-seite" value="#ffffff" />
+          <button type="button" id="gs-farbe-weiss" title="Seite wieder weiß">Weiß</button>
+          <button type="button" id="gs-farbe-alle" title="Diese Farbe auf alle Seiten">auf alle Seiten</button>
+        </span>
+        <div class="gs-pop" id="gs-bindung-pop" role="dialog" aria-label="Bindung" hidden></div>
+      </div>
       <div class="gs-auswahl" id="gs-auswahl" aria-live="polite"></div>
       <div class="gs-arbeitsflaeche">
         <div class="gs-werkzeuge" role="toolbar" aria-orientation="vertical" aria-label="Werkzeuge">
@@ -272,17 +301,11 @@
             <svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
           <button type="button" data-wz="text" title="Text" aria-label="Text">
             <svg viewBox="0 0 24 24"><path d="M5 5h14M12 5v14M9 19h6"/></svg></button>
-          <button type="button" data-wz="kalender" title="Kalenderblatt" aria-label="Kalenderblatt">
+          <button type="button" id="gs-kalender-knopf" title="Kalenderblatt auf die Seite legen oder wieder entfernen" aria-label="Kalenderblatt hinzufügen oder entfernen">
             <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button>
-          <button type="button" id="gs-material-knopf" title="Material wählen (Umschlag oder Papier)" aria-label="Material wählen" aria-haspopup="true" aria-expanded="false">
-            <svg viewBox="0 0 24 24"><path d="M4 7l8-4 8 4-8 4z"/><path d="M4 12l8 4 8-4"/><path d="M4 17l8 4 8-4"/></svg></button>
-          <button type="button" id="gs-bindung-knopf" title="Bindung wählen" aria-label="Bindung wählen" aria-haspopup="true" aria-expanded="false">
-            <svg viewBox="0 0 24 24"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6"/><path d="M6 3v18"/><path d="M4 6h4M4 10h4M4 14h4M4 18h4"/></svg></button>
           <span class="gs-trenner" aria-hidden="true"></span>
           <button type="button" data-wz="drehen" title="Buch drehen" aria-label="Buch drehen">
             <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></button>
-          <button type="button" id="gs-ansicht" title="3D-Ansicht" aria-label="3D-Ansicht">
-            <svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg></button>
           <span class="gs-trenner" aria-hidden="true"></span>
           <input type="color" id="gs-farbe" value="#222222" title="Farbe für Text und Stift" aria-label="Farbe für Text und Stift" />
           <select id="gs-staerke" title="Strichstärke" aria-label="Strichstärke">
@@ -290,7 +313,6 @@
           </select>
         </div>
         <div class="gs-szene" id="gs-szene" data-wz="drehen"></div>
-        <div class="gs-pop" id="gs-bindung-pop" role="dialog" aria-label="Bindung" hidden></div>
       </div>
       <p class="gs-hinweis-inhalt" id="gs-hinweis-inhalt" hidden>Inhalt abgewählt: geliefert wird nur der Umschlag.</p>
       <div class="gs-blaettern">
@@ -374,6 +396,7 @@
     const SEITE_GRUND = 0.5;   // je Seite bei 21 x 21 cm, Fotopapier farbig
     const STANDARD = { material: "soft", form: "eckig", bindung: "klebe", papier: "glanz", ecken: "eckig" };
     // Zuschnitt (Platzhalterpreise)
+    const FARBSEITE = 0.5;   // Aufschlag je vollfarbiger (nicht weisser) Seite
     const ZUSCHNITT = { umschlag: 8, alleSeiten: 6, seite: 1 };
     const FORMEN = { oval: "Oval", abgerundet: "Abgerundet", herz: "Herz", stern: "Stern", bogen: "Bogen oben", welle: "Welle unten" };
     const MUSTER = { punkte: "Punkte", sterne: "Sterne", herzen: "Herzen", rauten: "Rauten" };
@@ -392,7 +415,8 @@
         flaechen: {},       // je Flaeche (vorne, hinten, p0, p1, ...) eine Liste frei gesetzter Elemente
         groessen: {},       // Bytes je Foto, fuer die 2-GB-Grenze
         bindungText: "", aus: {}, anzahl: 1,
-        schnitte: { umschlag: null, alle: null, seiten: {} } };   // Zuschnitte; seiten[p] = null heisst: diese Seite ungeschnitten
+        schnitte: { umschlag: null, alle: null, seiten: {} },
+        seitenFarben: {} };   // Hintergrundfarbe je Seite; fehlt = weiss   // Zuschnitte; seiten[p] = null heisst: diese Seite ungeschnitten
     }
 
     /* ===== Speicher im Browser (IndexedDB) ===== */
@@ -466,7 +490,8 @@
         { gruppe: "inhalt",   key: "seiten",   titel: "Seiten",   wert: n,                                      betrag: I ? r(n * SEITE_GRUND * f) : 0, fest: true },
         { gruppe: "inhalt",   key: "papier",   titel: "Papier",   tabelle: PAPIER,   wert: P.inhalt.papier,     betrag: I ? r(n * PAPIER[wirksam("papier")].aufpreis * f) : 0 },
         { gruppe: "inhalt",   key: "ecken",    titel: "Ecken",    tabelle: ECKEN,    wert: P.inhalt.ecken,      betrag: I ? ECKEN[wirksam("ecken")].preis : 0 },
-        ...zuschnittPosten()
+        ...zuschnittPosten(),
+        ...farbPosten()
       ];
     }
     function schnittText(z) {
@@ -474,6 +499,14 @@
       const art = z.art === "frei" ? "Freihand" : z.art === "form" ? FORMEN[z.form] : z.art === "text" ? `Buchstaben „${z.text}“` : "Muster " + MUSTER[z.muster];
       return art + (z.modus === "aus" ? ", ausgeschnitten" : "");
     }
+    const farbigeSeiten = () => Object.entries(P.seitenFarben).filter(([f, c]) => c && c.toLowerCase() !== "#ffffff" && Number(f.slice(1)) < P.inhalt.seiten).length;
+    function farbPosten() {
+      const n = farbigeSeiten();
+      return n ? [{ gruppe: "inhalt", key: "farbe", titel: "Farbige Seiten", info: `${n} × ${euro(FARBSEITE)}`,
+        betrag: P.inhalt.an && !P.aus.farbe ? n * FARBSEITE : 0 }] : [];
+    }
+    // wirksame Seitenfarbe (abgehakt oder ohne Inhalt: weiss)
+    const seitenFarbe = f => (P.inhalt.an && !P.aus.farbe && P.seitenFarben[f]) || "#ffffff";
     function zuschnittPosten() {
       const S = P.schnitte, aus = [], einzeln = Object.values(S.seiten).filter(Boolean).length;
       if (S.umschlag) aus.push({ gruppe: "umschlag", key: "zuschnittU", titel: "Zuschnitt", info: schnittText(S.umschlag),
@@ -564,8 +597,13 @@
       const [j, m] = (monat || "").split("-").map(Number);
       const frag = document.createDocumentFragment();
       if (!j || !m) return frag;
-      frag.append(el("b", { text: `${MONATE[m - 1]} ${j}` }));
-      const g = el("div");
+      frag.append(el("div", { class: "kal-kopf" }, [
+        el("button", { type: "button", class: "kal-pfeil", "data-schritt": -1, title: "Monat zurück", "aria-label": "Monat zurück", text: "‹" }),
+        el("span", { text: MONATE[m - 1] }),
+        el("button", { type: "button", class: "kal-pfeil", "data-schritt": 1, title: "Monat vor", "aria-label": "Monat vor", text: "›" }),
+        el("span", { class: "kal-jahr", text: j })
+      ]));
+      const g = el("div", { class: "kal-raster" });
       ["Mo","Di","Mi","Do","Fr","Sa","So"].forEach(d => g.append(el("span", { text: d })));
       const erster = (new Date(j, m - 1, 1).getDay() + 6) % 7, tage = new Date(j, m, 0).getDate();
       for (let i = 0; i < erster; i++) g.append(el("span"));
@@ -573,6 +611,11 @@
       frag.append(g);
       return frag;
     }
+    const monatPlus = (monat, n) => { const [j, m] = monat.split("-").map(Number); const d = new Date(j, m - 1 + n, 1); d.setFullYear(j + Math.floor((m - 1 + n) / 12));
+      return `${String(d.getFullYear()).padStart(4, "0")}-${String(d.getMonth() + 1).padStart(2, "0")}`; };
+    // Seitenverhaeltnis eines Kalenderblatts (Kopf, Wochentage, Wochenreihen zu je 1,6 Zeilen)
+    const kalAr = o => { const [j, m] = o.monat.split("-").map(Number); const erster = (new Date(j, m - 1, 1).getDay() + 6) % 7;
+      return 1 / ((2 + Math.ceil((erster + new Date(j, m, 0).getDate()) / 7)) * 1.6 * 0.065); };
 
     function elementEl(o, f, i, seitenVerh) {
       const gew = sel && sel.f === f && sel.i === i;
@@ -592,10 +635,10 @@
         e = el("div", { class: "gs-o text", style: `${pos} font-size:calc(${o.gr} * 100cqh); color:${o.farbe};` });
         e.textContent = o.text;
       } else {
-        e = el("div", { class: "gs-o kal", style: `${pos} width:${o.w * 100}%; font-size:calc(${o.w} * 6.5cqw);` }, [kalenderInhalt(o.monat)]);
+        e = el("div", { class: "gs-o kal", style: `${pos} width:${o.w * 100}%; font-size:calc(${o.w} * 6.5cqw); transform: translate(-50%, -50%) rotate(${o.rot || 0}deg);` }, [kalenderInhalt(o.monat)]);
       }
       e.dataset.i = i;
-      if (gew) { e.classList.add("gew"); if (o.t !== "bild") e.append(el("span", { class: "gs-griff" })); }
+      if (gew) { e.classList.add("gew"); if (o.t === "text") e.append(el("span", { class: "gs-griff" })); }
       return e;
     }
 
@@ -607,16 +650,17 @@
       vor: '<path d="M12 19V5M6 11l6-6 6 6"/>',
       zurueck: '<path d="M12 5v14M6 13l6 6 6-6"/>'
     };
-    function bildKnoepfe(o, i, v) {
-      const rad = (o.rot || 0) * Math.PI / 180, hw = o.w / 2, hh = o.w / o.ar / 2, cx = o.x, cy = o.y / v;
+    function bildKnoepfe(o, i, v) {   // fuer Fotos und Kalenderblaetter
+      const ar = o.t === "kal" ? kalAr(o) : o.ar;
+      const rad = (o.rot || 0) * Math.PI / 180, hw = o.w / 2, hh = o.w / ar / 2, cx = o.x, cy = o.y / v;
       const innen = n => Math.min(96, Math.max(4, n));   // Knoepfe bleiben auf der Flaeche sichtbar, auch bei grossen Fotos
       const an = (dx, dy) => `left:${innen((cx + dx * Math.cos(rad) - dy * Math.sin(rad)) * 100)}%; top:${innen((cy + dx * Math.sin(rad) + dy * Math.cos(rad)) * v * 100)}%;`;
       const kb = (knopf, titel, stil) => { const b = el("button", { type: "button", class: "gs-kb", "data-knopf": knopf, title: titel, "aria-label": titel, style: stil });
         b.innerHTML = `<svg viewBox="0 0 24 24">${SYMBOLE[knopf]}</svg>`; return b; };
       return el("div", { class: "gs-knoepfe", "data-i": i }, [
-        kb("weg", "Foto entfernen", an(hw, -hh)),
+        kb("weg", "Entfernen", an(hw, -hh)),
         kb("groesse", "Größer oder kleiner ziehen", an(hw, hh)),
-        kb("drehen", "Foto drehen", an(0, -hh - 0.05)),
+        kb("drehen", "Drehen", an(0, -hh - 0.05)),
         el("div", { class: "gs-ebene", style: an(-hw, hh) }, [kb("vor", "Nach vorne", ""), kb("zurueck", "Nach hinten", "")])
       ]);
     }
@@ -625,7 +669,7 @@
       const e = el("div", { class: "gs-fl " + klasse, "data-f": f, ...extra });
       liste(f).forEach((o, i) => {
         e.append(elementEl(o, f, i, seitenVerh));
-        if (o.t === "bild") e.append(bildKnoepfe(o, i, seitenVerh));
+        if (o.t === "bild" || o.t === "kal") e.append(bildKnoepfe(o, i, seitenVerh));
       });
       if (!liste(f).length) {
         const ab = el("div", { class: "gs-ablage", "aria-hidden": "true" }, [el("span", { text: "Fotos hierher ziehen" }), el("small", { text: "oder klicken" })]);
@@ -664,7 +708,7 @@
         b.classList.add("gs-ecken-" + wirksam("ecken"));
         if (!P.inhalt.an) b.classList.add("gs-ausgegraut");
         const seite = (n, klasse) => n < P.inhalt.seiten
-          ? flaecheEl("p" + n, "gs-seite " + klasse + (wirksam("papier") === "glanz" ? " glanz" : ""), v, {})
+          ? flaecheEl("p" + n, "gs-seite " + klasse + (wirksam("papier") === "glanz" ? " glanz" : ""), v, { style: `background-color:${seitenFarbe("p" + n)};` })
           : el("div", { class: "gs-fl gs-leer " + klasse });
         const l = seite(ansicht * 2, "gs-links"), r = seite(ansicht * 2 + 1, "gs-rechts");
         [l, r].forEach((s, k) => { if (s.dataset.f) s.append(el("span", { class: "gs-nr", text: ansicht * 2 + k + 1 })); });
@@ -715,9 +759,13 @@
       const o = sel && liste(sel.f)[sel.i];
       if (!o) return;
       if (o.t === "kal") {
-        const m = el("input", { type: "month", value: o.monat, "aria-label": "Monat" });
-        m.addEventListener("change", () => { o.monat = m.value; speichern(); zeichnen(); });
-        box.append(m);
+        const [j, mo] = o.monat.split("-").map(Number);
+        const ms = el("select", { "aria-label": "Monat" });
+        MONATE.forEach((n, k) => ms.add(new Option(n, k + 1, false, k + 1 === mo)));
+        const js = el("input", { type: "number", min: 1, max: 9999, value: j, "aria-label": "Jahr", style: "width:6em;" });
+        const setzenMonat = () => { const jj = Math.min(9999, Math.max(1, parseInt(js.value, 10) || j)); o.monat = `${String(jj).padStart(4, "0")}-${String(ms.value).padStart(2, "0")}`; speichern(); zeichnen(); };
+        ms.addEventListener("change", setzenMonat); js.addEventListener("change", setzenMonat);
+        box.append(ms, js, el("button", { type: "button", text: "Kalenderblatt entfernen", onclick: loeschen }));
       }
       box.append(el("button", { type: "button", text: "Nach vorne", onclick: () => { const l = liste(sel.f); l.push(l.splice(sel.i, 1)[0]); sel.i = l.length - 1; speichern(); zeichnen(); } }));
     }
@@ -898,7 +946,12 @@
       }
     }
 
-    function zeichnen() { zeichnenBuch(); zeichnenWerkzeuge(); zeichnenKasse(); if (popArt) zeichnenPop(); }
+    function zeichnenSeitenfarbe() {
+      const box = document.getElementById("gs-seitenfarbe");
+      box.hidden = ansicht === "zu";
+      if (ansicht !== "zu") document.getElementById("gs-farbe-seite").value = P.seitenFarben[aktiveFlaeche()] || "#ffffff";
+    }
+    function zeichnen() { zeichnenBuch(); zeichnenWerkzeuge(); zeichnenKasse(); zeichnenSeitenfarbe(); if (popArt) zeichnenPop(); }
 
     /* ===== Werkzeuge waehlen: zum Bearbeiten dreht sich das Buch gerade ===== */
     function sofortGerade() {
@@ -916,11 +969,31 @@
     document.querySelectorAll(".gs-werkzeuge [data-wz]").forEach(b => b.addEventListener("click", () => {
       wz = b.dataset.wz;
       if (wz !== "drehen") geradeAusrichten();
+      else { rx = ANSICHT_3D.rx; ry = (ansicht === "zu" && zeigtRueckseite() ? 180 : 0) + ANSICHT_3D.ry; }   // 3D-Ansicht ist Standard
       if (wz === "foto") fotoWaehlen(aktiveFlaeche(), null);
       if (wz === "schneiden" && gewaehltesFoto()) schnittZiel = "foto";   // ausgewaehltes Foto wird zugeschnitten
       zeichnen();   // auch die Schnitt-Vorschau
     }));
     document.getElementById("gs-loeschen").addEventListener("click", loeschen);
+    const farbeSetzen = (f, c) => { if (!c || c.toLowerCase() === "#ffffff") delete P.seitenFarben[f]; else P.seitenFarben[f] = c; };
+    document.getElementById("gs-farbe-seite").addEventListener("input", e => { farbeSetzen(aktiveFlaeche(), e.target.value); P.aus.farbe = false; speichern(); zeichnenBuch(); zeichnenKasse(); });
+    document.getElementById("gs-farbe-weiss").addEventListener("click", () => { farbeSetzen(aktiveFlaeche(), null); speichern(); zeichnen(); });
+    document.getElementById("gs-farbe-alle").addEventListener("click", () => {
+      const c = P.seitenFarben[aktiveFlaeche()] || "#ffffff";
+      for (let n = 0; n < P.inhalt.seiten; n++) farbeSetzen("p" + n, c);
+      speichern(); zeichnen();
+    });
+    document.getElementById("gs-kalender-knopf").addEventListener("click", () => {
+      const f = aktiveFlaeche(), l = liste(f), da = l.findIndex(o => o.t === "kal");
+      if (da >= 0) { l.splice(da, 1); sel = null; }   // erneuter Klick: Kalenderblatt dieser Seite entfernen
+      else {
+        const vorige = Object.values(P.flaechen).flat().filter(o => o.t === "kal").map(o => o.monat).sort().pop();
+        l.push({ t: "kal", monat: vorige ? monatPlus(vorige, 1) : `${new Date().getFullYear() + 1}-01`, x: 0.5, y: 0.5, w: 0.6, rot: 0 });
+        sel = { f, i: l.length - 1 }; wz = "auswahl";
+        if (!istGerade()) geradeAusrichten();
+      }
+      speichern(); zeichnen();
+    });
     document.getElementById("gs-zurueck-schritt").addEventListener("click", () => verlaufSchritt(zurueckStapel, vorStapel));
     document.getElementById("gs-vor-schritt").addEventListener("click", () => verlaufSchritt(vorStapel, zurueckStapel));
     document.addEventListener("keydown", e => {
@@ -962,8 +1035,7 @@
           } }, [el("span", { text: o.text }), el("span", { class: "gs-betrag", text: preis })]));
       }
       if (popArt === "bindung" && P.bindung === "besonders") pop.append(bindungTextfeld());
-      const k = popKnoepfe[popArt], waagrecht = matchMedia("(max-width: 520px)").matches;
-      pop.style.top = (waagrecht ? k.offsetTop + k.offsetHeight + 6 : k.offsetTop) + "px";   // Handy: unter der Leiste
+
     }
     function popSchliessen() { popArt = null; pop.hidden = true; Object.values(popKnoepfe).forEach(k => k.setAttribute("aria-expanded", "false")); }
     for (const [art, knopf] of Object.entries(popKnoepfe)) {
@@ -976,7 +1048,7 @@
     document.addEventListener("pointerdown", e => {
       if (popArt && !pop.contains(e.target) && !Object.values(popKnoepfe).some(k => k.contains(e.target))) popSchliessen();
     });
-    document.getElementById("gs-ansicht").addEventListener("click", () => { rx = ANSICHT_3D.rx; ry = ANSICHT_3D.ry; wz = "drehen"; sel = null; zeichnen(); });
+
 
     function aktiveFlaeche() {
       if (ansicht === "zu") return aktiv === "hinten" ? "hinten" : "vorne";
@@ -1051,6 +1123,12 @@
     });
     szene.addEventListener("pointerdown", e => {
       if (e.target.isContentEditable) return;
+      const pfeil = e.target.closest(".kal-pfeil");
+      if (pfeil) {   // Monat auf dem Kalenderblatt weiterschalten (alle Monate und Jahre)
+        e.preventDefault(); e.stopPropagation();
+        const f = pfeil.closest(".gs-fl").dataset.f, i = Number(pfeil.closest("[data-i]").dataset.i), o = liste(f)[i];
+        o.monat = monatPlus(o.monat, Number(pfeil.dataset.schritt)); sel = { f, i }; speichern(); zeichnen(); return;
+      }
       const kb = e.target.closest(".gs-kb[data-knopf]");
       if (kb) {   // Knoepfe am Foto wirken in jedem Werkzeug
         e.preventDefault(); e.stopPropagation();
@@ -1104,12 +1182,6 @@
         liste(f).push({ t: "text", text: "Text", x, y, gr: 0.06, farbe: document.getElementById("gs-farbe").value });
         sel = { f, i: liste(f).length - 1 }; speichern(); zeichnen();
         e.preventDefault(); setTimeout(textBearbeiten, 0); return;   // sonst nimmt der Mausklick dem neuen Text gleich den Fokus
-      } else if (wz === "kalender") {
-        const vorige = Object.values(P.flaechen).flat().filter(o => o.t === "kal").map(o => o.monat).sort().pop();
-        let monat = `${new Date().getFullYear() + 1}-01`;
-        if (vorige) { const [j, m] = vorige.split("-").map(Number); const d = new Date(j, m, 1); monat = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`; }
-        liste(f).push({ t: "kal", monat, x, y, w: 0.6 });
-        sel = { f, i: liste(f).length - 1 }; wz = "auswahl"; speichern(); zeichnen(); return;
       } else if (wz === "foto") { fotoWaehlen(f, [x, y]); return; }
       else if (wz === "schneiden") {
         const objEl = e.target.closest("[data-i]"), o = objEl && liste(f)[Number(objEl.dataset.i)];
@@ -1292,12 +1364,17 @@
           const [j, m] = o.monat.split("-").map(Number); if (!j) continue;
           const fs = o.w * W * 0.065, zh = fs * 1.6, bw = o.w * W, erster = (new Date(j, m - 1, 1).getDay() + 6) % 7, tage = new Date(j, m, 0).getDate();
           const reihen = Math.ceil((erster + tage) / 7), bh = zh * (2 + reihen), x0 = o.x * W - bw / 2, y0 = o.y * H - bh / 2, sp = bw / 7;
+          ctx.save(); ctx.translate(o.x * W, o.y * H); ctx.rotate((o.rot || 0) * Math.PI / 180); ctx.translate(-o.x * W, -o.y * H);
           ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.fillRect(x0, y0, bw, bh);
-          ctx.fillStyle = "#2a1d12"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-          ctx.font = `700 ${fs}px Georgia, serif`; ctx.fillText(`${MONATE[m - 1]} ${j}`, o.x * W, y0 + zh / 2);
+          ctx.fillStyle = "#2a1d12"; ctx.textBaseline = "middle";
+          ctx.font = `700 ${fs}px Georgia, serif`;
+          ctx.textAlign = "left"; ctx.fillText(MONATE[m - 1], x0 + fs * 1.3, y0 + zh / 2);
+          ctx.textAlign = "right"; ctx.fillText(String(j), x0 + bw - fs * 0.35, y0 + zh / 2);   // Jahr oben rechts
+          ctx.textAlign = "center";
           ["Mo","Di","Mi","Do","Fr","Sa","So"].forEach((d, k) => ctx.fillText(d, x0 + sp * (k + 0.5), y0 + zh * 1.5));
           ctx.font = `${fs}px Georgia, serif`;
           for (let d = 1; d <= tage; d++) { const p = erster + d - 1; ctx.fillText(String(d), x0 + sp * (p % 7 + 0.5), y0 + zh * (2.5 + Math.floor(p / 7))); }
+          ctx.restore();
         }
       }
       if (sch) { ctx.globalCompositeOperation = "destination-in"; ctx.drawImage(await maskeLaden(sch.z, 1000 * H / W, sch.spiegeln), 0, 0, W, H); }
@@ -1368,7 +1445,7 @@
       if (P.inhalt.an) {
         for (let n = 0; n < P.inhalt.seiten; n++) {
           meldung(`Seite ${n + 1} von ${P.inhalt.seiten} wird erzeugt…`);
-          const bild = await rendern("p" + n, W, H, "#ffffff");
+          const bild = await rendern("p" + n, W, H, seitenFarbe("p" + n));
           dateien.push({ name: `druck/seite-${String(n + 1).padStart(3, "0")}.${bild.png ? "png" : "jpg"}`, blob: bild.blob });
         }
       }

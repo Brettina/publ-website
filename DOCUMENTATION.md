@@ -3386,6 +3386,17 @@ vorgegebene Seitenaufteilung.
   aus einem SVG, Druckbild mit derselben SVG-Maske; zugeschnittene Seiten
   werden als PNG mit durchsichtigem Rand ausgegeben. Preise `ZUSCHNITT`
   (Platzhalter), im Preisfeld mit Häkchen.
+- Obere Leiste über dem Buch: Material, Bindung (Auswahlfenster darunter)
+  und aufgeschlagen „Seitenfarbe“ für die gewählte Seite (Standard weiß,
+  „Weiß“ setzt zurück, „auf alle Seiten“). Jede nicht weiße Seite kostet
+  `FARBSEITE` = 0,50 € (Position „Farbige Seiten“ mit Häkchen; abgehakt =
+  alle Seiten weiß). Farbe auch im Druckbild. Die 3D-Ansicht ist Standard,
+  das Drehen-Werkzeug stellt sie wieder her (kein eigener Knopf mehr).
+- Kalenderblatt: Kalendersymbol legt ein Blatt mitten auf die gewählte Seite,
+  erneuter Klick entfernt es. Verschiebbar, mit den Knöpfen wie bei Fotos
+  (entfernen, Größe, drehen, Ebene); Pfeile ‹ › auf dem Blatt schalten den
+  Monat (alle Monate und Jahre), oben Auswahl von Monat und Jahr. Das Jahr
+  steht oben rechts im Blatt, auch im Druckbild.
 - Leere Flächen zeigen ein Ablagefeld „Fotos hierher ziehen, oder klicken“
   (nur Anzeige, nicht im Druck); beim Hineinziehen leuchtet die Fläche unter
   dem Zeiger auf. Klick ohne Ziehen auf eine leere Fläche öffnet die
