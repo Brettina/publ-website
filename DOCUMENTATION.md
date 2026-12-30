@@ -3360,7 +3360,7 @@ vorgegebene Seitenaufteilung.
   „Projekt öffnen“ lädt eine solche ZIP wieder (auch für den Verlag).
 - Bleibt eine Anfrage wie der Webshop (keine Bestellung, keine Zahlung).
 - Vor dem Live-Gang: Absatz zum Upload in der Datenschutzerklärung
-  (Wortlaut von Bettina freigeben lassen), legal-check.
+  ist seit 30.12.2026 drin (Karte „Gestalten“, Wortlaut freigegeben); legal-check vor master.
 
 ### Dateien für KI-Suchdienste
 `llms.txt` und `sitemap.xml` erzeugt `assets/tools/generate-ki-index.mjs`
