@@ -1,6 +1,22 @@
 {
-  "generatedAt": "2026-12-30T15:04:39.783Z",
+  "generatedAt": "2026-12-30T19:15:52.571Z",
   "items": [
+    {
+      "slug": "wem-gehoerst-du",
+      "title": "Wem gehörst du?",
+      "date": "2026-12-30",
+      "excerpt": "Was Eigentum bedeutet, was das mit Freiheit zu tun hat und warum wir darüber streiten.",
+      "tags": [
+        "libertarian",
+        "politics",
+        "philosophy",
+        "book"
+      ],
+      "cover": "/assets/work/books/wem-gehoerst-du/cover.png",
+      "contentUrl": "/assets/work/blog/wem-gehoerst-du/article.html",
+      "sourceUrl": "/assets/work/books/wem-gehoerst-du/article.html",
+      "sourceCategory": "books"
+    },
     {
       "slug": "drei-reiche",
       "title": "Die Saga der drei Reiche",
