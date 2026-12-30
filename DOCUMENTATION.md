@@ -3354,6 +3354,11 @@ vorgegebene Seitenaufteilung.
 - Material-Fenster: zugeklappt Umschlagmaterial, aufgeschlagen Papier;
   Bindung-Fenster mit „Besondere Bindung“ und Textfeld (Preis auf Anfrage).
   Beides wirkt sofort im Preisfeld und ist dort änderbar.
+- Blättern wie bei einem Buch: nach der letzten Seite liegt die Rückseite oben
+  („Zurück“ führt zur letzten Doppelseite, „Vorderseite ›“ dreht das Buch
+  um). Bei jedem Wechsel wird die Ansicht zurückgesetzt, damit man nie ein
+  offenes Buch von hinten sieht. „−“ fragt nach, wenn die letzten zwei Seiten
+  Elemente enthalten.
 - Neue Projekte starten mit 2 Seiten, „+“/„−“ an der Seitenanzeige fügt
   hinten 2 Seiten an oder entfernt sie. Rückgängig/Wiederholen (Strg+Z/Y,
   bis 100 Schritte) über jeden gespeicherten Stand; gelöschte Fotos bleiben
@@ -3400,6 +3405,21 @@ vorgegebene Seitenaufteilung.
 - Bleibt eine Anfrage wie der Webshop (keine Bestellung, keine Zahlung).
 - Vor dem Live-Gang: Absatz zum Upload in der Datenschutzerklärung
   ist seit 30.12.2026 drin (Karte „Gestalten“, Wortlaut freigegeben); legal-check vor master.
+
+### Tabs abschalten (Schalter im Cloudflare-Dashboard, seit 30.12.2026)
+Blog, Archiv, Webshop, Gestalten und Autoren lassen sich ohne Git und ohne
+Login abschalten, zum Beispiel wenn ein Tab Probleme macht. Die Startseite
+ist nicht abschaltbar.
+- Workers KV, Namespace `schalter`, Schlüssel `aus`, Wert eine Liste mit
+  Komma, z. B. `gestalten` oder `gestalten,webshop`; leer = alles an.
+  Binding `SCHALTER` im Projekt publ-website (Production und Preview).
+- `functions/api/schalter.js` liest den Wert (60 s zwischengespeichert),
+  `assets/schalter.js` blendet die Tabs in der Kopfzeile aus und ersetzt auf
+  einer abgeschalteten Seite den Inhalt durch „Vorübergehend nicht
+  verfügbar“. Geladen von `site.js` und vom Webshop (eigene Kopfzeile).
+- Ohne Binding, bei leerem Wert oder Fehlern bleibt alles eingeschaltet.
+- Kein Zugriffsschutz: der Code der Seite bleibt abrufbar, er wird nur
+  nicht angezeigt. Beim Laden kann der Tab kurz aufblitzen.
 
 ### Dateien für KI-Suchdienste
 `llms.txt` und `sitemap.xml` erzeugt `assets/tools/generate-ki-index.mjs`

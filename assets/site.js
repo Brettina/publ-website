@@ -805,6 +805,10 @@ async function initSharedLayout() {
     if (isCurrent) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   });
+  // abgeschaltete Tabs ausblenden (Schalter im Cloudflare-Dashboard)
+  const schalter = document.createElement("script");
+  schalter.src = "/assets/schalter.js";
+  document.head.append(schalter);
 }
 
 // Call these alongside your existing mailto/email-obfuscation init

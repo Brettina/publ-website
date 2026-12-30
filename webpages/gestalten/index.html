@@ -673,16 +673,21 @@
       szene.replaceChildren(b);
       document.getElementById("gs-hinweis-inhalt").hidden = P.inhalt.an || ansicht === "zu";
       const n = P.inhalt.seiten;
-      document.getElementById("gs-stand").textContent = ansicht === "zu" ? "Umschlag"
+      document.getElementById("gs-stand").textContent = ansicht === "zu" ? (zeigtRueckseite() ? "Rückseite" : "Umschlag")
         : `Seite ${ansicht * 2 + 1}${ansicht * 2 + 2 <= n ? "–" + (ansicht * 2 + 2) : ""} von ${n}`;
-      document.getElementById("gs-zurueck").disabled = ansicht === "zu";
-      document.getElementById("gs-weiter").textContent = ansicht === "zu" ? "Aufschlagen ›" : ansicht === doppelAnzahl() - 1 ? "Zuklappen ›" : "Weiter ›";
+      document.getElementById("gs-zurueck").disabled = ansicht === "zu" && !zeigtRueckseite();
+      document.getElementById("gs-weiter").textContent = ansicht === "zu" ? (zeigtRueckseite() ? "Vorderseite ›" : "Aufschlagen ›") : ansicht === doppelAnzahl() - 1 ? "Zuklappen ›" : "Weiter ›";
       document.getElementById("gs-klappen").hidden = ansicht === "zu" || ansicht === doppelAnzahl() - 1;   // sonst doppelt mit "Zuklappen ›"
       document.getElementById("gs-seite-minus").disabled = n <= 2;
     }
     function drehungAnwenden() {
       const b = szene.querySelector(".gs-b3d");
       if (b) { b.style.setProperty("--rx", rx + "deg"); b.style.setProperty("--ry", ry + "deg"); }
+      if (ansicht === "zu") {
+        document.getElementById("gs-stand").textContent = zeigtRueckseite() ? "Rückseite" : "Umschlag";
+        document.getElementById("gs-zurueck").disabled = !zeigtRueckseite();
+        document.getElementById("gs-weiter").textContent = zeigtRueckseite() ? "Vorderseite ›" : "Aufschlagen ›";
+      }
     }
 
     /* ===== Werkzeugleiste und Auswahlleiste ===== */
@@ -1135,17 +1140,34 @@
     });
 
     /* ===== Blaettern ===== */
-    function zeige(neu) {
+    // Blaettern wie bei einem echten Buch: nach der letzten Seite liegt die Rueckseite oben,
+    // "Zurueck" von dort fuehrt wieder zur letzten Doppelseite. Die Ansicht wird bei jedem
+    // Wechsel zurueckgesetzt, damit man nie ein offenes Buch von hinten sieht.
+    const zeigtRueckseite = () => { const n = ((ry % 360) + 360) % 360; return n > 90 && n < 270; };
+    function zeige(neu, rueckseite = false) {
       ansicht = neu; sel = null;
-      aktiv = neu === "zu" ? "vorne" : "p" + (neu * 2 + 1 < P.inhalt.seiten ? neu * 2 + 1 : neu * 2);
-      if (wz !== "drehen") { rx = 0; ry = 0; }
+      const basis = neu === "zu" && rueckseite ? 180 : 0;
+      if (wz === "drehen") { rx = ANSICHT_3D.rx; ry = basis + ANSICHT_3D.ry; } else { rx = 0; ry = basis; }
+      aktiv = neu === "zu" ? (rueckseite ? "hinten" : "vorne") : "p" + (neu * 2 + 1 < P.inhalt.seiten ? neu * 2 + 1 : neu * 2);
       zeichnen();
     }
-    document.getElementById("gs-weiter").addEventListener("click", () => zeige(ansicht === "zu" ? 0 : ansicht >= doppelAnzahl() - 1 ? "zu" : ansicht + 1));
-    document.getElementById("gs-zurueck").addEventListener("click", () => zeige(ansicht === 0 ? "zu" : ansicht - 1));
+    document.getElementById("gs-weiter").addEventListener("click", () => {
+      if (ansicht === "zu") zeigtRueckseite() ? zeige("zu") : zeige(0);   // Rueckseite: erst auf die Vorderseite drehen
+      else if (ansicht >= doppelAnzahl() - 1) zeige("zu", true);
+      else zeige(ansicht + 1);
+    });
+    document.getElementById("gs-zurueck").addEventListener("click", () => {
+      if (ansicht === "zu") { if (zeigtRueckseite()) zeige(doppelAnzahl() - 1); }
+      else if (ansicht === 0) zeige("zu");
+      else zeige(ansicht - 1);
+    });
     document.getElementById("gs-klappen").addEventListener("click", () => zeige("zu"));
     document.getElementById("gs-seite-plus").addEventListener("click", () => { setzen("seiten", P.inhalt.seiten + 2); speichern(); zeige(doppelAnzahl() - 1); });
-    document.getElementById("gs-seite-minus").addEventListener("click", () => { setzen("seiten", P.inhalt.seiten - 2); speichern(); zeichnen(); });
+    document.getElementById("gs-seite-minus").addEventListener("click", () => {
+      const n = P.inhalt.seiten, voll = [n - 2, n - 1].some(k => liste("p" + k).length);
+      if (voll && !confirm(`Seite ${n - 1} und ${n} enthalten Elemente. Trotzdem entfernen? (Rückgängig ist möglich.)`)) return;
+      setzen("seiten", n - 2); speichern(); zeichnen();
+    });
 
     /* ===== Preisfeld oeffnen, Info ===== */
     const kasseKnopf = document.getElementById("gs-kasse-knopf"), abschluss = document.getElementById("gs-abschluss");
