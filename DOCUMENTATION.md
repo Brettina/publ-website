@@ -3369,6 +3369,14 @@ vorgegebene Seitenaufteilung.
   aus einem SVG, Druckbild mit derselben SVG-Maske; zugeschnittene Seiten
   werden als PNG mit durchsichtigem Rand ausgegeben. Preise `ZUSCHNITT`
   (Platzhalter), im Preisfeld mit Häkchen.
+- Leere Flächen zeigen ein Ablagefeld „Fotos hierher ziehen, oder klicken“
+  (nur Anzeige, nicht im Druck); beim Hineinziehen leuchtet die Fläche unter
+  dem Zeiger auf. Klick ohne Ziehen auf eine leere Fläche öffnet die
+  Fotoauswahl (Drehen- und Verschieben-Werkzeug).
+- Preisfeld: Klick auf den Preis oder „Abschließen und senden“ öffnet „Ihre
+  Positionen“, Umschlag und Inhalt sind ausgeklappt und einzeln zuklappbar.
+- Handy (≤ 520 px): Werkzeugleiste waagrecht über dem Buch, Buch größer,
+  Preisfeld kompakt; Auswahlfenster unter der Leiste.
 - Fotos entfernen: beim Darüberfahren ein × oben rechts am Foto (auf
   Touch-Geräten am ausgewählten Foto); Rückgängig holt es zurück.
 - Erklärung nur im Infofenster (i hinter „Gestalten“).
