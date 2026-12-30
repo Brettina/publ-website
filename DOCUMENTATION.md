@@ -3455,6 +3455,34 @@ ist nicht abschaltbar.
 - Kein Zugriffsschutz: der Code der Seite bleibt abrufbar, er wird nur
   nicht angezeigt. Beim Laden kann der Tab kurz aufblitzen.
 
+### Rechtliches zum Tab „Gestalten“ (legal-check 30.12.2026)
+Vor dem Live-Gang auf master zu erledigen (Details LEGAL_SCAN_LOG.md):
+- **Echte Preise statt Platzhalter.** Öffentlich gezeigte Fantasiepreise
+  sind irreführend (UWG), auch mit „Richtpreis“. Bis dahin den Tab auf der
+  Live-Seite über den Schalter abschalten (`aus` = `gestalten`). Positiv:
+  Der Tab zeigt den Gesamtpreis inkl. MwSt. schon während des
+  Konfigurierens, das verlangt die PAngV-Rechtsprechung (LG München).
+- **Versandkosten:** Hinweis „zzgl. Versand“ bzw. Versandkosten nennen,
+  wie im Webshop.
+- **Widerrufsbelehrung:** Ausschluss für Waren, die nach Kundenspezifikation
+  angefertigt oder eindeutig persönlich zugeschnitten sind (§ 312g Abs. 2
+  Nr. 1 BGB), fehlt bisher ganz (betrifft auch eigenes Cover und
+  personalisierte Werkstatterzeugnisse). Gilt nur bei echter
+  Personalisierung (eigene Fotos, Texte); reine Auswahl aus Optionen eines
+  Konfigurators reicht nach BGH-Linie meist nicht. Wortlaut nur mit
+  Freigabe.
+- **Datenschutz:** Cloudflare, Inc. ist ein US-Unternehmen; trotz Speicherort
+  EU einen Satz zur Übermittlung (DPF-Zertifizierung, ersatzweise
+  Standardvertragsklauseln im Cloudflare-DPA) ergänzen. Das DPF ist 2026
+  umstritten.
+- Niedrig: „Abschließen und senden“ klingt nach Vertragsschluss, besser
+  „Zur Anfrage“; IndexedDB erst beim ersten Speichern öffnen.
+- Kein Handlungsbedarf: BFSG (Ausnahme für Kleinstunternehmen bei
+  Dienstleistungen, solange unter 10 Beschäftigte und 2 Mio. € Umsatz),
+  Buchpreisbindung (Fotobücher sind keine Bücher im Sinne des BuchPrG),
+  Buttonlösung (weiterhin nur Anfrage, keine Zahlung), Archiv-Textsuche und
+  Tab-Schalter (keine Datenverarbeitung).
+
 ### Archiv-Suche, Stufe 1: Textsuche (seit 30.12.2026)
 `/webpages/archiv/` hat eine Textsuche für alle, ohne Anmeldung. Sie läuft
 ganz im Browser und liest nur Dateien, die ohnehin öffentlich sind:

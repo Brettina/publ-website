@@ -18,6 +18,33 @@ Neuester Eintrag zuerst.
 
 -->
 
+## 2026-12-30 — delta — Tab „Gestalten“ (Upload R2, IndexedDB, Preise), Archiv-Textsuche, Tab-Schalter
+
+- Geprüfte Bereiche: DSGVO/Drittlandübermittlung (Cloudflare R2, EU-Speicherort,
+  DPF/SCC), § 25 TDDDG (IndexedDB-Entwurf), Widerrufsrecht bei
+  personalisierten Waren (§ 312g Abs. 2 Nr. 1 BGB), PAngV/UWG (Richtpreise im
+  Konfigurator, Versandkosten), Buttonlösung (§ 312j BGB), BFSG
+  (Kleinstunternehmen), Buchpreisbindung (Fotobücher, Archiv-Preise).
+  Archiv-Textsuche und Tab-Schalter: keine Daten, kein Risiko.
+- Ergebnis: Hoch: Platzhalterpreise im Tab dürfen nicht live gehen
+  (Irreführung). Mittel: Widerrufsbelehrung ohne Ausschluss für
+  Anfertigungen nach Kundenwunsch; kein Versandkostenhinweis im Tab;
+  Datenschutz ohne Hinweis auf US-Anbieter/Drittland. Niedrig: Knopf
+  „Abschließen und senden“ missverständlich; IndexedDB wird schon beim
+  Laden geöffnet. BFSG: Ausnahme für Kleinstunternehmen (Dienstleistung).
+  Buchpreisbindung: Fotobücher nicht erfasst; Archiv nutzt die Webshop-Regel.
+- Quellen: https://www.cloudflare.com/de-de/dpa/ ,
+  https://datenschutz-generator.de/?p=36632 ,
+  https://iapp.org/news/a/iapp-global-summit-2026-on-the-state-of-the-trans-atlantic-data-transfer-agreement ,
+  https://www.gesetze-im-internet.de/ttdsg/__25.html ,
+  https://www.datenschutz.sachsen.de/download/20260130_Cookies_und_Drittanbieter_in_Websites_und_Apps_datenschutzkonform_einbinden.pdf ,
+  https://www.it-recht-kanzlei.de/Ausschluss-des-Verbraucher-Widerrufsrechts-Verbraucher-Bestimmung-Personalisierung.html ,
+  https://www.it-recht-kanzlei.de/lg-cottbus-widerrufsrecht-personalisierte-ware.html ,
+  https://www.it-recht-kanzlei.de/lg-muenchen-preis-auf-anfrage.html ,
+  https://www.ihk.de/berlin/pangv ,
+  https://ohn.haendlerbund.de/recht/rechtsfragen/kleinstunternehmen-bfsg-ausnahme ,
+  https://www.bakertilly.de/fileadmin/public/Images/Publikationen/BFSG_-_geltende_Anforderungen.pdf
+
 ## 2026-12-22 — delta — Verantwortlicher in der Datenschutzerklärung
 
 - Geprüfte Bereiche: Art. 13 Abs. 1 lit. a DSGVO (Name und Kontaktdaten des
