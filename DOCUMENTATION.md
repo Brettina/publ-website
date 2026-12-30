@@ -3550,8 +3550,9 @@ persönliche Sicht wiedergeben und nicht das Verlagsprogramm sind. Auf der
 Startseite ist die Julius-Faucher-Medaille aus den Fakten zur Verlegerin
 entfernt; das Gendern-Zitat bleibt.
 Ergänzt (30.12.2026): internationale Autoren (USA, China), Rezniks Werdegang
-und die Amazon-Bewertung des englischen Originals (4,7/5 bei 43, Stand
-Dezember 2026; bei Änderung im Erzeuger anpassen), bestellbare
+und Amazon-Bewertungen (Face Reading Secrets 4,7/43, Taming the Debater
+Within 4,8/25, Ein Lichtstrahl seiner Liebe 4,6/12; Stand Dezember 2026,
+bei Änderung im Erzeuger anpassen), bestellbare
 Webshop-Artikel (aus products.json, ohne „bald verfügbar“), Partner
 (Miteinandersein, Tischlerei Lohr, Freisassen e.V.) und ein Abschnitt
 „Messen und Veranstaltungen“ aus dem Kalender (nur Tag `fair`, mit Region
