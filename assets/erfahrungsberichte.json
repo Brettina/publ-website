@@ -1,0 +1,12 @@
+{
+  "hinweis": "Erfahrungsberichte für die Startseite. autor = Kürzel aus assets/author/ (z. B. jung-a), datum = JJJJ-MM-TT, sterne = 1 bis 5. Angezeigt werden nur Einträge mit \"freigegeben\": true; ohne solche Einträge bleibt das Panel ausgeblendet. Nur echte, vom Autor stammende Texte eintragen.",
+  "berichte": [
+    {
+      "autor": "jung-a",
+      "datum": "2026-12-30",
+      "sterne": 5,
+      "text": "Du hast mir sehr gut geholfen und die Übersetzung war wirklich schnell und 1a. Ich hab sie ja bis nach Afrika geschickt und auch in die USA. Ohne dich wäre das nicht möglich gewesen. Danke dir!",
+      "freigegeben": true
+    }
+  ]
+}

@@ -3529,6 +3529,16 @@ Entwurf im Browser (mit Rückfrage). Damit lassen sich mehrere alte Stände
 aufheben und später weiterbearbeiten; auf der Website wird nichts davon
 gespeichert.
 
+### Erfahrungsberichte auf der Startseite (seit 30.12.2026)
+Panel „Erfahrungen unserer Autoren“ direkt unter „Willkommen in der
+Werkstatt“. Daten in `assets/erfahrungsberichte.json`: je Bericht `autor`
+(Kürzel aus assets/author/, liefert Name, Bild und Link), `datum`, `sterne`
+(1 bis 5), `text`, `freigegeben`. Gezeigt werden nur freigegebene Berichte,
+neuester zuerst; bei mehreren Pfeile und Punkte zum Weiterklicken. Ohne
+freigegebenen Bericht bleibt das ganze Panel verborgen. Nur echte Texte der
+Autoren eintragen, keine Platzhalter freigeben (sonst irreführende
+Bewertung). Erster Eintrag: Angela Jung (Text von ihr, 30.12.2026).
+
 ### Neustart-Knöpfe oben rechts (seit 30.12.2026)
 - Webshop: „Auswahl leeren“ rechts neben der Sortiment-Überschrift
   (`#cart-clear-oben`), ruft dieselbe Funktion wie „Alles leeren“ (mit

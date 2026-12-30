@@ -825,6 +825,27 @@
       shape-image-threshold: .3;
       shape-margin: 14px;
     }
+    /* Erfahrungsberichte: eine Karte, Pfeile und Punkte bei mehreren */
+    .eb h2 { color: var(--elli-gold); margin: 0 0 12px; }
+    .eb-buehne { display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; align-items: center; gap: 10px; }
+    .eb-karte { margin: 0; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 18px; align-items: center;
+      padding: 18px 20px; border: 1px solid var(--elli-gold); border-radius: 14px; background: rgba(107,31,46,.55); }
+    .eb-karte img { width: 96px; height: 96px; object-fit: cover; border-radius: 50%; border: 2px solid var(--elli-gold); background: #2a1a10; }
+    .eb-sterne { color: #E6CF95; letter-spacing: .1em; font-size: 1.1rem; }
+    .eb-sterne .leer { color: rgba(230,207,149,.3); }
+    .eb-karte blockquote { margin: 6px 0 8px; font-size: 1.02rem; line-height: 1.5; color: var(--elli-creme); }
+    .eb-karte figcaption { font-size: .88rem; color: #d9c3a0; }
+    .eb-karte figcaption a { color: inherit; }
+    .eb-pfeil { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--elli-gold); background: rgba(0,0,0,.3); color: var(--elli-creme); font-size: 1.4rem; cursor: pointer; }
+    .eb-pfeil[hidden] { visibility: hidden; display: block; }
+    .eb-punkte { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
+    .eb-punkte button { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 1px solid var(--elli-gold); background: transparent; cursor: pointer; }
+    .eb-punkte button[aria-current="true"] { background: var(--elli-gold); }
+    @media (max-width: 600px) {
+      .eb-buehne { grid-template-columns: 30px minmax(0, 1fr) 30px; gap: 6px; }
+      .eb-karte { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 16px; }
+      .eb-pfeil { width: 30px; height: 30px; font-size: 1.1rem; }
+    }
     .ew-titel { margin: 0 0 14px; padding-top: 14px; position: relative; }
     .ew-titel::before { content: ""; position: absolute; top: 0; left: 0; width: 70px; height: 2px; background: var(--elli-gold); }
     .ew-titel em { color: var(--elli-gold); }
@@ -1169,6 +1190,17 @@
         <a class="ew-knopf" href="#contact">Jetzt unverbindlich anfragen</a>
         <img class="ew-buecher" src="/assets/website-elements/elli-werkstatt-buecher-klein.webp" alt="" width="420" height="224" loading="lazy" decoding="async" />
       </div>
+    </section>
+
+    <!-- Erfahrungsberichte (assets/erfahrungsberichte.json): ausgeblendet, solange kein freigegebener Bericht vorliegt -->
+    <section class="section eb" id="erfahrungen" aria-labelledby="eb-titel" hidden>
+      <h2 id="eb-titel">Erfahrungen unserer Autoren</h2>
+      <div class="eb-buehne">
+        <button type="button" class="eb-pfeil" id="eb-zurueck" aria-label="Vorheriger Erfahrungsbericht">‹</button>
+        <figure class="eb-karte" id="eb-karte" aria-live="polite"></figure>
+        <button type="button" class="eb-pfeil" id="eb-weiter" aria-label="Nächster Erfahrungsbericht">›</button>
+      </div>
+      <div class="eb-punkte" id="eb-punkte"></div>
     </section>
 
 
@@ -2618,5 +2650,48 @@ async function openCurrent() {
 
 
 
+  <script>
+  // Erfahrungsberichte: nur freigegebene, neuester zuerst; ohne Bericht bleibt das Panel verborgen
+  (async function () {
+    const sek = document.getElementById("erfahrungen");
+    if (!sek) return;
+    const daten = await fetch("/assets/erfahrungsberichte.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null);
+    const heute = new Date().toISOString().slice(0, 10);
+    const liste = ((daten && daten.berichte) || []).filter(b => b.freigegeben === true && b.text && (!b.datum || b.datum <= heute))
+      .sort((a, b) => String(b.datum || "").localeCompare(String(a.datum || "")));
+    if (!liste.length) return;
+    const autoren = {};
+    await Promise.all([...new Set(liste.map(b => b.autor))].map(async s => {
+      autoren[s] = await fetch(`/assets/author/${encodeURIComponent(s)}.json`).then(r => r.ok ? r.json() : null).catch(() => null);
+    }));
+    const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const karte = document.getElementById("eb-karte"), punkte = document.getElementById("eb-punkte");
+    const zur = document.getElementById("eb-zurueck"), vor = document.getElementById("eb-weiter");
+    let i = 0;
+    function zeigen() {
+      const b = liste[i], a = autoren[b.autor] || {}, name = a.name || b.autor;
+      const foto = a.photo ? a.photo.replace(/\.(png|jpe?g)$/i, (m, e) => `-${e.toLowerCase()}-klein.webp`) : "/img/webicon.png";
+      const n = Math.max(0, Math.min(5, Math.round(Number(b.sterne) || 0)));
+      const datum = b.datum ? b.datum.split("-").reverse().join(".") : "";
+      karte.innerHTML = `
+        <img src="${esc(foto)}" alt="${esc(name)}" loading="lazy" onerror="this.onerror=null;this.src='${esc(a.photo || "/img/webicon.png")}'" />
+        <div>
+          <div class="eb-sterne" aria-label="${n} von 5 Sternen">${"★".repeat(n)}<span class="leer">${"★".repeat(5 - n)}</span></div>
+          <blockquote>„${esc(b.text)}“</blockquote>
+          <figcaption>${a.slug ? `<a href="/webpages/autoren/${esc(a.slug)}/">${esc(name)}</a>` : esc(name)}${datum ? `, ${datum}` : ""}</figcaption>
+        </div>`;
+      punkte.querySelectorAll("button").forEach((p, k) => p.setAttribute("aria-current", String(k === i)));
+    }
+    const mehrere = liste.length > 1;
+    zur.hidden = vor.hidden = !mehrere;
+    if (mehrere) {
+      liste.forEach((_, k) => punkte.append(Object.assign(document.createElement("button"), { type: "button", ariaLabel: `Erfahrungsbericht ${k + 1}`, onclick: () => { i = k; zeigen(); } })));
+      zur.onclick = () => { i = (i - 1 + liste.length) % liste.length; zeigen(); };
+      vor.onclick = () => { i = (i + 1) % liste.length; zeigen(); };
+    }
+    zeigen();
+    sek.hidden = false;
+  })();
+  </script>
 </body>
 </html>
