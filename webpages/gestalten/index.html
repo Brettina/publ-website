@@ -131,12 +131,19 @@
     .gs-fl.drop-ziel{ outline: 3px solid #C5A04A; outline-offset: -3px; }
     .gs-fl.drop-ziel::after{ content: "Hier ablegen"; position: absolute; inset: 0; display: grid; place-items: center; z-index: 4;
       background: rgba(197,160,74,.28); color: #3a2a12; font-weight: 700; font-size: clamp(11px, 5cqw, 20px); pointer-events: none; }
-    /* Loeschsymbol oben rechts am Foto: beim Darueberfahren, auf Touch-Geraeten am ausgewaehlten Foto */
-    .gs-weg{ position: absolute; z-index: 3; width: 24px; height: 24px; margin: -12px 0 0 -12px; display: none; place-items: center;
-      padding: 0; border: 1.5px solid #fff; border-radius: 50%; background: #8c2f3e; color: #fff; cursor: pointer; }
-    .gs-weg svg{ width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-    .gs-o.bild:hover + .gs-weg, .gs-weg:hover, .gs-o.bild.gew + .gs-weg{ display: grid; }
-    .gs-szene.am-drehen .gs-weg{ display: none !important; }
+    /* Knoepfe am Foto: entfernen, Groesse, drehen, Ebene. Beim Darueberfahren bzw. am ausgewaehlten Foto */
+    .gs-knoepfe{ position: absolute; inset: 0; pointer-events: none; z-index: 3; display: none; }
+    .gs-o.bild:hover + .gs-knoepfe, .gs-knoepfe:hover, .gs-o.bild.gew + .gs-knoepfe{ display: block; }
+    .gs-szene.am-drehen .gs-knoepfe{ display: none !important; }
+    .gs-knoepfe > *{ position: absolute; pointer-events: auto; transform: translate(-50%, -50%); }
+    .gs-kb{ width: 24px; height: 24px; display: grid; place-items: center; padding: 0; border: 1.5px solid #fff; border-radius: 50%;
+      background: #3a2a18; color: #fff; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.5); touch-action: none; }
+    .gs-kb svg{ width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .gs-kb[data-knopf="weg"]{ background: #8c2f3e; }
+    .gs-kb[data-knopf="groesse"]{ cursor: nwse-resize; background: #C5A04A; color: #2a1d12; }
+    .gs-kb[data-knopf="drehen"]{ cursor: grab; }
+    .gs-ebene{ display: flex; gap: 3px; transform: translate(-25%, -50%); }
+    @media (pointer: coarse){ .gs-kb{ width: 30px; height: 30px; } }
     .gs-griff{ position: absolute; right: -9px; bottom: -9px; width: 16px; height: 16px; border-radius: 50%;
       background: #C5A04A; border: 2px solid #fff; cursor: nwse-resize; }
 
@@ -221,7 +228,7 @@
       <ul>
         <li>Buch drehen: mit Maus oder Finger ziehen.</li>
         <li>Bearbeiten: Werkzeug wählen, das Buch dreht sich gerade.</li>
-        <li>Fotos auf Umschlag oder Seite ziehen und dort verschieben. Entfernen: über das Foto fahren und das × oben rechts klicken. Text, Stift und Kalender frei setzen.</li>
+        <li>Fotos auf Umschlag oder Seite ziehen und dort verschieben. Am Foto (beim Darüberfahren): × entfernen, Griff unten rechts für die Größe, Pfeil oben zum Drehen, unten links nach vorne oder hinten. Text, Stift und Kalender frei setzen.</li>
         <li>Schere: schneidet, was vor Ihnen liegt. Zugeklappt den Umschlag, aufgeklappt diese oder alle Seiten, sonst das ausgewählte Foto. Freihand, Form, Buchstaben oder Muster; Form behalten oder ausschneiden. Zurücksetzen jederzeit.</li>
         <li>Material und Bindung: Symbole in der Werkzeugleiste. Zugeklappt wählen Sie das Umschlagmaterial, aufgeschlagen das Papier. Eigene Bindung mit Beschreibung möglich.</li>
         <li>Seiten mit + und − hinten anfügen oder entfernen. Rückgängig: Pfeil in der Werkzeugleiste oder Strg+Z.</li>
@@ -572,7 +579,7 @@
       }
       const pos = `left:${o.x * 100}%; top:${o.y * 100}%;`;
       if (o.t === "bild") {
-        e = el("img", { class: "gs-o bild", alt: "", draggable: "false", style: `${pos} width:${o.w * 100}%; aspect-ratio:${o.ar};` });
+        e = el("img", { class: "gs-o bild", alt: "", draggable: "false", style: `${pos} width:${o.w * 100}%; aspect-ratio:${o.ar}; transform: translate(-50%, -50%) rotate(${o.rot || 0}deg);` });
         bildUrl(o.id).then(u => { if (u) e.src = u; });
         if (o.schnitt) maskeSetzen(e, o.schnitt, 1000 / o.ar, false);
       } else if (o.t === "text") {
@@ -586,23 +593,38 @@
       return e;
     }
 
+    // Knoepfe an den (gedrehten) Ecken eines Fotos; Rechnung in Einheiten der Flaechenbreite
+    const SYMBOLE = {
+      weg: '<path d="M6 6l12 12M18 6L6 18"/>',
+      groesse: '<path d="M9 20H4v-5M15 4h5v5M4 20l7-7M20 4l-7 7"/>',
+      drehen: '<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/>',
+      vor: '<path d="M12 19V5M6 11l6-6 6 6"/>',
+      zurueck: '<path d="M12 5v14M6 13l6 6 6-6"/>'
+    };
+    function bildKnoepfe(o, i, v) {
+      const rad = (o.rot || 0) * Math.PI / 180, hw = o.w / 2, hh = o.w / o.ar / 2, cx = o.x, cy = o.y / v;
+      const innen = n => Math.min(96, Math.max(4, n));   // Knoepfe bleiben auf der Flaeche sichtbar, auch bei grossen Fotos
+      const an = (dx, dy) => `left:${innen((cx + dx * Math.cos(rad) - dy * Math.sin(rad)) * 100)}%; top:${innen((cy + dx * Math.sin(rad) + dy * Math.cos(rad)) * v * 100)}%;`;
+      const kb = (knopf, titel, stil) => { const b = el("button", { type: "button", class: "gs-kb", "data-knopf": knopf, title: titel, "aria-label": titel, style: stil });
+        b.innerHTML = `<svg viewBox="0 0 24 24">${SYMBOLE[knopf]}</svg>`; return b; };
+      return el("div", { class: "gs-knoepfe", "data-i": i }, [
+        kb("weg", "Foto entfernen", an(hw, -hh)),
+        kb("groesse", "Größer oder kleiner ziehen", an(hw, hh)),
+        kb("drehen", "Foto drehen", an(0, -hh - 0.05)),
+        el("div", { class: "gs-ebene", style: an(-hw, hh) }, [kb("vor", "Nach vorne", ""), kb("zurueck", "Nach hinten", "")])
+      ]);
+    }
+
     function flaecheEl(f, klasse, seitenVerh, extra = {}) {
       const e = el("div", { class: "gs-fl " + klasse, "data-f": f, ...extra });
       liste(f).forEach((o, i) => {
         e.append(elementEl(o, f, i, seitenVerh));
-        if (o.t === "bild") e.append(el("button", { type: "button", class: "gs-weg", "data-weg": i, title: "Foto entfernen", "aria-label": "Foto entfernen",
-          style: `left:${(o.x + o.w / 2) * 100}%; top:${(o.y - o.w / o.ar * seitenVerh / 2) * 100}%;` }));
+        if (o.t === "bild") e.append(bildKnoepfe(o, i, seitenVerh));
       });
-      e.querySelectorAll(".gs-weg").forEach(k => { k.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'; });
       if (!liste(f).length) {
         const ab = el("div", { class: "gs-ablage", "aria-hidden": "true" }, [el("span", { text: "Fotos hierher ziehen" }), el("small", { text: "oder klicken" })]);
         ab.insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>');
         e.append(ab);
-      }
-      // Groessengriff fuer Fotos liegt auf der Flaeche, damit er nicht mit dem Bild abgeschnitten wird
-      if (sel && sel.f === f) {
-        const o = liste(f)[sel.i];
-        if (o && o.t === "bild") e.append(el("span", { class: "gs-griff", "data-bildgriff": "1", style: `left:calc(${(o.x + o.w / 2) * 100}% - 8px); top:calc(${o.y * 100}% + ${o.w / o.ar / 2 * 100 * seitenVerh}% - 8px); right:auto; bottom:auto;` }));
       }
       return e;
     }
@@ -960,10 +982,24 @@
     });
     szene.addEventListener("pointerdown", e => {
       if (e.target.isContentEditable) return;
-      const weg = e.target.closest(".gs-weg");
-      if (weg) {   // Foto ueber das Loeschsymbol entfernen (Rueckgaengig holt es zurueck)
+      const kb = e.target.closest(".gs-kb[data-knopf]");
+      if (kb) {   // Knoepfe am Foto wirken in jedem Werkzeug
         e.preventDefault(); e.stopPropagation();
-        sel = { f: weg.closest(".gs-fl").dataset.f, i: Number(weg.dataset.weg) }; loeschen(); return;
+        const f = kb.closest(".gs-fl").dataset.f, i = Number(kb.closest(".gs-knoepfe").dataset.i), knopf = kb.dataset.knopf, l = liste(f);
+        sel = { f, i }; aktiv = f;
+        if (knopf === "weg") { loeschen(); return; }
+        if (knopf === "vor" || knopf === "zurueck") {
+          const j = knopf === "vor" ? Math.min(l.length - 1, i + 1) : Math.max(0, i - 1);
+          l.splice(j, 0, l.splice(i, 1)[0]); sel.i = j; speichern(); zeichnen(); return;
+        }
+        if (!istGerade()) sofortGerade();
+        zeichnen();
+        const fl = szene.querySelector(`.gs-fl[data-f="${f}"]`), r = fl.getBoundingClientRect(), o = l[i];
+        const mx = r.left + o.x * r.width, my = r.top + o.y * r.height;
+        zug = knopf === "groesse"
+          ? { art: "bildgroesse", o, mx, my, d0: Math.hypot(e.clientX - mx, e.clientY - my) || 1, w0: o.w }
+          : { art: "bilddrehen", o, mx, my, a0: Math.atan2(e.clientY - my, e.clientX - mx), rot0: o.rot || 0 };
+        pointerFangen(e); return;
       }
       let flEl = e.target.closest(".gs-fl[data-f]");
       // Im Drehen-Werkzeug dreht Ziehen immer das Buch, auch ueber Fotos (Ansicht von der Seite)
@@ -1023,6 +1059,18 @@
     });
     szene.addEventListener("pointermove", e => {
       if (!zug) return;
+      if (zug.art === "bildgroesse") {
+        zug.o.w = Math.min(3, Math.max(0.04, zug.w0 * Math.hypot(e.clientX - zug.mx, e.clientY - zug.my) / zug.d0));
+        zeichnenBuch(); return;
+      }
+      if (zug.art === "bilddrehen") {
+        let w = zug.rot0 + (Math.atan2(e.clientY - zug.my, e.clientX - zug.mx) - zug.a0) * 180 / Math.PI;
+        w = ((w % 360) + 360) % 360;
+        const naechste = Math.round(w / 90) * 90;
+        if (Math.abs(w - naechste) < 4) w = naechste % 360;   // leichtes Einrasten bei 0, 90, 180, 270 Grad
+        zug.o.rot = Math.round(w * 10) / 10;
+        zeichnenBuch(); return;
+      }
       if (zug.art === "drehen") {
         ry = zug.ry + (e.clientX - zug.x) * 0.45;
         rx = Math.max(-88, Math.min(88, zug.rx - (e.clientY - zug.y) * 0.35));
@@ -1132,12 +1180,15 @@
           const blob = await db("bilder", "get", o.id); if (!blob) continue;
           const bm = await createImageBitmap(blob);
           const w = o.w * W, h = w / o.ar;
+          let quelle = bm;
           if (o.schnitt) {
             const t = document.createElement("canvas"); t.width = Math.round(w); t.height = Math.round(h);
             const tc = t.getContext("2d"); tc.drawImage(bm, 0, 0, t.width, t.height);
             tc.globalCompositeOperation = "destination-in"; tc.drawImage(await maskeLaden(o.schnitt, 1000 / o.ar, false), 0, 0, t.width, t.height);
-            ctx.drawImage(t, o.x * W - w / 2, o.y * H - h / 2, w, h);
-          } else ctx.drawImage(bm, o.x * W - w / 2, o.y * H - h / 2, w, h);
+            quelle = t;
+          }
+          ctx.save(); ctx.translate(o.x * W, o.y * H); ctx.rotate((o.rot || 0) * Math.PI / 180);
+          ctx.drawImage(quelle, -w / 2, -h / 2, w, h); ctx.restore();
           bm.close();
         } else if (o.t === "text") {
           const px = o.gr * H, zeilen = o.text.split("\n");

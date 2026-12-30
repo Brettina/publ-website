@@ -3377,8 +3377,11 @@ vorgegebene Seitenaufteilung.
   Positionen“, Umschlag und Inhalt sind ausgeklappt und einzeln zuklappbar.
 - Handy (≤ 520 px): Werkzeugleiste waagrecht über dem Buch, Buch größer,
   Preisfeld kompakt; Auswahlfenster unter der Leiste.
-- Fotos entfernen: beim Darüberfahren ein × oben rechts am Foto (auf
-  Touch-Geräten am ausgewählten Foto); Rückgängig holt es zurück.
+- Knöpfe am Foto (beim Darüberfahren, auf Touch-Geräten am ausgewählten
+  Foto): × entfernen, Griff unten rechts für die Größe (Seitenverhältnis
+  bleibt), Pfeil über der Mitte zum Drehen (`o.rot`, rastet bei 0/90/180/270°
+  ein), unten links eine Ebene nach vorne oder hinten. Die Knöpfe bleiben
+  innerhalb der Fläche. Drehung auch im Druckbild; Rückgängig wie überall.
 - Erklärung nur im Infofenster (i hinter „Gestalten“).
 - Entwurf im Browser (IndexedDB „gestalten“), höchstens 2 GB Fotos.
 - Senden: Beim Senden werden alle Flächen in 300 dpi gerendert (gleiche
