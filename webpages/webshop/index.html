@@ -1625,6 +1625,10 @@ body{
           <textarea id="co-notes" name="notes" rows="2" placeholder="Sonderwünsche, Alternativen, etc."></textarea>
         </div>
 
+        <div class="field checkbox" id="co-ebook-wrap" style="display:none;">
+          <input id="co-ebook-zustimmung" name="ebook_zustimmung" type="checkbox" />
+          <label for="co-ebook-zustimmung">E-Book: Ich stimme ausdrücklich zu, dass Sie mit der Lieferung vor Ablauf der Widerrufsfrist beginnen. Mir ist bekannt, dass ich durch meine Zustimmung mit Beginn der Lieferung mein Widerrufsrecht verliere (siehe <a href="/regulation/withdrawal/">Widerrufsbelehrung</a>). Ohne Zustimmung bleibt Ihr Widerrufsrecht bestehen.</label>
+        </div>
         <p class="fineprint">
           Alle Preise inkl. der gesetzlichen Mehrwertsteuer, ggf. zzgl. Versand-/Abholkosten nach Absprache.
         </p>
@@ -2410,6 +2414,8 @@ body{
       if (goodyWrap) goodyWrap.style.display = cartTotalQty() >= 2 ? "" : "none";
 
       if (buyBtn) buyBtn.setAttribute("aria-disabled", String(!ok));
+      const ebookWrap = document.getElementById("co-ebook-wrap");
+      if (ebookWrap) ebookWrap.style.display = cart.some(x => x.zustand === "ebook") ? "" : "none";
 
       if (!ok) {
         if (buyHint) buyHint.textContent = "";
@@ -2456,6 +2462,7 @@ function buildZustandOptions(p, sprache) {
   (d.gebrauchtOptionen || []).forEach(g => {
     options.push({ value: `gebraucht:${g.index}`, label: `Gebraucht – ${formatEUR(g.preis)}`, preis: g.preis, vorher: g.vorher });
   });
+  if (d.ebook) options.push({ value: "ebook", label: `E-Book – ${formatEUR(d.ebook.preis)}`, preis: d.ebook.preis, vorher: d.ebook.vorher });
   return options;
 }
 
@@ -2493,7 +2500,7 @@ function coverAufpreisFuer(p, art) {
 // is no second place that re-derives the same numbers a different way.
 function resolveModalSelection(p) {
   const isBook = p.category === "books";
-  const variant = modalVariant?.value || "Print";
+  let variant = modalVariant?.value || "Print";
 
   const spracheListe = Array.isArray(p.sprachen) && p.sprachen.length ? p.sprachen : ["Deutsch"];
   const sprache = spracheListe.length > 1 ? (modalSprache?.value || spracheListe[0]) : spracheListe[0];
@@ -2502,6 +2509,8 @@ function resolveModalSelection(p) {
   const zustandOptions = isBook ? buildZustandOptions(p, sprache) : [];
   const zustandValue = (isBook && modalZustand) ? (modalZustand.value || "regulaer") : "regulaer";
   const zustandOption = zustandOptions.find(o => o.value === zustandValue) || null;
+  const istEbook = zustandValue === "ebook";
+  if (istEbook) variant = "E-Book";   // E-Book: kein Druck, also keine Geschenk- oder Cover-Zusaetze (unten)
 
   const basePrice = zustandOption?.neuPreis ?? (isBook ? (p.sprachenData?.[sprache]?.neuPreis ?? getVariantPrice(p, variant)) : getVariantPrice(p, variant));
   const usesZustandPreis = !!zustandOption && zustandOption.preis != null;
@@ -2518,9 +2527,9 @@ function resolveModalSelection(p) {
   // kein Rabatt).
   // "geschenk" = Farbschnitt mit Personalisierung (Feldname historisch);
   // die Geschenkverpackung ist seit 23.12.2026 eine eigene Option
-  const verpackung = isBook && !!modalVerpackung?.checked;
+  const verpackung = isBook && !istEbook && !!modalVerpackung?.checked;
   const verpackungAufpreis = verpackung ? (geschenkverpackung.preis || 0) : 0;
-  const geschenk = isBook && !!modalGeschenk?.checked;
+  const geschenk = isBook && !istEbook && !!modalGeschenk?.checked;
   const geschenkAufpreis = geschenk ? (farbschnitt.preis || 0) : 0;
   const farbschnittHintergrund = geschenk ? (modalFarbschnittHintergrund?.value || "") : "";
   const farbschnittSchrift = geschenk ? (modalFarbschnittSchrift?.value || "") : "";
@@ -2542,7 +2551,7 @@ function resolveModalSelection(p) {
   // unabhängiger Block, analog zu Farbschnitt/Holzschmuck. Jedes Cover
   // ist immer personalisiert (eigenes Design/eigene Vorstellung), kein
   // zusätzlicher Haken dafür nötig. Aufpreis siehe coverAufpreisFuer.
-  const coverAdd = isBook && !!modalCoverAdd?.checked;
+  const coverAdd = isBook && !istEbook && !!modalCoverAdd?.checked;
   const coverArt = coverAdd ? (modalCoverArt?.value || coverZugabe.arten[0] || "") : "";
   const coverAufpreis = coverAdd ? coverAufpreisFuer(p, coverArt) : 0;
 
@@ -2618,6 +2627,10 @@ function renderModalPriceForVariant(p) {
       modalZustandInfo.style.display = "";
       modalZustandInfo.textContent =
         "Werkstattexemplare sind Experimente oder frühere Versionen, vollständig lesbar, aber prototypisch umgesetzt. Rechtlich handelt es sich um ein Mängelexemplar, weshalb der Preis hier variieren kann.";
+    } else if (sel.zustandValue === "ebook") {
+      modalZustandInfo.style.display = "";
+      modalZustandInfo.textContent =
+        "Das E-Book erhalten Sie nach meiner Bestätigung per E-Mail. Geschenkverpackung, Farbschnitt und eigenes Cover gibt es nur für gedruckte Bücher.";
     } else if (sel.zustandValue.startsWith("gebraucht")) {
       modalZustandInfo.style.display = "";
       modalZustandInfo.textContent =
@@ -2664,9 +2677,16 @@ function renderModalPriceForVariant(p) {
   if (modalCoverPersonalisiertHinweis) {
     modalCoverPersonalisiertHinweis.style.display = (sel.isCoverProdukt || sel.coverAdd) ? "" : "none";
   }
-  // Eigenes Cover gibt es nicht zum Werkstattexemplar
+  // E-Book: keine gedruckten Zusaetze anbieten
+  if (p.category === "books") {
+    const eb = sel.zustandValue === "ebook";
+    if (modalVerpackungWrap) modalVerpackungWrap.style.display = eb ? "none" : "";
+    if (modalGeschenkWrap) modalGeschenkWrap.style.display = eb ? "none" : "";
+    if (eb && modalGeschenkFields) modalGeschenkFields.style.display = "none";
+  }
+  // Eigenes Cover gibt es nicht zum Werkstattexemplar und nicht zum E-Book
   if (modalCoverWrap && p.category === "books") {
-    const werkstatt = sel.zustandValue === "werkstatt";
+    const werkstatt = sel.zustandValue === "werkstatt" || sel.zustandValue === "ebook";
     modalCoverWrap.style.display = werkstatt ? "none" : "";
     if (werkstatt && modalCoverAdd?.checked) {
       modalCoverAdd.checked = false;
@@ -3225,6 +3245,13 @@ function openProductModal(p, opts = {}) {
       // customer uses on their own later, same as an IBAN would be. Only
       // added as text here, nothing calls out to SumUp. See
       // DOCUMENTATION.md "Rechtsstatus des Webshops".
+      if (cart.some(x => x.zustand === "ebook")) {
+        const zustimmung = !!document.getElementById("co-ebook-zustimmung")?.checked;
+        bodyLines.push("", "E-BOOK",
+          zustimmung
+            ? "Ich stimme ausdrücklich zu, dass Sie mit der Lieferung des E-Books vor Ablauf der Widerrufsfrist beginnen, und weiß, dass ich dadurch mit Beginn der Lieferung mein Widerrufsrecht verliere."
+            : "Keine Zustimmung zur vorzeitigen Lieferung (das Widerrufsrecht bleibt bestehen).");
+      }
       if (payment.startsWith("SumUp")) {
         bodyLines.push(
           "Bitte erst nach Ihrer Bestätigung des Gesamtbetrags inkl. Versand zahlen. Der Link fragt den Betrag ab; dort den bestätigten Gesamtbetrag eingeben:",
@@ -3574,7 +3601,7 @@ async function loadBooksFromWorkIndex() {
     //   "Deutsch": { "neu": {anzahl, preis, bis, danach, ende},
     //                "werkstatt": {...}, "gebraucht": [{...}, ...],
     //                "digital": {...} }
-    // "digital" ist nur vorgesehen, Buecher bekommen keine E-Book-Variante
+    // "digital" = E-Book, seit 30.12.2026 als Zustand "ebook" bestellbar (Anzahl leer = unbegrenzt)
     // (siehe DOCUMENTATION.md). Eine Fassung ohne Preis wird nicht angeboten.
     // "danach" ist eine dauerhafte Neufestsetzung des gebundenen Preises,
     // keine befristete Aktion (DOCUMENTATION.md "Buchpreisbindung").
@@ -3604,7 +3631,11 @@ async function loadBooksFromWorkIndex() {
         .map((g, index) => ({ index, ...(fassung(g) || { anzahl: 0, preis: null }) }))
         .filter(g => g.preis != null && g.anzahl > 0);
       const gebrauchtGesamtVorrat = gebrauchtOptionen.reduce((sum, g) => sum + g.anzahl, 0);
+      // E-Book (seit 30.12.2026 bestellbar): "digital" mit Preis; Anzahl leer = unbegrenzt
+      const dig = fassung(spr.digital);
+      const ebook = dig && dig.preis != null && (dig.anzahl == null || dig.anzahl > 0) ? { preis: dig.preis, vorher: dig.vorher } : null;
       return {
+        ebook,
         bestand: { regulaer: regulaerVorrat, werkstatt: werkstattVorrat, gebraucht: gebrauchtGesamtVorrat },
         mangelexemplar,
         gebrauchtOptionen,
@@ -3621,7 +3652,7 @@ async function loadBooksFromWorkIndex() {
     // Buch ganz weg, wenn keine Fassung mehr einen Preis hat (alle "ende" vorbei)
     if (w.category === "books" && !sprachen.some(s => {
       const d = sprachenData[s];
-      return d.neuPreis != null || d.mangelexemplar || d.gebrauchtOptionen.length;
+      return d.neuPreis != null || d.mangelexemplar || d.gebrauchtOptionen.length || d.ebook;
     }) && sprachen.some(s => sprachenRaw[s]?.neu || sprachenRaw[s]?.werkstatt)) return null;
 
     // Was: hidden entirely if unavailable. Now shown, but flagged
@@ -3646,7 +3677,7 @@ async function loadBooksFromWorkIndex() {
     const anyBestandTracked = w.category === "books" && sprachen.some(s => !!sprachenData[s]?.bestand);
     const totalVorrat = sprachen.reduce((sum, s) => {
       const d = sprachenData[s];
-      return sum + d.regulaerVorrat + d.werkstattVorrat + d.gebrauchtGesamtVorrat;
+      return sum + d.regulaerVorrat + d.werkstattVorrat + d.gebrauchtGesamtVorrat + (d.ebook ? 1 : 0);
     }, 0);
     const anyRegulaerVorrat = sprachen.some(s => sprachenData[s].regulaerVorrat > 0);
     const isAvailable = anyBestandTracked ? anyRegulaerVorrat : isAvailableFromMeta(meta);
@@ -3688,11 +3719,10 @@ if (Array.isArray(meta.variants) && meta.variants.length) {
 } else {
   variants = [];
   if (pricePrint != null) { variants.push("Print"); priceByVariant.Print = pricePrint; }
-  // Books never get an "E-Book" variant, full stop — explicit, permanent
-  // decision, not just "hidden in the UI": there will never be ebooks for
-  // books on this site, only Print/Werkstattexemplar/Gebraucht (see the
-  // Zustand system below). A stray "price-digital" in a book's meta.json
-  // must not silently resurrect an E-Book option.
+  // Books get no "E-Book" VARIANT here: since 30.12.2026 the e-book of a book
+  // is a Zustand option ("ebook", from sprachen.<Sprache>.digital, see
+  // buildSprachBestand/buildZustandOptions). A stray "price-digital" in a
+  // book's meta.json still must not add a second E-Book option.
   if (w.category !== "books" && priceDigital != null) { variants.push("E-Book"); priceByVariant["E-Book"] = priceDigital; }
 }
 
@@ -3707,6 +3737,7 @@ const availablePrices = (w.category === "books")
   ? Object.values(sprachenData).flatMap(d => [
       (!d.bestand || d.bestand.regulaer > 0) ? (d.neuPreis ?? pricePrint) : null,
       d.mangelexemplar?.preis,
+      d.ebook?.preis,
       ...(d.gebrauchtOptionen || []).map(g => g.preis)
     ]).filter(x => x != null)
   : variants.map(v => priceByVariant[v]).filter(x => x != null);

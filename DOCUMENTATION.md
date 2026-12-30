@@ -3270,8 +3270,14 @@ Gilt für Bücher und ersetzt die früheren Felder `price-print`,
 - Der Neupreis darf je Sprache abweichen.
 - Die Regeln „Autorenpreis + MwSt. + 3 €“ (Werkstatt) und
   „Überlassungspreis + 2 €“ (gebraucht) sind entfallen.
-- `digital` ist nur vorgesehen; Bücher bekommen weiter keine
-  E-Book-Variante.
+- `digital` = E-Book, seit 30.12.2026 bestellbar (Wunsch von Bettina): erscheint
+  unter „Zustand“ als „E-Book – <Preis>“, wenn ein Preis gesetzt ist und die
+  Anzahl leer (unbegrenzt) oder größer 0 ist. Beim E-Book keine
+  Geschenkverpackung, kein Farbschnitt, kein eigenes Cover. 7 % MwSt. und
+  Buchpreisbindung wie beim gedruckten Buch. Im Anfrageformular erscheint
+  dann ein freiwilliges Häkchen zur Zustimmung, vor Ablauf der Widerrufsfrist
+  zu liefern (Wortlaut nach der Widerrufsbelehrung); die Mail nennt Zustimmung
+  oder „Widerrufsrecht bleibt bestehen“. Bisher nur bei „Wem gehörst du?“.
 - Rabatte gehören weiter nur in die `sales`-Liste von `products.json`.
 
 ### Fehlende Funktionen und Fehlerseite
