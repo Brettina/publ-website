@@ -258,6 +258,30 @@
     },
     {
       "type": "work",
+      "category": "books",
+      "slug": "wem-gehoerst-du",
+      "title": "Wem gehörst du?",
+      "published": "2026-12-31",
+      "updated": "2026-12-28",
+      "eigenanteil": "Lektorat, Umschlaggestaltung und Satz",
+      "hidden": false,
+      "tags": [
+        "libertarian",
+        "politics",
+        "publishing",
+        "book"
+      ],
+      "excerpt": "Was Eigentum bedeutet, was das mit Freiheit zu tun hat und worüber Philosophen heute noch immer streiten.",
+      "description": "",
+      "images": [
+        "/assets/work/books/wem-gehoerst-du/cover.png"
+      ],
+      "cover": "/assets/work/books/wem-gehoerst-du/cover.png",
+      "contentUrl": "/assets/work/books/wem-gehoerst-du/article.html",
+      "metaUrl": "/assets/work/books/wem-gehoerst-du/meta.json"
+    },
+    {
+      "type": "work",
       "category": "events",
       "slug": "julius-faucher-medaille",
       "title": "Artikel im EF-Magazin: Schuld und Unschuld der Boomer - von mir",
