@@ -49,50 +49,6 @@
     {
       "type": "work",
       "category": "articles",
-      "slug": "ef-konferenz-2026",
-      "title": "Der Samstag Vormittag der EF-Konferenz",
-      "published": "2026-01-19",
-      "updated": "2026-01-19",
-      "eigenanteil": "",
-      "hidden": false,
-      "tags": [
-        "politics",
-        "libertarian",
-        "article"
-      ],
-      "excerpt": "Eindrücke vom Samstagvormittag der EF-Konferenz: Vorträge über Wahrheit, Medienmacht und die libertäre Bewegung.",
-      "description": "",
-      "images": [
-        "/assets/work/articles/ef-konferenz-2026/ef.jpg"
-      ],
-      "cover": "/assets/work/articles/ef-konferenz-2026/ef.jpg",
-      "contentUrl": "/assets/work/articles/ef-konferenz-2026/article.html",
-      "metaUrl": "/assets/work/articles/ef-konferenz-2026/meta.json"
-    },
-    {
-      "type": "work",
-      "category": "articles",
-      "slug": "ef-konferenz-2026-nachtrag",
-      "title": "Wir gewinnen die Julius-Faucher-Medaille – und mischen die libertäre Landschaft auf",
-      "published": "2026-01-19",
-      "updated": "2026-01-19",
-      "eigenanteil": "",
-      "hidden": false,
-      "tags": [
-        "politics",
-        "libertarian",
-        "article"
-      ],
-      "excerpt": "Rückblick auf die EF-Konferenz und die Verleihung der Julius-Faucher-Medaille für den Boomer-Artikel.",
-      "description": "",
-      "images": [],
-      "cover": "",
-      "contentUrl": "/assets/work/articles/ef-konferenz-2026-nachtrag/article.html",
-      "metaUrl": "/assets/work/articles/ef-konferenz-2026-nachtrag/meta.json"
-    },
-    {
-      "type": "work",
-      "category": "articles",
       "slug": "lebensraum",
       "title": "Neuer Lebensraum im Osten",
       "published": "2023-02-18",

@@ -14,6 +14,9 @@
     "book",
     "translation"
   ],
+  "bewertungen": [
+    {"quelle": "Amazon", "titel": "Ein Lichtstrahl seiner Liebe", "original": false, "sterne": 4.6, "anzahl": 12, "stand": "Dezember 2026"}
+  ],
   "sprachen": {
     "Deutsch": {
       "neu": { "anzahl": 20, "preis": 18.95, "bis": "2026-12-24", "danach": 18.95, "ende": "2028-03-18" },

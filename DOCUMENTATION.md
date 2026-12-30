@@ -3549,6 +3549,14 @@ erschienenen Buch mit Tag `politics`). Die Artikel stehen am Ende als
 persönliche Sicht wiedergeben und nicht das Verlagsprogramm sind. Auf der
 Startseite ist die Julius-Faucher-Medaille aus den Fakten zur Verlegerin
 entfernt; das Gendern-Zitat bleibt.
+Bewertungen stehen seit 30.12.2026 als Feld `bewertungen` in der meta.json
+des Buches (`quelle`, `titel`, `original`, `sterne`, `anzahl`, `stand`); der
+Webshop zeigt sie unter dem Klappentext, llms.txt liest dieselben Daten. Bei
+neuen Zahlen nur dort ändern. Die Startseite nennt beim Kalender die Messen
+2026 als festen Text (für Suchmaschinen), bei neuen Messen dort ergänzen.
+Von den Artikeln zu eigentümlich frei ist nur der Boomer-Essay
+(`events/julius-faucher-medaille`) geblieben; die Konferenz-Eindrücke und der
+Medaillen-Nachtrag wurden am 30.12.2026 auf Wunsch gelöscht.
 Ergänzt (30.12.2026): Buchprojekte seit 2024 (Mitarbeit an „Ein Lichtstrahl
 seiner Liebe“, englische Übersetzung 2025), internationale Autoren (USA, China), Rezniks Werdegang
 und Amazon-Bewertungen (Face Reading Secrets 4,7/43, Taming the Debater

@@ -53,10 +53,11 @@ export async function generateKiIndex() {
     const b = (authors[i].works && authors[i].works.books) || [];
     if (b.length && !b.some(s => sichtbareBuecher.has(s))) authors.splice(i, 1);
   }
-  const bookAuthors = Object.fromEntries(await Promise.all(books.map(async b => {
-    const meta = await readJson(`assets/work/books/${b.slug}/meta.json`, {});
-    return [b.slug, meta.author || ""];
-  })));
+  const bookMetas = Object.fromEntries(await Promise.all(books.map(async b => [b.slug, await readJson(`assets/work/books/${b.slug}/meta.json`, {})])));
+  const bookAuthors = Object.fromEntries(books.map(b => [b.slug, bookMetas[b.slug].author || ""]));
+  // Bewertungen aus meta.json "bewertungen" (dieselben Daten wie im Webshop)
+  const bewertungen = books.flatMap(b => (bookMetas[b.slug].bewertungen || []).map(x =>
+    `„${x.titel}“${x.original ? `, das englische Original von „${b.title}“,` : ""} ${String(x.sterne).replace(".", ",")} von 5 Sternen bei ${x.quelle} (${x.anzahl} Bewertungen, Stand ${x.stand})`));
 
   const blog = await readJson("assets/work/blog/blog-index.json", { items: [] });
   const beitraege = (blog.items || []).filter(x => x.sourceCategory === "articles" || x.sourceCategory === "events");
@@ -84,10 +85,7 @@ export async function generateKiIndex() {
     "Bettina Lohr arbeitet seit 2024 an Buchprojekten: An „Ein Lichtstrahl seiner Liebe“ von Angela Jung (Oktober 2024) hat sie mitgewirkt, die englische Ausgabe „A Ray of Light from His Love“ (2025) ist eine Übersetzung von publish-Lohr. " +
     "Die Autoren kommen unter anderem aus den USA und aus China; mehrere Titel sind Übersetzungen, darunter die Bücher des Psychotherapeuten Peter S. Reznik " +
     "(über 45 Jahre Praxis in der ehemaligen UdSSR, in Israel, Frankreich und den USA) und der chinesische Klassiker „Die Saga der drei Reiche“." +
-    // Amazon-Bewertungen laut Screenshots von Bettina (30.12.2026); bei Aenderung Zahlen und Stand anpassen
-    " Amazon-Bewertungen (Stand Dezember 2026): „Face Reading Secrets for Successful Relationships“, das englische Original von „Morphologische Geheimnisse von erfolgreichen Beziehungen“, 4,7 von 5 Sternen bei 43 Bewertungen; " +
-    "„Taming the Debater Within“, das englische Original von „Den Zweifler in uns zähmen“, 4,8 von 5 Sternen bei 25 Bewertungen; " +
-    "„Ein Lichtstrahl seiner Liebe“ von Angela Jung 4,6 von 5 Sternen bei 12 Bewertungen." +
+    (bewertungen.length ? ` Bewertungen: ${bewertungen.join("; ")}.` : "") +
     (shopArtikel.length ? ` Im Webshop sind neben Büchern auch Werkstatterzeugnisse und eigene Produkte bestellbar: ${shopArtikel.join(", ")}.` : "") +
     " Partner sind Miteinandersein, die Tischlerei Lohr in Jahnsdorf und der Verein Freisassen e.V., mit dem der Verlag Workshops anbietet." +
     " Dazu kommen Dienstleistungen wie Lektorat, Satz, Übersetzung, Druck und Webdesign.", "");

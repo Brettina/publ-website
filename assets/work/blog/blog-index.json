@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T12:29:16.143Z",
+  "generatedAt": "2026-12-30T14:49:17.698Z",
   "items": [
     {
       "slug": "drei-reiche",
@@ -142,36 +142,6 @@
       "contentUrl": "/assets/work/blog/reznik-relationships/article.html",
       "sourceUrl": "/assets/work/books/reznik-relationships/article.html",
       "sourceCategory": "books"
-    },
-    {
-      "slug": "ef-konferenz-2026",
-      "title": "Eindrücke von der EF-Konferenz",
-      "date": "2026-01-19",
-      "excerpt": "Eindrücke vom Samstagvormittag der EF-Konferenz: Vorträge über Wahrheit, Medienmacht und die libertäre Bewegung.",
-      "tags": [
-        "politics",
-        "libertarian",
-        "article"
-      ],
-      "cover": "/assets/work/articles/ef-konferenz-2026/ef.jpg",
-      "contentUrl": "/assets/work/blog/ef-konferenz-2026/article.html",
-      "sourceUrl": "/assets/work/articles/ef-konferenz-2026/article.html",
-      "sourceCategory": "articles"
-    },
-    {
-      "slug": "ef-konferenz-2026-nachtrag",
-      "title": "Wir gewinnen die Julius-Faucher-Medaille – und mischen die libertäre Landschaft auf",
-      "date": "2026-01-19",
-      "excerpt": "Rückblick auf die EF-Konferenz und die Verleihung der Julius-Faucher-Medaille für den Boomer-Artikel.",
-      "tags": [
-        "politics",
-        "libertarian",
-        "article"
-      ],
-      "cover": "",
-      "contentUrl": "/assets/work/blog/ef-konferenz-2026-nachtrag/article.html",
-      "sourceUrl": "/assets/work/articles/ef-konferenz-2026-nachtrag/article.html",
-      "sourceCategory": "articles"
     },
     {
       "slug": "termin-2026-01-16",

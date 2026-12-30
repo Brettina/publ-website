@@ -1398,6 +1398,7 @@ body{
           <!-- KLAPPENTEXT -->
           <p id="modal-klappentext" style="margin:0;"></p>
           <button type="button" class="ws-mehr" id="ws-mehr" hidden aria-expanded="false">Mehr lesen <span aria-hidden="true">▾</span></button>
+          <p id="modal-bewertung" class="fineprint" style="margin:0;" hidden></p>
 
           <p id="modal-material" class="fineprint" style="margin:0; opacity:0.75; font-style:italic;"></p>
           </div>
@@ -2841,6 +2842,18 @@ function openProductModal(p, opts = {}) {
 
   if (modalKlappentext) modalKlappentext.textContent = klappentext;
   wsKlappentextPruefen();
+
+  // Bewertungen aus meta.json ("bewertungen"), mit Quelle, Stand und Hinweis aufs Original
+  const bewertungEl = document.getElementById("modal-bewertung");
+  if (bewertungEl) {
+    const liste = Array.isArray(meta?.bewertungen) ? meta.bewertungen : [];
+    bewertungEl.hidden = !liste.length;
+    bewertungEl.innerHTML = liste.map(b => {
+      const sterne = Number(b.sterne).toLocaleString("de-DE", { minimumFractionDigits: 1 });
+      const wofuer = b.original ? ` für das englische Original „${escapeHtmlAttr(b.titel)}“` : "";
+      return `<span style="color:#C5A04A;" aria-hidden="true">★</span> ${sterne} von 5 Sternen bei ${escapeHtmlAttr(b.quelle)} (${b.anzahl} Bewertungen)${wofuer}, Stand ${escapeHtmlAttr(b.stand)}`;
+    }).join("<br>");
+  }
 
   // Textilkennzeichnung (EU-Verordnung Nr. 1007/2011) — nur bei Produkten
   // mit "material"-Feld (Textil-Merch), Bücher haben keins.
