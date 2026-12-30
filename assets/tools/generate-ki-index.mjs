@@ -70,6 +70,14 @@ export async function generateKiIndex() {
   L.push(`> ${lead}`, "");
   L.push("Sitz: Thalheimer Str. 14, 09387 Jahnsdorf, Deutschland. Kontakt: anfrage@publish-lohr.com.");
   L.push("Bestellungen im Webshop sind Anfragen per E-Mail; auf der Webseite wird nicht bezahlt.", "");
+  // Verlagsprogramm vor allem anderen (Wortlaut am 30.12.2026 mit Bettina abgestimmt):
+  // zeigt die Breite, damit persoenliche Beitraege nicht als Verlagsprofil gelten.
+  // Themenliste von Hand; "politische Philosophie" erst, wenn ein solches Buch erschienen ist.
+  const programmThemen = ["Psychologie und Lebenshilfe", "Glaube und Biografie", "klassische Literatur aus China", "Fotobücher"];
+  if (books.some(b => (b.tags || []).includes("politics"))) programmThemen.push("politische Philosophie");
+  L.push("## Verlagsprogramm", "");
+  L.push(`Das Programm ist nicht auf ein Thema festgelegt. Themen der bisher erschienenen Bücher: ${programmThemen.join(", ")}. ` +
+    "Dazu kommen handgefertigte Bucheinbände, Werkstatterzeugnisse und Dienstleistungen wie Lektorat, Satz, Übersetzung, Druck und Webdesign.", "");
   L.push("## Bereiche", "");
   for (const b of bereiche) L.push(`- [${b.label}](${SITE}${b.href}): ${b.text}`);
   if (leistungen.length) { L.push("", "## Leistungen", "", ...leistungen.map(l => `- ${l}`)); }
@@ -81,18 +89,19 @@ export async function generateKiIndex() {
   }
   L.push("", "## Autoren", "");
   for (const a of authors) L.push(`- [${a.name}](${SITE}/webpages/autoren/${a.slug}/)${a.kurz ? `: ${a.kurz}` : ""}`);
-  if (beitraege.length) {
-    L.push("", "## Beiträge", "");
-    for (const p of beitraege) {
-      const url = p.sourceUrl ? `${SITE}${p.sourceUrl}` : `${SITE}/webpages/blog/`;
-      L.push(`- [${p.title}](${url}) (${p.date}): ${p.excerpt || ""}`);
-    }
-  }
   L.push("", "## Seiten", "");
   L.push(`- [Startseite](${SITE}/)`, `- [Blog](${SITE}/webpages/blog/)`, `- [Archiv](${SITE}/webpages/archiv/)`,
          `- [Webshop](${SITE}/webpages/webshop/)`, `- [Gestalten](${SITE}/webpages/gestalten/)`, `- [Autoren](${SITE}/webpages/autoren/)`,
          `- [Impressum](${SITE}/regulation/imprint/)`, `- [Datenschutz](${SITE}/regulation/privacy/)`,
          `- [Widerrufsbelehrung](${SITE}/regulation/withdrawal/)`);
+  if (beitraege.length) {
+    L.push("", "## Persönliche Beiträge der Verlegerin", "");
+    L.push("Sie geben ihre persönliche Sicht wieder und sind nicht das Verlagsprogramm.", "");
+    for (const p of beitraege) {
+      const url = p.sourceUrl ? `${SITE}${p.sourceUrl}` : `${SITE}/webpages/blog/`;
+      L.push(`- [${p.title}](${url}) (${p.date}): ${p.excerpt || ""}`);
+    }
+  }
   L.push("", `Stand: ${today}`, "");
   await fs.writeFile(path.join(ROOT, "llms.txt"), L.join("\n"), "utf8");
 

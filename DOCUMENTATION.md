@@ -3540,6 +3540,15 @@ gespeichert.
   das Archiv speichert nichts.
 
 ### Dateien für KI-Suchdienste
+Seit 30.12.2026 (mit Bettina abgestimmt, weil KI-Dienste den Verlag als
+„rechts“ einordneten): llms.txt beginnt nach der Einleitung mit
+„Verlagsprogramm“ (nur Tatsachen: nicht auf ein Thema festgelegt, Themen von
+Hand gepflegt in `programmThemen`, „politische Philosophie“ erst mit einem
+erschienenen Buch mit Tag `politics`). Die Artikel stehen am Ende als
+„Persönliche Beiträge der Verlegerin“ mit dem Hinweis, dass sie ihre
+persönliche Sicht wiedergeben und nicht das Verlagsprogramm sind. Auf der
+Startseite ist die Julius-Faucher-Medaille aus den Fakten zur Verlegerin
+entfernt; das Gendern-Zitat bleibt.
 `llms.txt` und `sitemap.xml` erzeugt `assets/tools/generate-ki-index.mjs`
 (läuft am Ende von `generate-blog-feed.mjs` mit). Es liest Bücher, Autoren,
 Beiträge, `BEREICHE`, alle `<div class="leistungs-chips">`-Blöcke und die

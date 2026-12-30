@@ -5,6 +5,10 @@
 Sitz: Thalheimer Str. 14, 09387 Jahnsdorf, Deutschland. Kontakt: anfrage@publish-lohr.com.
 Bestellungen im Webshop sind Anfragen per E-Mail; auf der Webseite wird nicht bezahlt.
 
+## Verlagsprogramm
+
+Das Programm ist nicht auf ein Thema festgelegt. Themen der bisher erschienenen Bücher: Psychologie und Lebenshilfe, Glaube und Biografie, klassische Literatur aus China, Fotobücher. Dazu kommen handgefertigte Bucheinbände, Werkstatterzeugnisse und Dienstleistungen wie Lektorat, Satz, Übersetzung, Druck und Webdesign.
+
 ## Bereiche
 
 - [Bücher](https://publish-lohr.com/webpages/webshop/?bereich=buecher): Geschichten und Wissen.
@@ -37,16 +41,6 @@ Bestellungen im Webshop sind Anfragen per E-Mail; auf der Webseite wird nicht be
 - [Angela Jung](https://publish-lohr.com/webpages/autoren/jung-a/): Pfarrerstochter, examinierte Krankenschwester und Mutter von sechs Kindern; sie schreibt über ihre Erlebnisse mit Gebet und Glauben.
 - [Luo Guanzhong](https://publish-lohr.com/webpages/autoren/guanzhong-l/): Lebte im 14. Jahrhundert in China; ihm wird die Saga der drei Reiche zugeschrieben, der bekannteste historische Roman der chinesischen Literatur.
 
-## Beiträge
-
-- [Agents sind tot, es leben die Agenten!](https://publish-lohr.com/assets/work/articles/agents-sind-tot/article.html) (2026-12-19): Werden Vermittler überflüssig, wenn jeder selbst senden kann? Ein Blick auf die Zahlen.
-- [Warum Romane uns klüger machen könnten als Sachbücher](https://publish-lohr.com/assets/work/articles/romane-machen-klueger/article.html) (2026-09-22): Ein Psychologe empfiehlt in einem aktuellen Video Romane statt Sachbücher zum Abschalten. Was die Forschung zu Belletristik, Empathie und Wortschatz tatsächlich zeigt.
-- [Eindrücke von der EF-Konferenz](https://publish-lohr.com/assets/work/articles/ef-konferenz-2026/article.html) (2026-01-19): Eindrücke vom Samstagvormittag der EF-Konferenz: Vorträge über Wahrheit, Medienmacht und die libertäre Bewegung.
-- [Wir gewinnen die Julius-Faucher-Medaille – und mischen die libertäre Landschaft auf](https://publish-lohr.com/assets/work/articles/ef-konferenz-2026-nachtrag/article.html) (2026-01-19): Rückblick auf die EF-Konferenz und die Verleihung der Julius-Faucher-Medaille für den Boomer-Artikel.
-- [Artikel im EF-Magazin: Schuld und Unschuld der Boomer - von mir](https://publish-lohr.com/assets/work/events/julius-faucher-medaille/article.html) (2025-12-18): Mein libertärer Standpunkt hat überzeugt.
-- [400.000](https://publish-lohr.com/assets/work/articles/400000/article.html) (2023-03-30): Ein kritischer Kommentar zum gescheiterten Berliner Klima-Volksentscheid und zur Reaktion der Grünen auf die Niederlage.
-- [Neuer Lebensraum im Osten](https://publish-lohr.com/assets/work/articles/lebensraum/article.html) (2023-02-18): Ein kritischer Kommentar zur Haltung der Bundesregierung im Ukraine-Krieg und zu deutschen Waffenlieferungen.
-
 ## Seiten
 
 - [Startseite](https://publish-lohr.com/)
@@ -58,5 +52,17 @@ Bestellungen im Webshop sind Anfragen per E-Mail; auf der Webseite wird nicht be
 - [Impressum](https://publish-lohr.com/regulation/imprint/)
 - [Datenschutz](https://publish-lohr.com/regulation/privacy/)
 - [Widerrufsbelehrung](https://publish-lohr.com/regulation/withdrawal/)
+
+## Persönliche Beiträge der Verlegerin
+
+Sie geben ihre persönliche Sicht wieder und sind nicht das Verlagsprogramm.
+
+- [Agents sind tot, es leben die Agenten!](https://publish-lohr.com/assets/work/articles/agents-sind-tot/article.html) (2026-12-19): Werden Vermittler überflüssig, wenn jeder selbst senden kann? Ein Blick auf die Zahlen.
+- [Warum Romane uns klüger machen könnten als Sachbücher](https://publish-lohr.com/assets/work/articles/romane-machen-klueger/article.html) (2026-09-22): Ein Psychologe empfiehlt in einem aktuellen Video Romane statt Sachbücher zum Abschalten. Was die Forschung zu Belletristik, Empathie und Wortschatz tatsächlich zeigt.
+- [Eindrücke von der EF-Konferenz](https://publish-lohr.com/assets/work/articles/ef-konferenz-2026/article.html) (2026-01-19): Eindrücke vom Samstagvormittag der EF-Konferenz: Vorträge über Wahrheit, Medienmacht und die libertäre Bewegung.
+- [Wir gewinnen die Julius-Faucher-Medaille – und mischen die libertäre Landschaft auf](https://publish-lohr.com/assets/work/articles/ef-konferenz-2026-nachtrag/article.html) (2026-01-19): Rückblick auf die EF-Konferenz und die Verleihung der Julius-Faucher-Medaille für den Boomer-Artikel.
+- [Artikel im EF-Magazin: Schuld und Unschuld der Boomer - von mir](https://publish-lohr.com/assets/work/events/julius-faucher-medaille/article.html) (2025-12-18): Mein libertärer Standpunkt hat überzeugt.
+- [400.000](https://publish-lohr.com/assets/work/articles/400000/article.html) (2023-03-30): Ein kritischer Kommentar zum gescheiterten Berliner Klima-Volksentscheid und zur Reaktion der Grünen auf die Niederlage.
+- [Neuer Lebensraum im Osten](https://publish-lohr.com/assets/work/articles/lebensraum/article.html) (2023-02-18): Ein kritischer Kommentar zur Haltung der Bundesregierung im Ukraine-Krieg und zu deutschen Waffenlieferungen.
 
 Stand: 2026-12-30
