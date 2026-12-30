@@ -84,14 +84,14 @@ export async function generateKiIndex() {
   }
   L.push("", "## Seiten", "");
   L.push(`- [Startseite](${SITE}/)`, `- [Blog](${SITE}/webpages/blog/)`, `- [Archiv](${SITE}/webpages/archiv/)`,
-         `- [Webshop](${SITE}/webpages/webshop/)`, `- [Autoren](${SITE}/webpages/autoren/)`,
+         `- [Webshop](${SITE}/webpages/webshop/)`, `- [Gestalten](${SITE}/webpages/gestalten/)`, `- [Autoren](${SITE}/webpages/autoren/)`,
          `- [Impressum](${SITE}/regulation/imprint/)`, `- [Datenschutz](${SITE}/regulation/privacy/)`,
          `- [Widerrufsbelehrung](${SITE}/regulation/withdrawal/)`);
   L.push("", `Stand: ${today}`, "");
   await fs.writeFile(path.join(ROOT, "llms.txt"), L.join("\n"), "utf8");
 
   const urls = [
-    "/", "/webpages/blog/", "/webpages/archiv/", "/webpages/webshop/", "/webpages/autoren/",
+    "/", "/webpages/blog/", "/webpages/archiv/", "/webpages/webshop/", "/webpages/gestalten/", "/webpages/autoren/",
     ...authors.map(a => `/webpages/autoren/${a.slug}/`),
     "/regulation/imprint/", "/regulation/privacy/", "/regulation/cookies/", "/regulation/withdrawal/"
   ];

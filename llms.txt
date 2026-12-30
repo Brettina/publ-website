@@ -53,9 +53,10 @@ Bestellungen im Webshop sind Anfragen per E-Mail; auf der Webseite wird nicht be
 - [Blog](https://publish-lohr.com/webpages/blog/)
 - [Archiv](https://publish-lohr.com/webpages/archiv/)
 - [Webshop](https://publish-lohr.com/webpages/webshop/)
+- [Gestalten](https://publish-lohr.com/webpages/gestalten/)
 - [Autoren](https://publish-lohr.com/webpages/autoren/)
 - [Impressum](https://publish-lohr.com/regulation/imprint/)
 - [Datenschutz](https://publish-lohr.com/regulation/privacy/)
 - [Widerrufsbelehrung](https://publish-lohr.com/regulation/withdrawal/)
 
-Stand: 2026-12-23
+Stand: 2026-12-30

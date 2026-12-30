@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gestalten - publish-Lohr</title>
+  <script src="/assets/site.js" defer></script>
+
+  <meta name="description" content="Fotobuch, Kalender und Buchumschlag selbst gestalten: eigene Fotos, Material, Form, Ecken und Bindung einstellen. Das Projekt bleibt in Ihrem Browser und geht als Datei per E-Mail an den Verlag." />
+  <link rel="stylesheet" href="/assets/styles.css?v=12" />
+  <link rel="icon" href="/img/webicon.png?v=3" type="image/png" />
+  <link rel="apple-touch-icon" href="/img/webicon.png?v=3" />
+  <script src="/assets/saison.js"></script>
+  <meta name="color-scheme" content="light dark" />
+
+  <style>
+    /* Gleiche dunkle Verlagsfarben wie Startseite und Autoren */
+    :root{
+      --bg: #1c110a; --panel: #2b1a10; --text: #F3E7D8; --muted: #d9c3a0;
+      --border: rgba(184,149,85,.45); --shadow: rgba(0,0,0,.45);
+      --accent: #B89555; --accent-2: #A64F67; --gold: #E6CF95;
+    }
+    body{ color-scheme: dark; background: #0b0c0f url("/img/bg.webp") center / cover no-repeat fixed; }
+    .page-gestalten h1, .page-gestalten h2, .page-gestalten h3{ color: var(--gold); }
+    .page-gestalten main{ padding-bottom: 120px; } /* Platz fuer den Preiskasten unten rechts */
+
+    .gs-werk{ display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 22px; align-items: start; }
+
+    /* ---------- Buehne mit Buch ---------- */
+    .gs-buehne-box{ border: 1px solid var(--border); border-radius: 14px; background: rgba(20,12,7,.78); padding: 18px; }
+    .gs-buehne{ display: grid; place-items: center; min-height: 420px; }
+    .gs-buch{ position: relative; width: 100%; display: grid; place-items: center; }
+
+    /* aufgeschlagen: zwei Seiten nebeneinander im Formatverhaeltnis */
+    .gs-doppel{ display: grid; grid-template-columns: 1fr 1fr; width: min(100%, var(--dw, 760px)); aspect-ratio: var(--dv, 1.414);
+      box-shadow: 0 14px 30px rgba(0,0,0,.55); position: relative; }
+    .gs-doppel::after{ /* Falz in der Mitte */
+      content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 26px; transform: translateX(-50%);
+      background: linear-gradient(90deg, transparent, rgba(0,0,0,.22) 45%, rgba(0,0,0,.3) 50%, rgba(0,0,0,.22) 55%, transparent);
+      pointer-events: none; }
+    .gs-doppel[data-bindung="faden"]::after{ background: linear-gradient(90deg, transparent, rgba(0,0,0,.2) 45%, transparent 55%),
+      repeating-linear-gradient(180deg, transparent 0 14px, #8a6a3a 14px 22px) center / 2px 100% no-repeat; }
+    .gs-doppel[data-bindung="spirale"]::after, .gs-doppel[data-bindung="ring"]::after{
+      width: 18px; background: radial-gradient(circle, transparent 3px, #555 3px 5px, transparent 5px) center top / 18px 22px repeat-y; }
+    .gs-doppel[data-bindung="ring"]::after{ background-size: 18px 60px; }
+
+    .gs-seite{ position: relative; background: #fbf8f2; color: #2a1d12; overflow: hidden; cursor: pointer;
+      display: flex; flex-direction: column; gap: 4%; padding: 6%; outline-offset: -3px; }
+    .gs-seite.ist-gewaehlt{ outline: 3px solid #C5A04A; }
+    .gs-seite[data-papier="glanz"]{ background-image: linear-gradient(125deg, rgba(255,255,255,.0) 40%, rgba(255,255,255,.55) 50%, rgba(255,255,255,0) 60%); }
+    .gs-seite.leer{ background: #e9e2d6; cursor: default; }
+    .gs-nr{ position: absolute; bottom: 2%; left: 0; right: 0; text-align: center; font-size: .62rem; color: #9a8a74; }
+
+    /* Ecken: an den Aussenkanten der Doppelseite bzw. am Umschlag */
+    .gs-doppel[data-ecken="rund"] .gs-seite:first-child{ border-radius: 18px 0 0 18px; }
+    .gs-doppel[data-ecken="rund"] .gs-seite:last-child{ border-radius: 0 18px 18px 0; }
+    .gs-doppel[data-ecken="schraeg"] .gs-seite:first-child{ clip-path: polygon(7% 0, 100% 0, 100% 100%, 7% 100%, 0 95%, 0 5%); }
+    .gs-doppel[data-ecken="schraeg"] .gs-seite:last-child{ clip-path: polygon(0 0, 93% 0, 100% 5%, 100% 95%, 93% 100%, 0 100%); }
+    .gs-doppel[data-ecken="rund"]{ border-radius: 18px; }
+
+    /* Fotoplatz: Bild fuellt den Platz ohne Verzerrung */
+    .gs-slot{ position: relative; flex: 1 1 auto; min-height: 0; border: 2px dashed #c9b894; border-radius: 4px;
+      display: grid; place-items: center; color: #8d7a5c; font-size: .8rem; text-align: center; background: #f1ebe0; overflow: hidden; }
+    .gs-slot img{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .gs-slot.hat-bild{ border: 0; }
+    .gs-seite[data-layout="fototext"] .gs-slot{ flex-basis: 70%; }
+    .gs-seite[data-layout="kalender"] .gs-slot{ flex-basis: 52%; }
+    .gs-text{ flex: 0 0 auto; min-height: 1.4em; font-size: clamp(.6rem, 1.3vw, .95rem); line-height: 1.35; outline: none;
+      border-bottom: 1px dashed transparent; overflow-wrap: anywhere; cursor: text; }
+    .gs-text:empty::before{ content: attr(data-platzhalter); color: #b3a389; }
+    .gs-text:focus{ border-bottom-color: #c9b894; }
+    .gs-seite[data-layout="text"] .gs-text{ flex: 1 1 auto; font-size: clamp(.7rem, 1.5vw, 1.05rem); }
+    .gs-kal{ flex: 0 0 auto; font-size: clamp(.45rem, .95vw, .72rem); }
+    .gs-kal b{ display: block; text-align: center; margin-bottom: 2%; font-size: 1.25em; }
+    .gs-kal-raster{ display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; text-align: center; }
+    .gs-kal-raster span:nth-child(-n+7){ color: #8d7a5c; font-weight: 700; }
+
+    /* zugeklappt: Umschlag */
+    .gs-umschlag{ position: relative; width: min(100%, var(--cw, 360px)); aspect-ratio: var(--cv, .707);
+      border-radius: 3px 8px 8px 3px; box-shadow: 0 14px 30px rgba(0,0,0,.6), inset 12px 0 14px -10px rgba(0,0,0,.6);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6%; padding: 10%; cursor: default; }
+    .gs-umschlag[data-form="rund"]{ border-radius: 26px; }
+    .gs-umschlag[data-form="schraeg"]{ border-radius: 0; clip-path: polygon(8% 0, 92% 0, 100% 6%, 100% 94%, 92% 100%, 8% 100%, 0 94%, 0 6%); }
+    .gs-umschlag[data-bindung="spirale"], .gs-umschlag[data-bindung="ring"]{
+      border-left: 14px solid transparent; border-image: radial-gradient(circle, #666 3px, transparent 4px) 0 0 0 14 / 0 0 0 14px round; }
+    .gs-umschlag .gs-slot{ flex: 0 1 55%; width: 78%; }
+    .gs-umschlag .gs-text{ text-align: center; font-size: clamp(.9rem, 2.2vw, 1.4rem); color: #2a1a0c; background: rgba(255,250,240,.72);
+      padding: 4px 10px; border-radius: 4px; min-width: 50%; }
+
+    /* Materialien als Flaechen (bis Fotos echter Stuecke vorliegen) */
+    [data-mat="soft"]{ background: linear-gradient(160deg, #efe7d9, #d9cdb6); }
+    [data-mat="hard"]{ background: linear-gradient(160deg, #3b5f7a, #c79a62 70%, #6d4a2b); }
+    [data-mat="leinen"]{ background: repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(0,0,0,.09) 0 1px, transparent 1px 3px), #5d6b5a; }
+    [data-mat="holz"]{ background: repeating-linear-gradient(8deg, rgba(90,50,20,.35) 0 2px, transparent 2px 9px), linear-gradient(90deg, #a8743f, #c48e55 40%, #9c6936); }
+    [data-mat="bambus"]{ background: repeating-linear-gradient(90deg, rgba(120,90,30,.35) 0 2px, transparent 2px 26px), linear-gradient(#d8c07e, #c9ad66); }
+    [data-mat="stoff"]{ background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.35), transparent 60%), repeating-linear-gradient(45deg, rgba(0,0,0,.05) 0 2px, transparent 2px 5px), #e9e0d2; }
+    [data-mat="blumen"]{ background: radial-gradient(circle at 20% 22%, #c46a7d 0 8px, transparent 9px), radial-gradient(circle at 80% 78%, #d9a44a 0 7px, transparent 8px), radial-gradient(circle at 75% 18%, #8fa865 0 6px, transparent 7px), radial-gradient(circle at 22% 82%, #b58bc0 0 6px, transparent 7px), #efe6d6; }
+    [data-mat="textil"]{ background: repeating-linear-gradient(135deg, #7a2f3e 0 8px, #8c4250 8px 16px, #b89555 16px 18px); }
+
+    .gs-hinweis-inhalt{ margin: 10px 0 0; text-align: center; color: #f0b8c4; font-size: .9rem; }
+    .gs-ausgegraut .gs-doppel{ opacity: .35; }
+
+    /* Blaettern */
+    .gs-blaettern{ display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin-top: 14px; }
+    .gs-blaettern output{ min-width: 9em; text-align: center; color: var(--muted); }
+    .gs-knopf{ border: 1px solid var(--border); border-radius: 999px; background: rgba(0,0,0,.3); color: var(--text);
+      padding: 7px 14px; cursor: pointer; font: inherit; }
+    .gs-knopf:hover{ border-color: var(--gold); }
+    .gs-knopf:disabled{ opacity: .4; cursor: not-allowed; }
+
+    /* ---------- Seitenleiste mit Einstellungen ---------- */
+    .gs-leiste{ border: 1px solid var(--border); border-radius: 14px; background: rgba(43,26,16,.88); padding: 14px 16px; display: grid; gap: 14px; }
+    .gs-leiste h2{ margin: 0; font-size: 1.15rem; }
+    .gs-leiste h3{ margin: 0 0 6px; font-size: .95rem; }
+    .gs-wahl{ display: flex; flex-wrap: wrap; gap: 6px; }
+    .gs-wahl button{ border: 1px solid var(--border); border-radius: 999px; background: rgba(0,0,0,.25); color: var(--text);
+      padding: 5px 11px; cursor: pointer; font: inherit; font-size: .86rem; }
+    .gs-wahl button[aria-pressed="true"]{ background: rgba(184,149,85,.3); border-color: var(--gold); color: #fff; }
+    .gs-reihe{ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .gs-leiste input[type="month"]{ background: #120c08; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 5px 8px; }
+    .gs-klein{ font-size: .8rem; color: var(--muted); margin: 0; }
+
+    /* ---------- Preiskasten unten rechts ---------- */
+    .gs-kasse{ position: fixed; right: 16px; bottom: 16px; z-index: 50; width: min(380px, calc(100vw - 32px));
+      display: grid; gap: 8px; justify-items: end; }
+    .gs-kasse-leiste{ display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 16px; border: 1.5px solid #C5A04A;
+      border-radius: 14px; background: #1a110b; box-shadow: 0 10px 26px rgba(0,0,0,.6); }
+    .gs-preis{ font-size: 1.15rem; font-weight: 700; color: var(--gold); white-space: nowrap; }
+    .gs-preis small{ display: block; font-size: .68rem; font-weight: 400; color: var(--muted); }
+    .gs-abschluss{ width: 100%; max-height: min(70vh, 620px); overflow: auto; padding: 14px 16px; border: 1.5px solid #C5A04A;
+      border-radius: 14px; background: #1a110b; box-shadow: 0 10px 26px rgba(0,0,0,.6); }
+    .gs-abschluss[hidden]{ display: none; }
+    .gs-gruppe{ border-bottom: 1px solid rgba(184,149,85,.25); padding: 6px 0; }
+    .gs-gruppe-kopf{ display: flex; align-items: center; gap: 8px; }
+    .gs-gruppe-kopf label{ flex: 1; font-weight: 700; color: var(--gold); display: flex; gap: 8px; align-items: center; cursor: pointer; }
+    .gs-gruppe-kopf button{ border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 1rem; }
+    .gs-gruppe ul{ list-style: none; margin: 4px 0 0; padding: 0 0 0 4px; }
+    .gs-gruppe li{ display: flex; gap: 8px; align-items: center; padding: 3px 0; font-size: .88rem; }
+    .gs-gruppe li label{ flex: 1; display: flex; gap: 8px; align-items: center; cursor: pointer; }
+    .gs-gruppe li .gs-betrag, .gs-gruppe-kopf .gs-betrag{ white-space: nowrap; color: var(--muted); }
+    .gs-gruppe li.aus label{ opacity: .55; }
+    .gs-summe{ display: flex; justify-content: space-between; margin: 10px 0 4px; font-weight: 700; }
+    .gs-abschluss .field{ margin: 8px 0 0; }
+    .gs-abschluss .gs-reihe{ margin-top: 10px; }
+    #gs-meldung{ color: #f0b8c4; }
+
+    @media (max-width: 960px){
+      .gs-werk{ grid-template-columns: 1fr; }
+      .gs-buehne{ min-height: 0; }
+    }
+    @media (max-width: 520px){
+      .gs-buehne-box{ padding: 10px; }
+      .gs-seite{ padding: 5%; }
+      .gs-kasse{ right: 8px; bottom: 8px; width: calc(100vw - 16px); }
+    }
+  </style>
+</head>
+<body class="page-gestalten">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <div id="header-slot"></div>
+
+  <main id="main" class="container">
+    <header class="page-hero">
+      <h1>Gestalten</h1>
+      <p class="lead" style="margin:0;">Fotobuch, Kalender oder Umschlag: Gestalten Sie Ihr Buch mit eigenen Fotos und Texten. Klappen Sie es zu, um den Umschlag einzustellen. Ihr Projekt bleibt in Ihrem Browser; zum Abschluss laden Sie es als Datei herunter und schicken es mir per E-Mail oder als Link.</p>
+    </header>
+
+    <section class="section gs-werk" aria-label="Buch gestalten">
+      <div class="gs-buehne-box" id="gs-buehne-box">
+        <div class="gs-buehne"><div class="gs-buch" id="gs-buch"></div></div>
+        <p class="gs-hinweis-inhalt" id="gs-hinweis-inhalt" hidden>Inhalt abgewählt: geliefert wird nur der Umschlag.</p>
+        <div class="gs-blaettern">
+          <button type="button" class="gs-knopf" id="gs-zurueck">‹ Zurück</button>
+          <output id="gs-stand" aria-live="polite"></output>
+          <button type="button" class="gs-knopf" id="gs-weiter">Weiter ›</button>
+          <button type="button" class="gs-knopf" id="gs-klappen">Zuklappen</button>
+        </div>
+      </div>
+
+      <aside class="gs-leiste" id="gs-leiste" aria-live="polite"></aside>
+    </section>
+
+    <p class="fineprint">Alle Preise sind vorläufige Richtpreise inkl. MwSt.; verbindlich ist mein Angebot per E-Mail. Auf dieser Seite wird nichts bezahlt und nichts an einen Server übertragen. Siehe <a href="/regulation/privacy/">Datenschutz</a>, <a href="/regulation/cookies/">Cookies</a>, <a href="/regulation/imprint/">Impressum</a>.</p>
+  </main>
+
+  <!-- Preis und Abschluss unten rechts -->
+  <div class="gs-kasse">
+    <div class="gs-abschluss" id="gs-abschluss" hidden>
+      <h2 style="margin:0 0 6px; font-size:1.1rem;">Abschließen und senden</h2>
+      <div id="gs-posten"></div>
+      <div class="gs-summe"><span>Richtpreis</span><span id="gs-summe"></span></div>
+      <div class="gs-reihe">
+        <label for="gs-anzahl">Stückzahl</label>
+        <input id="gs-anzahl" type="number" min="1" max="500" value="1" style="width:5em;" />
+      </div>
+      <div class="field"><label for="gs-name">Name</label><input id="gs-name" autocomplete="name" /></div>
+      <div class="field"><label for="gs-notiz">Notizen</label><textarea id="gs-notiz" rows="2" placeholder="Wünsche, Fragen, Termin"></textarea></div>
+      <p class="gs-klein" style="margin-top:8px;">1. Projekt herunterladen. 2. E-Mail öffnen und die Datei anhängen. Ist sie zu groß für eine E-Mail, legen Sie sie in Ihre Cloud und fügen den Link ein.</p>
+      <div class="gs-reihe">
+        <button type="button" class="button" id="gs-zip">1. Projekt herunterladen</button>
+        <button type="button" class="button" id="gs-mail">2. E-Mail öffnen</button>
+      </div>
+      <p class="gs-klein" id="gs-meldung" aria-live="polite"></p>
+      <hr style="border:0; border-top:1px solid rgba(184,149,85,.25); margin:12px 0 8px;" />
+      <div class="gs-reihe">
+        <label class="gs-knopf" style="display:inline-block;">Projekt öffnen<input type="file" id="gs-oeffnen" accept=".zip" hidden /></label>
+        <button type="button" class="gs-knopf" id="gs-neu">Neu beginnen</button>
+      </div>
+    </div>
+    <div class="gs-kasse-leiste">
+      <div class="gs-preis" id="gs-preis"></div>
+      <button type="button" class="button" id="gs-kasse-knopf" aria-expanded="false" aria-controls="gs-abschluss">Abschließen und senden</button>
+    </div>
+  </div>
+
+  <input type="file" id="gs-datei" accept="image/*" hidden />
+  <div id="footer-slot"></div>
+
+  <script>
+  (function () {
+    const EMAIL = "anfrage@publish-lohr.com";
+
+    /* ===== Angebot und Preise: hier pflegen (vorlaeufige Platzhalter) =====
+       faktor: Groesse des Formats im Verhaeltnis zu 21 x 21 cm.
+       v: Breite/Hoehe einer Seite fuer die Darstellung. */
+    const FORMATE = {
+      a5h: { text: "A5 hoch",            v: 0.707, faktor: 0.7 },
+      q15: { text: "15 × 15 cm",         v: 1,     faktor: 0.6 },
+      q21: { text: "21 × 21 cm",         v: 1,     faktor: 1 },
+      a4h: { text: "A4 hoch",            v: 0.707, faktor: 1.2 },
+      a4q: { text: "A4 quer",            v: 1.414, faktor: 1.3 },
+      pano:{ text: "Panorama 30 × 15 cm",v: 2,     faktor: 1.2 }
+    };
+    const MATERIAL = {   // Umschlag, Preis je Stueck bei Faktor 1
+      soft:   { text: "Softcover (Karton)", preis: 6 },
+      hard:   { text: "Hardcover mit Fotodruck", preis: 14 },
+      leinen: { text: "Leinen", preis: 20 },
+      holz:   { text: "Holz", preis: 30 },
+      bambus: { text: "Bambus", preis: 28 },
+      stoff:  { text: "Eigener Stoff", preis: 24 },
+      blumen: { text: "Pressblumen", preis: 26 },
+      textil: { text: "Textilkunst", preis: 26 }
+    };
+    const FORM =    { eckig: { text: "Rechteckig", preis: 0 }, rund: { text: "Abgerundet", preis: 3 }, schraeg: { text: "Ecken abgeschnitten", preis: 4 } };
+    const BINDUNG = { klebe: { text: "Klebebindung", preis: 4 }, faden: { text: "Fadenheftung", preis: 9 }, spirale: { text: "Spiralbindung", preis: 5 }, ring: { text: "Ringbindung", preis: 6 } };
+    const PAPIER =  { glanz: { text: "Fotopapier glänzend", aufpreis: 0 }, matt: { text: "Fotopapier matt", aufpreis: 0.1 } };
+    const ECKEN =   { eckig: { text: "Eckig", preis: 0 }, rund: { text: "Abgerundet", preis: 3 }, schraeg: { text: "Abgeschnitten", preis: 4 } };
+    const SEITE_GRUND = 0.5;          // je Seite bei Faktor 1, Fotopapier farbig
+    const LAYOUTS = { foto: "Foto", fototext: "Foto mit Text", text: "Text", kalender: "Kalender" };
+    const STANDARD = { material: "soft", form: "eckig", bindung: "klebe", papier: "glanz", ecken: "eckig" };
+    const MONATE = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+
+    const euro = n => n.toLocaleString("de-DE", { style: "currency", currency: "EUR" });
+    const neueId = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+
+    function neuesProjekt() {
+      return {
+        version: 1, format: "a4q", bindung: "klebe",
+        umschlag: { an: true, material: "hard", form: "eckig", bild: null, titel: "" },
+        inhalt: { an: true, papier: "glanz", ecken: "eckig",
+          seiten: Array.from({ length: 24 }, () => ({ layout: "foto", bild: null, text: "", monat: "" })) },
+        aus: {},            // einzeln abgehakte Posten (true = abgehakt)
+        anzahl: 1
+      };
+    }
+
+    /* ===== Speicher im Browser (IndexedDB): Entwurf und Fotos bleiben auf dem Geraet ===== */
+    const dbOffen = new Promise((ok, fehler) => {
+      const r = indexedDB.open("gestalten", 1);
+      r.onupgradeneeded = () => { r.result.createObjectStore("projekt"); r.result.createObjectStore("bilder"); };
+      r.onsuccess = () => ok(r.result); r.onerror = () => fehler(r.error);
+    });
+    async function db(store, art, ...args) {
+      const d = await dbOffen;
+      return new Promise((ok, fehler) => {
+        const req = d.transaction(store, art === "get" || art === "getAllKeys" ? "readonly" : "readwrite").objectStore(store)[art](...args);
+        req.onsuccess = () => ok(req.result); req.onerror = () => fehler(req.error);
+      });
+    }
+    let speichernTimer;
+    function speichern() { clearTimeout(speichernTimer); speichernTimer = setTimeout(() => db("projekt", "put", P, "aktuell"), 300); }
+
+    const bildUrls = new Map();
+    async function bildUrl(id) {
+      if (!id) return null;
+      if (!bildUrls.has(id)) {
+        const blob = await db("bilder", "get", id);
+        if (!blob) return null;
+        bildUrls.set(id, URL.createObjectURL(blob));
+      }
+      return bildUrls.get(id);
+    }
+
+    /* ===== Zustand ===== */
+    let P = neuesProjekt();
+    let ansicht = "zu";      // "zu" = Umschlag, sonst Nummer der Doppelseite (0 = Seiten 1 und 2)
+    let gewaehlt = 0;        // gewaehlte Seite (Index)
+
+    // wirksame Einstellung: abgehakte Posten und abgehakte Gruppen fallen auf den Standard zurueck
+    function wirksam(key) {
+      const gruppe = ["material", "form", "bindung"].includes(key) ? "umschlag" : "inhalt";
+      const wert = key === "material" ? P.umschlag.material : key === "form" ? P.umschlag.form : key === "bindung" ? P.bindung
+                 : key === "papier" ? P.inhalt.papier : P.inhalt.ecken;
+      return (P[gruppe].an && !P.aus[key]) ? wert : STANDARD[key];
+    }
+
+    function posten() {
+      const f = FORMATE[P.format].faktor, n = P.inhalt.seiten.length, I = P.inhalt.an;
+      const z = (k, betrag) => Math.round(betrag * 100) / 100;
+      return [
+        { gruppe: "umschlag", key: "material", text: "Material: " + MATERIAL[wirksam("material")].text, betrag: z(0, MATERIAL[wirksam("material")].preis * f) },
+        { gruppe: "umschlag", key: "form",     text: "Form: " + FORM[wirksam("form")].text, betrag: FORM[wirksam("form")].preis },
+        { gruppe: "umschlag", key: "bindung",  text: "Bindung: " + BINDUNG[wirksam("bindung")].text, betrag: I ? BINDUNG[wirksam("bindung")].preis : 0 },
+        { gruppe: "inhalt",   key: "seiten",   text: `${n} Seiten, ${FORMATE[P.format].text}`, betrag: I ? z(0, n * SEITE_GRUND * f) : 0, fest: true },
+        { gruppe: "inhalt",   key: "papier",   text: "Papier: " + PAPIER[wirksam("papier")].text, betrag: I ? z(0, n * PAPIER[wirksam("papier")].aufpreis * f) : 0 },
+        { gruppe: "inhalt",   key: "ecken",    text: "Ecken: " + ECKEN[wirksam("ecken")].text, betrag: I ? ECKEN[wirksam("ecken")].preis : 0 }
+      ];
+    }
+    const stueckpreis = () => posten().reduce((s, p) => s + p.betrag, 0);
+    const gesamt = () => stueckpreis() * Math.max(1, P.anzahl || 1);
+
+    /* ===== Darstellung ===== */
+    const buchEl = document.getElementById("gs-buch");
+    const leiste = document.getElementById("gs-leiste");
+    const doppelAnzahl = () => Math.ceil(P.inhalt.seiten.length / 2);
+
+    function el(tag, attrs = {}, kinder = []) {
+      const e = document.createElement(tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        if (k === "text") e.textContent = v;
+        else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+        else if (v !== null && v !== undefined && v !== false) e.setAttribute(k, v === true ? "" : v);
+      }
+      kinder.forEach(k => k && e.append(k));
+      return e;
+    }
+
+    function slot(bildId, beschriftung, beiKlick) {
+      const s = el("div", { class: "gs-slot", role: "button", tabindex: "0", "aria-label": beschriftung, text: beschriftung, onclick: e => { e.stopPropagation(); beiKlick(); } });
+      s.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); beiKlick(); } });
+      if (bildId) bildUrl(bildId).then(url => { if (url) { s.textContent = ""; s.classList.add("hat-bild"); s.append(el("img", { src: url, alt: "" })); } });
+      return s;
+    }
+
+    function textfeld(wert, platzhalter, beiEingabe) {
+      const t = el("div", { class: "gs-text", contenteditable: "true", "data-platzhalter": platzhalter, onclick: e => e.stopPropagation() });
+      t.textContent = wert || "";
+      t.addEventListener("input", () => { beiEingabe(t.innerText.trim()); speichern(); });
+      return t;
+    }
+
+    function kalender(monat) {
+      const [j, m] = (monat || "").split("-").map(Number);
+      const box = el("div", { class: "gs-kal" });
+      if (!j || !m) return box;
+      box.append(el("b", { text: `${MONATE[m - 1]} ${j}` }));
+      const raster = el("div", { class: "gs-kal-raster" });
+      ["Mo","Di","Mi","Do","Fr","Sa","So"].forEach(d => raster.append(el("span", { text: d })));
+      const erster = (new Date(j, m - 1, 1).getDay() + 6) % 7, tage = new Date(j, m, 0).getDate();
+      for (let i = 0; i < erster; i++) raster.append(el("span"));
+      for (let d = 1; d <= tage; d++) raster.append(el("span", { text: d }));
+      box.append(raster);
+      return box;
+    }
+
+    function seiteEl(i) {
+      const s = P.inhalt.seiten[i];
+      if (!s) return el("div", { class: "gs-seite leer" });
+      const e = el("div", { class: "gs-seite" + (i === gewaehlt ? " ist-gewaehlt" : ""), "data-layout": s.layout, "data-papier": wirksam("papier"),
+        onclick: () => { gewaehlt = i; zeichnen(); } });
+      if (s.layout !== "text") e.append(slot(s.bild, "Foto wählen", () => { gewaehlt = i; zeichnen(); fotoWaehlen(id => { s.bild = id; }); }));
+      if (s.layout === "fototext" || s.layout === "text") e.append(textfeld(s.text, "Text eingeben", v => { s.text = v; }));
+      if (s.layout === "kalender") e.append(kalender(s.monat));
+      e.append(el("span", { class: "gs-nr", text: i + 1 }));
+      return e;
+    }
+
+    function zeichnenBuch() {
+      buchEl.innerHTML = "";
+      const fmt = FORMATE[P.format];
+      document.getElementById("gs-buehne-box").classList.toggle("gs-ausgegraut", !P.inhalt.an && ansicht !== "zu");
+      document.getElementById("gs-hinweis-inhalt").hidden = P.inhalt.an;
+      if (ansicht === "zu") {
+        const u = el("div", { class: "gs-umschlag", "data-mat": wirksam("material"), "data-form": wirksam("form"), "data-bindung": wirksam("bindung") });
+        u.style.setProperty("--cv", fmt.v);
+        u.style.setProperty("--cw", fmt.v >= 1.4 ? "520px" : fmt.v >= 1 ? "400px" : "320px");
+        u.append(slot(P.umschlag.bild, "Titelbild wählen (optional)", () => fotoWaehlen(id => { P.umschlag.bild = id; })));
+        u.append(textfeld(P.umschlag.titel, "Titel eingeben", v => { P.umschlag.titel = v; }));
+        buchEl.append(u);
+      } else {
+        const d = el("div", { class: "gs-doppel", "data-ecken": wirksam("ecken"), "data-bindung": wirksam("bindung") });
+        d.style.setProperty("--dv", fmt.v * 2);
+        d.style.setProperty("--dw", fmt.v >= 1.4 ? "900px" : "760px");
+        d.append(seiteEl(ansicht * 2), seiteEl(ansicht * 2 + 1));
+        buchEl.append(d);
+      }
+      const stand = document.getElementById("gs-stand");
+      const n = P.inhalt.seiten.length;
+      stand.textContent = ansicht === "zu" ? "Umschlag" : `Seite ${ansicht * 2 + 1}${ansicht * 2 + 2 <= n ? "–" + (ansicht * 2 + 2) : ""} von ${n}`;
+      document.getElementById("gs-zurueck").disabled = ansicht === "zu";
+      document.getElementById("gs-weiter").textContent = ansicht === "zu" ? "Aufschlagen ›" : ansicht === doppelAnzahl() - 1 ? "Zuklappen ›" : "Weiter ›";
+      document.getElementById("gs-klappen").hidden = ansicht === "zu"; // zugeklappt reicht "Aufschlagen ›"
+    }
+
+    function wahl(titel, liste, aktuell, setzen) {
+      const box = el("div", { class: "gs-wahl", role: "group", "aria-label": titel });
+      for (const [id, o] of Object.entries(liste)) {
+        box.append(el("button", { type: "button", "aria-pressed": String(id === aktuell), text: o.text || o,
+          onclick: () => { setzen(id); speichern(); zeichnen(); } }));
+      }
+      return el("div", {}, [el("h3", { text: titel }), box]);
+    }
+
+    function zeichnenLeiste() {
+      leiste.innerHTML = "";
+      const formatWahl = wahl("Format", FORMATE, P.format, v => { P.format = v; });
+      const bindungWahl = wahl("Bindung", BINDUNG, P.bindung, v => { P.bindung = v; });
+      if (ansicht === "zu") {
+        leiste.append(
+          el("h2", { text: "Umschlag" }),
+          wahl("Material", MATERIAL, P.umschlag.material, v => { P.umschlag.material = v; }),
+          wahl("Form", FORM, P.umschlag.form, v => { P.umschlag.form = v; }),
+          bindungWahl, formatWahl,
+          el("p", { class: "gs-klein", text: "Holz und Bambus fertigt die Tischlerei Lohr in Jahnsdorf. Eigenen Stoff oder Pressblumen schicken Sie mir nach Absprache zu." }),
+          P.umschlag.bild ? el("button", { type: "button", class: "gs-knopf", text: "Titelbild entfernen", onclick: () => { P.umschlag.bild = null; speichern(); zeichnen(); } }) : null
+        );
+      } else {
+        const s = P.inhalt.seiten[gewaehlt] || P.inhalt.seiten[0];
+        const seitenReihe = el("div", { class: "gs-reihe" }, [
+          el("button", { type: "button", class: "gs-knopf", text: "+ 2 Seiten", onclick: () => { seitenAendern(2); } }),
+          el("button", { type: "button", class: "gs-knopf", text: "− 2 Seiten", disabled: P.inhalt.seiten.length <= 4, onclick: () => { seitenAendern(-2); } }),
+          el("button", { type: "button", class: "gs-knopf", text: "Als Kalender anlegen", onclick: alsKalender })
+        ]);
+        const seiteTeil = el("div", {}, [
+          el("h3", { text: `Seite ${gewaehlt + 1}` }),
+          wahl("Aufteilung", LAYOUTS, s.layout, v => { s.layout = v; if (v === "kalender" && !s.monat) s.monat = naechsterMonat(gewaehlt); }).lastChild
+        ]);
+        if (s.layout === "kalender") {
+          const m = el("input", { type: "month", value: s.monat || "", "aria-label": "Monat" });
+          m.addEventListener("change", () => { s.monat = m.value; speichern(); zeichnen(); });
+          seiteTeil.append(el("div", { class: "gs-reihe", style: "margin-top:8px;" }, [el("span", { class: "gs-klein", text: "Monat" }), m]));
+        }
+        if (s.bild) seiteTeil.append(el("button", { type: "button", class: "gs-knopf", style: "margin-top:8px;", text: "Foto entfernen", onclick: () => { s.bild = null; speichern(); zeichnen(); } }));
+        leiste.append(
+          el("h2", { text: "Inhalt" }),
+          wahl("Papier", PAPIER, P.inhalt.papier, v => { P.inhalt.papier = v; }),
+          wahl("Ecken", ECKEN, P.inhalt.ecken, v => { P.inhalt.ecken = v; }),
+          bindungWahl, formatWahl,
+          el("div", {}, [el("h3", { text: "Seiten" }), seitenReihe]),
+          seiteTeil,
+          el("p", { class: "gs-klein", text: "Klicken Sie auf ein Fotofeld, um ein eigenes Bild einzusetzen. Texte schreiben Sie direkt auf die Seite." })
+        );
+      }
+    }
+
+    function zeichnenKasse() {
+      const st = stueckpreis(), anz = Math.max(1, P.anzahl || 1);
+      document.getElementById("gs-preis").innerHTML = `${euro(gesamt())}<small>${anz > 1 ? anz + " × " + euro(st) + ", " : ""}Richtpreis inkl. MwSt.</small>`;
+      document.getElementById("gs-summe").textContent = euro(gesamt());
+      const box = document.getElementById("gs-posten");
+      const offen = new Set([...box.querySelectorAll(".gs-gruppe[data-offen]")].map(g => g.dataset.gruppe));
+      if (!box.children.length) { offen.add("umschlag"); offen.add("inhalt"); }
+      box.innerHTML = "";
+      const alle = posten();
+      for (const [g, titel] of [["umschlag", "Umschlag"], ["inhalt", "Inhalt"]]) {
+        const an = P[g].an, liste = alle.filter(p => p.gruppe === g);
+        const summe = liste.reduce((s, p) => s + p.betrag, 0);
+        const kh = el("input", { type: "checkbox" }); kh.checked = an;
+        kh.addEventListener("change", () => { P[g].an = kh.checked; speichern(); zeichnen(); });
+        const ul = el("ul", { hidden: !offen.has(g) });
+        const auf = el("button", { type: "button", "aria-expanded": String(offen.has(g)), "aria-label": titel + " auf- oder zuklappen", text: offen.has(g) ? "▴" : "▾" });
+        const gruppe = el("div", { class: "gs-gruppe", "data-gruppe": g }, [
+          el("div", { class: "gs-gruppe-kopf" }, [el("label", {}, [kh, document.createTextNode(titel + (an ? "" : g === "umschlag" ? " (Standard: Softcover)" : " (nur Umschlag)"))]), el("span", { class: "gs-betrag", text: euro(summe) }), auf]),
+          ul
+        ]);
+        if (offen.has(g)) gruppe.dataset.offen = "";
+        auf.addEventListener("click", () => {
+          const zu = !ul.hidden; ul.hidden = zu; auf.textContent = zu ? "▾" : "▴"; auf.setAttribute("aria-expanded", String(!zu));
+          if (zu) delete gruppe.dataset.offen; else gruppe.dataset.offen = "";
+        });
+        for (const p of liste) {
+          const c = el("input", { type: "checkbox", disabled: !an || p.fest });
+          c.checked = an && !P.aus[p.key];
+          c.addEventListener("change", () => { P.aus[p.key] = !c.checked; speichern(); zeichnen(); });
+          ul.append(el("li", { class: c.checked ? "" : "aus" }, [el("label", {}, [c, document.createTextNode(p.text)]), el("span", { class: "gs-betrag", text: euro(p.betrag) })]));
+        }
+        box.append(gruppe);
+      }
+      document.getElementById("gs-anzahl").value = anz;
+    }
+
+    function zeichnen() { zeichnenBuch(); zeichnenLeiste(); zeichnenKasse(); }
+
+    /* ===== Aktionen ===== */
+    const dateiEl = document.getElementById("gs-datei");
+    let dateiZiel = null;
+    function fotoWaehlen(setzen) { dateiZiel = setzen; dateiEl.value = ""; dateiEl.click(); }
+    dateiEl.addEventListener("change", async () => {
+      const f = dateiEl.files[0];
+      if (!f || !dateiZiel) return;
+      const id = neueId();
+      await db("bilder", "put", f, id);
+      dateiZiel(id); dateiZiel = null;
+      speichern(); zeichnen();
+    });
+
+    function naechsterMonat(i) {
+      for (let k = i - 1; k >= 0; k--) {
+        const m = P.inhalt.seiten[k].layout === "kalender" && P.inhalt.seiten[k].monat;
+        if (m) { const [j, mo] = m.split("-").map(Number); const d = new Date(j, mo, 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`; }
+      }
+      return `${new Date().getFullYear() + 1}-01`;
+    }
+    function seitenAendern(n) {
+      if (n > 0) for (let k = 0; k < n; k++) P.inhalt.seiten.push({ layout: "foto", bild: null, text: "", monat: "" });
+      else P.inhalt.seiten.splice(Math.max(4, P.inhalt.seiten.length + n));
+      gewaehlt = Math.min(gewaehlt, P.inhalt.seiten.length - 1);
+      if (ansicht !== "zu") ansicht = Math.min(ansicht, doppelAnzahl() - 1);
+      speichern(); zeichnen();
+    }
+    function alsKalender() {
+      if (!confirm("12 Monatsseiten (plus Titelseite) anlegen? Vorhandene Seitenaufteilungen werden ersetzt, Fotos bleiben erhalten.")) return;
+      const j = new Date().getFullYear() + 1, alt = P.inhalt.seiten;
+      P.inhalt.seiten = Array.from({ length: 14 }, (_, i) => ({
+        layout: i === 0 ? "foto" : i <= 12 ? "kalender" : "text",
+        bild: alt[i] ? alt[i].bild : null, text: alt[i] ? alt[i].text : "",
+        monat: i >= 1 && i <= 12 ? `${j}-${String(i).padStart(2, "0")}` : ""
+      }));
+      P.bindung = "spirale"; P.format = "a4q"; gewaehlt = 0; ansicht = 0;
+      speichern(); zeichnen();
+    }
+
+    document.getElementById("gs-weiter").addEventListener("click", () => {
+      ansicht = ansicht === "zu" ? 0 : ansicht >= doppelAnzahl() - 1 ? "zu" : ansicht + 1;
+      if (ansicht !== "zu") gewaehlt = ansicht * 2;
+      zeichnen();
+    });
+    document.getElementById("gs-zurueck").addEventListener("click", () => {
+      ansicht = ansicht === 0 ? "zu" : ansicht - 1;
+      if (ansicht !== "zu") gewaehlt = ansicht * 2;
+      zeichnen();
+    });
+    document.getElementById("gs-klappen").addEventListener("click", () => { ansicht = ansicht === "zu" ? 0 : "zu"; gewaehlt = 0; zeichnen(); });
+
+    const kasseKnopf = document.getElementById("gs-kasse-knopf"), abschluss = document.getElementById("gs-abschluss");
+    kasseKnopf.addEventListener("click", () => {
+      abschluss.hidden = !abschluss.hidden;
+      kasseKnopf.setAttribute("aria-expanded", String(!abschluss.hidden));
+      kasseKnopf.textContent = abschluss.hidden ? "Abschließen und senden" : "Schließen";
+    });
+    document.getElementById("gs-anzahl").addEventListener("input", e => { P.anzahl = Math.max(1, parseInt(e.target.value, 10) || 1); speichern(); zeichnenKasse(); });
+
+    /* ===== ZIP schreiben und lesen (ohne fremde Bibliothek) ===== */
+    const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+    function crc32(b) { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+    function zipErstellen(dateien) {
+      const teile = [], zentral = [], enc = new TextEncoder();
+      let pos = 0;
+      for (const d of dateien) {
+        const name = enc.encode(d.name), crc = crc32(d.daten), n = d.daten.length;
+        const lh = new DataView(new ArrayBuffer(30));
+        [[0, 0x04034b50, 4], [4, 20, 2], [6, 0x0800, 2], [8, 0, 2], [10, 0, 2], [12, 0x21, 2], [14, crc, 4], [18, n, 4], [22, n, 4], [26, name.length, 2], [28, 0, 2]]
+          .forEach(([o, v, l]) => l === 4 ? lh.setUint32(o, v, true) : lh.setUint16(o, v, true));
+        const ch = new DataView(new ArrayBuffer(46));
+        [[0, 0x02014b50, 4], [4, 20, 2], [6, 20, 2], [8, 0x0800, 2], [10, 0, 2], [12, 0, 2], [14, 0x21, 2], [16, crc, 4], [20, n, 4], [24, n, 4], [28, name.length, 2], [30, 0, 2], [32, 0, 2], [34, 0, 2], [36, 0, 2], [38, 0, 4], [42, pos, 4]]
+          .forEach(([o, v, l]) => l === 4 ? ch.setUint32(o, v, true) : ch.setUint16(o, v, true));
+        teile.push(lh, name, d.daten); zentral.push(ch, name);
+        pos += 30 + name.length + n;
+      }
+      const zGroesse = zentral.reduce((s, x) => s + x.byteLength, 0);
+      const ende = new DataView(new ArrayBuffer(22));
+      [[0, 0x06054b50, 4], [8, dateien.length, 2], [10, dateien.length, 2], [12, zGroesse, 4], [16, pos, 4]]
+        .forEach(([o, v, l]) => l === 4 ? ende.setUint32(o, v, true) : ende.setUint16(o, v, true));
+      return new Blob([...teile, ...zentral, ende], { type: "application/zip" });
+    }
+    async function zipLesen(blob) {
+      const buf = new Uint8Array(await blob.arrayBuffer()), dv = new DataView(buf.buffer), dec = new TextDecoder();
+      let e = buf.length - 22;
+      while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+      if (e < 0) throw new Error("keine ZIP-Datei");
+      const anzahl = dv.getUint16(e + 10, true);
+      let p = dv.getUint32(e + 16, true);
+      const aus = {};
+      for (let i = 0; i < anzahl; i++) {
+        const methode = dv.getUint16(p + 10, true), groesse = dv.getUint32(p + 20, true);
+        const nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), kl = dv.getUint16(p + 32, true), lo = dv.getUint32(p + 42, true);
+        const name = dec.decode(buf.subarray(p + 46, p + 46 + nl));
+        const start = lo + 30 + dv.getUint16(lo + 26, true) + dv.getUint16(lo + 28, true);
+        let daten = buf.slice(start, start + groesse);
+        if (methode === 8) daten = new Uint8Array(await new Response(new Blob([daten]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
+        aus[name] = daten;
+        p += 46 + nl + xl + kl;
+      }
+      return aus;
+    }
+
+    function benutzteBilder() {
+      return [P.umschlag.bild, ...P.inhalt.seiten.map(s => s.bild)].filter(Boolean);
+    }
+    const dateiName = () => "gestalten-" + new Date().toISOString().slice(0, 10) + ".zip";
+    const meldung = t => { document.getElementById("gs-meldung").textContent = t; };
+
+    document.getElementById("gs-zip").addEventListener("click", async () => {
+      meldung("Datei wird erstellt…");
+      const dateien = [], namen = {};
+      for (const id of [...new Set(benutzteBilder())]) {
+        const blob = await db("bilder", "get", id);
+        if (!blob) continue;
+        const endung = (blob.type.split("/")[1] || "jpg").replace("jpeg", "jpg");
+        namen[id] = `bilder/${id}.${endung}`;
+        dateien.push({ name: namen[id], daten: new Uint8Array(await blob.arrayBuffer()) });
+      }
+      const auszug = { ...P, preis: { stueck: stueckpreis(), gesamt: gesamt(), posten: posten() }, bilder: namen, erstellt: new Date().toISOString() };
+      dateien.unshift({ name: "projekt.json", daten: new TextEncoder().encode(JSON.stringify(auszug, null, 2)) });
+      const zip = zipErstellen(dateien);
+      const url = URL.createObjectURL(zip);
+      const a = el("a", { href: url, download: dateiName() });
+      document.body.append(a); a.click();
+      setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 60000); // erst spaeter freigeben, sonst bricht der Download ab
+      meldung(`Heruntergeladen: ${dateiName()} (${(zip.size / 1048576).toFixed(1).replace(".", ",")} MB). ${zip.size > 20 * 1048576 ? "Für die meisten E-Mail-Postfächer zu groß: bitte über Ihre Cloud teilen und den Link einfügen." : "Jetzt E-Mail öffnen und die Datei anhängen."}`);
+    });
+
+    document.getElementById("gs-mail").addEventListener("click", () => {
+      const name = document.getElementById("gs-name").value.trim();
+      if (!name) { meldung("Bitte Ihren Namen eintragen."); document.getElementById("gs-name").focus(); return; }
+      const notiz = document.getElementById("gs-notiz").value.trim();
+      const zeilen = posten().filter(p => P[p.gruppe].an || p.gruppe === "umschlag").map(p => `${p.text}: ${euro(p.betrag)}`);
+      const body = [
+        "Guten Tag,", "", "anbei mein Projekt aus „Gestalten“:", "",
+        ...(P.inhalt.an ? [] : ["Nur Umschlag, ohne Inhalt."]),
+        ...zeilen, `Stückzahl: ${Math.max(1, P.anzahl)}`, `Richtpreis: ${euro(gesamt())}`,
+        ...(notiz ? ["", "Notizen:", notiz] : []),
+        "", `Die Projektdatei (${dateiName()}) hänge ich an / Link zur Datei:`, "",
+        "", "Viele Grüße", name
+      ].join("\n");
+      location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Gestalten: Projektanfrage")}&body=${encodeURIComponent(body)}`;
+    });
+
+    document.getElementById("gs-oeffnen").addEventListener("change", async e => {
+      const f = e.target.files[0];
+      if (!f) return;
+      if (!confirm("Projekt aus der Datei öffnen? Ihr aktueller Entwurf wird dabei ersetzt.")) return;
+      try {
+        const inhalt = await zipLesen(f);
+        const daten = JSON.parse(new TextDecoder().decode(inhalt["projekt.json"]));
+        const namen = daten.bilder || {};
+        for (const [id, pfad] of Object.entries(namen)) {
+          if (inhalt[pfad]) await db("bilder", "put", new Blob([inhalt[pfad]], { type: pfad.endsWith("png") ? "image/png" : "image/jpeg" }), id);
+        }
+        delete daten.preis; delete daten.bilder; delete daten.erstellt;
+        P = Object.assign(neuesProjekt(), daten);
+        bildUrls.clear(); ansicht = "zu"; gewaehlt = 0;
+        speichern(); zeichnen(); meldung("Projekt geöffnet.");
+      } catch (err) { meldung("Die Datei konnte nicht gelesen werden."); }
+    });
+
+    document.getElementById("gs-neu").addEventListener("click", async () => {
+      if (!confirm("Neu beginnen? Der aktuelle Entwurf und seine Fotos werden aus Ihrem Browser gelöscht.")) return;
+      for (const id of await db("bilder", "getAllKeys")) await db("bilder", "delete", id);
+      bildUrls.clear(); P = neuesProjekt(); ansicht = "zu"; gewaehlt = 0;
+      speichern(); zeichnen(); meldung("");
+    });
+
+    /* Start: gespeicherten Entwurf laden */
+    db("projekt", "get", "aktuell").then(gespeichert => {
+      if (gespeichert) P = Object.assign(neuesProjekt(), gespeichert);
+      zeichnen();
+    }).catch(() => zeichnen());
+  })();
+  </script>
+</body>
+</html>

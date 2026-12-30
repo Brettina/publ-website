@@ -269,8 +269,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
      Platz links fuer den Schal. */
   .site-header .nav{ padding-left: 0; }
   .site-header .brand{ margin-left: 50px; }
-  .site-header .nav-list{ flex-wrap: nowrap; justify-content: center; gap: .8vw; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-  .site-header .nav-list a{ white-space: nowrap; font-size: min(15px, 3.25vw); padding: .4em .5em; }
+  .site-header .nav-list{ flex-wrap: nowrap; justify-content: center; gap: .5vw; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  .site-header .nav-list a{ white-space: nowrap; font-size: min(15px, 2.9vw); padding: .4em .4em; }
   .site-header .nav-list .cart-link{ gap: .3em; }
   .site-header .nav-list .cart-count{ min-width: 1.5em; height: 1.5em; padding: 0 .3em; }
 }

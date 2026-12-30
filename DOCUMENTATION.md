@@ -3191,6 +3191,10 @@ und Handybreite ansehen.
 - Kopfzeile auf allen Seiten gleich (`assets/partials/header.html`). Einzige
   Ausnahme: der Webshop hat eine eigene schwarz-goldene Kopfzeile, weil er
   `site.js` nicht lädt.
+  Neue Tabs in beiden Kopfzeilen eintragen. Auf dem Handy stehen alle Tabs in
+  einer Zeile; die Schrift richtet sich nach der Breite (`styles.css`,
+  ≤ 650 px). Mit „Gestalten“ und dem Warenkorb im Webshop ist bei 320 px
+  kaum noch Platz.
 - Die Fußzeile ist überall dieselbe Datei; Farben je Seite über die
   Variablen `--ft-grund`, `--ft-welle`, `--ft-text`, `--ft-akzent`,
   `--ft-linie` und die Eckbilder `--ft-deko-links`/`--ft-deko-rechts`.
@@ -3307,11 +3311,13 @@ Winter das normale Symbol. Das `logo` in den strukturierten Daten der
 Startseite bleibt bewusst das normale Symbol. Quelle des Weihnachtssymbols:
 `img/webicon_weihnachten.png` (zugeschnitten auf 192 × 192).
 
-### Speicher im Browser: nur der Webshop (Stand 23.12.2026)
-Die Website setzt keine Cookies. Einziger lokaler Speicher ist „Ihre Auswahl“
-im Webshop (`localStorage`), technisch notwendig für die vom Besucher
-genutzte Funktion; deshalb kein Cookie-Banner. Cookie-Richtlinie und
-Datenschutzerklärung nennen das als „technisch notwendige Cookies (Webshop)“.
+### Speicher im Browser: Webshop und Gestalten (Stand 30.12.2026)
+Die Website setzt keine Cookies. Lokaler Speicher gibt es nur für „Ihre
+Auswahl“ im Webshop (`localStorage`) und für den Entwurf im Tab „Gestalten“
+(IndexedDB „gestalten“: Projekt und Fotos), beides technisch notwendig für
+die vom Besucher genutzte Funktion; deshalb kein Cookie-Banner.
+Cookie-Richtlinie und Datenschutzerklärung nennen das als „technisch
+notwendige Cookies (Webshop, Gestalten)“ (Wortlaut am 30.12.2026 freigegeben).
 Die Blog-Lampe speichert ihre Stellung bewusst nicht mehr (früherer Eintrag
 `blogLampe3` wird beim Laden gelöscht). Jede neue Speicherung im Browser
 vorher rechtlich prüfen (§ 25 TDDDG), sonst kann ein Banner nötig werden.
@@ -3324,6 +3330,28 @@ Hinweis „Ihre Angaben verwende ich nur zur Beantwortung Ihrer Anfrage“ mit
 Link auf Datenschutz und Impressum (der Cookie-Link entfällt dort). Die
 Datenschutzerklärung stützt das Kontaktformular nicht auf eine Einwilligung.
 Anker `#contact` sitzt auf dem ganzen Abschnitt „Kontaktieren Sie mich!“.
+
+### Tab „Gestalten“ (`/webpages/gestalten/`, seit 30.12.2026)
+Buch-Editor für Fotobuch, Kalender und Umschlag. Ein Buch statt Untertabs:
+aufgeschlagen werden Seiten (Foto, Foto mit Text, Text, Kalender), Papier,
+Ecken, Bindung und Format eingestellt; zugeklappt (auch durch Weiterblättern
+nach der letzten Seite) Umschlag-Material, Form, Bindung, Titelbild und Titel.
+- Preis unten rechts aus den Tabellen am Anfang des Skripts (`FORMATE`,
+  `MATERIAL`, `FORM`, `BINDUNG`, `PAPIER`, `ECKEN`, `SEITE_GRUND`). **Noch
+  Platzhalterpreise**, keine Arbeitszeit eingerechnet. Fotobücher fallen
+  nicht unter die Buchpreisbindung; Umsatzsteuer (vermutlich 19 %) mit dem
+  Steuerberater klären.
+- „Abschließen und senden“: Posten unter Umschlag und Inhalt mit Häkchen.
+  Ein abgehakter Posten fällt auf den Standard zurück (`STANDARD`), abgehakter
+  Umschlag = Softcover, abgehakter Inhalt = nur Umschlag (Seiten und Bindung 0 €).
+- Speicherung nur im Browser (IndexedDB), kein Server. Abschluss: Projekt als
+  ZIP herunterladen (`projekt.json` mit Einstellungen und Preis, `bilder/`),
+  dann E-Mail-Entwurf an anfrage@publish-lohr.com; die Kunden hängen die ZIP
+  an oder schicken einen Link aus ihrer eigenen Cloud. „Projekt öffnen“ lädt
+  eine solche ZIP wieder, auch für den Verlag zur Ansicht.
+- Bleibt eine Anfrage wie der Webshop (keine Bestellung, keine Zahlung).
+- Cloudflare R2 ist im Konto aktiviert (30.12.2026), wird vom Tab aber noch
+  nicht benutzt; eine Ablage dort braucht AVV, Datenschutztext und Löschfrist.
 
 ### Dateien für KI-Suchdienste
 `llms.txt` und `sitemap.xml` erzeugt `assets/tools/generate-ki-index.mjs`
