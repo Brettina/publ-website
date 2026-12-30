@@ -229,7 +229,7 @@
         <li>Buch drehen: mit Maus oder Finger ziehen.</li>
         <li>Bearbeiten: Werkzeug wählen, das Buch dreht sich gerade.</li>
         <li>Fotos auf Umschlag oder Seite ziehen und dort verschieben. Am Foto (beim Darüberfahren): × entfernen, Griff unten rechts für die Größe, Pfeil oben zum Drehen, unten links nach vorne oder hinten. Text, Stift und Kalender frei setzen.</li>
-        <li>Schere: schneidet, was vor Ihnen liegt. Zugeklappt den Umschlag, aufgeklappt diese oder alle Seiten, sonst das ausgewählte Foto. Freihand, Form, Buchstaben oder Muster; Form behalten oder ausschneiden. Zurücksetzen jederzeit.</li>
+        <li>Schere: mit gedrückter Maustaste über Umschlag oder Seite fahren, beim Loslassen wird geschnitten (von Rand zu Rand fällt das kleinere Stück weg). Sie schneidet, was vor Ihnen liegt. Zugeklappt den Umschlag, aufgeklappt diese oder alle Seiten, sonst das ausgewählte Foto. Freihand, Form, Buchstaben oder Muster; Form behalten oder ausschneiden. Zurücksetzen jederzeit.</li>
         <li>Material und Bindung: Symbole in der Werkzeugleiste. Zugeklappt wählen Sie das Umschlagmaterial, aufgeschlagen das Papier. Eigene Bindung mit Beschreibung möglich.</li>
         <li>Seiten mit + und − hinten anfügen oder entfernen. Rückgängig: Pfeil in der Werkzeugleiste oder Strg+Z.</li>
         <li>Alles erscheint unten rechts im Preisfeld und lässt sich dort ändern, dazu Seiten, Format und Ecken.</li>
@@ -709,7 +709,7 @@
       box.append(el("button", { type: "button", text: "Nach vorne", onclick: () => { const l = liste(sel.f); l.push(l.splice(sel.i, 1)[0]); sel.i = l.length - 1; speichern(); zeichnen(); } }));
     }
     /* ===== Schneidwerkzeug ===== */
-    const entwurf = { art: "form", form: "oval", text: "", muster: "punkte", modus: "behalten", p: null };
+    const entwurf = { art: "frei", form: "oval", text: "", muster: "punkte", modus: "behalten", p: null };   // Standard: freihand schneiden
     let schnittZiel = "umschlag";
     const gewaehltesFoto = () => { const o = sel && liste(sel.f)[sel.i]; return o && o.t === "bild" ? o : null; };
     function zielListe() {
@@ -749,11 +749,39 @@
         t.addEventListener("input", () => { entwurf.text = t.value; zeichnenBuch(); schnittKnopf.disabled = !entwurfFertig(); });
         box.append(t);
       }
-      if (entwurf.art === "frei") box.append(el("span", { class: "gs-klein", text: entwurf.p ? "Umriss gezeichnet" : "Umriss auf die Fläche zeichnen" }));
+      if (entwurf.art === "frei") box.append(el("span", { class: "gs-klein", text: "Mit gedrückter Maustaste schneiden" }));
       box.append(auswahl([["behalten", "Form behalten"], ["aus", "Ausschneiden (Loch)"]], entwurf.modus, v => { entwurf.modus = v; }, "Schnittweise"));
       const schnittKnopf = el("button", { type: "button", text: "Schneiden", disabled: !entwurfFertig(), onclick: schneiden });
-      box.append(schnittKnopf, el("button", { type: "button", text: "Zurücksetzen", onclick: () => zuruecksetzen(schnittZiel) }));
+      if (entwurf.art !== "frei") box.append(schnittKnopf);   // freihand wird beim Loslassen geschnitten
+      box.append(el("button", { type: "button", text: "Zurücksetzen", onclick: () => zuruecksetzen(schnittZiel) }));
       if (ansicht !== "zu") box.append(el("button", { type: "button", text: "Alle Seiten zurücksetzen", onclick: () => zuruecksetzen("alle") }));
+    }
+    // Freihand: beginnt und endet die Linie am Rand, wird sie entlang des Randes
+    // geschlossen und das groessere Stueck bleibt (wie mit der Schere abgeschnitten).
+    function freihandForm(punkte) {
+      const NAH = 0.08, amRand = ([x, y]) => Math.min(x, y, 1 - x, 1 - y) < NAH;
+      if (punkte.length < 3) return null;
+      const a = punkte[0], z = punkte[punkte.length - 1];
+      if (!(amRand(a) && amRand(z))) return punkte;   // geschlossener Umriss
+      const t = ([x, y]) => { const d = [y, 1 - x, 1 - y, x], k = d.indexOf(Math.min(...d));   // Lage auf dem Rand 0..4 (oben, rechts, unten, links)
+        return k === 0 ? x : k === 1 ? 1 + y : k === 2 ? 3 - x : 4 - y; };
+      const randPunkt = u => { u = ((u % 4) + 4) % 4; return u < 1 ? [u, 0] : u < 2 ? [1, u - 1] : u < 3 ? [3 - u, 1] : [0, 4 - u]; };
+      const weg = (von, bis, richtung) => {   // Ecken zwischen zwei Randstellen
+        const ecken = [], schritt = richtung > 0 ? 1 : -1;
+        let u = von;
+        for (let k = 0; k < 4; k++) {
+          const naechste = schritt > 0 ? Math.floor(u) + 1 : Math.ceil(u) - 1;
+          const rest = schritt > 0 ? ((bis - u) % 4 + 4) % 4 : ((u - bis) % 4 + 4) % 4;
+          if (Math.abs(naechste - u) >= rest || rest === 0) break;
+          ecken.push(randPunkt(naechste)); u = naechste;
+        }
+        return ecken;
+      };
+      const flaeche = pts => Math.abs(pts.reduce((s, [x, y], i) => { const [x2, y2] = pts[(i + 1) % pts.length]; return s + x * y2 - x2 * y; }, 0)) / 2;
+      const tz = t(z), ta = t(a);
+      const A = [...punkte, randPunkt(tz), ...weg(tz, ta, 1), randPunkt(ta)];
+      const B = [...punkte, randPunkt(tz), ...weg(tz, ta, -1), randPunkt(ta)];
+      return flaeche(A) >= flaeche(B) ? A : B;
     }
     function schneiden() {
       if (!entwurfFertig()) return;
@@ -1109,7 +1137,12 @@
     const zugEnde = () => {
       if (!zug) return;
       const art = zug.art; zug = null; szene.classList.remove("am-drehen");
-      if (art === "schnittfrei") { zeichnen(); return; }   // Umriss ist nur ein Entwurf, geschnitten wird mit "Schneiden"
+      if (art === "schnittfrei") {   // freihand: beim Loslassen schneiden
+        const form = entwurf.p && entwurf.p.length > 4 ? freihandForm(entwurf.p) : null;
+        if (form) { entwurf.p = form.map(([a, b]) => [Math.round(a * 1000) / 1000, Math.round(b * 1000) / 1000]); schneiden(); }
+        else { entwurf.p = null; zeichnen(); }
+        return;
+      }
       if (art !== "drehen") { speichern(); zeichnen(); }
     };
     szene.addEventListener("pointerup", zugEnde);

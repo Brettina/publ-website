@@ -3364,6 +3364,11 @@ vorgegebene Seitenaufteilung.
   bis 100 Schritte) über jeden gespeicherten Stand; gelöschte Fotos bleiben
   dafür bis zum Neuladen im Browser und werden erst beim Laden entfernt.
 - Lieferzeit „ca. 2 Wochen“ steht im Preisfeld und im Infofenster.
+- Schere, Standard Freihand: mit gedrückter Maustaste über die Fläche fahren,
+  beim Loslassen wird geschnitten (kein vorgegebenes Oval). Beginnt und endet
+  die Linie am Rand (8 %), wird sie entlang des Randes geschlossen und das
+  größere Stück bleibt (`freihandForm`); sonst gilt die Linie als Umriss.
+  Form, Buchstaben und Muster weiter mit „Schneiden“.
 - Schere (Zuschnitt): schneidet, was vorliegt. Zugeklappt den Umschlag (vorne
   und hinten gespiegelt), aufgeklappt „Diese Seite“ oder „Alle Seiten“ (linke
   Seiten gespiegelt, damit der Falz gerade bleibt), bei ausgewähltem Foto das
