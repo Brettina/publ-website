@@ -3372,6 +3372,10 @@ vorgegebene Seitenaufteilung.
   beim Loslassen wird geschnitten (kein vorgegebenes Oval). Beginnt und endet
   die Linie am Rand (8 %), wird sie entlang des Randes geschlossen und das
   größere Stück bleibt (`freihandForm`); sonst gilt die Linie als Umriss.
+  Form und Buchstaben: Vorschau mit gedrückter Maustaste verschieben, Regler
+  „Größe“ (10–150 %), dann „Schneiden“ (`z.x`, `z.y`, `z.s`). Muster
+  füllt die ganze Fläche. Stift: Regler „Stärke“ über dem Buch, wirkt auch
+  auf einen ausgewählten Strich.
   Form, Buchstaben und Muster weiter mit „Schneiden“. Der Schnitt darf
   außerhalb des Buchs beginnen (Punkte außerhalb liegen auf dem Rand);
   Zielfläche: Umschlag (Vorder- oder Rückseite, je nach Ansicht), bei Seiten
