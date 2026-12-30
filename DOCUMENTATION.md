@@ -3345,6 +3345,20 @@ vorgegebene Seitenaufteilung.
   Standard (`STANDARD`), Umschlag abgehakt = Softcover, Inhalt abgehakt = nur
   Umschlag. Preise aus den Tabellen am Skriptanfang, **noch Platzhalter**,
   ohne Arbeitszeit. Fotobücher fallen nicht unter die Buchpreisbindung.
+- Werkzeugleiste senkrecht links (Anordnung wie Photoshop, nur Symbole):
+  Verschieben, Foto, Stift, Löschen, Text, Kalender, Material, Bindung,
+  Drehen, 3D-Ansicht, Rückgängig, Wiederholen, Farbe, Strichstärke. Im
+  Drehen-Werkzeug dreht Ziehen immer das Buch, auch über Fotos; in den
+  anderen Werkzeugen verschiebt Anfassen ein Element. Fotos lassen sich
+  überall auf der Seite fallen lassen und landen auf der Buchfläche.
+- Material-Fenster: zugeklappt Umschlagmaterial, aufgeschlagen Papier;
+  Bindung-Fenster mit „Besondere Bindung“ und Textfeld (Preis auf Anfrage).
+  Beides wirkt sofort im Preisfeld und ist dort änderbar.
+- Neue Projekte starten mit 2 Seiten, „+“/„−“ an der Seitenanzeige fügt
+  hinten 2 Seiten an oder entfernt sie. Rückgängig/Wiederholen (Strg+Z/Y,
+  bis 100 Schritte) über jeden gespeicherten Stand; gelöschte Fotos bleiben
+  dafür bis zum Neuladen im Browser und werden erst beim Laden entfernt.
+- Lieferzeit „ca. 2 Wochen“ steht im Preisfeld und im Infofenster.
 - Erklärung nur im Infofenster (i hinter „Gestalten“).
 - Entwurf im Browser (IndexedDB „gestalten“), höchstens 2 GB Fotos.
 - Senden: Beim Senden werden alle Flächen in 300 dpi gerendert (gleiche

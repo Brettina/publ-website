@@ -34,14 +34,32 @@
     .gs-info ul{ margin: 0 0 12px; padding-left: 1.2em; line-height: 1.5; }
 
     /* Werkzeuge: eine schmale Zeile */
-    .gs-werkzeuge{ display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin-bottom: 8px; }
-    .gs-werkzeuge button, .gs-auswahl button{ border: 1px solid var(--border); border-radius: 999px; background: rgba(0,0,0,.35);
-      color: var(--text); padding: 6px 12px; cursor: pointer; font: inherit; font-size: .88rem; }
+    /* Werkzeugleiste senkrecht links neben dem Buch (Anordnung wie in Photoshop) */
+    .gs-arbeitsflaeche{ display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 10px; align-items: start; }
+    .gs-werkzeuge{ display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 4px;
+      border: 1px solid var(--border); border-radius: 12px; background: rgba(20,12,7,.85); }
+    .gs-werkzeuge button{ width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border: 1px solid transparent;
+      border-radius: 8px; background: transparent; color: var(--text); cursor: pointer; }
+    .gs-werkzeuge button:hover{ border-color: var(--border); }
     .gs-werkzeuge button[aria-pressed="true"]{ background: rgba(184,149,85,.32); border-color: var(--gold); color: #fff; }
-    .gs-werkzeuge input[type="color"]{ width: 32px; height: 30px; padding: 0; border: 1px solid var(--border); border-radius: 8px; background: none; cursor: pointer; }
-    .gs-werkzeuge select, .gs-auswahl input{ background: #120c08; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 5px 6px; font: inherit; font-size: .85rem; }
-    .gs-trenner{ width: 1px; height: 22px; background: var(--border); margin: 0 4px; }
-    .gs-auswahl{ display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; min-height: 32px; }
+    .gs-werkzeuge button:disabled{ opacity: .35; cursor: not-allowed; }
+    .gs-werkzeuge svg{ width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .gs-werkzeuge input[type="color"]{ width: 30px; height: 30px; padding: 0; border: 1px solid var(--border); border-radius: 6px; background: none; cursor: pointer; }
+    .gs-werkzeuge select{ width: 38px; background: #120c08; color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 3px 0; font-size: .7rem; text-align: center; }
+    .gs-trenner{ width: 24px; height: 1px; background: var(--border); margin: 3px 0; }
+    .gs-auswahl button{ border: 1px solid var(--border); border-radius: 999px; background: rgba(0,0,0,.35); color: var(--text); padding: 5px 12px; cursor: pointer; font: inherit; font-size: .86rem; }
+    .gs-auswahl input{ background: #120c08; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 5px 6px; font: inherit; font-size: .85rem; }
+    .gs-arbeitsflaeche{ position: relative; }
+    .gs-pop{ position: absolute; left: 54px; top: 0; z-index: 20; width: min(280px, 80vw); padding: 12px 14px; border: 1.5px solid #C5A04A;
+      border-radius: 12px; background: #1a110b; box-shadow: 0 10px 26px rgba(0,0,0,.6); display: grid; gap: 6px; }
+    .gs-pop[hidden]{ display: none; }
+    .gs-pop strong{ color: var(--gold); }
+    .gs-pop button{ text-align: left; border: 1px solid var(--border); border-radius: 8px; background: rgba(0,0,0,.3); color: var(--text);
+      padding: 6px 10px; cursor: pointer; font: inherit; font-size: .88rem; display: flex; justify-content: space-between; gap: 8px; }
+    .gs-pop button[aria-pressed="true"]{ background: rgba(184,149,85,.3); border-color: var(--gold); color: #fff; }
+    .gs-pop textarea, .gs-zeile textarea{ width: 100%; background: #120c08; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; font: inherit; font-size: .85rem; resize: vertical; }
+    .gs-szene.ziel{ outline: 2px dashed var(--gold); outline-offset: -6px; }
+    .gs-auswahl{ display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; min-height: 32px; margin-bottom: 6px; }
 
     /* ---------- Szene mit dem Buch in Halb-3D ---------- */
     .gs-szene{ position: relative; height: clamp(340px, 62vh, 680px); display: grid; place-items: center;
@@ -96,9 +114,8 @@
     .gs-o.kal span:nth-child(-n+7){ font-weight: 700; }
     .gs-strich{ position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
     .gs-strich polyline{ fill: none; stroke-linecap: round; stroke-linejoin: round; }
-    .gs-szene[data-wz="drehen"] .gs-o{ pointer-events: none; }
     .gs-szene[data-wz="auswahl"] .gs-strich polyline{ pointer-events: stroke; cursor: move; }
-    .gs-szene[data-wz="auswahl"] .gs-o{ cursor: move; }
+    .gs-szene[data-wz="auswahl"] .gs-o, .gs-szene[data-wz="foto"] .gs-o, .gs-szene[data-wz="text"] .gs-o, .gs-szene[data-wz="kalender"] .gs-o{ cursor: move; }
     .gs-o.gew, .gs-strich.gew polyline{ outline: 2px dashed #C5A04A; outline-offset: 2px; }
     .gs-strich.gew polyline{ stroke-dasharray: none; filter: drop-shadow(0 0 2px #C5A04A); }
     .gs-griff{ position: absolute; right: -9px; bottom: -9px; width: 16px; height: 16px; border-radius: 50%;
@@ -128,6 +145,7 @@
       border-radius: 14px; background: #1a110b; box-shadow: 0 10px 26px rgba(0,0,0,.6); }
     .gs-preis{ font-size: 1.15rem; font-weight: 700; color: var(--gold); white-space: nowrap; }
     .gs-preis small{ display: block; font-size: .68rem; font-weight: 400; color: var(--muted); }
+    .gs-preis .gs-liefer{ color: var(--text); margin-bottom: 1px; }
     .gs-abschluss{ width: 100%; max-height: min(72vh, 660px); overflow: auto; padding: 14px 16px; border: 1.5px solid #C5A04A;
       border-radius: 14px; background: #1a110b; box-shadow: 0 10px 26px rgba(0,0,0,.6); font-size: .9rem; }
     .gs-abschluss[hidden]{ display: none; }
@@ -151,7 +169,8 @@
     @media (max-width: 520px){
       .gs-szene{ height: 62vh; }
       .gs-kasse{ right: 8px; bottom: 8px; width: calc(100vw - 16px); }
-      .gs-werkzeuge button{ padding: 5px 9px; font-size: .82rem; }
+      .gs-arbeitsflaeche{ grid-template-columns: 42px minmax(0, 1fr); gap: 6px; }
+      .gs-werkzeuge button{ width: 32px; height: 32px; }
     }
   </style>
 </head>
@@ -171,8 +190,11 @@
       <ul>
         <li>Buch drehen: mit Maus oder Finger ziehen.</li>
         <li>Bearbeiten: Werkzeug wählen, das Buch dreht sich gerade.</li>
-        <li>Fotos auf Umschlag oder Seite ziehen. Text, Stift und Kalender frei setzen.</li>
-        <li>Material, Bindung, Seiten, Papier, Ecken: unten rechts im Preisfeld.</li>
+        <li>Fotos auf Umschlag oder Seite ziehen und dort verschieben. Text, Stift und Kalender frei setzen.</li>
+        <li>Material und Bindung: Symbole in der Werkzeugleiste. Zugeklappt wählen Sie das Umschlagmaterial, aufgeschlagen das Papier. Eigene Bindung mit Beschreibung möglich.</li>
+        <li>Seiten mit + und − hinten anfügen oder entfernen. Rückgängig: Pfeil in der Werkzeugleiste oder Strg+Z.</li>
+        <li>Alles erscheint unten rechts im Preisfeld und lässt sich dort ändern, dazu Seiten, Format und Ecken.</li>
+        <li>Lieferzeit ca. 2 Wochen.</li>
         <li>Ihr Entwurf bleibt in Ihrem Browser (bis 2 GB).</li>
         <li>Senden, zwei Möglichkeiten:
           <br>1. Sicher hochladen (bis 1 GB).
@@ -185,27 +207,50 @@
     </dialog>
 
     <section aria-label="Buch gestalten">
-      <div class="gs-werkzeuge" role="toolbar" aria-label="Werkzeuge">
-        <button type="button" data-wz="drehen">Drehen</button>
-        <button type="button" data-wz="auswahl">Auswählen</button>
-        <button type="button" data-wz="foto">Foto</button>
-        <button type="button" data-wz="text">Text</button>
-        <button type="button" data-wz="stift">Stift</button>
-        <button type="button" data-wz="kalender">Kalender</button>
-        <span class="gs-trenner" aria-hidden="true"></span>
-        <input type="color" id="gs-farbe" value="#222222" aria-label="Farbe für Text und Stift" />
-        <select id="gs-staerke" aria-label="Strichstärke">
-          <option value="0.004">fein</option><option value="0.008" selected>mittel</option><option value="0.016">dick</option>
-        </select>
-        <button type="button" id="gs-ansicht">3D-Ansicht</button>
-      </div>
       <div class="gs-auswahl" id="gs-auswahl" aria-live="polite"></div>
-
-      <div class="gs-szene" id="gs-szene" data-wz="drehen"></div>
+      <div class="gs-arbeitsflaeche">
+        <div class="gs-werkzeuge" role="toolbar" aria-orientation="vertical" aria-label="Werkzeuge">
+          <button type="button" data-wz="auswahl" title="Verschieben und auswählen" aria-label="Verschieben und auswählen">
+            <svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z"/></svg></button>
+          <button type="button" data-wz="foto" title="Foto einsetzen (oder einfach aufs Buch ziehen)" aria-label="Foto einsetzen">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg></button>
+          <button type="button" data-wz="stift" title="Stift" aria-label="Stift">
+            <svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></button>
+          <button type="button" id="gs-loeschen" title="Auswahl löschen (Entf)" aria-label="Auswahl löschen" disabled>
+            <svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+          <button type="button" data-wz="text" title="Text" aria-label="Text">
+            <svg viewBox="0 0 24 24"><path d="M5 5h14M12 5v14M9 19h6"/></svg></button>
+          <button type="button" data-wz="kalender" title="Kalenderblatt" aria-label="Kalenderblatt">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button>
+          <button type="button" id="gs-material-knopf" title="Material wählen (Umschlag oder Papier)" aria-label="Material wählen" aria-haspopup="true" aria-expanded="false">
+            <svg viewBox="0 0 24 24"><path d="M4 7l8-4 8 4-8 4z"/><path d="M4 12l8 4 8-4"/><path d="M4 17l8 4 8-4"/></svg></button>
+          <button type="button" id="gs-bindung-knopf" title="Bindung wählen" aria-label="Bindung wählen" aria-haspopup="true" aria-expanded="false">
+            <svg viewBox="0 0 24 24"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6"/><path d="M6 3v18"/><path d="M4 6h4M4 10h4M4 14h4M4 18h4"/></svg></button>
+          <span class="gs-trenner" aria-hidden="true"></span>
+          <button type="button" data-wz="drehen" title="Buch drehen" aria-label="Buch drehen">
+            <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></button>
+          <button type="button" id="gs-ansicht" title="3D-Ansicht" aria-label="3D-Ansicht">
+            <svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg></button>
+          <span class="gs-trenner" aria-hidden="true"></span>
+          <button type="button" id="gs-zurueck-schritt" title="Rückgängig (Strg+Z)" aria-label="Rückgängig" disabled>
+            <svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+          <button type="button" id="gs-vor-schritt" title="Wiederholen (Strg+Y)" aria-label="Wiederholen" disabled>
+            <svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+          <span class="gs-trenner" aria-hidden="true"></span>
+          <input type="color" id="gs-farbe" value="#222222" title="Farbe für Text und Stift" aria-label="Farbe für Text und Stift" />
+          <select id="gs-staerke" title="Strichstärke" aria-label="Strichstärke">
+            <option value="0.004">1</option><option value="0.008" selected>2</option><option value="0.016">3</option>
+          </select>
+        </div>
+        <div class="gs-szene" id="gs-szene" data-wz="drehen"></div>
+        <div class="gs-pop" id="gs-bindung-pop" role="dialog" aria-label="Bindung" hidden></div>
+      </div>
       <p class="gs-hinweis-inhalt" id="gs-hinweis-inhalt" hidden>Inhalt abgewählt: geliefert wird nur der Umschlag.</p>
       <div class="gs-blaettern">
         <button type="button" class="gs-knopf" id="gs-zurueck">‹ Zurück</button>
+        <button type="button" class="gs-knopf" id="gs-seite-minus" title="Die letzten 2 Seiten entfernen" aria-label="2 Seiten hinten entfernen">−</button>
         <output id="gs-stand" aria-live="polite"></output>
+        <button type="button" class="gs-knopf" id="gs-seite-plus" title="2 Seiten hinten anfügen" aria-label="2 Seiten hinten anfügen">+</button>
         <button type="button" class="gs-knopf" id="gs-weiter">Weiter ›</button>
         <button type="button" class="gs-knopf" id="gs-klappen">Zuklappen</button>
       </div>
@@ -272,7 +317,8 @@
       textil: { text: "Textilkunst", preis: 26 }
     };
     const FORM =    { eckig: { text: "Rechteckig", preis: 0 }, rund: { text: "Abgerundet", preis: 3 }, schraeg: { text: "Ecken abgeschnitten", preis: 4 } };
-    const BINDUNG = { klebe: { text: "Klebebindung", preis: 4 }, faden: { text: "Fadenheftung", preis: 9 }, spirale: { text: "Spiralbindung", preis: 5 }, ring: { text: "Ringbindung", preis: 6 } };
+    const BINDUNG = { faden: { text: "Fadenheftung", preis: 9 }, klebe: { text: "Klebebindung", preis: 4 }, spirale: { text: "Spiralbindung", preis: 5 }, ring: { text: "Ringbindung", preis: 6 },
+                      besonders: { text: "Besondere Bindung", preis: 0, anfrage: true } };   // mit eigener Beschreibung, Preis auf Anfrage
     const PAPIER =  { glanz: { text: "Fotopapier glänzend", aufpreis: 0 }, matt: { text: "Fotopapier matt", aufpreis: 0.1 } };
     const ECKEN =   { eckig: { text: "Eckig", preis: 0 }, rund: { text: "Abgerundet", preis: 3 }, schraeg: { text: "Abgeschnitten", preis: 4 } };
     const SEITE_GRUND = 0.5;   // je Seite bei 21 x 21 cm, Fotopapier farbig
@@ -288,10 +334,10 @@
     function neuesProjekt() {
       return { version: 2, format: "a4q", bindung: "klebe",
         umschlag: { an: true, material: "hard", form: "eckig" },
-        inhalt: { an: true, papier: "glanz", ecken: "eckig", seiten: 24 },
+        inhalt: { an: true, papier: "glanz", ecken: "eckig", seiten: 2 },
         flaechen: {},       // je Flaeche (vorne, hinten, p0, p1, ...) eine Liste frei gesetzter Elemente
         groessen: {},       // Bytes je Foto, fuer die 2-GB-Grenze
-        aus: {}, anzahl: 1 };
+        bindungText: "", aus: {}, anzahl: 1 };
     }
 
     /* ===== Speicher im Browser (IndexedDB) ===== */
@@ -307,14 +353,38 @@
         req.onsuccess = () => ok(req.result); req.onerror = () => fehler(req.error);
       });
     }
-    let speichernTimer;
-    function speichern() { clearTimeout(speichernTimer); speichernTimer = setTimeout(() => db("projekt", "put", P, "aktuell"), 300); }
+    // Speichern mit Verlauf: jeder gespeicherte Stand kommt in den Rueckgaengig-Stapel
+    // (Aenderungen innerhalb von 0,3 s, etwa beim Tippen, zaehlen als ein Schritt).
+    let speichernTimer, letzter = null, zurueckStapel = [], vorStapel = [];
+    function speichern() { clearTimeout(speichernTimer); speichernTimer = setTimeout(festhalten, 300); }
+    function festhalten() {
+      clearTimeout(speichernTimer);
+      const jetzt = JSON.stringify(P);
+      if (jetzt === letzter) return;
+      if (letzter !== null) { zurueckStapel.push(letzter); if (zurueckStapel.length > 100) zurueckStapel.shift(); vorStapel = []; }
+      letzter = jetzt;
+      db("projekt", "put", P, "aktuell");
+      verlaufKnoepfe();
+    }
+    function verlaufNeu() { zurueckStapel = []; vorStapel = []; letzter = JSON.stringify(P); verlaufKnoepfe(); }
+    function verlaufSchritt(von, nach) {
+      festhalten();
+      if (!von.length) return;
+      nach.push(letzter); letzter = von.pop(); P = JSON.parse(letzter);
+      sel = null; if (ansicht !== "zu") ansicht = Math.min(ansicht, doppelAnzahl() - 1);
+      db("projekt", "put", P, "aktuell"); zeichnen();
+    }
+    function verlaufKnoepfe() {
+      const z = document.getElementById("gs-zurueck-schritt"), v = document.getElementById("gs-vor-schritt");
+      if (z) z.disabled = !zurueckStapel.length; if (v) v.disabled = !vorStapel.length;
+    }
     const bildUrls = new Map();
     async function bildUrl(id) {
       if (!bildUrls.has(id)) { const blob = await db("bilder", "get", id); if (!blob) return null; bildUrls.set(id, URL.createObjectURL(blob)); }
       return bildUrls.get(id);
     }
-    const projektBytes = () => Object.values(P.groessen).reduce((s, n) => s + n, 0);
+    const benutzteBilder = () => new Set(Object.values(P.flaechen).flat().filter(o => o.t === "bild").map(o => o.id));
+    const projektBytes = () => [...benutzteBilder()].reduce((s, id) => s + (P.groessen[id] || 0), 0);
 
     /* ===== Zustand ===== */
     let P = neuesProjekt();
@@ -336,7 +406,7 @@
       return [
         { gruppe: "umschlag", key: "material", titel: "Material", tabelle: MATERIAL, wert: P.umschlag.material, betrag: r(MATERIAL[wirksam("material")].preis * f) },
         { gruppe: "umschlag", key: "form",     titel: "Form",     tabelle: FORM,     wert: P.umschlag.form,     betrag: FORM[wirksam("form")].preis },
-        { gruppe: "umschlag", key: "bindung",  titel: "Bindung",  tabelle: BINDUNG,  wert: P.bindung,           betrag: I ? BINDUNG[wirksam("bindung")].preis : 0 },
+        { gruppe: "umschlag", key: "bindung",  titel: "Bindung",  tabelle: BINDUNG,  wert: P.bindung,           betrag: I ? BINDUNG[wirksam("bindung")].preis : 0, anfrage: I && BINDUNG[wirksam("bindung")].anfrage },
         { gruppe: "inhalt",   key: "format",   titel: "Format",   tabelle: FORMATE,  wert: P.format,            betrag: 0, fest: true },
         { gruppe: "inhalt",   key: "seiten",   titel: "Seiten",   wert: n,                                      betrag: I ? r(n * SEITE_GRUND * f) : 0, fest: true },
         { gruppe: "inhalt",   key: "papier",   titel: "Papier",   tabelle: PAPIER,   wert: P.inhalt.papier,     betrag: I ? r(n * PAPIER[wirksam("papier")].aufpreis * f) : 0 },
@@ -349,7 +419,11 @@
       if (key === "material") P.umschlag.material = wert; else if (key === "form") P.umschlag.form = wert;
       else if (key === "bindung") P.bindung = wert; else if (key === "format") P.format = wert;
       else if (key === "papier") P.inhalt.papier = wert; else if (key === "ecken") P.inhalt.ecken = wert;
-      else if (key === "seiten") { P.inhalt.seiten = Math.min(400, Math.max(2, Math.round(wert / 2) * 2)); if (ansicht !== "zu") ansicht = Math.min(ansicht, doppelAnzahl() - 1); }
+      else if (key === "seiten") {
+        P.inhalt.seiten = Math.min(400, Math.max(2, Math.round(wert / 2) * 2));
+        for (const f of Object.keys(P.flaechen)) if (f[0] === "p" && Number(f.slice(1)) >= P.inhalt.seiten) delete P.flaechen[f];   // weggenommene Seiten (Rueckgaengig holt sie zurueck)
+        if (ansicht !== "zu") ansicht = Math.min(ansicht, doppelAnzahl() - 1);
+      }
     }
     const doppelAnzahl = () => Math.ceil(P.inhalt.seiten / 2);
 
@@ -459,7 +533,8 @@
         : `Seite ${ansicht * 2 + 1}${ansicht * 2 + 2 <= n ? "–" + (ansicht * 2 + 2) : ""} von ${n}`;
       document.getElementById("gs-zurueck").disabled = ansicht === "zu";
       document.getElementById("gs-weiter").textContent = ansicht === "zu" ? "Aufschlagen ›" : ansicht === doppelAnzahl() - 1 ? "Zuklappen ›" : "Weiter ›";
-      document.getElementById("gs-klappen").hidden = ansicht === "zu";
+      document.getElementById("gs-klappen").hidden = ansicht === "zu" || ansicht === doppelAnzahl() - 1;   // sonst doppelt mit "Zuklappen ›"
+      document.getElementById("gs-seite-minus").disabled = n <= 2;
     }
     function drehungAnwenden() {
       const b = szene.querySelector(".gs-b3d");
@@ -470,6 +545,8 @@
     function zeichnenWerkzeuge() {
       szene.dataset.wz = wz;
       document.querySelectorAll(".gs-werkzeuge [data-wz]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.wz === wz)));
+      document.getElementById("gs-loeschen").disabled = !(sel && liste(sel.f)[sel.i]);
+      verlaufKnoepfe();
       const box = document.getElementById("gs-auswahl");
       box.innerHTML = "";
       const o = sel && liste(sel.f)[sel.i];
@@ -479,28 +556,25 @@
         m.addEventListener("change", () => { o.monat = m.value; speichern(); zeichnen(); });
         box.append(m);
       }
-      box.append(
-        el("button", { type: "button", text: "Nach vorne", onclick: () => { const l = liste(sel.f); l.push(l.splice(sel.i, 1)[0]); sel.i = l.length - 1; speichern(); zeichnen(); } }),
-        el("button", { type: "button", text: "Löschen", onclick: loeschen })
-      );
+      box.append(el("button", { type: "button", text: "Nach vorne", onclick: () => { const l = liste(sel.f); l.push(l.splice(sel.i, 1)[0]); sel.i = l.length - 1; speichern(); zeichnen(); } }));
     }
     async function loeschen() {
       if (!sel) return;
       const [o] = liste(sel.f).splice(sel.i, 1);
       sel = null;
-      if (o && o.t === "bild") await bildAufraeumen(o.id);
-      speichern(); zeichnen();
+      speichern(); zeichnen();   // Foto bleibt im Browser, damit "Rueckgaengig" es zurueckholen kann
     }
-    async function bildAufraeumen(id) {
-      const benutzt = Object.values(P.flaechen).some(l => l.some(x => x.t === "bild" && x.id === id));
-      if (!benutzt) { await db("bilder", "delete", id); delete P.groessen[id]; if (bildUrls.has(id)) { URL.revokeObjectURL(bildUrls.get(id)); bildUrls.delete(id); } }
+    // Beim Laden: Fotos entfernen, die im Projekt nicht mehr vorkommen
+    async function bilderAufraeumen() {
+      const benutzt = benutzteBilder();
+      for (const id of await db("bilder", "getAllKeys")) if (!benutzt.has(id)) { await db("bilder", "delete", id); delete P.groessen[id]; }
     }
 
     /* ===== Preisfeld mit Umschlag und Inhalt ===== */
     const offeneGruppen = new Set();   // standardmaessig zugeklappt
     function zeichnenKasse() {
       const st = stueckpreis(), anz = Math.max(1, P.anzahl || 1);
-      document.getElementById("gs-preis").innerHTML = `${euro(gesamt())}<small>${anz > 1 ? anz + " × " + euro(st) + ", " : ""}Richtpreis inkl. MwSt.</small>`;
+      document.getElementById("gs-preis").innerHTML = `<small class="gs-liefer">Lieferzeit ca. 2 Wochen</small>${euro(gesamt())}<small>${anz > 1 ? anz + " × " + euro(st) + ", " : ""}Richtpreis inkl. MwSt.</small>`;
       document.getElementById("gs-summe").textContent = euro(gesamt());
       document.getElementById("gs-anzahl").value = anz;
       const mb = projektBytes() / 1048576;
@@ -533,14 +607,21 @@
             feld = el("input", { type: "number", min: 2, max: 400, step: 2, value: p.wert, "aria-label": p.titel });
             feld.addEventListener("change", () => { setzen(p.key, Number(feld.value)); speichern(); zeichnen(); });
           }
-          ul.append(el("li", { class: c.checked || p.fest ? "" : "aus" }, [c, el("div", { class: "gs-zeile" }, [el("span", { text: p.titel }), feld]), el("span", { class: "gs-betrag", text: euro(p.betrag) })]));
+          const zeile = el("div", { class: "gs-zeile" }, [el("span", { text: p.titel }), feld]);
+          if (p.key === "bindung" && P.bindung === "besonders") zeile.append(bindungTextfeld());
+          ul.append(el("li", { class: c.checked || p.fest ? "" : "aus" }, [c, zeile, el("span", { class: "gs-betrag", text: p.anfrage ? "auf Anfrage" : euro(p.betrag) })]));
         }
       }
     }
 
-    function zeichnen() { zeichnenBuch(); zeichnenWerkzeuge(); zeichnenKasse(); }
+    function zeichnen() { zeichnenBuch(); zeichnenWerkzeuge(); zeichnenKasse(); if (popArt) zeichnenPop(); }
 
     /* ===== Werkzeuge waehlen: zum Bearbeiten dreht sich das Buch gerade ===== */
+    function sofortGerade() {
+      szene.classList.add("am-drehen"); geradeAusrichten();
+      szene.getBoundingClientRect();           // Layout erzwingen, damit die Flaeche sofort gerade liegt
+      requestAnimationFrame(() => szene.classList.remove("am-drehen"));
+    }
     function geradeAusrichten() {
       rx = 0;
       if (ansicht === "zu") { const n = ((ry % 360) + 360) % 360; ry = (n > 90 && n < 270) ? 180 : 0; aktiv = ry === 180 ? "hinten" : "vorne"; }
@@ -554,6 +635,61 @@
       if (wz === "foto") fotoWaehlen(aktiveFlaeche(), null);
       zeichnenWerkzeuge();
     }));
+    document.getElementById("gs-loeschen").addEventListener("click", loeschen);
+    document.getElementById("gs-zurueck-schritt").addEventListener("click", () => verlaufSchritt(zurueckStapel, vorStapel));
+    document.getElementById("gs-vor-schritt").addEventListener("click", () => verlaufSchritt(vorStapel, zurueckStapel));
+    document.addEventListener("keydown", e => {
+      if (!(e.ctrlKey || e.metaKey) || e.target.closest("input, textarea, select, [contenteditable='true']")) return;
+      const k = e.key.toLowerCase();
+      if (k === "z" && !e.shiftKey) { e.preventDefault(); verlaufSchritt(zurueckStapel, vorStapel); }
+      else if (k === "y" || (k === "z" && e.shiftKey)) { e.preventDefault(); verlaufSchritt(vorStapel, zurueckStapel); }
+    });
+
+    // Bindung: kleines Fenster neben der Werkzeugleiste
+    function bindungTextfeld() {
+      const t = el("textarea", { rows: 2, maxlength: 300, placeholder: "Wie soll gebunden werden? (z. B. japanische Bindung, offener Rücken, Lederband)", "aria-label": "Beschreibung der besonderen Bindung" });
+      t.value = P.bindungText || "";
+      t.addEventListener("input", () => { P.bindungText = t.value; speichern(); });
+      return t;
+    }
+    // Ein Auswahlfenster fuer Bindung und Material: zugeklappt Umschlagmaterial, aufgeschlagen Papier
+    const pop = document.getElementById("gs-bindung-pop");
+    const popKnoepfe = { bindung: document.getElementById("gs-bindung-knopf"), material: document.getElementById("gs-material-knopf") };
+    let popArt = null;
+    function popInhalt(art) {
+      if (art === "bindung") return { titel: "Bindung", tabelle: BINDUNG, wert: P.bindung, key: "bindung", gruppe: "umschlag" };
+      return ansicht === "zu"
+        ? { titel: "Material Umschlag", tabelle: MATERIAL, wert: P.umschlag.material, key: "material", gruppe: "umschlag", faktor: faktor() }
+        : { titel: "Papier Innenteil", tabelle: PAPIER, wert: P.inhalt.papier, key: "papier", gruppe: "inhalt", proSeite: true };
+    }
+    function zeichnenPop() {
+      if (!popArt) return;
+      const c = popInhalt(popArt), f = faktor();
+      pop.setAttribute("aria-label", c.titel);
+      pop.replaceChildren(el("strong", { text: c.titel }));
+      for (const [id, o] of Object.entries(c.tabelle)) {
+        const preis = o.anfrage ? "auf Anfrage" : c.proSeite ? (o.aufpreis ? "+" + euro(o.aufpreis * f) + " je Seite" : "inklusive")
+                    : euro(c.faktor ? Math.round(o.preis * c.faktor * 100) / 100 : o.preis);
+        pop.append(el("button", { type: "button", "aria-pressed": String(c.wert === id),
+          onclick: () => {
+            setzen(c.key, id); P.aus[c.key] = false; P[c.gruppe].an = true; speichern(); zeichnen(); zeichnenPop();
+            if (id === "besonders") pop.querySelector("textarea")?.focus();
+          } }, [el("span", { text: o.text }), el("span", { class: "gs-betrag", text: preis })]));
+      }
+      if (popArt === "bindung" && P.bindung === "besonders") pop.append(bindungTextfeld());
+      pop.style.top = popKnoepfe[popArt].offsetTop + "px";
+    }
+    function popSchliessen() { popArt = null; pop.hidden = true; Object.values(popKnoepfe).forEach(k => k.setAttribute("aria-expanded", "false")); }
+    for (const [art, knopf] of Object.entries(popKnoepfe)) {
+      knopf.addEventListener("click", e => {
+        e.stopPropagation();
+        if (popArt === art) { popSchliessen(); return; }
+        popSchliessen(); popArt = art; pop.hidden = false; knopf.setAttribute("aria-expanded", "true"); zeichnenPop();
+      });
+    }
+    document.addEventListener("pointerdown", e => {
+      if (popArt && !pop.contains(e.target) && !Object.values(popKnoepfe).some(k => k.contains(e.target))) popSchliessen();
+    });
     document.getElementById("gs-ansicht").addEventListener("click", () => { rx = ANSICHT_3D.rx; ry = ANSICHT_3D.ry; wz = "drehen"; sel = null; zeichnen(); });
 
     function aktiveFlaeche() {
@@ -592,23 +728,43 @@
         sel = { f, i: liste(f).length - 1 }; k++;
       }
       if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+      if (k) wz = "auswahl";
       speichern(); zeichnen();
     }
-    szene.addEventListener("dragover", e => { if ([...e.dataTransfer.types].includes("Files")) e.preventDefault(); });
-    szene.addEventListener("drop", e => {
-      e.preventDefault();
-      const flEl = e.target.closest(".gs-fl[data-f]");
+    // Fotos hineinziehen: ueberall auf der Seite moeglich, sonst oeffnet der Browser die Datei
+    const istDateiZug = e => [...(e.dataTransfer?.types || [])].includes("Files");
+    document.addEventListener("dragover", e => { if (istDateiZug(e)) { e.preventDefault(); szene.classList.add("ziel"); } });
+    document.addEventListener("dragleave", e => { if (!e.relatedTarget) szene.classList.remove("ziel"); });
+    document.addEventListener("drop", e => {
+      if (!istDateiZug(e)) return;
+      e.preventDefault(); szene.classList.remove("ziel");
+      let flEl = e.target.closest && e.target.closest(".gs-fl[data-f]");
       const f = flEl ? flEl.dataset.f : aktiveFlaeche();
-      const pos = flEl && istGerade() ? punkt(e, flEl) : null;
+      if (!istGerade()) sofortGerade();
+      flEl = szene.querySelector(`.gs-fl[data-f="${f}"]`);
+      const r = flEl && flEl.getBoundingClientRect();
+      const drin = r && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
       aktiv = f;
-      fotosHinzufuegen([...e.dataTransfer.files], f, pos);
+      fotosHinzufuegen([...e.dataTransfer.files], f, drin ? punkt(e, flEl) : null);
     });
 
     /* ===== Zeigen, Ziehen, Zeichnen auf dem Buch ===== */
     let zug = null;
     szene.addEventListener("pointerdown", e => {
       if (e.target.isContentEditable) return;
-      const flEl = e.target.closest(".gs-fl[data-f]");
+      let flEl = e.target.closest(".gs-fl[data-f]");
+      // Im Drehen-Werkzeug dreht Ziehen immer das Buch, auch ueber Fotos (Ansicht von der Seite)
+      const objAngefasst = e.target.closest("[data-i]") && flEl && wz !== "stift" && wz !== "drehen";
+      if (objAngefasst && wz !== "auswahl") {
+        // Foto, Text oder Kalender direkt anfassen: Buch gerade drehen und verschieben
+        const f = flEl.dataset.f, i = Number(e.target.closest("[data-i]").dataset.i);
+        if (!istGerade()) sofortGerade();
+        wz = "auswahl"; sel = { f, i }; zeichnen();
+        flEl = szene.querySelector(`.gs-fl[data-f="${f}"]`);
+        const r = flEl.getBoundingClientRect(), o = liste(f)[i];
+        zug = { art: "schieben", o, r, start: punkt(e, flEl), orig: JSON.parse(JSON.stringify(o)) };
+        aktiv = f; szene.setPointerCapture(e.pointerId); e.preventDefault(); return;
+      }
       if (wz === "drehen" || !flEl) {
         zug = { art: "drehen", x: e.clientX, y: e.clientY, rx, ry };
         szene.classList.add("am-drehen"); szene.setPointerCapture(e.pointerId); return;
@@ -641,7 +797,7 @@
       if (!zug) return;
       if (zug.art === "drehen") {
         ry = zug.ry + (e.clientX - zug.x) * 0.45;
-        rx = Math.max(-70, Math.min(70, zug.rx - (e.clientY - zug.y) * 0.35));
+        rx = Math.max(-88, Math.min(88, zug.rx - (e.clientY - zug.y) * 0.35));
         drehungAnwenden(); return;
       }
       const x = (e.clientX - zug.r.left) / zug.r.width, y = (e.clientY - zug.r.top) / zug.r.height;
@@ -704,6 +860,8 @@
     document.getElementById("gs-weiter").addEventListener("click", () => zeige(ansicht === "zu" ? 0 : ansicht >= doppelAnzahl() - 1 ? "zu" : ansicht + 1));
     document.getElementById("gs-zurueck").addEventListener("click", () => zeige(ansicht === 0 ? "zu" : ansicht - 1));
     document.getElementById("gs-klappen").addEventListener("click", () => zeige("zu"));
+    document.getElementById("gs-seite-plus").addEventListener("click", () => { setzen("seiten", P.inhalt.seiten + 2); speichern(); zeige(doppelAnzahl() - 1); });
+    document.getElementById("gs-seite-minus").addEventListener("click", () => { setzen("seiten", P.inhalt.seiten - 2); speichern(); zeichnen(); });
 
     /* ===== Preisfeld oeffnen, Info ===== */
     const kasseKnopf = document.getElementById("gs-kasse-knopf"), abschluss = document.getElementById("gs-abschluss");
@@ -878,8 +1036,9 @@
       if (!name) { meldung("Bitte Ihren Namen eintragen."); document.getElementById("gs-name").focus(); return; }
       const notiz = document.getElementById("gs-notiz").value.trim();
       const zeilen = posten().filter(p => P[p.gruppe].an || p.gruppe === "umschlag").map(p => {
-        const wert = p.tabelle ? p.tabelle[p.key === "format" ? P.format : wirksam(p.key)].text : p.wert;
-        return `${p.titel}: ${wert} (${euro(p.betrag)})`;
+        let wert = p.tabelle ? p.tabelle[p.key === "format" ? P.format : wirksam(p.key)].text : p.wert;
+        if (p.key === "bindung" && wirksam("bindung") === "besonders" && P.bindungText) wert += ": " + P.bindungText;
+        return `${p.titel}: ${wert} (${p.anfrage ? "auf Anfrage" : euro(p.betrag)})`;
       });
       const body = [
         "Guten Tag,", "", "anbei mein Projekt aus „Gestalten“:", "",
@@ -906,7 +1065,7 @@
         }
         ["preis", "bilder", "druck", "erstellt"].forEach(k => delete daten[k]);
         P = Object.assign(neuesProjekt(), daten);
-        ansicht = "zu"; sel = null; speichern(); zeichnen(); meldung("Projekt geöffnet.");
+        ansicht = "zu"; sel = null; db("projekt", "put", P, "aktuell"); verlaufNeu(); zeichnen(); meldung("Projekt geöffnet.");
       } catch (err) { meldung("Die Datei konnte nicht gelesen werden."); }
     });
 
@@ -914,14 +1073,17 @@
       if (!confirm("Neu beginnen? Der aktuelle Entwurf und seine Fotos werden aus Ihrem Browser gelöscht.")) return;
       for (const id of await db("bilder", "getAllKeys")) await db("bilder", "delete", id);
       bildUrls.clear(); P = neuesProjekt(); ansicht = "zu"; sel = null; rx = ANSICHT_3D.rx; ry = ANSICHT_3D.ry; wz = "drehen";
-      speichern(); zeichnen(); meldung("");
+      db("projekt", "put", P, "aktuell"); verlaufNeu(); zeichnen(); meldung("");
     });
 
     let groesseTimer;
     window.addEventListener("resize", () => { clearTimeout(groesseTimer); groesseTimer = setTimeout(zeichnenBuch, 150); });
 
     /* Start: gespeicherten Entwurf laden (aeltere Testfassungen werden verworfen) */
-    db("projekt", "get", "aktuell").then(g => { if (g && g.version === 2) P = Object.assign(neuesProjekt(), g); zeichnen(); }).catch(() => zeichnen());
+    db("projekt", "get", "aktuell")
+      .then(async g => { if (g && g.version === 2) P = Object.assign(neuesProjekt(), g); await bilderAufraeumen(); })
+      .catch(() => {})
+      .finally(() => { verlaufNeu(); zeichnen(); });
   })();
   </script>
 </body>
