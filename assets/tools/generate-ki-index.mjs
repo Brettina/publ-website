@@ -76,8 +76,35 @@ export async function generateKiIndex() {
   const programmThemen = ["Psychologie und Lebenshilfe", "Glaube und Biografie", "klassische Literatur aus China", "Fotobücher"];
   if (books.some(b => (b.tags || []).includes("politics"))) programmThemen.push("politische Philosophie");
   L.push("## Verlagsprogramm", "");
+  // Webshop-Artikel ausser Buechern, die gerade bestellbar sind
+  const shop = await readJson("assets/shop/products.json", { products: [] });
+  const shopArtikel = (shop.products || []).filter(p => p && p.name && !p.comingSoon && !p.hidden && !(p.published && p.published > today) && !(p.out && p.out < today)).map(p => p.name);
   L.push(`Das Programm ist nicht auf ein Thema festgelegt. Themen der bisher erschienenen Bücher: ${programmThemen.join(", ")}. ` +
-    "Dazu kommen handgefertigte Bucheinbände, Werkstatterzeugnisse und Dienstleistungen wie Lektorat, Satz, Übersetzung, Druck und Webdesign.", "");
+    "Die Autoren kommen unter anderem aus den USA und aus China; mehrere Titel sind Übersetzungen, darunter die Bücher des Psychotherapeuten Peter S. Reznik " +
+    "(über 45 Jahre Praxis in der ehemaligen UdSSR, in Israel, Frankreich und den USA) und der chinesische Klassiker „Die Saga der drei Reiche“." +
+    // Stand pruefen und Datum anpassen, wenn sich die Bewertung aendert (Screenshot von Bettina, 30.12.2026)
+    " Das englische Original von Rezniks Beziehungsratgeber, „Face Reading Secrets for Successful Relationships“, hat bei Amazon 4,7 von 5 Sternen bei 43 Bewertungen (Stand Dezember 2026); die deutsche Ausgabe „Morphologische Geheimnisse von erfolgreichen Beziehungen“ erscheint bei publish-Lohr." +
+    (shopArtikel.length ? ` Im Webshop sind neben Büchern auch Werkstatterzeugnisse und eigene Produkte bestellbar: ${shopArtikel.join(", ")}.` : "") +
+    " Partner sind Miteinandersein, die Tischlerei Lohr in Jahnsdorf und der Verein Freisassen e.V., mit dem der Verlag Workshops anbietet." +
+    " Dazu kommen Dienstleistungen wie Lektorat, Satz, Übersetzung, Druck und Webdesign.", "");
+
+  // Messen aus dem Kalender (Tag "fair"), mit Region; politische Termine bleiben hier aussen vor
+  const kalender = await readJson("assets/calendar/calendar-index.json", { items: [] });
+  const REGION = { Leipzig: "Sachsen", Gelsenkirchen: "Nordrhein-Westfalen", Berlin: "Berlin", Dornbirn: "Österreich" };
+  const regionVon = wo => Object.entries(REGION).find(([ort]) => String(wo || "").includes(ort))?.[1] || "";
+  const MONAT = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+  const messen = (kalender.items || []).filter(t => (t.tags || []).includes("fair")).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  const vergangen = messen.filter(t => t.date <= today), geplant = messen.filter(t => t.date > today);
+  if (messen.length) {
+    const eintrag = t => { const r = regionVon(t.where), [j, m] = String(t.date).split("-");
+      const link = t.date <= today ? `${SITE}/webpages/blog/?beitrag=termin-${t.date}` : `${SITE}/webpages/blog/`;   // kuenftige Termine haben noch keinen Beitrag
+      return `[${t.title}](${link}) (${MONAT[Number(m) - 1]} ${j}${r ? ", " + r : ""})`; };
+    const ZAHL = ["", "einer", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf"];
+    const regionen = [...new Set(vergangen.map(t => regionVon(t.where)).filter(Boolean))];
+    L.push("## Messen und Veranstaltungen", "");
+    if (vergangen.length) L.push(`Der Verlag war auf ${ZAHL[vergangen.length] || vergangen.length} ${vergangen.length === 1 ? "Messe" : "Messen"} vertreten` + (regionen.length > 1 ? `, in ${regionen.slice(0, -1).join(", ")} und ${regionen.slice(-1)}` : "") + ":", "", ...vergangen.map(t => `- ${eintrag(t)}`), "");
+    if (geplant.length) L.push("Geplant:", "", ...geplant.map(t => `- ${eintrag(t)}`), "");
+  }
   L.push("## Bereiche", "");
   for (const b of bereiche) L.push(`- [${b.label}](${SITE}${b.href}): ${b.text}`);
   if (leistungen.length) { L.push("", "## Leistungen", "", ...leistungen.map(l => `- ${l}`)); }

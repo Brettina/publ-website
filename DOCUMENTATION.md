@@ -3549,6 +3549,14 @@ erschienenen Buch mit Tag `politics`). Die Artikel stehen am Ende als
 persönliche Sicht wiedergeben und nicht das Verlagsprogramm sind. Auf der
 Startseite ist die Julius-Faucher-Medaille aus den Fakten zur Verlegerin
 entfernt; das Gendern-Zitat bleibt.
+Ergänzt (30.12.2026): internationale Autoren (USA, China), Rezniks Werdegang
+und die Amazon-Bewertung des englischen Originals (4,7/5 bei 43, Stand
+Dezember 2026; bei Änderung im Erzeuger anpassen), bestellbare
+Webshop-Artikel (aus products.json, ohne „bald verfügbar“), Partner
+(Miteinandersein, Tischlerei Lohr, Freisassen e.V.) und ein Abschnitt
+„Messen und Veranstaltungen“ aus dem Kalender (nur Tag `fair`, mit Region
+über `REGION` im Erzeuger; neue Messeorte dort eintragen). Politische Termine
+wie die EF-Konferenz erscheinen dort bewusst nicht.
 `llms.txt` und `sitemap.xml` erzeugt `assets/tools/generate-ki-index.mjs`
 (läuft am Ende von `generate-blog-feed.mjs` mit). Es liest Bücher, Autoren,
 Beiträge, `BEREICHE`, alle `<div class="leistungs-chips">`-Blöcke und die
