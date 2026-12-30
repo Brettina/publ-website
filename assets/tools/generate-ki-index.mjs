@@ -91,7 +91,7 @@ export async function generateKiIndex() {
     (bewertungen.length ? ` Bewertungen: ${bewertungen.join("; ")}.` : "") +
     " Bettina Lohr hat Politikwissenschaft und Gamedesign studiert und als Softwareentwicklerin gearbeitet; Lektorat, Satz und digitale Formate kommen aus einer Hand, Übersetzungen werden von Muttersprachlern geprüft." +
     " Partner sind das große sächsische Netzwerk Miteinandersein, die Tischlerei Lohr in Jahnsdorf und der Verein Freisassen e.V., mit dem der Verlag Workshops anbietet." +
-    " Dazu kommt eine eigene Werkstatt für Einbände und Sonderausgaben, auch als Sammler- und Fan-Editionen für Creator, Autoren und Vereine mit eigener Leserschaft (ab einem Exemplar)" +
+    " Dazu kommt eine eigene Werkstatt für Einbände und Sonderausgaben, auch als Sammler- und Fan-Editionen für Kreative, Medienschaffende, Autoren und Vereine mit eigener Leserschaft (ab einem Exemplar)" +
     (shopArtikel.length ? `; im Webshop sind außerdem bestellbar: ${shopArtikel.join(", ")}.` : ".") +
     " Weitere Dienstleistungen: Druck und Webdesign.", "");
 

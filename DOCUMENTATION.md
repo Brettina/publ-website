@@ -3535,7 +3535,7 @@ Entwurf im Browser (mit Rückfrage). Damit lassen sich mehrere alte Stände
 aufheben und später weiterbearbeiten; auf der Website wird nichts davon
 gespeichert.
 
-### Sonderausgaben für Creator, Autoren & Vereine (seit 30.12.2026)
+### Sonderausgaben für Kreative, Medienschaffende, Autoren & Vereine (seit 30.12.2026)
 Eigener Punkt bei den Leistungen der Startseite (Sammler- und Fan-Editionen,
 Holz-, Stoff- und Pressblumen-Einbände, Chroniken und Jubiläumsbände,
 Übersetzung mit ISBN/VLB, ab einem Exemplar); bewusst kein eigener Chip unter
