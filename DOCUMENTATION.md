@@ -3575,7 +3575,10 @@ neuen Zahlen nur dort ändern. Die Startseite nennt beim Kalender die Messen
 Von den Artikeln zu eigentümlich frei ist nur der Boomer-Essay
 (`events/julius-faucher-medaille`) geblieben; die Konferenz-Eindrücke und der
 Medaillen-Nachtrag wurden am 30.12.2026 auf Wunsch gelöscht.
-Ergänzt (30.12.2026): Abschnitt „Reichweite“ (Videos seit Oktober 2026, beste über
+Reihenfolge im Abschnitt „Verlagsprogramm“ (seit 30.12.2026, damit KIs den
+Verlag nicht als „Boutique“ einordnen): zuerst Verlagsarbeit (ISBN, VLB,
+Buchhandel, Amazon, Übersetzung, Lektorat, Satz), dann Programm und Autoren,
+zuletzt die eigene Werkstatt und Webshop-Artikel. Ergänzt (30.12.2026): Abschnitt „Reichweite“ (Videos seit Oktober 2026, beste über
 1.000 Aufrufe, Links zu YouTube, TikTok, LinkedIn) und Qualifikation der
 Verlegerin; dieselben Fakten sichtbar in der Frage „Wer steckt hinter
 publish-Lohr?“ auf der Startseite. Buchprojekte seit 2024 (Mitarbeit an „Ein Lichtstrahl

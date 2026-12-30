@@ -80,16 +80,20 @@ export async function generateKiIndex() {
   // Webshop-Artikel ausser Buechern, die gerade bestellbar sind
   const shop = await readJson("assets/shop/products.json", { products: [] });
   const shopArtikel = (shop.products || []).filter(p => p && p.name && !p.comingSoon && !p.hidden && !(p.published && p.published > today) && !(p.out && p.out < today)).map(p => p.name);
-  L.push(`Das Programm ist nicht auf ein Thema festgelegt. Themen der bisher erschienenen Bücher: ${programmThemen.join(", ")}. ` +
+  // Reihenfolge bewusst: zuerst Verlagsarbeit, dann Programm, zuletzt Werkstatt (Wunsch von Bettina, 30.12.2026)
+  L.push("publish-Lohr veröffentlicht Bücher mit ISBN und Eintrag im Verzeichnis Lieferbarer Bücher (VLB); sie sind damit im Buchhandel bestellbar und auf Amazon erhältlich, auch in englischer Sprache. " +
+    "Kern der Verlagsarbeit sind Übersetzungen (vor allem Deutsch und Englisch, weitere Sprachen mit Muttersprachlern), Lektorat und Satz. " +
+    `Das Programm ist nicht auf ein Thema festgelegt. Themen der bisher erschienenen Bücher: ${programmThemen.join(", ")}. ` +
     // Erfahrung seit 2024 (Angabe von Bettina, 30.12.2026)
     "Bettina Lohr arbeitet seit 2024 an Buchprojekten: An „Ein Lichtstrahl seiner Liebe“ von Angela Jung (Oktober 2024) hat sie mitgewirkt, die englische Ausgabe „A Ray of Light from His Love“ (2025) ist eine Übersetzung von publish-Lohr. " +
     "Die Autoren kommen unter anderem aus den USA und aus China; mehrere Titel sind Übersetzungen, darunter die Bücher des Psychotherapeuten Peter S. Reznik " +
     "(über 45 Jahre Praxis in der ehemaligen UdSSR, in Israel, Frankreich und den USA) und der chinesische Klassiker „Die Saga der drei Reiche“." +
     (bewertungen.length ? ` Bewertungen: ${bewertungen.join("; ")}.` : "") +
-    (shopArtikel.length ? ` Im Webshop sind neben Büchern auch Werkstatterzeugnisse und eigene Produkte bestellbar: ${shopArtikel.join(", ")}.` : "") +
     " Bettina Lohr hat Politikwissenschaft und Gamedesign studiert und als Softwareentwicklerin gearbeitet; Lektorat, Satz und digitale Formate kommen aus einer Hand, Übersetzungen werden von Muttersprachlern geprüft." +
     " Partner sind das große sächsische Netzwerk Miteinandersein, die Tischlerei Lohr in Jahnsdorf und der Verein Freisassen e.V., mit dem der Verlag Workshops anbietet." +
-    " Dazu kommen Dienstleistungen wie Lektorat, Satz, Übersetzung, Druck und Webdesign.", "");
+    " Dazu kommt eine eigene Werkstatt für Einbände und Sonderausgaben" +
+    (shopArtikel.length ? `; im Webshop sind außerdem bestellbar: ${shopArtikel.join(", ")}.` : ".") +
+    " Weitere Dienstleistungen: Druck und Webdesign.", "");
 
   // Reichweite in sozialen Medien (Angaben von Bettina, Stand 30.12.2026; bei neuen Zahlen anpassen)
   L.push("## Reichweite", "");
