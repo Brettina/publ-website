@@ -122,6 +122,7 @@
     /* Gestaltungsflaechen: alles darauf haftet und dreht mit */
     .gs-fl{ overflow: hidden; container-type: size; }
     .gs-seite{ background: #fbf8f2; }
+    .gs-seite.aktiv{ box-shadow: inset 0 0 0 2px rgba(197,160,74,.75); }
     .gs-seite.glanz{ background-image: linear-gradient(125deg, transparent 40%, rgba(255,255,255,.5) 50%, transparent 60%); }
     .gs-leer{ background: #ddd5c6; }
     .gs-nr{ position: absolute; bottom: 1.5%; left: 0; right: 0; text-align: center; font-size: 9px; color: #9a8a74; pointer-events: none; }
@@ -252,7 +253,7 @@
         <li>Fotos auf Umschlag oder Seite ziehen und dort verschieben. Am Foto (beim Darüberfahren): × entfernen, Griff unten rechts für die Größe, Pfeil oben zum Drehen, unten links nach vorne oder hinten. Text, Stift und Kalender frei setzen.</li>
         <li>Schere: von außen ansetzen und mit gedrückter Maustaste über Umschlag oder Seite fahren, beim Loslassen wird geschnitten (von Rand zu Rand fällt das kleinere Stück weg). „Gerade Linie“ oder Umschalttaste für gerade Schnitte. Sie schneidet, was vor Ihnen liegt. Zugeklappt den Umschlag, aufgeklappt diese oder alle Seiten, sonst das ausgewählte Foto. Freihand, Form, Buchstaben oder Muster; Form behalten oder ausschneiden. Zurücksetzen jederzeit.</li>
         <li>Kalenderblatt: Kalendersymbol legt ein Blatt auf die Seite, erneuter Klick entfernt es. Monat mit ‹ › auf dem Blatt oder oben wählen, das Jahr steht oben rechts.</li>
-        <li>Seitenfarbe (aufgeschlagen, über dem Buch): färbt die gewählte Seite, „Weiß“ setzt zurück. Farbige Seiten kosten 0,50 € Aufschlag je Seite.</li>
+        <li>Seitenfarbe (aufgeschlagen, über dem Buch, oder der Farbknopf in der Werkzeugleiste): färbt die aktuelle Seite mit goldenem Rahmen, „Weiß“ setzt zurück. Farbige Seiten kosten 0,50 € Aufschlag je Seite.</li>
         <li>Material und Bindung: Knöpfe über dem Buch. Zugeklappt wählen Sie das Umschlagmaterial, aufgeschlagen das Papier. Eigene Bindung mit Beschreibung möglich.</li>
         <li>Seiten mit + und − hinten anfügen oder entfernen. Rückgängig: Pfeil in der Werkzeugleiste oder Strg+Z.</li>
         <li>Alles erscheint unten rechts im Preisfeld und lässt sich dort ändern, dazu Seiten, Format und Ecken.</li>
@@ -308,10 +309,7 @@
           <button type="button" data-wz="drehen" title="Buch drehen" aria-label="Buch drehen">
             <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></button>
           <span class="gs-trenner" aria-hidden="true"></span>
-          <input type="color" id="gs-farbe" value="#222222" title="Farbe für Text und Stift" aria-label="Farbe für Text und Stift" />
-          <select id="gs-staerke" title="Strichstärke" aria-label="Strichstärke">
-            <option value="0.004">1</option><option value="0.008" selected>2</option><option value="0.016">3</option>
-          </select>
+          <input type="color" id="gs-farbe" value="#222222" title="Farbe: färbt die aktuelle Seite (goldener Rahmen) oder den ausgewählten Text bzw. Strich" aria-label="Farbe für Seite, Text und Stift" />
         </div>
         <div class="gs-szene" id="gs-szene" data-wz="drehen"></div>
       </div>
@@ -729,6 +727,7 @@
       if (ansicht === "zu" && schnittFuer("vorne")) b.querySelectorAll(".gs-schnitt-r, .gs-schnitt-o, .gs-schnitt-u").forEach(k => k.remove());
       if (wz === "schneiden") schnittVorschau(b, v);
       szene.replaceChildren(b);
+      if (ansicht !== "zu") aktiveMarkieren();
       document.getElementById("gs-hinweis-inhalt").hidden = P.inhalt.an || ansicht === "zu";
       const n = P.inhalt.seiten;
       document.getElementById("gs-stand").textContent = ansicht === "zu" ? (zeigtRueckseite() ? "Rückseite" : "Umschlag")
@@ -1177,7 +1176,7 @@
         else if (objEl) { sel = { f, i: Number(objEl.dataset.i) }; const o = liste(f)[sel.i]; zug = { art: "schieben", o, r, start: [x, y], orig: JSON.parse(JSON.stringify(o)) }; zeichnen(); }
         else { sel = null; zeichnen(); return; }
       } else if (wz === "stift") {
-        const o = { t: "strich", p: [[x, y]], farbe: document.getElementById("gs-farbe").value, br: Number(document.getElementById("gs-staerke").value) };
+        const o = { t: "strich", p: [[x, y]], farbe: document.getElementById("gs-farbe").value, br: 0.008 };   // feste Strichstaerke
         liste(f).push(o); zug = { art: "stift", o, r, f }; zeichnenBuch();
       } else if (wz === "text") {
         liste(f).push({ t: "text", text: "Text", x, y, gr: 0.06, farbe: document.getElementById("gs-farbe").value });
@@ -1194,7 +1193,15 @@
       }
       if (zug) pointerFangen(e);   // die Flaeche wird beim Neuzeichnen ersetzt, die Szene bleibt
     });
+    // aktuelle Seite = Seite, ueber der der Zeiger zuletzt war (fuer Farbe, Kalender, Foto)
+    function aktiveMarkieren() {
+      szene.querySelectorAll(".gs-seite[data-f]").forEach(x => x.classList.toggle("aktiv", x.dataset.f === aktiveFlaeche()));
+    }
     szene.addEventListener("pointermove", e => {
+      if (!zug && ansicht !== "zu") {
+        const fl = e.target.closest && e.target.closest(".gs-seite[data-f]");
+        if (fl && fl.dataset.f !== aktiv) { aktiv = fl.dataset.f; aktiveMarkieren(); zeichnenSeitenfarbe(); }
+      }
       if (!zug) return;
       if (zug.art === "bildgroesse") {
         zug.o.w = Math.min(3, Math.max(0.04, zug.w0 * Math.hypot(e.clientX - zug.mx, e.clientY - zug.my) / zug.d0));
@@ -1278,7 +1285,10 @@
     });
     document.getElementById("gs-farbe").addEventListener("input", e => {
       const o = sel && liste(sel.f)[sel.i];
-      if (o && (o.t === "text" || o.t === "strich")) { o.farbe = e.target.value; speichern(); zeichnenBuch(); }
+      if (o && (o.t === "text" || o.t === "strich")) { o.farbe = e.target.value; speichern(); zeichnenBuch(); return; }
+      if (ansicht !== "zu") {   // sonst: aktuelle Seite einfaerben (wie "Seitenfarbe" oben)
+        farbeSetzen(aktiveFlaeche(), e.target.value); P.aus.farbe = false; speichern(); zeichnenBuch(); zeichnenKasse(); zeichnenSeitenfarbe();
+      }
     });
 
     /* ===== Blaettern ===== */

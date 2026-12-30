@@ -3347,7 +3347,7 @@ vorgegebene Seitenaufteilung.
   ohne Arbeitszeit. Fotobücher fallen nicht unter die Buchpreisbindung.
 - Werkzeugleiste senkrecht links (Anordnung wie Photoshop, nur Symbole):
   Verschieben, Foto, Stift, Löschen, Text, Kalender, Material, Bindung,
-  Drehen, 3D-Ansicht, Farbe, Strichstärke; Rückgängig und Wiederholen ganz oben. Im
+  Drehen, Farbe; Rückgängig und Wiederholen ganz oben. Im
   Drehen-Werkzeug dreht Ziehen immer das Buch, auch über Fotos; in den
   anderen Werkzeugen verschiebt Anfassen ein Element. Fotos lassen sich
   überall auf der Seite fallen lassen und landen auf der Buchfläche.
@@ -3387,7 +3387,10 @@ vorgegebene Seitenaufteilung.
   werden als PNG mit durchsichtigem Rand ausgegeben. Preise `ZUSCHNITT`
   (Platzhalter), im Preisfeld mit Häkchen.
 - Obere Leiste über dem Buch: Material, Bindung (Auswahlfenster darunter)
-  und aufgeschlagen „Seitenfarbe“ für die gewählte Seite (Standard weiß,
+  und aufgeschlagen „Seitenfarbe“ für die aktuelle Seite. Aktuelle Seite =
+  die Seite, über der der Zeiger zuletzt war (goldener Rahmen). Der Farbknopf
+  in der Werkzeugleiste färbt ebenfalls die aktuelle Seite, außer ein Text
+  oder Strich ist ausgewählt; Strichstärke fest (keine Auswahl mehr). (Standard weiß,
   „Weiß“ setzt zurück, „auf alle Seiten“). Jede nicht weiße Seite kostet
   `FARBSEITE` = 0,50 € (Position „Farbige Seiten“ mit Häkchen; abgehakt =
   alle Seiten weiß). Farbe auch im Druckbild. Die 3D-Ansicht ist Standard,
