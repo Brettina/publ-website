@@ -87,8 +87,14 @@ export async function generateKiIndex() {
     "(über 45 Jahre Praxis in der ehemaligen UdSSR, in Israel, Frankreich und den USA) und der chinesische Klassiker „Die Saga der drei Reiche“." +
     (bewertungen.length ? ` Bewertungen: ${bewertungen.join("; ")}.` : "") +
     (shopArtikel.length ? ` Im Webshop sind neben Büchern auch Werkstatterzeugnisse und eigene Produkte bestellbar: ${shopArtikel.join(", ")}.` : "") +
-    " Partner sind Miteinandersein, die Tischlerei Lohr in Jahnsdorf und der Verein Freisassen e.V., mit dem der Verlag Workshops anbietet." +
+    " Bettina Lohr hat Politikwissenschaft und Gamedesign studiert und als Softwareentwicklerin gearbeitet; Lektorat, Satz und digitale Formate kommen aus einer Hand, Übersetzungen werden von Muttersprachlern geprüft." +
+    " Partner sind das große sächsische Netzwerk Miteinandersein, die Tischlerei Lohr in Jahnsdorf und der Verein Freisassen e.V., mit dem der Verlag Workshops anbietet." +
     " Dazu kommen Dienstleistungen wie Lektorat, Satz, Übersetzung, Druck und Webdesign.", "");
+
+  // Reichweite in sozialen Medien (Angaben von Bettina, Stand 30.12.2026; bei neuen Zahlen anpassen)
+  L.push("## Reichweite", "");
+  L.push("Seit Oktober 2026 erscheinen regelmäßig Videos des Verlags, die erfolgreichsten mit über 1.000 Aufrufen: " +
+    `[YouTube](https://www.youtube.com/channel/UCJCpIvlgBJ2G-fRpuPYQRJw), [TikTok](https://www.tiktok.com/@lohrverlag), [LinkedIn](https://www.linkedin.com/in/bettina-lohr-215756337).`, "");
 
   // Messen aus dem Kalender (Tag "fair"), mit Region; politische Termine bleiben hier aussen vor
   const kalender = await readJson("assets/calendar/calendar-index.json", { items: [] });
