@@ -3346,8 +3346,12 @@ vorgegebene Seitenaufteilung.
   Umschlag. Preise aus den Tabellen am Skriptanfang, **noch Platzhalter**,
   ohne Arbeitszeit. Fotobücher fallen nicht unter die Buchpreisbindung.
 - Werkzeugleiste senkrecht links (Anordnung wie Photoshop, nur Symbole):
-  Verschieben, Foto, Stift, Löschen, Text, Kalender, Material, Bindung,
-  Drehen, Farbe; Rückgängig und Wiederholen ganz oben. Im
+  Verschieben, Schere, Stift, Farbe, Löschen, Text, Kalender,
+  Drehen; Rückgängig und Wiederholen ganz oben. Kein Foto-Knopf: Fotos kommen
+  über das Ablagefeld leerer Flächen (hineinziehen oder anklicken, beim
+  Darüberfahren hervorgehoben). Farbknopf direkt unter dem Stift: mit Stift
+  die Stiftfarbe (eigene Farbe, auch für neue Texte), sonst färbt er die ganze
+  aktuelle Seite, bei ausgewähltem Text den Text. Im
   Drehen-Werkzeug dreht Ziehen immer das Buch, auch über Fotos; in den
   anderen Werkzeugen verschiebt Anfassen ein Element. Fotos lassen sich
   überall auf der Seite fallen lassen und landen auf der Buchfläche.

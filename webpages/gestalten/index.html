@@ -148,6 +148,7 @@
     .gs-ablage svg{ width: 2.6em; height: 2.6em; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
     .gs-ablage small{ font-size: .8em; opacity: .8; }
     .gs-vorne .gs-ablage, .gs-hinten .gs-ablage{ background: rgba(255,250,240,.55); }
+    .gs-fl:hover > .gs-ablage{ border-color: #C5A04A; color: #5a4320; background: rgba(197,160,74,.18); }   /* beim Darueberfahren hervorheben */
     .gs-szene[data-wz="stift"] .gs-ablage, .gs-szene[data-wz="text"] .gs-ablage, .gs-szene[data-wz="kalender"] .gs-ablage, .gs-szene[data-wz="schneiden"] .gs-ablage{ opacity: .35; }
     .gs-fl.drop-ziel{ outline: 3px solid #C5A04A; outline-offset: -3px; }
     .gs-fl.drop-ziel::after{ content: "Hier ablegen"; position: absolute; inset: 0; display: grid; place-items: center; z-index: 4;
@@ -250,7 +251,7 @@
       <ul>
         <li>Buch drehen: mit Maus oder Finger ziehen.</li>
         <li>Bearbeiten: Werkzeug wählen, das Buch dreht sich gerade.</li>
-        <li>Fotos auf Umschlag oder Seite ziehen und dort verschieben. Am Foto (beim Darüberfahren): × entfernen, Griff unten rechts für die Größe, Pfeil oben zum Drehen, unten links nach vorne oder hinten. Text, Stift und Kalender frei setzen.</li>
+        <li>Fotos auf das Ablagefeld einer leeren Fläche ziehen oder es anklicken; danach auf der Seite verschieben. Am Foto (beim Darüberfahren): × entfernen, Griff unten rechts für die Größe, Pfeil oben zum Drehen, unten links nach vorne oder hinten. Text, Stift und Kalender frei setzen.</li>
         <li>Schere: von außen ansetzen und mit gedrückter Maustaste über Umschlag oder Seite fahren, beim Loslassen wird geschnitten (von Rand zu Rand fällt das kleinere Stück weg). „Gerade Linie“ oder Umschalttaste für gerade Schnitte. Sie schneidet, was vor Ihnen liegt. Zugeklappt den Umschlag, aufgeklappt diese oder alle Seiten, sonst das ausgewählte Foto. Freihand, Form, Buchstaben oder Muster; Form behalten oder ausschneiden. Zurücksetzen jederzeit.</li>
         <li>Kalenderblatt: Kalendersymbol legt ein Blatt auf die Seite, erneuter Klick entfernt es. Monat mit ‹ › auf dem Blatt oder oben wählen, das Jahr steht oben rechts.</li>
         <li>Seitenfarbe (aufgeschlagen, über dem Buch, oder der Farbknopf in der Werkzeugleiste): färbt die aktuelle Seite mit goldenem Rahmen, „Weiß“ setzt zurück. Farbige Seiten kosten 0,50 € Aufschlag je Seite.</li>
@@ -293,12 +294,11 @@
           <span class="gs-trenner" aria-hidden="true"></span>
           <button type="button" data-wz="auswahl" title="Verschieben und auswählen" aria-label="Verschieben und auswählen">
             <svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z"/></svg></button>
-          <button type="button" data-wz="foto" title="Foto einsetzen (oder einfach aufs Buch ziehen)" aria-label="Foto einsetzen">
-            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg></button>
           <button type="button" data-wz="schneiden" title="Zuschneiden: Umschlag, Seiten oder ausgewähltes Foto" aria-label="Zuschneiden">
             <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5L20 18M8.5 16.5L20 6"/></svg></button>
           <button type="button" data-wz="stift" title="Stift" aria-label="Stift">
             <svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></button>
+          <input type="color" id="gs-farbe" value="#222222" title="Farbe: mit Stift die Stiftfarbe, sonst färbt sie die ganze aktuelle Seite (goldener Rahmen)" aria-label="Farbe für Seite, Text und Stift" />
           <button type="button" id="gs-loeschen" title="Auswahl löschen (Entf)" aria-label="Auswahl löschen" disabled>
             <svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
           <button type="button" data-wz="text" title="Text" aria-label="Text">
@@ -308,8 +308,6 @@
           <span class="gs-trenner" aria-hidden="true"></span>
           <button type="button" data-wz="drehen" title="Buch drehen" aria-label="Buch drehen">
             <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></button>
-          <span class="gs-trenner" aria-hidden="true"></span>
-          <input type="color" id="gs-farbe" value="#222222" title="Farbe: färbt die aktuelle Seite (goldener Rahmen) oder den ausgewählten Text bzw. Strich" aria-label="Farbe für Seite, Text und Stift" />
         </div>
         <div class="gs-szene" id="gs-szene" data-wz="drehen"></div>
       </div>
@@ -947,6 +945,7 @@
     }
 
     function zeichnenSeitenfarbe() {
+      farbknopfAnzeigen();
       const box = document.getElementById("gs-seitenfarbe");
       box.hidden = ansicht === "zu";
       if (ansicht !== "zu") document.getElementById("gs-farbe-seite").value = P.seitenFarben[aktiveFlaeche()] || "#ffffff";
@@ -1176,10 +1175,10 @@
         else if (objEl) { sel = { f, i: Number(objEl.dataset.i) }; const o = liste(f)[sel.i]; zug = { art: "schieben", o, r, start: [x, y], orig: JSON.parse(JSON.stringify(o)) }; zeichnen(); }
         else { sel = null; zeichnen(); return; }
       } else if (wz === "stift") {
-        const o = { t: "strich", p: [[x, y]], farbe: document.getElementById("gs-farbe").value, br: 0.008 };   // feste Strichstaerke
+        const o = { t: "strich", p: [[x, y]], farbe: stiftFarbe, br: 0.008 };   // feste Strichstaerke
         liste(f).push(o); zug = { art: "stift", o, r, f }; zeichnenBuch();
       } else if (wz === "text") {
-        liste(f).push({ t: "text", text: "Text", x, y, gr: 0.06, farbe: document.getElementById("gs-farbe").value });
+        liste(f).push({ t: "text", text: "Text", x, y, gr: 0.06, farbe: stiftFarbe });
         sel = { f, i: liste(f).length - 1 }; speichern(); zeichnen();
         e.preventDefault(); setTimeout(textBearbeiten, 0); return;   // sonst nimmt der Mausklick dem neuen Text gleich den Fokus
       } else if (wz === "foto") { fotoWaehlen(f, [x, y]); return; }
@@ -1193,6 +1192,12 @@
       }
       if (zug) pointerFangen(e);   // die Flaeche wird beim Neuzeichnen ersetzt, die Szene bleibt
     });
+    // Stift- und Seitenfarbe getrennt: der Farbknopf zeigt beim Stift die Stiftfarbe, sonst die Farbe der aktuellen Seite
+    let stiftFarbe = "#222222";
+    function farbknopfAnzeigen() {
+      const o = sel && liste(sel.f)[sel.i];
+      document.getElementById("gs-farbe").value = wz === "stift" ? stiftFarbe : o && o.t === "text" ? o.farbe : (P.seitenFarben[aktiveFlaeche()] || "#ffffff");
+    }
     // aktuelle Seite = Seite, ueber der der Zeiger zuletzt war (fuer Farbe, Kalender, Foto)
     function aktiveMarkieren() {
       szene.querySelectorAll(".gs-seite[data-f]").forEach(x => x.classList.toggle("aktiv", x.dataset.f === aktiveFlaeche()));
@@ -1285,8 +1290,11 @@
     });
     document.getElementById("gs-farbe").addEventListener("input", e => {
       const o = sel && liste(sel.f)[sel.i];
-      if (o && (o.t === "text" || o.t === "strich")) { o.farbe = e.target.value; speichern(); zeichnenBuch(); return; }
-      if (ansicht !== "zu") {   // sonst: aktuelle Seite einfaerben (wie "Seitenfarbe" oben)
+      // Stift gewaehlt: Stiftfarbe (ausgewaehlter Strich wird umgefaerbt); ausgewaehlter Text: Textfarbe;
+      // sonst wird die ganze aktuelle Seite eingefaerbt
+      if (wz === "stift") { stiftFarbe = e.target.value; if (o && o.t === "strich") { o.farbe = stiftFarbe; speichern(); zeichnenBuch(); } return; }
+      if (o && o.t === "text") { o.farbe = e.target.value; speichern(); zeichnenBuch(); return; }
+      if (ansicht !== "zu") {
         farbeSetzen(aktiveFlaeche(), e.target.value); P.aus.farbe = false; speichern(); zeichnenBuch(); zeichnenKasse(); zeichnenSeitenfarbe();
       }
     });
