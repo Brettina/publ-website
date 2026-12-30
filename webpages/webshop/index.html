@@ -3769,6 +3769,10 @@ return {
   longDescription: excerpt,
 
   image,
+  // Weitere Galerie-Dateien (Bilder oder Videos) aus meta.images, Pfade
+  // relativ zum Buchordner; das Cover bleibt immer das erste Bild.
+  images: [image, ...(Array.isArray(meta.images) ? meta.images.map(f =>
+    `/assets/work/${w.category ? encodeURIComponent(w.category) + "/" : ""}${encodeURIComponent(w.slug)}/${encodeURIComponent(f)}`) : [])].filter(Boolean),
 
   price: priceRange ? priceRange.min : null,   // list/sort price ("from")
   priceRange,

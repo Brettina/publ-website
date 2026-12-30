@@ -680,6 +680,15 @@ Bambusholz. Im Code geht alles durch `coverAufpreisFuer(p, art)`, das
 Beschriftung ("ab +X €"), Auswahlliste und Preiszeile gemeinsam versorgt,
 damit die drei nicht auseinanderlaufen.
 
+**Weitere Galerie-Dateien für ein Buch (30.12.2026).** Ein Buch darf
+`"images": ["video.mp4"]` in seiner `meta.json` tragen (Dateinamen relativ
+zum Buchordner, Bilder oder Videos). Das Cover bleibt das erste Bild; im
+Produktfenster zeigt der Webshop Videos wie bei den Produkten zuerst, die
+Karte in der Übersicht zeigt nur Bilder. Videos vorher handytauglich
+machen (etwa 540×960 bis 720×1280, unter 3 MB, `-movflags +faststart`);
+nur die verkleinerte Datei committen, nicht das Original. Erster Fall:
+„Wem gehörst du?“.
+
 **Warum das der richtige Ort für ein teureres Sonderexemplar ist.** Ein
 besonders ausgestattetes Exemplar gehört NICHT in den
 `bestand.werkstatt`-Topf, auch wenn es verlockend aussieht, dort einfach
