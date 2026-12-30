@@ -3319,7 +3319,7 @@ Gilt für Bücher und ersetzt die früheren Felder `price-print`,
   der Karte darüber liegen.
 
 ### Saisonales Verlagssymbol (Weihnachten)
-Vom 1. Dezember bis einschließlich 1. Februar ersetzt `assets/saison.js`
+Vom 1. Dezember bis einschließlich 15. Januar (seit 30.12.2026, vorher bis 1. Februar) ersetzt `assets/saison.js`
 überall das Symbol `/img/webicon.png` durch `/img/webicon-weihnachten.png`
 (Browser-Tab, Kopf- und Fußzeile, Kalender, Ersatzbilder; auch später per
 Skript eingesetzte Bilder). Das Skript steht in jeder Seite direkt nach den

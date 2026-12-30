@@ -1,11 +1,11 @@
-// Saisonales Verlagssymbol: vom 1. Dezember bis einschliesslich 1. Februar
+// Saisonales Verlagssymbol: vom 1. Dezember bis einschliesslich 15. Januar
 // ersetzt das Weihnachtssymbol ueberall das normale Symbol /img/webicon.png
 // (Browser-Tab, Kopf- und Fusszeile, Kalender, Ersatzbilder). Auch spaeter
 // per Skript eingesetzte Bilder werden erfasst. Eingebunden in jeder Seite.
 (function () {
   const heute = new Date();
   const monat = heute.getMonth() + 1;
-  const weihnachtszeit = monat === 12 || monat === 1 || (monat === 2 && heute.getDate() === 1);
+  const weihnachtszeit = monat === 12 || (monat === 1 && heute.getDate() <= 15);   // ab 16. Januar wieder das normale Symbol
   if (!weihnachtszeit) return;
 
   const NORMAL = "/img/webicon.png";
