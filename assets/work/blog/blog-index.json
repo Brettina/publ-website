@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T14:49:17.698Z",
+  "generatedAt": "2026-12-30T15:04:39.783Z",
   "items": [
     {
       "slug": "drei-reiche",
@@ -142,22 +142,6 @@
       "contentUrl": "/assets/work/blog/reznik-relationships/article.html",
       "sourceUrl": "/assets/work/books/reznik-relationships/article.html",
       "sourceCategory": "books"
-    },
-    {
-      "slug": "termin-2026-01-16",
-      "title": "EF-Konferenz",
-      "date": "2026-01-16",
-      "excerpt": "Preisverleihungsalarm!",
-      "tags": [
-        "politics",
-        "activism",
-        "libertarian"
-      ],
-      "cover": "",
-      "contentUrl": "/assets/work/blog/termin-2026-01-16/article.html",
-      "sourceUrl": "",
-      "sourceCategory": "calendar",
-      "calendarDate": "2026-01-16"
     },
     {
       "slug": "julius-faucher-medaille",
