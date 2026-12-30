@@ -3520,6 +3520,15 @@ ganz im Browser und liest nur Dateien, die ohnehin öffentlich sind:
 - Stufe 2 (KI-Antworten über Workers AI, offen für alle, mit Grenzen und
   Kennzeichnung) ist geplant, siehe `TODO-archiv-ki-suche.md`.
 
+### Gestalten: Stände speichern und wieder öffnen (seit 30.12.2026)
+Oben rechts im Tab: „Stand speichern“ lädt eine kleine Projektdatei
+herunter (`gestalten-stand-<Datum>-<Uhrzeit>.zip`, nur `projekt.json` und
+`bilder/`, ohne Druckbilder; `projektZip(false)`). „Projekt öffnen“ lädt jeden
+solchen Stand und auch die große Abschlussdatei wieder und ersetzt den
+Entwurf im Browser (mit Rückfrage). Damit lassen sich mehrere alte Stände
+aufheben und später weiterbearbeiten; auf der Website wird nichts davon
+gespeichert.
+
 ### Neustart-Knöpfe oben rechts (seit 30.12.2026)
 - Webshop: „Auswahl leeren“ rechts neben der Sortiment-Überschrift
   (`#cart-clear-oben`), ruft dieselbe Funktion wie „Alles leeren“ (mit

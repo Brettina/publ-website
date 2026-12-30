@@ -24,7 +24,7 @@
     .page-gestalten main{ padding-bottom: 110px; } /* Platz fuer das Preisfeld unten rechts */
 
     /* Kopf: nur Titel mit Infosymbol, Erklaerung im Popup */
-    .gs-kopf{ display: flex; align-items: center; gap: 12px; margin: 18px 0 10px; }
+    .gs-kopf{ display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 18px 0 10px; }
     .gs-kopf h1{ margin: 0; color: var(--gold); }
     .gs-info-knopf{ width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--gold); background: transparent;
       color: var(--gold); font: italic 700 15px/1 Georgia, serif; cursor: pointer; }
@@ -243,7 +243,10 @@
     <div class="gs-kopf">
       <h1>Gestalten</h1>
       <button type="button" class="gs-info-knopf" id="gs-info-knopf" aria-label="So funktioniert Gestalten" aria-haspopup="dialog">i</button>
-      <button type="button" class="gs-knopf" id="gs-neu-oben" title="Entwurf und Fotos aus Ihrem Browser löschen" style="margin-left:auto; font-size:.88rem;"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px;margin-right:5px;"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Neu beginnen</button>
+      <span class="gs-klein" id="gs-oben-meldung" style="margin:0 0 0 auto;" aria-live="polite"></span>
+      <button type="button" class="gs-knopf" id="gs-stand-speichern" title="Aktuellen Stand als kleine Projektdatei herunterladen (ohne Druckbilder), später mit „Projekt öffnen“ weiterbearbeiten" style="font-size:.88rem;"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px;margin-right:5px;"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Stand speichern</button>
+      <label class="gs-knopf" title="Gespeicherten Stand oder Projektdatei laden und weiterbearbeiten" style="font-size:.88rem;"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px;margin-right:5px;"><path d="M3 7h6l2 2h10v10H3z"/></svg>Projekt öffnen<input type="file" id="gs-oeffnen-oben" accept=".zip" hidden /></label>
+      <button type="button" class="gs-knopf" id="gs-neu-oben" title="Entwurf und Fotos aus Ihrem Browser löschen" style="font-size:.88rem;"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px;margin-right:5px;"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Neu beginnen</button>
     </div>
 
     <dialog class="gs-info" id="gs-info" aria-labelledby="gs-info-titel">
@@ -260,7 +263,7 @@
         <li>Seiten mit + und − hinten anfügen oder entfernen. Rückgängig: Pfeil in der Werkzeugleiste oder Strg+Z.</li>
         <li>Alles erscheint unten rechts im Preisfeld und lässt sich dort ändern, dazu Seiten, Format und Ecken.</li>
         <li>Lieferzeit ca. 2 Wochen.</li>
-        <li>Ihr Entwurf bleibt in Ihrem Browser (bis 2 GB).</li>
+        <li>Ihr Entwurf bleibt in Ihrem Browser (bis 2 GB). „Stand speichern“ lädt eine kleine Projektdatei herunter; mit „Projekt öffnen“ bearbeiten Sie jeden gespeicherten Stand später weiter.</li>
         <li>Senden, zwei Möglichkeiten:
           <br>1. Sicher hochladen (bis 1 GB).
           <br>2. Nur im Ausnahmefall: herunterladen und mir per Link schicken.</li>
@@ -1489,7 +1492,7 @@
 
     /* ===== Abschluss ===== */
     const dateiName = () => "gestalten-" + new Date().toISOString().slice(0, 10) + ".zip";
-    async function projektZip() {
+    async function projektZip(mitDruck = true) {   // ohne Druckbilder: kleiner Stand zum spaeteren Weiterbearbeiten
       const fmt = FORMATE[P.format], W = Math.round(fmt.b / 2.54 * DPI), H = Math.round(fmt.h / 2.54 * DPI);
       const dateien = [], namen = {};
       const ids = [...new Set(Object.values(P.flaechen).flat().filter(o => o.t === "bild").map(o => o.id))];
@@ -1498,12 +1501,12 @@
         namen[id] = `bilder/${id}.${(blob.type.split("/")[1] || "jpg").replace("jpeg", "jpg")}`;
         dateien.push({ name: namen[id], blob });
       }
-      if (P.umschlag.an || !P.inhalt.an) {
+      if (mitDruck && (P.umschlag.an || !P.inhalt.an)) {
         meldung("Umschlag wird erzeugt…");
         dateien.push({ name: "druck/umschlag-vorne.png", blob: (await rendern("vorne", W, H, null)).blob });
         dateien.push({ name: "druck/umschlag-hinten.png", blob: (await rendern("hinten", W, H, null)).blob });
       }
-      if (P.inhalt.an) {
+      if (mitDruck && P.inhalt.an) {
         for (let n = 0; n < P.inhalt.seiten; n++) {
           meldung(`Seite ${n + 1} von ${P.inhalt.seiten} wird erzeugt…`);
           const bild = await rendern("p" + n, W, H, seitenFarbe("p" + n));
@@ -1587,8 +1590,19 @@
       location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Gestalten: Projektanfrage")}&body=${encodeURIComponent(body)}`;
     }
 
-    document.getElementById("gs-oeffnen").addEventListener("change", async e => {
-      const f = e.target.files[0]; e.target.value = "";
+    const obenMeldung = t => { const m = document.getElementById("gs-oben-meldung"); m.textContent = t; clearTimeout(obenMeldung.t); obenMeldung.t = setTimeout(() => { m.textContent = ""; }, 6000); };
+    // Stand speichern: kleine Projektdatei mit Datum und Uhrzeit im Namen
+    document.getElementById("gs-stand-speichern").addEventListener("click", async () => {
+      festhalten();
+      const { zip } = await projektZip(false);
+      const d = new Date(), name = `gestalten-stand-${d.toISOString().slice(0, 10)}-${String(d.getHours()).padStart(2, "0")}${String(d.getMinutes()).padStart(2, "0")}.zip`;
+      const url = URL.createObjectURL(zip), a = el("a", { href: url, download: name });
+      document.body.append(a); a.click(); setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 60000);
+      meldung(""); obenMeldung(`Gespeichert: ${name}`);
+    });
+    document.getElementById("gs-oeffnen-oben").addEventListener("change", e => { const f = e.target.files[0]; e.target.value = ""; projektOeffnen(f); });
+    document.getElementById("gs-oeffnen").addEventListener("change", e => { const f = e.target.files[0]; e.target.value = ""; projektOeffnen(f); });
+    async function projektOeffnen(f) {
       if (!f || !confirm("Projekt aus der Datei öffnen? Ihr aktueller Entwurf wird dabei ersetzt.")) return;
       try {
         const inhalt = await zipLesen(f);
@@ -1601,9 +1615,9 @@
         }
         ["preis", "bilder", "druck", "erstellt"].forEach(k => delete daten[k]);
         P = Object.assign(neuesProjekt(), daten);
-        ansicht = "zu"; sel = null; db("projekt", "put", P, "aktuell"); verlaufNeu(); zeichnen(); meldung("Projekt geöffnet.");
-      } catch (err) { meldung("Die Datei konnte nicht gelesen werden."); }
-    });
+        ansicht = "zu"; sel = null; db("projekt", "put", P, "aktuell"); verlaufNeu(); zeichnen(); meldung("Projekt geöffnet."); obenMeldung("Projekt geöffnet, Sie können weiterbearbeiten.");
+      } catch (err) { meldung("Die Datei konnte nicht gelesen werden."); obenMeldung("Die Datei konnte nicht gelesen werden."); }
+    }
 
     document.getElementById("gs-neu-oben").addEventListener("click", () => document.getElementById("gs-neu").click());   // gleicher Neustart wie im Preisfeld
     document.getElementById("gs-neu").addEventListener("click", async () => {
