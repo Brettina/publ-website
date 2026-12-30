@@ -1021,6 +1021,10 @@
       allItems = Array.isArray(data?.items) ? data.items.slice() : [];
       allItems.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
       render({ reset: true });
+      // Direktlink aus der Archiv-Suche: /webpages/blog/?beitrag=<slug> oeffnet den Beitrag
+      const ziel = new URLSearchParams(location.search).get("beitrag");
+      const treffer = ziel && allItems.find(i => i.slug === ziel);
+      if (treffer) openArticleModal(treffer.sourceUrl || treffer.contentUrl, treffer);
     })();
   </script>
   <script>

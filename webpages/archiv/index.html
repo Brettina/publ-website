@@ -6,7 +6,7 @@
   <title>Archiv - publish-Lohr</title>
   <script src="/assets/site.js" defer></script>
 
-  <meta name="description" content="Archiv - Volltextsuche durch alle Bücher, Artikel, Termine und Spiele." />
+  <meta name="description" content="Archiv - Volltextsuche durch alle Bücher, Artikel, Termine, Webshop-Artikel samt Preisen und Autoren von publish-Lohr." />
   <link rel="stylesheet" href="/assets/styles.css?v=12" />
   <link rel="icon" href="/img/webicon.png?v=3" type="image/png" />
   <link rel="apple-touch-icon" href="/img/webicon.png?v=3" />
@@ -67,6 +67,17 @@
       text-decoration: none;
     }
     .archiv-hit .fineprint { margin: 4px 0 0; }
+    /* Suche */
+    .archiv-suche{ max-width: 860px; margin: 14px auto 0; }
+    .archiv-suche .field input{ font-size: 1.05rem; padding: 10px 14px; }
+    .archiv-hinweis{ margin: 6px 0 0; }
+    .archiv-hit{ display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; align-items: start; color: var(--text); }
+    .archiv-hit:hover{ border-color: #c9b48f; }
+    .archiv-hit img{ width: 64px; height: 64px; object-fit: cover; border-radius: 8px; background: #222; }
+    .archiv-hit .ohne-bild{ width: 64px; height: 64px; border-radius: 8px; background: rgba(201,180,143,.15); }
+    .archiv-typ{ display: inline-block; font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; color: #c9b48f; margin-right: 6px; }
+    .archiv-preis{ margin: 4px 0 0; color: #e6cf95; font-size: .9rem; }
+    .archiv-hit mark{ background: rgba(230,207,149,.35); color: inherit; border-radius: 3px; padding: 0 2px; }
     /* Baustelle: Messingschild haengt an Ketten ueber Linus' Werktisch */
     .ar-szene{ position: relative; max-width: 1000px; margin: 10px auto 0; text-align: center; }
     .ar-szene .ar-schild{ position: relative; z-index: 2; display: block; width: min(420px, 66%); height: auto; margin: 0 auto -2.5%;
@@ -89,81 +100,177 @@
       <h1>Archiv</h1>
     </header>
 
-    <!-- Suche folgt (KI-gestuetzt, siehe DOCUMENTATION.md "Archiv-Suche"); bis dahin das
-         gemeinsame Bild fuer fehlende Funktionen. Suchformular und Ergebnisliste
-         (data-archiv-search, #archiv-q, #archiv-results) beim Anschliessen wieder einsetzen. -->
-    <div class="ar-szene">
-      <img class="ar-schild" src="/assets/website-elements/etwas-neues-schild-klein.webp" width="488" height="319"
-           alt="Hier entsteht etwas Neues für Sie!" />
-      <img class="bald-verfuegbar" src="/assets/website-elements/bald-verfuegbar-klein.webp" width="1100" height="552"
-           alt="Prof. Linus Springinsfeld baut an seinem Werktisch an einer neuen Apparatur." />
-    </div>
+    <!-- Textsuche (Stufe 1): laeuft im Browser ueber die oeffentlichen Daten der Seite.
+         Stufe 2 (KI-Antworten) ist geplant, siehe DOCUMENTATION.md "Archiv-Suche". -->
+    <section class="section archiv-suche" aria-label="Suche im Archiv">
+      <form class="archiv-search" data-archiv-search role="search">
+        <div class="field">
+          <label for="archiv-q">Suche in allen Beiträgen, Büchern, Terminen, im Webshop und bei den Autoren</label>
+          <input id="archiv-q" type="search" autocomplete="off" placeholder="z. B. Reznik, Weihnachten, Lesezeichen, Preis …" />
+        </div>
+        <button class="button" type="submit">Suchen</button>
+      </form>
+      <p class="fineprint archiv-hinweis" id="archiv-status">Kleine Tippfehler werden toleriert. Ihre Suche bleibt in Ihrem Browser.</p>
+      <div id="archiv-results" class="archiv-results" aria-live="polite"></div>
+    </section>
   </main>
 
   <div id="footer-slot"></div>
 
   <script>
-    (function () {
-      const form = document.querySelector("[data-archiv-search]");
-      const input = document.getElementById("archiv-q");
-      const resultsEl = document.getElementById("archiv-results");
-      if (!form) return; // Suche noch nicht auf der Seite (Bild "bald verfuegbar")
+  // Textsuche im Archiv: alles laeuft im Browser, nur mit Dateien, die ohnehin
+  // oeffentlich sind (Blog-Feed mit Volltexten, Buchdaten, Webshop, Autoren).
+  // Unveroeffentlichtes (Datum in der Zukunft, "hidden") fehlt im Blog-Feed bzw.
+  // wird hier ausgefiltert. Suchtexte verlassen den Browser nicht.
+  (function () {
+    const form = document.querySelector("[data-archiv-search]");
+    const input = document.getElementById("archiv-q");
+    const resultsEl = document.getElementById("archiv-results");
+    const statusEl = document.getElementById("archiv-status");
+    if (!form) return;
 
-      function escapeHtml(s) {
-        return (s || "").toString()
-          .replaceAll("&", "&amp;")
-          .replaceAll("<", "&lt;")
-          .replaceAll(">", "&gt;");
+    const heute = new Date().toISOString().slice(0, 10);
+    const euro = n => Number(n).toLocaleString("de-DE", { style: "currency", currency: "EUR" });
+    const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    // Vergleichsform: klein, Umlaute ausgeschrieben, Satzzeichen weg
+    const norm = s => String(s || "").toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+      .normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9€]+/g, " ").trim();
+    const json = u => fetch(u, { cache: "no-cache" }).then(r => (r.ok ? r.json() : null)).catch(() => null);
+    const text = u => fetch(u, { cache: "no-cache" }).then(r => (r.ok ? r.text() : "")).catch(() => "");
+    const ausHtml = h => { const d = new DOMParser().parseFromString(h || "", "text/html"); d.querySelectorAll("script,style").forEach(x => x.remove()); return (d.body?.textContent || "").replace(/\s+/g, " ").trim(); };
+    const TYP = { books: "Buch", articles: "Artikel", events: "Beitrag", calendar: "Termin", produkt: "Webshop", autor: "Autor" };
+
+    // Buchpreise je Fassung (fest, Buchpreisbindung); nur vorraetige Fassungen,
+    // sonst der Neupreis mit Hinweis. Anzahl leer gilt als vorraetig.
+    // gleiche Regel wie im Webshop (fassung()): "ende" vorbei = nicht angeboten,
+    // nach "bis" gilt "danach" als neuer gebundener Preis
+    function fassung(f) {
+      if (!f || typeof f !== "object") return null;
+      const ende = String(f.ende || "").trim(); if (ende && ende < heute) return null;
+      const bis = String(f.bis || "").trim(), danach = f.danach == null || f.danach === "" ? null : Number(f.danach);
+      const preis = bis && bis < heute && danach != null ? danach : (f.preis == null || f.preis === "" ? null : Number(f.preis));
+      return preis == null ? null : { preis, anzahl: f.anzahl == null ? null : Number(f.anzahl) || 0 };
+    }
+    const vorraetig = f => f && (f.anzahl == null || f.anzahl > 0);
+    function buchPreise(meta) {
+      const teile = [];
+      for (const [sprache, s] of Object.entries(meta?.sprachen || {})) {
+        const liste = [["neu", "neu"], ["digital", "digital"], ["werkstatt", "Werkstattexemplar"]]
+          .map(([k, name]) => [name, fassung(s[k])]).filter(([, f]) => vorraetig(f)).map(([name, f]) => `${name} ${euro(f.preis)}`);
+        (s.gebraucht || []).map(fassung).forEach(g => { if (vorraetig(g)) liste.push(`gebraucht ${euro(g.preis)}`); });
+        const vorsatz = Object.keys(meta.sprachen).length > 1 ? sprache + ": " : "";
+        const neu = fassung(s.neu);
+        if (liste.length) teile.push(vorsatz + liste.join(", "));
+        else if (neu) teile.push(`${vorsatz}${euro(neu.preis)} (derzeit nicht vorrätig)`);
       }
+      return teile.join(" · ");
+    }
+    function produktPreis(p) {
+      const aktuell = p.until && heute > p.until && p["price-after"] != null ? p["price-after"] : p.price;
+      if (p.pricesByVariant) { const w = Object.values(p.pricesByVariant).map(Number).filter(n => !isNaN(n)); if (w.length) return "ab " + euro(Math.min(...w)); }
+      return aktuell != null ? euro(aktuell) : "";
+    }
 
-      // NOT IMPLEMENTED YET — intentionally. This tab is meant to become an
-      // LLM-powered search once there's an actual LLM set up with the
-      // site's content (format TBD at that point — whatever's easiest to
-      // feed it then: structured JSON export of assets/work/, embeddings,
-      // plain text, etc. — see DOCUMENTATION.md, "Archiv-Suche"). No dummy
-      // keyword matching in the meantime; the UI/hook below is ready for
-      // whenever that backend exists.
-      //
-      // TODO (backend hook): replace this function's body with the real
-      // call once it exists, e.g.:
-      //   const res = await fetch("/api/archiv-search", {
-      //     method: "POST",
-      //     headers: { "Content-Type": "application/json" },
-      //     body: JSON.stringify({ query })
-      //   });
-      //   return (await res.json()).results; // [{ title, excerpt, contentUrl, ... }]
-      async function search(query) {
-        return null; // null = "not implemented", distinct from [] ("no hits")
+    let index = null;
+    async function indexLaden() {
+      if (index) return index;
+      statusEl.textContent = "Inhalte werden geladen …";
+      const [feed, produkte, autorIndex] = await Promise.all([json("/assets/work/blog/blog-index.json"), json("/assets/shop/products.json"), json("/assets/author-index.json")]);
+      const docs = [];
+      // Beitraege, Buecher, Termine aus dem Blog-Feed (dort nur Veroeffentlichtes), mit Volltext
+      await Promise.all((feed?.items || []).map(async it => {
+        const kat = it.sourceCategory || "articles";
+        const [voll, meta] = await Promise.all([text(it.sourceUrl || it.contentUrl), kat === "books" ? json(`/assets/work/books/${it.slug}/meta.json`) : null]);
+        const url = kat === "books" ? `/webpages/webshop/?p=${encodeURIComponent(it.slug)}` : `/webpages/blog/?beitrag=${encodeURIComponent(it.slug)}`;
+        docs.push({ typ: TYP[kat] || "Beitrag", titel: it.title, zusatz: [meta?.author, it.date && kat === "calendar" ? it.date.split("-").reverse().join(".") : ""].filter(Boolean).join(" · "),
+          schlagworte: (it.tags || []).join(" "), text: [it.excerpt, meta?.klappentext, ausHtml(voll)].filter(Boolean).join(" "),
+          preis: meta ? buchPreise(meta) : "", bild: it.cover || "", url });
+      }));
+      // Webshop-Artikel (ohne Buecher; die kommen oben mit Preisen)
+      const plist = Array.isArray(produkte) ? produkte : (produkte?.products || produkte?.items || []);
+      for (const p of plist) {
+        if ((p.published && p.published > heute) || (p.out && p.out < heute) || p.hidden) continue;
+        docs.push({ typ: "Webshop", titel: p.name || p.id, zusatz: (p.variants || []).join(", "), schlagworte: (p.tags || []).join(" ") + " " + (p.category || ""),
+          text: p.description || "", preis: produktPreis(p), bild: p.image || "", url: `/webpages/webshop/?p=${encodeURIComponent(p.id)}` });
       }
-
-      function render(hits, query) {
-        if (!query) {
-          resultsEl.innerHTML = "";
-          return;
-        }
-        if (hits === null) {
-          resultsEl.innerHTML = "";
-          return;
-        }
-        if (!hits.length) {
-          resultsEl.innerHTML = `<p class="fineprint">Keine Treffer für "${escapeHtml(query)}".</p>`;
-          return;
-        }
-        resultsEl.innerHTML = hits.map(it => `
-          <a class="card archiv-hit" href="${it.contentUrl || "#"}">
-            <strong>${escapeHtml(it.title || it.slug)}</strong>
-            <p class="fineprint">${escapeHtml(it.excerpt || "")}</p>
-          </a>
-        `).join("");
+      // Autoren
+      const autoren = await Promise.all((autorIndex?.authors || []).map(s => json(`/assets/author/${s}.json`)));
+      for (const a of autoren.filter(Boolean)) {
+        docs.push({ typ: "Autor", titel: a.name, zusatz: (a.genres || []).join(", "), schlagworte: "autor autorin " + (a.genres || []).join(" "),
+          text: [a.kurz, typeof a.personal === "string" ? a.personal : JSON.stringify(a.personal || "")].filter(Boolean).join(" "),
+          preis: "", bild: a.photo || "", url: `/webpages/autoren/${encodeURIComponent(a.slug)}/` });
       }
+      for (const d of docs) {
+        d.nTitel = norm(d.titel); d.nSchlag = norm(d.schlagworte + " " + d.typ + " " + d.zusatz); d.nText = norm(d.text + " " + d.preis);
+        d.woerter = new Set((d.nTitel + " " + d.nSchlag + " " + d.nText).split(" "));
+      }
+      statusEl.textContent = `${docs.length} Einträge durchsuchbar. Kleine Tippfehler werden toleriert. Ihre Suche bleibt in Ihrem Browser.`;
+      return (index = docs);
+    }
 
-      form.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const query = input.value;
-        const hits = await search(query);
-        render(hits, query);
-      });
-    })();
+    // hoechstens ein Tippfehler bei Woertern ab 5 Buchstaben
+    function fastGleich(a, b) {
+      if (Math.abs(a.length - b.length) > 1) return false;
+      let i = 0, j = 0, fehler = 0;
+      while (i < a.length && j < b.length) {
+        if (a[i] === b[j]) { i++; j++; continue; }
+        if (++fehler > 1) return false;
+        if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; }
+      }
+      return fehler + (a.length - i) + (b.length - j) <= 1;
+    }
+    function bewerten(d, woerter) {
+      let punkte = 0;
+      for (const w of woerter) {
+        let p = 0;
+        if (d.nTitel.includes(w)) p += 10;
+        if (d.nSchlag.includes(w)) p += 4;
+        if (d.nText.includes(w)) p += 2 + Math.min(3, d.nText.split(w).length - 2);
+        if (!p && w.length >= 5) for (const x of d.woerter) if (x.length >= 4 && fastGleich(w, x)) { p = 1; break; }
+        if (!p) return 0;   // alle Suchwoerter muessen vorkommen
+        punkte += p;
+      }
+      return punkte;
+    }
+    function ausschnitt(d, woerter) {
+      const t = d.text;
+      const n = norm(t);
+      let pos = -1;
+      for (const w of woerter) { const k = n.indexOf(w); if (k >= 0) { pos = k; break; } }
+      const start = Math.max(0, Math.round(pos >= 0 ? pos * t.length / Math.max(1, n.length) : 0) - 80);
+      let s = (start > 0 ? "… " : "") + t.slice(start, start + 220) + (t.length > start + 220 ? " …" : "");
+      s = esc(s);
+      for (const w of woerter.filter(w => w.length >= 3)) {   // Treffer hervorheben (Umlaute vereinfacht)
+        const muster = w.replace(/ae/g, "(ae|ä)").replace(/oe/g, "(oe|ö)").replace(/ue/g, "(ue|ü)").replace(/ss/g, "(ss|ß)");
+        try { s = s.replace(new RegExp(`(${muster})`, "gi"), "<mark>$1</mark>"); } catch (e) {}
+      }
+      return s;
+    }
+
+    async function suchen(anfrage) {
+      const woerter = norm(anfrage).split(" ").filter(w => w.length >= 2);
+      if (!woerter.length) { resultsEl.innerHTML = ""; return; }
+      const docs = await indexLaden();
+      const treffer = docs.map(d => ({ d, p: bewerten(d, woerter) })).filter(x => x.p > 0).sort((a, b) => b.p - a.p).slice(0, 30);
+      if (!treffer.length) { resultsEl.innerHTML = `<p class="fineprint">Keine Treffer für „${esc(anfrage)}“.</p>`; return; }
+      resultsEl.innerHTML = treffer.map(({ d }) => `
+        <a class="card archiv-hit" href="${esc(d.url)}">
+          ${d.bild ? `<img src="${esc(d.bild)}" alt="" loading="lazy" />` : `<span class="ohne-bild"></span>`}
+          <span>
+            <span class="archiv-typ">${esc(d.typ)}</span><strong>${esc(d.titel)}</strong>${d.zusatz ? ` <span class="fineprint">${esc(d.zusatz)}</span>` : ""}
+            <p class="fineprint">${ausschnitt(d, woerter)}</p>
+            ${d.preis ? `<p class="archiv-preis">${esc(d.preis)}</p>` : ""}
+          </span>
+        </a>`).join("");
+    }
+
+    let timer;
+    input.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => suchen(input.value), 200); });
+    input.addEventListener("focus", () => { indexLaden(); }, { once: true });   // im Hintergrund vorladen
+    form.addEventListener("submit", e => { e.preventDefault(); suchen(input.value); });
+    const start = new URLSearchParams(location.search).get("q");
+    if (start) { input.value = start; suchen(start); }
+  })();
   </script>
 </body>
 </html>

@@ -77,7 +77,20 @@ gemeinsame Passwort aus `functions/api/game-access.js`).
 Falls die Mitgliedschaft nicht kommt: Abschnitt „Mitglied werden“ auf der
 Startseite entfernen (Wunsch vom 22.12.2026).
 
-# Teil 2: KI-Suche im Archiv (nur für Mitglieder)
+# Teil 2: KI-Suche im Archiv
+
+**Stand 30.12.2026:** Stufe 1 (Textsuche im Browser über alle öffentlichen
+Inhalte, ohne Anmeldung) ist gebaut, siehe DOCUMENTATION.md „Archiv-Suche,
+Stufe 1“. Neue Richtung von Bettina: Fragen über den Verlag sollen alle
+stellen können. Stufe 2 deshalb zuerst **offen für alle, nur mit öffentlichen
+Inhalten** (keine Buchtexte), über Workers AI (Binding `AI` im Projekt
+publ-website). Vor dem Bau besprechen und freigeben lassen: Grenzen je
+Besucher und Tag, Gesamtgrenze im kostenlosen Rahmen, KI nennt keine Preise
+selbst (Preise kommen aus den Daten), Kennzeichnung als KI-Antwort,
+Datenschutzabsatz (Wortlaut freigeben), legal-check. Die Mitglieder-Suche mit
+Buchtexten unten bleibt ein späterer, eigener Schritt.
+
+## Mitglieder-Suche mit Buchtexten (später)
 
 ## Ziel
 
@@ -184,10 +197,8 @@ Antwort + Quellenangaben
        schneiden, Vektoren berechnen, in den privaten Index laden.
 5. [ ] Function `/api/archiv-suche` mit Anmeldeprüfung, Kontingent,
        Suche, Modellaufruf und Ausgabeprüfung.
-6. [ ] Archivseite: Suchformular wieder einsetzen. Der Anschlusspunkt
-       `search()` und die Ergebnisanzeige sind in
-       `webpages/archiv/index.html` vorbereitet (Formular seit 22.12.2026
-       durch das Bild „bald verfügbar“ ersetzt).
+6. [x] Archivseite: Suchformular ist seit 30.12.2026 wieder da (Textsuche,
+       Stufe 1). KI-Antworten dort ergänzen.
 7. [ ] Mit öffentlichen Inhalten testen (Blog, Artikel, Katalog), erst
        danach Bücher aufnehmen.
 8. [ ] Abziehversuche testen (lange Zitate erzwingen, viele Anfragen).

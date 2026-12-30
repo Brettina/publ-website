@@ -3444,6 +3444,28 @@ ist nicht abschaltbar.
 - Kein Zugriffsschutz: der Code der Seite bleibt abrufbar, er wird nur
   nicht angezeigt. Beim Laden kann der Tab kurz aufblitzen.
 
+### Archiv-Suche, Stufe 1: Textsuche (seit 30.12.2026)
+`/webpages/archiv/` hat eine Textsuche für alle, ohne Anmeldung. Sie läuft
+ganz im Browser und liest nur Dateien, die ohnehin öffentlich sind:
+- `assets/work/blog/blog-index.json` (nur Veröffentlichtes) mit den Volltexten
+  (`sourceUrl`), bei Büchern zusätzlich `meta.json` (Autor, Klappentext,
+  Preise), `assets/shop/products.json` (ohne künftige und abgelaufene
+  Artikel), `assets/author-index.json` und `assets/author/<slug>.json`.
+- Preise nach denselben Regeln wie im Webshop: Buchfassungen über `fassung()`
+  (`ende`, `bis`/`danach`), nur vorrätige Fassungen, sonst Neupreis mit
+  „derzeit nicht vorrätig“; Webshop-Artikel nach `until`/`price-after`.
+  Ändert sich die Preisregel im Webshop, hier mit ändern.
+- Suche: Kleinschreibung, Umlaute ausgeschrieben, alle Suchwörter müssen
+  vorkommen, ab 5 Buchstaben ein Tippfehler erlaubt; Titel zählt mehr als
+  Schlagworte, diese mehr als Text. Höchstens 30 Treffer, Suchtext wird nur
+  als Text ausgegeben (kein HTML).
+- Treffer verlinken: Bücher und Webshop-Artikel auf `/webpages/webshop/?p=…`,
+  Beiträge und Termine auf `/webpages/blog/?beitrag=<slug>` (öffnet den
+  Beitrag direkt), Autoren auf ihre Seite. `?q=` im Archiv startet eine Suche.
+- Suchanfragen verlassen den Browser nicht; keine Änderung am Datenschutz.
+- Stufe 2 (KI-Antworten über Workers AI, offen für alle, mit Grenzen und
+  Kennzeichnung) ist geplant, siehe `TODO-archiv-ki-suche.md`.
+
 ### Dateien für KI-Suchdienste
 `llms.txt` und `sitemap.xml` erzeugt `assets/tools/generate-ki-index.mjs`
 (läuft am Ende von `generate-blog-feed.mjs` mit). Es liest Bücher, Autoren,
