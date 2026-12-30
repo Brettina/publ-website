@@ -47,6 +47,12 @@ export async function generateKiIndex() {
   const work = await readJson("assets/work-index.json", { items: [] });
   const sichtbar = (work.items || []).filter(x => x && x.type === "work" && x.hidden !== true && !(x.published && x.published > today));
   const books = sichtbar.filter(x => x.category === "books");
+  // Autor erst ab dem ersten erschienenen Buch (wie Autorenseiten und Archiv)
+  const sichtbareBuecher = new Set(books.map(b => b.slug));
+  for (let i = authors.length - 1; i >= 0; i--) {
+    const b = (authors[i].works && authors[i].works.books) || [];
+    if (b.length && !b.some(s => sichtbareBuecher.has(s))) authors.splice(i, 1);
+  }
   const bookAuthors = Object.fromEntries(await Promise.all(books.map(async b => {
     const meta = await readJson(`assets/work/books/${b.slug}/meta.json`, {});
     return [b.slug, meta.author || ""];

@@ -25,6 +25,7 @@ const TAG_LABELS_DE = {
   politics: "Politik",
   article: "Artikel",
   libertarian: "Libertär",
+  philosophy: "Philosophie",
   activism: "Aktivismus",
   psychology: "Psychologie",
   reading: "Lesen",

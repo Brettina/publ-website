@@ -1,0 +1,23 @@
+{
+  "slug": "pdv",
+  "name": "Partei der Vernunft",
+  "photo": "/assets/author/pdv.png",
+  "kurz": "Junge Partei mit libertärer wirtschaftlicher Ausrichtung; bei publish-Lohr erscheint ihre Einführung „Wem gehörst du?“.",
+  "personal": "Die Partei der Vernunft beschreibt sich auf ihrer Website als „eine junge Partei mit libertärer wirtschaftlicher Ausrichtung“ mit „dem Ziel einer freien und lebenswerten Gesellschaft“. Ihr Grundsatzprogramm nennt als Kern den Schutz der individuellen Freiheit und einen Staat, der sich auf seine Kernaufgaben beschränkt. Bei publish-Lohr erscheint von ihr „Wem gehörst du?“, eine kurze Einführung in den Libertarismus. Mehr über die Partei, ihr Programm und ihre Landesverbände steht auf ihrer Website.",
+  "genres": [
+    "Libertarismus",
+    "Politik",
+    "Philosophie"
+  ],
+  "works": {
+    "books": [
+      "wem-gehoerst-du"
+    ],
+    "tools": [],
+    "merch": [],
+    "articles": []
+  },
+  "links": {
+    "website": "https://parteidervernunft.de/partei"
+  }
+}

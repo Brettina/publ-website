@@ -102,6 +102,15 @@
       return;
     }
 
+    // Regel wie in der Autorenuebersicht: erst sichtbar, wenn ein Buch erschienen ist
+    const heute = new Date().toISOString().slice(0, 10);
+    const buecher = (author.works && author.works.books) || [];
+    const erschienen = b => { const w = (workIndexData?.items || []).find(x => x.slug === b); return w && w.hidden !== true && (!w.published || w.published <= heute); };
+    if (buecher.length && !buecher.some(erschienen)) {
+      root.innerHTML = `<p class="fineprint">Diese Autorenseite erscheint zusammen mit dem ersten Werk. <a href="/webpages/autoren/">Zurück zur Autoren-Übersicht</a></p>`;
+      return;
+    }
+
     const name = author.name || slug;
     document.title = `${name} - Autoren - publish-Lohr`;
 

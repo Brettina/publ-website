@@ -3,6 +3,7 @@
   "klappentext": "Wem gehörst du? Deiner Familie? Gott? Dir selbst? Die Frage klingt einfach, und doch streiten Philosophen seit Jahrhunderten darüber. Denn wer sie beantwortet, beantwortet auch eine zweite: Was darfst du? Dieses Buch beginnt bei dir und deinem Leben. Von dort führt es zu Eigentum und Freiwilligkeit und schließlich zu den Fragen, an denen sich die Geister scheiden: Wehrpflicht, Rente, Leihmutterschaft, Erziehung. Eine kurze Einführung in den Libertarismus, für Neugierige, Zweifler und alle, die lieber selbst denken.",
   "title": "Wem gehörst du?",
   "author": "Partei der Vernunft",
+  "authorSlug": "pdv",
   "published": "2026-12-31",
   "updated": "2026-12-28",
   "eigenanteil": "Lektorat, Umschlaggestaltung und Satz",
@@ -10,7 +11,7 @@
   "tags": [
     "libertarian",
     "politics",
-    "publishing",
+    "philosophy",
     "book"
   ],
   "sprachen": {

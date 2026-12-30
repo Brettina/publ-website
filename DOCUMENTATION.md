@@ -3208,6 +3208,17 @@ und Handybreite ansehen.
   (`?tag=`), Bereiche über `?bereich=`. Die Autorenseite filtert nach den
   Tags der Bücher eines Autors, Autoren werden nicht eigens getaggt.
 
+### Autoren erst ab dem ersten erschienenen Werk (seit 30.12.2026)
+Ein Autor mit Büchern ist erst sichtbar, wenn mindestens eines davon
+erschienen ist (`published` ≤ heute, nicht `hidden`). Gilt in der
+Autorenübersicht, auf der Autorenseite (sonst Hinweis „erscheint zusammen
+mit dem ersten Werk“), in der Archiv-Suche und in `llms.txt`/`sitemap.xml`
+(`generate-ki-index.mjs`). Autoren ohne Bücher bleiben sichtbar.
+Beispiel: Partei der Vernunft (`pdv`, Logo im Rahmen von Viktoria, Text nach
+der eigenen Website mit Link) erscheint am 31.12.2026 mit „Wem gehörst du?“.
+Querformatige Logos auf eine weiße Hochformatfläche setzen, damit der Rahmen
+nichts abschneidet (`pdv.png`; Original `pdv-logo.png` nicht im Repo).
+
 ### Autoren: Avatar aus den Büchern
 `assets/author/buch-avatare.json` ordnet jedem Buch einen Avatar zu. Ein Autor
 bekommt den Avatar seiner Bücher; bei mehreren zuerst einen noch freien.

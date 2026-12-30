@@ -198,7 +198,10 @@
       }
       // Autoren
       const autoren = await Promise.all((autorIndex?.authors || []).map(s => json(`/assets/author/${s}.json`)));
+      const erschieneneBuecher = new Set((feed?.items || []).filter(it => it.sourceCategory === "books").map(it => it.slug));
       for (const a of autoren.filter(Boolean)) {
+        const b = (a.works && a.works.books) || [];
+        if (b.length && !b.some(s => erschieneneBuecher.has(s))) continue;   // Autor erst ab dem ersten erschienenen Werk
         docs.push({ typ: "Autor", titel: a.name, zusatz: (a.genres || []).join(", "), schlagworte: "autor autorin " + (a.genres || []).join(" "),
           text: [a.kurz, typeof a.personal === "string" ? a.personal : JSON.stringify(a.personal || "")].filter(Boolean).join(" "),
           preis: "", bild: a.photo || "", url: `/webpages/autoren/${encodeURIComponent(a.slug)}/` });

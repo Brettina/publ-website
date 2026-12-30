@@ -287,9 +287,15 @@
       const authorIndex = await fetchJson("/assets/author-index.json");
       const slugs = Array.isArray(authorIndex?.authors) ? authorIndex.authors : [];
 
+      const werke = (await werkeAbruf) || { items: [] };
+      // Regel: Ein Autor ist erst sichtbar, wenn mindestens eines seiner Buecher
+      // erschienen ist (published <= heute, nicht hidden). Autoren ohne Buecher
+      // (nur Werkzeuge, Artikel usw.) bleiben sichtbar.
+      const heute = new Date().toISOString().slice(0, 10);
+      const erschienen = new Set((werke.items || []).filter(w => w.hidden !== true && (!w.published || w.published <= heute)).map(w => w.slug));
       const authors = (await Promise.all(
         slugs.map(slug => fetchJson(`/assets/author/${encodeURIComponent(slug)}.json`))
-      )).filter(Boolean);
+      )).filter(Boolean).filter(a => { const b = (a.works && a.works.books) || []; return !b.length || b.some(s => erschienen.has(s)); });
 
       if (!authors.length) {
         empty.style.display = "block";
@@ -318,7 +324,6 @@
 
       // Themen der Autoren aus den Tags ihrer Buecher (work-index.json), kein
       // eigenes Taggen der Autoren noetig
-      const werke = (await werkeAbruf) || { items: [] };
       const tagsJeBuch = Object.fromEntries((werke.items || []).map(w => [w.slug, w.tags || []]));
       authors.forEach(a => {
         a.tags = [...new Set(((a.works && a.works.books) || []).flatMap(b => tagsJeBuch[b] || []).map(t => String(t).toLowerCase()))]
@@ -330,7 +335,6 @@
       // Avatar mit Figur: je Avatar der Autor mit dem neuesten veroeffentlichten
       // Buch (published aus work-index.json), weitere Autoren desselben Avatars
       // bekommen den schlichten Rahmen
-      const heute = new Date().toISOString().slice(0, 10);
       const erscheinen = Object.fromEntries((werke.items || []).map(w => [w.slug, w.published || ""]));
       const neuestes = a => ((a.works && a.works.books) || []).map(b => erscheinen[b] || "").filter(d => d && d <= heute).sort().pop() || "";
       const mitFigur = new Set();
