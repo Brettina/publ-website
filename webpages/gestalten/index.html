@@ -67,7 +67,10 @@
       border-radius: 16px; background: radial-gradient(ellipse at 50% 70%, rgba(184,149,85,.14), transparent 65%); }
     .gs-szene[data-wz="drehen"]{ cursor: grab; }
     .gs-szene[data-wz="drehen"].am-drehen{ cursor: grabbing; }
-    .gs-szene[data-wz="stift"] .gs-fl, .gs-szene[data-wz="text"] .gs-fl, .gs-szene[data-wz="foto"] .gs-fl, .gs-szene[data-wz="kalender"] .gs-fl{ cursor: crosshair; }
+    .gs-szene[data-wz="stift"] .gs-fl, .gs-szene[data-wz="text"] .gs-fl, .gs-szene[data-wz="foto"] .gs-fl, .gs-szene[data-wz="kalender"] .gs-fl, .gs-szene[data-wz="schneiden"] .gs-fl{ cursor: crosshair; }
+    .gs-vorschau-schnitt{ position: absolute; pointer-events: none; overflow: visible; }
+    .gs-auswahl select, .gs-auswahl input[type="text"]{ background: #120c08; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 5px 6px; font: inherit; font-size: .85rem; }
+    .gs-auswahl .gs-klein{ margin: 0; align-self: center; }
 
     .gs-b3d{ position: relative; width: var(--w); height: var(--h); transform-style: preserve-3d;
       transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .5s ease; }
@@ -118,6 +121,12 @@
     .gs-szene[data-wz="auswahl"] .gs-o, .gs-szene[data-wz="foto"] .gs-o, .gs-szene[data-wz="text"] .gs-o, .gs-szene[data-wz="kalender"] .gs-o{ cursor: move; }
     .gs-o.gew, .gs-strich.gew polyline{ outline: 2px dashed #C5A04A; outline-offset: 2px; }
     .gs-strich.gew polyline{ stroke-dasharray: none; filter: drop-shadow(0 0 2px #C5A04A); }
+    /* Loeschsymbol oben rechts am Foto: beim Darueberfahren, auf Touch-Geraeten am ausgewaehlten Foto */
+    .gs-weg{ position: absolute; z-index: 3; width: 24px; height: 24px; margin: -12px 0 0 -12px; display: none; place-items: center;
+      padding: 0; border: 1.5px solid #fff; border-radius: 50%; background: #8c2f3e; color: #fff; cursor: pointer; }
+    .gs-weg svg{ width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+    .gs-o.bild:hover + .gs-weg, .gs-weg:hover, .gs-o.bild.gew + .gs-weg{ display: grid; }
+    .gs-szene.am-drehen .gs-weg{ display: none !important; }
     .gs-griff{ position: absolute; right: -9px; bottom: -9px; width: 16px; height: 16px; border-radius: 50%;
       background: #C5A04A; border: 2px solid #fff; cursor: nwse-resize; }
 
@@ -190,7 +199,8 @@
       <ul>
         <li>Buch drehen: mit Maus oder Finger ziehen.</li>
         <li>Bearbeiten: Werkzeug wählen, das Buch dreht sich gerade.</li>
-        <li>Fotos auf Umschlag oder Seite ziehen und dort verschieben. Text, Stift und Kalender frei setzen.</li>
+        <li>Fotos auf Umschlag oder Seite ziehen und dort verschieben. Entfernen: über das Foto fahren und das × oben rechts klicken. Text, Stift und Kalender frei setzen.</li>
+        <li>Schere: schneidet, was vor Ihnen liegt. Zugeklappt den Umschlag, aufgeklappt diese oder alle Seiten, sonst das ausgewählte Foto. Freihand, Form, Buchstaben oder Muster; Form behalten oder ausschneiden. Zurücksetzen jederzeit.</li>
         <li>Material und Bindung: Symbole in der Werkzeugleiste. Zugeklappt wählen Sie das Umschlagmaterial, aufgeschlagen das Papier. Eigene Bindung mit Beschreibung möglich.</li>
         <li>Seiten mit + und − hinten anfügen oder entfernen. Rückgängig: Pfeil in der Werkzeugleiste oder Strg+Z.</li>
         <li>Alles erscheint unten rechts im Preisfeld und lässt sich dort ändern, dazu Seiten, Format und Ecken.</li>
@@ -214,6 +224,8 @@
             <svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z"/></svg></button>
           <button type="button" data-wz="foto" title="Foto einsetzen (oder einfach aufs Buch ziehen)" aria-label="Foto einsetzen">
             <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg></button>
+          <button type="button" data-wz="schneiden" title="Zuschneiden: Umschlag, Seiten oder ausgewähltes Foto" aria-label="Zuschneiden">
+            <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5L20 18M8.5 16.5L20 6"/></svg></button>
           <button type="button" data-wz="stift" title="Stift" aria-label="Stift">
             <svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></button>
           <button type="button" id="gs-loeschen" title="Auswahl löschen (Entf)" aria-label="Auswahl löschen" disabled>
@@ -323,6 +335,10 @@
     const ECKEN =   { eckig: { text: "Eckig", preis: 0 }, rund: { text: "Abgerundet", preis: 3 }, schraeg: { text: "Abgeschnitten", preis: 4 } };
     const SEITE_GRUND = 0.5;   // je Seite bei 21 x 21 cm, Fotopapier farbig
     const STANDARD = { material: "soft", form: "eckig", bindung: "klebe", papier: "glanz", ecken: "eckig" };
+    // Zuschnitt (Platzhalterpreise)
+    const ZUSCHNITT = { umschlag: 8, alleSeiten: 6, seite: 1 };
+    const FORMEN = { oval: "Oval", abgerundet: "Abgerundet", herz: "Herz", stern: "Stern", bogen: "Bogen oben", welle: "Welle unten" };
+    const MUSTER = { punkte: "Punkte", sterne: "Sterne", herzen: "Herzen", rauten: "Rauten" };
     const MONATE = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
     const ANSICHT_3D = { rx: 14, ry: -24 };
 
@@ -337,7 +353,8 @@
         inhalt: { an: true, papier: "glanz", ecken: "eckig", seiten: 2 },
         flaechen: {},       // je Flaeche (vorne, hinten, p0, p1, ...) eine Liste frei gesetzter Elemente
         groessen: {},       // Bytes je Foto, fuer die 2-GB-Grenze
-        bindungText: "", aus: {}, anzahl: 1 };
+        bindungText: "", aus: {}, anzahl: 1,
+        schnitte: { umschlag: null, alle: null, seiten: {} } };   // Zuschnitte; seiten[p] = null heisst: diese Seite ungeschnitten
     }
 
     /* ===== Speicher im Browser (IndexedDB) ===== */
@@ -410,8 +427,23 @@
         { gruppe: "inhalt",   key: "format",   titel: "Format",   tabelle: FORMATE,  wert: P.format,            betrag: 0, fest: true },
         { gruppe: "inhalt",   key: "seiten",   titel: "Seiten",   wert: n,                                      betrag: I ? r(n * SEITE_GRUND * f) : 0, fest: true },
         { gruppe: "inhalt",   key: "papier",   titel: "Papier",   tabelle: PAPIER,   wert: P.inhalt.papier,     betrag: I ? r(n * PAPIER[wirksam("papier")].aufpreis * f) : 0 },
-        { gruppe: "inhalt",   key: "ecken",    titel: "Ecken",    tabelle: ECKEN,    wert: P.inhalt.ecken,      betrag: I ? ECKEN[wirksam("ecken")].preis : 0 }
+        { gruppe: "inhalt",   key: "ecken",    titel: "Ecken",    tabelle: ECKEN,    wert: P.inhalt.ecken,      betrag: I ? ECKEN[wirksam("ecken")].preis : 0 },
+        ...zuschnittPosten()
       ];
+    }
+    function schnittText(z) {
+      if (!z) return "";
+      const art = z.art === "frei" ? "Freihand" : z.art === "form" ? FORMEN[z.form] : z.art === "text" ? `Buchstaben „${z.text}“` : "Muster " + MUSTER[z.muster];
+      return art + (z.modus === "aus" ? ", ausgeschnitten" : "");
+    }
+    function zuschnittPosten() {
+      const S = P.schnitte, aus = [], einzeln = Object.values(S.seiten).filter(Boolean).length;
+      if (S.umschlag) aus.push({ gruppe: "umschlag", key: "zuschnittU", titel: "Zuschnitt", info: schnittText(S.umschlag),
+        betrag: P.umschlag.an && !P.aus.zuschnittU ? ZUSCHNITT.umschlag : 0 });
+      if (S.alle || einzeln) aus.push({ gruppe: "inhalt", key: "zuschnittS", titel: "Zuschnitt Seiten",
+        info: [S.alle ? "alle Seiten: " + schnittText(S.alle) : "", einzeln ? `${einzeln} einzelne Seite${einzeln > 1 ? "n" : ""}` : ""].filter(Boolean).join("; "),
+        betrag: P.inhalt.an && !P.aus.zuschnittS ? (S.alle ? ZUSCHNITT.alleSeiten : 0) + einzeln * ZUSCHNITT.seite : 0 });
+      return aus;
     }
     const stueckpreis = () => posten().reduce((s, p) => s + p.betrag, 0);
     const gesamt = () => stueckpreis() * Math.max(1, P.anzahl || 1);
@@ -441,6 +473,54 @@
     }
     const svgEl = (tag, attrs) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; };
 
+    /* ===== Zuschnitt: Form als SVG-Maske (Anzeige per CSS-Maske, Druckbild per Canvas) ===== */
+    const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    function schnittForm(z, H, fill) {   // liefert [defs, inhalt] im Koordinatensystem 1000 x H
+      const P2 = (x, y) => `${(x * 1000).toFixed(1)},${(y * H).toFixed(1)}`;
+      const herz = (s = 1, ox = 0, oy = 0, w = 1000, h = H) => { const q = (x, y) => `${(ox + x * w * s).toFixed(1)},${(oy + y * h * s).toFixed(1)}`;
+        return `M${q(.5,.92)} C${q(.12,.62)} ${q(0,.36)} ${q(.14,.2)} C${q(.3,.04)} ${q(.5,.14)} ${q(.5,.3)} C${q(.5,.14)} ${q(.7,.04)} ${q(.86,.2)} C${q(1,.36)} ${q(.88,.62)} ${q(.5,.92)} Z`; };
+      const stern = (cx, cy, ra, ri, sx = 1, sy = 1) => Array.from({ length: 10 }, (_, k) => {
+        const r = k % 2 ? ri : ra, a = -Math.PI / 2 + k * Math.PI / 5; return `${(cx + Math.cos(a) * r * sx).toFixed(1)},${(cy + Math.sin(a) * r * sy).toFixed(1)}`; }).join(" ");
+      if (z.art === "frei") return ["", `<polygon points="${(z.p || []).map(([x, y]) => P2(x, y)).join(" ")}" fill="${fill}"/>`];
+      if (z.art === "form") return ["", {
+        oval: `<ellipse cx="500" cy="${H / 2}" rx="480" ry="${H / 2 - H * 0.02}" fill="${fill}"/>`,
+        abgerundet: `<rect x="0" y="0" width="1000" height="${H}" rx="120" fill="${fill}"/>`,
+        herz: `<path d="${herz()}" fill="${fill}"/>`,
+        stern: `<polygon points="${stern(500, H * 0.53, 480, 200, 1, H / 1000)}" fill="${fill}"/>`,
+        bogen: `<path d="M0,${H} L0,${H * 0.3} Q500,${-H * 0.25} 1000,${H * 0.3} L1000,${H} Z" fill="${fill}"/>`,
+        welle: `<path d="M0,0 L1000,0 L1000,${H * 0.9} Q875,${H * 1.0} 750,${H * 0.9} T500,${H * 0.9} T250,${H * 0.9} T0,${H * 0.9} Z" fill="${fill}"/>`
+      }[z.form] || ""];
+      if (z.art === "text") {
+        const t = [...(z.text || "")], n = Math.max(1, t.length), fs = Math.min(H * 0.7, 1000 / n * 1.5);
+        return ["", `<text x="500" y="${H / 2}" text-anchor="middle" dominant-baseline="central" font-family="Georgia, serif" font-weight="700" font-size="${fs.toFixed(1)}" textLength="${Math.min(940, n * fs * 0.62).toFixed(1)}" lengthAdjust="spacingAndGlyphs" fill="${fill}">${esc(z.text || "")}</text>`];
+      }
+      const kachel = { punkte: `<circle cx="50" cy="50" r="18"/>`, rauten: `<polygon points="50,14 86,50 50,86 14,50"/>`,
+        sterne: `<polygon points="${stern(50, 52, 34, 14)}"/>`, herzen: `<path d="${herz(1, 15, 15, 70, 70)}"/>` }[z.muster] || "";
+      return [`<pattern id="mu" width="100" height="100" patternUnits="userSpaceOnUse"><g fill="${fill}">${kachel}</g></pattern>`, `<rect width="1000" height="${H}" fill="url(#mu)"/>`];
+    }
+    function schnittMaske(z, H, spiegeln) {
+      const g = b => spiegeln ? `<g transform="translate(1000 0) scale(-1 1)">${b}</g>` : b;
+      const kopfSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="${H.toFixed(1)}" viewBox="0 0 1000 ${H.toFixed(1)}" preserveAspectRatio="none">`;
+      if (z.modus !== "aus") { const [d, b] = schnittForm(z, H, "#fff"); return `${kopfSvg}<defs>${d}</defs>${g(b)}</svg>`; }
+      const [d, b] = schnittForm(z, H, "#000");
+      return `${kopfSvg}<defs>${d}<mask id="k" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="${H}"><rect width="1000" height="${H}" fill="#fff"/>${g(b)}</mask></defs><rect width="1000" height="${H}" fill="#fff" mask="url(#k)"/></svg>`;
+    }
+    const maskeUrl = svg => `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}")`;
+    function maskeSetzen(e, z, H, spiegeln) {
+      const u = maskeUrl(schnittMaske(z, H, spiegeln));
+      e.style.maskImage = e.style.webkitMaskImage = u;
+      e.style.maskSize = e.style.webkitMaskSize = "100% 100%";
+      e.style.maskRepeat = e.style.webkitMaskRepeat = "no-repeat";
+    }
+    // wirksamer Zuschnitt einer Flaeche: { z, spiegeln } oder null
+    function schnittFuer(f) {
+      const S = P.schnitte;
+      if (f === "vorne" || f === "hinten") return P.umschlag.an && !P.aus.zuschnittU && S.umschlag ? { z: S.umschlag, spiegeln: f === "hinten" } : null;
+      if (!P.inhalt.an || P.aus.zuschnittS) return null;
+      if (f in S.seiten) return S.seiten[f] ? { z: S.seiten[f], spiegeln: false } : null;
+      return S.alle ? { z: S.alle, spiegeln: Number(f.slice(1)) % 2 === 0 } : null;   // linke Seiten gespiegelt, damit der Falz gerade bleibt
+    }
+
     /* ===== Elemente auf einer Flaeche ===== */
     function kalenderInhalt(monat) {
       const [j, m] = (monat || "").split("-").map(Number);
@@ -469,6 +549,7 @@
       if (o.t === "bild") {
         e = el("img", { class: "gs-o bild", alt: "", draggable: "false", style: `${pos} width:${o.w * 100}%; aspect-ratio:${o.ar};` });
         bildUrl(o.id).then(u => { if (u) e.src = u; });
+        if (o.schnitt) maskeSetzen(e, o.schnitt, 1000 / o.ar, false);
       } else if (o.t === "text") {
         e = el("div", { class: "gs-o text", style: `${pos} font-size:calc(${o.gr} * 100cqh); color:${o.farbe};` });
         e.textContent = o.text;
@@ -482,7 +563,12 @@
 
     function flaecheEl(f, klasse, seitenVerh, extra = {}) {
       const e = el("div", { class: "gs-fl " + klasse, "data-f": f, ...extra });
-      liste(f).forEach((o, i) => e.append(elementEl(o, f, i, seitenVerh)));
+      liste(f).forEach((o, i) => {
+        e.append(elementEl(o, f, i, seitenVerh));
+        if (o.t === "bild") e.append(el("button", { type: "button", class: "gs-weg", "data-weg": i, title: "Foto entfernen", "aria-label": "Foto entfernen",
+          style: `left:${(o.x + o.w / 2) * 100}%; top:${(o.y - o.w / o.ar * seitenVerh / 2) * 100}%;` }));
+      });
+      e.querySelectorAll(".gs-weg").forEach(k => { k.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'; });
       // Groessengriff fuer Fotos liegt auf der Flaeche, damit er nicht mit dem Bild abgeschnitten wird
       if (sel && sel.f === f) {
         const o = liste(f)[sel.i];
@@ -526,6 +612,12 @@
         [l, r].forEach((s, k) => { if (s.dataset.f) s.append(el("span", { class: "gs-nr", text: ansicht * 2 + k + 1 })); });
         b.append(el("div", { class: "gs-unterlage", "data-mat": mat }), el("div", { class: "gs-stapel" }), l, r, el("div", { class: "gs-falz" }));
       }
+      b.querySelectorAll(".gs-fl[data-f]").forEach(fl => {
+        const sch = schnittFuer(fl.dataset.f);
+        if (sch) maskeSetzen(fl, sch.z, 1000 / v, sch.spiegeln);
+      });
+      if (ansicht === "zu" && schnittFuer("vorne")) b.querySelectorAll(".gs-schnitt-r, .gs-schnitt-o, .gs-schnitt-u").forEach(k => k.remove());
+      if (wz === "schneiden") schnittVorschau(b, v);
       szene.replaceChildren(b);
       document.getElementById("gs-hinweis-inhalt").hidden = P.inhalt.an || ansicht === "zu";
       const n = P.inhalt.seiten;
@@ -549,6 +641,7 @@
       verlaufKnoepfe();
       const box = document.getElementById("gs-auswahl");
       box.innerHTML = "";
+      if (wz === "schneiden") { schnittOptionen(box); return; }
       const o = sel && liste(sel.f)[sel.i];
       if (!o) return;
       if (o.t === "kal") {
@@ -558,6 +651,75 @@
       }
       box.append(el("button", { type: "button", text: "Nach vorne", onclick: () => { const l = liste(sel.f); l.push(l.splice(sel.i, 1)[0]); sel.i = l.length - 1; speichern(); zeichnen(); } }));
     }
+    /* ===== Schneidwerkzeug ===== */
+    const entwurf = { art: "form", form: "oval", text: "", muster: "punkte", modus: "behalten", p: null };
+    let schnittZiel = "umschlag";
+    const gewaehltesFoto = () => { const o = sel && liste(sel.f)[sel.i]; return o && o.t === "bild" ? o : null; };
+    function zielListe() {
+      const z = ansicht === "zu" ? [["umschlag", "Umschlag"]] : [["seite", "Diese Seite"], ["alle", "Alle Seiten"]];
+      if (gewaehltesFoto()) z.unshift(["foto", "Ausgewähltes Foto"]);
+      return z;
+    }
+    function zielPruefen() { const z = zielListe().map(x => x[0]); if (!z.includes(schnittZiel)) schnittZiel = z[0]; }
+    const entwurfFertig = () => entwurf.art === "frei" ? !!(entwurf.p && entwurf.p.length > 2) : entwurf.art === "text" ? !!entwurf.text.trim() : true;
+    function schnittVorschau(b, v) {
+      if (!entwurfFertig()) return;
+      const flaechen = schnittZiel === "umschlag" ? ["vorne", "hinten"] : schnittZiel === "seite" ? [aktiveFlaeche()] : schnittZiel === "alle" ? [...b.querySelectorAll(".gs-seite[data-f]")].map(x => x.dataset.f) : [sel.f];
+      for (const f of flaechen) {
+        const fl = b.querySelector(`.gs-fl[data-f="${f}"]`); if (!fl) continue;
+        let H = 1000 / v, stil = "inset:0; width:100%; height:100%;", spiegeln = (schnittZiel === "alle" && Number(f.slice(1)) % 2 === 0) || f === "hinten";
+        if (schnittZiel === "foto") { const o = gewaehltesFoto(); H = 1000 / o.ar; spiegeln = false;
+          stil = `left:${(o.x - o.w / 2) * 100}%; top:calc(${o.y * 100}% - ${o.w / o.ar / 2 * 100 * v}%); width:${o.w * 100}%; aspect-ratio:${o.ar};`; }
+        const [d, inhalt] = schnittForm(entwurf, H, "rgba(197,160,74,.35)");
+        const g = spiegeln ? `<g transform="translate(1000 0) scale(-1 1)">${inhalt}</g>` : inhalt;
+        const svg = svgEl("svg", { class: "gs-vorschau-schnitt", viewBox: `0 0 1000 ${H}`, preserveAspectRatio: "none", style: stil });
+        svg.innerHTML = `<defs>${d}</defs><g stroke="#C5A04A" stroke-width="4" stroke-dasharray="14 8">${g}</g>`;
+        fl.append(svg);
+      }
+    }
+    function schnittOptionen(box) {
+      zielPruefen();
+      const auswahl = (werte, aktuell, setzen, label) => { const sl = el("select", { "aria-label": label });
+        for (const [id, t] of werte) sl.add(new Option(t, id, false, id === aktuell));
+        sl.addEventListener("change", () => { setzen(sl.value); zeichnen(); }); return sl; };
+      box.append(
+        auswahl(zielListe(), schnittZiel, v => { schnittZiel = v; }, "Was schneiden"),
+        auswahl([["frei", "Freihand"], ["form", "Form"], ["text", "Buchstaben"], ["muster", "Muster"]], entwurf.art, v => { entwurf.art = v; }, "Schnittart"));
+      if (entwurf.art === "form") box.append(auswahl(Object.entries(FORMEN), entwurf.form, v => { entwurf.form = v; }, "Form"));
+      if (entwurf.art === "muster") box.append(auswahl(Object.entries(MUSTER), entwurf.muster, v => { entwurf.muster = v; }, "Muster"));
+      if (entwurf.art === "text") {
+        const t = el("input", { type: "text", maxlength: 24, value: entwurf.text, placeholder: "Buchstaben", "aria-label": "Buchstaben" });
+        t.addEventListener("input", () => { entwurf.text = t.value; zeichnenBuch(); schnittKnopf.disabled = !entwurfFertig(); });
+        box.append(t);
+      }
+      if (entwurf.art === "frei") box.append(el("span", { class: "gs-klein", text: entwurf.p ? "Umriss gezeichnet" : "Umriss auf die Fläche zeichnen" }));
+      box.append(auswahl([["behalten", "Form behalten"], ["aus", "Ausschneiden (Loch)"]], entwurf.modus, v => { entwurf.modus = v; }, "Schnittweise"));
+      const schnittKnopf = el("button", { type: "button", text: "Schneiden", disabled: !entwurfFertig(), onclick: schneiden });
+      box.append(schnittKnopf, el("button", { type: "button", text: "Zurücksetzen", onclick: () => zuruecksetzen(schnittZiel) }));
+      if (ansicht !== "zu") box.append(el("button", { type: "button", text: "Alle Seiten zurücksetzen", onclick: () => zuruecksetzen("alle") }));
+    }
+    function schneiden() {
+      if (!entwurfFertig()) return;
+      const z = { art: entwurf.art, modus: entwurf.modus };
+      if (z.art === "frei") z.p = entwurf.p; if (z.art === "form") z.form = entwurf.form;
+      if (z.art === "text") z.text = entwurf.text.trim(); if (z.art === "muster") z.muster = entwurf.muster;
+      const S = P.schnitte;
+      if (schnittZiel === "umschlag") S.umschlag = z;
+      else if (schnittZiel === "seite") S.seiten[aktiveFlaeche()] = z;
+      else if (schnittZiel === "alle") { S.alle = z; S.seiten = {}; }
+      else if (schnittZiel === "foto") gewaehltesFoto().schnitt = z;
+      if (schnittZiel === "umschlag") P.aus.zuschnittU = false; else if (schnittZiel !== "foto") P.aus.zuschnittS = false;
+      entwurf.p = null; speichern(); zeichnen();
+    }
+    function zuruecksetzen(ziel) {
+      const S = P.schnitte;
+      if (ziel === "umschlag") S.umschlag = null;
+      else if (ziel === "seite") { const f = aktiveFlaeche(); if (S.alle) S.seiten[f] = null; else delete S.seiten[f]; }
+      else if (ziel === "alle") { S.alle = null; S.seiten = {}; }
+      else if (ziel === "foto" && gewaehltesFoto()) delete gewaehltesFoto().schnitt;
+      speichern(); zeichnen();
+    }
+
     async function loeschen() {
       if (!sel) return;
       const [o] = liste(sel.f).splice(sel.i, 1);
@@ -599,7 +761,8 @@
           c.checked = an && !P.aus[p.key];
           c.addEventListener("change", () => { P.aus[p.key] = !c.checked; speichern(); zeichnen(); });
           let feld;
-          if (p.tabelle) {
+          if (p.info) feld = el("span", { text: p.info, style: "font-size:.85rem;" });
+          else if (p.tabelle) {
             feld = el("select", { "aria-label": p.titel });
             for (const [id, o] of Object.entries(p.tabelle)) feld.add(new Option(o.text, id, false, id === p.wert));
             feld.addEventListener("change", () => { setzen(p.key, feld.value); speichern(); zeichnen(); });
@@ -633,7 +796,8 @@
       wz = b.dataset.wz;
       if (wz !== "drehen") geradeAusrichten();
       if (wz === "foto") fotoWaehlen(aktiveFlaeche(), null);
-      zeichnenWerkzeuge();
+      if (wz === "schneiden" && gewaehltesFoto()) schnittZiel = "foto";   // ausgewaehltes Foto wird zugeschnitten
+      zeichnen();   // auch die Schnitt-Vorschau
     }));
     document.getElementById("gs-loeschen").addEventListener("click", loeschen);
     document.getElementById("gs-zurueck-schritt").addEventListener("click", () => verlaufSchritt(zurueckStapel, vorStapel));
@@ -752,9 +916,14 @@
     let zug = null;
     szene.addEventListener("pointerdown", e => {
       if (e.target.isContentEditable) return;
+      const weg = e.target.closest(".gs-weg");
+      if (weg) {   // Foto ueber das Loeschsymbol entfernen (Rueckgaengig holt es zurueck)
+        e.preventDefault(); e.stopPropagation();
+        sel = { f: weg.closest(".gs-fl").dataset.f, i: Number(weg.dataset.weg) }; loeschen(); return;
+      }
       let flEl = e.target.closest(".gs-fl[data-f]");
       // Im Drehen-Werkzeug dreht Ziehen immer das Buch, auch ueber Fotos (Ansicht von der Seite)
-      const objAngefasst = e.target.closest("[data-i]") && flEl && wz !== "stift" && wz !== "drehen";
+      const objAngefasst = e.target.closest("[data-i]") && flEl && !["stift", "drehen", "schneiden"].includes(wz);
       if (objAngefasst && wz !== "auswahl") {
         // Foto, Text oder Kalender direkt anfassen: Buch gerade drehen und verschieben
         const f = flEl.dataset.f, i = Number(e.target.closest("[data-i]").dataset.i);
@@ -791,6 +960,20 @@
         liste(f).push({ t: "kal", monat, x, y, w: 0.6 });
         sel = { f, i: liste(f).length - 1 }; wz = "auswahl"; speichern(); zeichnen(); return;
       } else if (wz === "foto") { fotoWaehlen(f, [x, y]); return; }
+      else if (wz === "schneiden") {
+        const objEl = e.target.closest("[data-i]"), o = objEl && liste(f)[Number(objEl.dataset.i)];
+        if (entwurf.art === "frei") {
+          // Umriss zeichnen: auf dem gewaehlten Foto (Ziel Foto) oder auf der Flaeche
+          let box = r;
+          if (schnittZiel === "foto" && sel && sel.f === f) { const img = flEl.querySelector(`[data-i="${sel.i}"]`); if (img) box = img.getBoundingClientRect(); }
+          else if (schnittZiel === "foto") schnittZiel = ansicht === "zu" ? "umschlag" : "seite";
+          zug = { art: "schnittfrei", r: box, f, punkte: [] };
+        } else {
+          if (o && o.t === "bild") { sel = { f, i: Number(objEl.dataset.i) }; schnittZiel = "foto"; }
+          else { sel = null; if (schnittZiel === "foto") schnittZiel = ansicht === "zu" ? "umschlag" : "seite"; }
+          zeichnen(); return;
+        }
+      }
       if (zug) szene.setPointerCapture(e.pointerId);   // die Flaeche wird beim Neuzeichnen ersetzt, die Szene bleibt
     });
     szene.addEventListener("pointermove", e => {
@@ -801,6 +984,13 @@
         drehungAnwenden(); return;
       }
       const x = (e.clientX - zug.r.left) / zug.r.width, y = (e.clientY - zug.r.top) / zug.r.height;
+      if (zug.art === "schnittfrei") {
+        zug.punkte.push([Math.round(Math.min(1, Math.max(0, x)) * 1000) / 1000, Math.round(Math.min(1, Math.max(0, y)) * 1000) / 1000]);
+        // gespeichert wird in der Ausrichtung der rechten Seite bzw. der Vorderseite
+        const spiegeln = (schnittZiel === "alle" && Number(zug.f.slice(1)) % 2 === 0) || (schnittZiel === "umschlag" && zug.f === "hinten");
+        entwurf.p = zug.punkte.map(([a, b]) => [spiegeln ? 1 - a : a, b]);
+        zeichnenBuch(); return;
+      }
       if (zug.art === "stift") {
         zug.o.p.push([Math.round(x * 10000) / 10000, Math.round(y * 10000) / 10000]);
         const fl = szene.querySelector(`.gs-fl[data-f="${zug.f}"]`);
@@ -821,6 +1011,7 @@
     const zugEnde = () => {
       if (!zug) return;
       const art = zug.art; zug = null; szene.classList.remove("am-drehen");
+      if (art === "schnittfrei") { zeichnen(); return; }   // Umriss ist nur ein Entwurf, geschnitten wird mit "Schneiden"
       if (art !== "drehen") { speichern(); zeichnen(); }
     };
     szene.addEventListener("pointerup", zugEnde);
@@ -876,16 +1067,28 @@
     const meldung = t => { document.getElementById("gs-meldung").textContent = t; };
 
     /* ===== Druckbilder rendern: jede Flaeche in derselben Aufloesung ===== */
+    async function maskeLaden(z, H, spiegeln) {
+      const img = new Image();
+      img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(schnittMaske(z, H, spiegeln));
+      await img.decode(); return img;
+    }
     async function rendern(f, W, H, hintergrund) {
       const c = document.createElement("canvas"); c.width = W; c.height = H;
       const ctx = c.getContext("2d");
+      const sch = schnittFuer(f);
       if (hintergrund) { ctx.fillStyle = hintergrund; ctx.fillRect(0, 0, W, H); }
       for (const o of liste(f)) {
         if (o.t === "bild") {
           const blob = await db("bilder", "get", o.id); if (!blob) continue;
           const bm = await createImageBitmap(blob);
           const w = o.w * W, h = w / o.ar;
-          ctx.drawImage(bm, o.x * W - w / 2, o.y * H - h / 2, w, h); bm.close();
+          if (o.schnitt) {
+            const t = document.createElement("canvas"); t.width = Math.round(w); t.height = Math.round(h);
+            const tc = t.getContext("2d"); tc.drawImage(bm, 0, 0, t.width, t.height);
+            tc.globalCompositeOperation = "destination-in"; tc.drawImage(await maskeLaden(o.schnitt, 1000 / o.ar, false), 0, 0, t.width, t.height);
+            ctx.drawImage(t, o.x * W - w / 2, o.y * H - h / 2, w, h);
+          } else ctx.drawImage(bm, o.x * W - w / 2, o.y * H - h / 2, w, h);
+          bm.close();
         } else if (o.t === "text") {
           const px = o.gr * H, zeilen = o.text.split("\n");
           ctx.font = `${px}px Georgia, "Times New Roman", serif`; ctx.fillStyle = o.farbe; ctx.textAlign = "center"; ctx.textBaseline = "middle";
@@ -905,7 +1108,9 @@
           for (let d = 1; d <= tage; d++) { const p = erster + d - 1; ctx.fillText(String(d), x0 + sp * (p % 7 + 0.5), y0 + zh * (2.5 + Math.floor(p / 7))); }
         }
       }
-      return new Promise(ok => c.toBlob(ok, hintergrund ? "image/jpeg" : "image/png", 0.92));
+      if (sch) { ctx.globalCompositeOperation = "destination-in"; ctx.drawImage(await maskeLaden(sch.z, 1000 * H / W, sch.spiegeln), 0, 0, W, H); }
+      const png = !hintergrund || !!sch;   // zugeschnitten: durchsichtig ausserhalb der Form
+      return { png, blob: await new Promise(ok => c.toBlob(ok, png ? "image/png" : "image/jpeg", 0.92)) };
     }
 
     /* ===== ZIP schreiben und lesen (ohne fremde Bibliothek, Stueck fuer Stueck) ===== */
@@ -965,13 +1170,14 @@
       }
       if (P.umschlag.an || !P.inhalt.an) {
         meldung("Umschlag wird erzeugt…");
-        dateien.push({ name: "druck/umschlag-vorne.png", blob: await rendern("vorne", W, H, null) });
-        dateien.push({ name: "druck/umschlag-hinten.png", blob: await rendern("hinten", W, H, null) });
+        dateien.push({ name: "druck/umschlag-vorne.png", blob: (await rendern("vorne", W, H, null)).blob });
+        dateien.push({ name: "druck/umschlag-hinten.png", blob: (await rendern("hinten", W, H, null)).blob });
       }
       if (P.inhalt.an) {
         for (let n = 0; n < P.inhalt.seiten; n++) {
           meldung(`Seite ${n + 1} von ${P.inhalt.seiten} wird erzeugt…`);
-          dateien.push({ name: `druck/seite-${String(n + 1).padStart(3, "0")}.jpg`, blob: await rendern("p" + n, W, H, "#ffffff") });
+          const bild = await rendern("p" + n, W, H, "#ffffff");
+          dateien.push({ name: `druck/seite-${String(n + 1).padStart(3, "0")}.${bild.png ? "png" : "jpg"}`, blob: bild.blob });
         }
       }
       const auszug = { ...P, preis: { stueck: stueckpreis(), gesamt: gesamt(), posten: posten().map(({ tabelle, ...r }) => r) }, bilder: namen,
@@ -1036,7 +1242,7 @@
       if (!name) { meldung("Bitte Ihren Namen eintragen."); document.getElementById("gs-name").focus(); return; }
       const notiz = document.getElementById("gs-notiz").value.trim();
       const zeilen = posten().filter(p => P[p.gruppe].an || p.gruppe === "umschlag").map(p => {
-        let wert = p.tabelle ? p.tabelle[p.key === "format" ? P.format : wirksam(p.key)].text : p.wert;
+        let wert = p.info || (p.tabelle ? p.tabelle[p.key === "format" ? P.format : wirksam(p.key)].text : p.wert);
         if (p.key === "bindung" && wirksam("bindung") === "besonders" && P.bindungText) wert += ": " + P.bindungText;
         return `${p.titel}: ${wert} (${p.anfrage ? "auf Anfrage" : euro(p.betrag)})`;
       });

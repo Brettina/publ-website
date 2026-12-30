@@ -3359,6 +3359,18 @@ vorgegebene Seitenaufteilung.
   bis 100 Schritte) über jeden gespeicherten Stand; gelöschte Fotos bleiben
   dafür bis zum Neuladen im Browser und werden erst beim Laden entfernt.
 - Lieferzeit „ca. 2 Wochen“ steht im Preisfeld und im Infofenster.
+- Schere (Zuschnitt): schneidet, was vorliegt. Zugeklappt den Umschlag (vorne
+  und hinten gespiegelt), aufgeklappt „Diese Seite“ oder „Alle Seiten“ (linke
+  Seiten gespiegelt, damit der Falz gerade bleibt), bei ausgewähltem Foto das
+  Foto. Arten: Freihand, Form (`FORMEN`), Buchstaben, Muster (`MUSTER`); je
+  „Form behalten“ oder „Ausschneiden (Loch)“. Zurücksetzen je Ziel, auch alle
+  Seiten. Daten in `P.schnitte` (`umschlag`, `alle`, `seiten[p]`; `null` =
+  diese Seite ungeschnitten) bzw. `o.schnitt` am Foto. Anzeige als CSS-Maske
+  aus einem SVG, Druckbild mit derselben SVG-Maske; zugeschnittene Seiten
+  werden als PNG mit durchsichtigem Rand ausgegeben. Preise `ZUSCHNITT`
+  (Platzhalter), im Preisfeld mit Häkchen.
+- Fotos entfernen: beim Darüberfahren ein × oben rechts am Foto (auf
+  Touch-Geräten am ausgewählten Foto); Rückgängig holt es zurück.
 - Erklärung nur im Infofenster (i hinter „Gestalten“).
 - Entwurf im Browser (IndexedDB „gestalten“), höchstens 2 GB Fotos.
 - Senden: Beim Senden werden alle Flächen in 300 dpi gerendert (gleiche
