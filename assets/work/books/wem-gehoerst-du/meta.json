@@ -16,10 +16,10 @@
   ],
   "sprachen": {
     "Deutsch": {
-      "neu": { "anzahl": 0, "preis": 12 },
+      "neu": { "anzahl": 2, "preis": 12 },
       "werkstatt": { "anzahl": 0, "preis": null },
       "gebraucht": [],
-      "digital": { "anzahl": 0, "preis": 7 }
+      "digital": { "anzahl": null, "preis": 7 }
     }
   }
 }
