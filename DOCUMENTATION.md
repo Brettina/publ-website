@@ -3466,6 +3466,16 @@ ganz im Browser und liest nur Dateien, die ohnehin öffentlich sind:
 - Stufe 2 (KI-Antworten über Workers AI, offen für alle, mit Grenzen und
   Kennzeichnung) ist geplant, siehe `TODO-archiv-ki-suche.md`.
 
+### Neustart-Knöpfe oben rechts (seit 30.12.2026)
+- Webshop: „Auswahl leeren“ rechts neben der Sortiment-Überschrift
+  (`#cart-clear-oben`), ruft dieselbe Funktion wie „Alles leeren“ (mit
+  Rückfrage), ausgegraut bei leerer Auswahl.
+- Gestalten: „Neu beginnen“ rechts neben der Überschrift (`#gs-neu-oben`),
+  gleicher Neustart wie im Preisfeld (Entwurf und Fotos aus dem Browser
+  löschen, mit Rückfrage).
+- Archiv: „Suche leeren“ (`#archiv-leeren`) leert Feld, Treffer und `?q=`;
+  das Archiv speichert nichts.
+
 ### Dateien für KI-Suchdienste
 `llms.txt` und `sitemap.xml` erzeugt `assets/tools/generate-ki-index.mjs`
 (läuft am Ende von `generate-blog-feed.mjs` mit). Es liest Bücher, Autoren,

@@ -1222,6 +1222,9 @@ body{
   .ws-shop > .section::before, .ws-shop > .section::after{ display: none; }
 }
 /* Ueberschrift mit schraeger Goldlinie */
+/* Neustart oben rechts: dunkler Knopf, auch ausgegraut auf dem hellen Marmor lesbar */
+#cart-clear-oben{ background: #1a1a1e; color: #EEE6D6; border: 1px solid #C5A04A; cursor: pointer; }
+#cart-clear-oben:disabled{ opacity: .55; cursor: not-allowed; }
 .ws-shop #shop{ display: inline-block; padding-right: 60px; background: linear-gradient(100deg, transparent 0 calc(100% - 50px), #C5A04A calc(100% - 50px) calc(100% - 48px), transparent calc(100% - 48px)) ; }
 
 /* ===== Kopfzeile nur im Webshop: Schwarz und Gold mit schraeger Marmorflaeche ===== */
@@ -1321,8 +1324,9 @@ body{
     </header>
 
     <section class="section" aria-labelledby="shop">
-      <div class="section-head">
+      <div class="section-head" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
         <h2 id="shop" style="margin:0;">Sortiment</h2>
+        <button class="btn-mini" type="button" id="cart-clear-oben" title="Ihre Auswahl vollständig leeren" style="margin-left:auto;" disabled><svg viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px;margin-right:5px;"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Auswahl leeren</button>
 
       </div>
 
@@ -2040,6 +2044,8 @@ body{
       const n = cartTotalQty();
       cartCount.textContent = String(n);
       cartClear.style.display = cart.length ? "inline-flex" : "none";
+      const oben = document.getElementById("cart-clear-oben");
+      if (oben) oben.disabled = !cart.length;   // Neustart oben rechts, gleiche Funktion wie "Alles leeren"
     }
 
     // Bereich aus dem Link (?bereich=…), Bereiche stehen in /assets/tags.js
@@ -3145,6 +3151,7 @@ function openProductModal(p, opts = {}) {
       document.getElementById("cart")?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
+    document.getElementById("cart-clear-oben")?.addEventListener("click", () => cartClear?.click());
     cartClear?.addEventListener("click", () => {
       if (!cart.length) return;
       const ok = confirm("Wirklich die gesamte Auswahl leeren?");

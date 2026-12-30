@@ -103,6 +103,9 @@
     <!-- Textsuche (Stufe 1): laeuft im Browser ueber die oeffentlichen Daten der Seite.
          Stufe 2 (KI-Antworten) ist geplant, siehe DOCUMENTATION.md "Archiv-Suche". -->
     <section class="section archiv-suche" aria-label="Suche im Archiv">
+      <div style="display:flex; justify-content:flex-end; margin-bottom:6px;">
+        <button class="btn-mini" type="button" id="archiv-leeren" title="Suchfeld und Treffer leeren (das Archiv speichert nichts)" disabled><svg viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px;margin-right:5px;"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Suche leeren</button>
+      </div>
       <form class="archiv-search" data-archiv-search role="search">
         <div class="field">
           <label for="archiv-q">Suche in allen Beiträgen, Büchern, Terminen, im Webshop und bei den Autoren</label>
@@ -265,11 +268,17 @@
     }
 
     let timer;
-    input.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => suchen(input.value), 200); });
+    const leeren = document.getElementById("archiv-leeren");
+    input.addEventListener("input", () => { leeren.disabled = !input.value; clearTimeout(timer); timer = setTimeout(() => suchen(input.value), 200); });
+    leeren.addEventListener("click", () => {   // Neustart: nichts gespeichert, nur Feld, Treffer und ?q= leeren
+      input.value = ""; resultsEl.innerHTML = ""; leeren.disabled = true;
+      if (location.search) history.replaceState(null, "", location.pathname);
+      input.focus();
+    });
     input.addEventListener("focus", () => { indexLaden(); }, { once: true });   // im Hintergrund vorladen
     form.addEventListener("submit", e => { e.preventDefault(); suchen(input.value); });
     const start = new URLSearchParams(location.search).get("q");
-    if (start) { input.value = start; suchen(start); }
+    if (start) { input.value = start; leeren.disabled = false; suchen(start); }
   })();
   </script>
 </body>
