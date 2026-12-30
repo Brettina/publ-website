@@ -3535,6 +3535,13 @@ Entwurf im Browser (mit Rückfrage). Damit lassen sich mehrere alte Stände
 aufheben und später weiterbearbeiten; auf der Website wird nichts davon
 gespeichert.
 
+### Sonderausgaben für Creator, Autoren & Vereine (seit 30.12.2026)
+Eigener Punkt bei den Leistungen der Startseite (Sammler- und Fan-Editionen,
+Holz-, Stoff- und Pressblumen-Einbände, Chroniken und Jubiläumsbände,
+Übersetzung mit ISBN/VLB, ab einem Exemplar) und Chip „Sonderausgaben &
+Sammlereditionen“ unter „Herstellung“. Idee: Reichweite anderer nutzen, die
+Werkstatt liefern. Erscheint auch in llms.txt.
+
 ### Erfahrungsberichte auf der Startseite (seit 30.12.2026)
 Panel „Erfahrungen unserer Autoren“ direkt unter „Willkommen in der
 Werkstatt“. Daten in `assets/erfahrungsberichte.json`: je Bericht `autor`
