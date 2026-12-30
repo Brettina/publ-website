@@ -3347,7 +3347,7 @@ vorgegebene Seitenaufteilung.
   ohne Arbeitszeit. Fotobücher fallen nicht unter die Buchpreisbindung.
 - Werkzeugleiste senkrecht links (Anordnung wie Photoshop, nur Symbole):
   Verschieben, Foto, Stift, Löschen, Text, Kalender, Material, Bindung,
-  Drehen, 3D-Ansicht, Rückgängig, Wiederholen, Farbe, Strichstärke. Im
+  Drehen, 3D-Ansicht, Farbe, Strichstärke; Rückgängig und Wiederholen ganz oben. Im
   Drehen-Werkzeug dreht Ziehen immer das Buch, auch über Fotos; in den
   anderen Werkzeugen verschiebt Anfassen ein Element. Fotos lassen sich
   überall auf der Seite fallen lassen und landen auf der Buchfläche.
