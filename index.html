@@ -835,6 +835,7 @@
     .eb-sterne .leer { color: rgba(230,207,149,.3); }
     .eb-karte blockquote { margin: 6px 0 8px; font-size: 1.02rem; line-height: 1.5; color: var(--elli-creme); }
     .eb-karte figcaption { font-size: .88rem; color: #d9c3a0; }
+    .eb-mehr { display: block; margin: -2px 0 8px; padding: 0; border: 0; background: none; color: var(--elli-gold); font: inherit; font-size: .86rem; text-decoration: underline; cursor: pointer; }
     .eb-karte figcaption a { color: inherit; }
     .eb-pfeil { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--elli-gold); background: rgba(0,0,0,.3); color: var(--elli-creme); font-size: 1.4rem; cursor: pointer; }
     .eb-pfeil[hidden] { visibility: hidden; display: block; }
@@ -2694,9 +2695,17 @@ async function openCurrent() {
         <img src="${esc(foto)}" alt="${esc(name)}" loading="lazy" onerror="this.onerror=null;this.src='${esc(a.photo || "/img/webicon.png")}'" />
         <div>
           <div class="eb-sterne" aria-label="${n} von 5 Sternen">${"★".repeat(n)}<span class="leer">${"★".repeat(5 - n)}</span></div>
-          <blockquote>„${esc(b.text)}“</blockquote>
+          <blockquote id="eb-zitat">„${esc(b.kurz || b.text)}“</blockquote>
+          ${b.kurz ? `<button type="button" class="eb-mehr" id="eb-mehr" aria-expanded="false">Ganzes Zitat lesen</button>` : ""}
           <figcaption>${a.slug ? `<a href="/webpages/autoren/${esc(a.slug)}/">${esc(name)}</a>` : esc(name)}${datum ? `, ${datum}` : ""}</figcaption>
         </div>`;
+      const mehr = document.getElementById("eb-mehr");
+      if (mehr) mehr.onclick = () => {   // Ausschnitt und volles Zitat umschalten
+        const offen = mehr.getAttribute("aria-expanded") === "true";
+        document.getElementById("eb-zitat").textContent = `„${offen ? b.kurz : b.text}“`;
+        mehr.setAttribute("aria-expanded", String(!offen));
+        mehr.textContent = offen ? "Ganzes Zitat lesen" : "Kürzer anzeigen";
+      };
       punkte.querySelectorAll("button").forEach((p, k) => p.setAttribute("aria-current", String(k === i)));
     }
     const mehrere = liste.length > 1;

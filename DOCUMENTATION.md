@@ -3543,7 +3543,9 @@ Werkstatt“. Daten in `assets/erfahrungsberichte.json`: je Bericht `autor`
 neuester zuerst; bei mehreren Pfeile und Punkte zum Weiterklicken. Ohne
 freigegebenen Bericht bleibt das ganze Panel verborgen. Nur echte Texte der
 Autoren eintragen, keine Platzhalter freigeben (sonst irreführende
-Bewertung). Erster Eintrag: Angela Jung (Text von ihr, 30.12.2026).
+Bewertung). Optional `kurz`: angezeigter Ausschnitt mit „…“ davor und danach,
+„Ganzes Zitat lesen“ zeigt den vollen `text`. Erster Eintrag: Angela Jung
+(ihr vollständiger Text, 30.12.2026).
 
 ### Neustart-Knöpfe oben rechts (seit 30.12.2026)
 - Webshop: „Auswahl leeren“ rechts neben der Sortiment-Überschrift

@@ -1,11 +1,12 @@
 {
-  "hinweis": "Erfahrungsberichte für die Startseite. autor = Kürzel aus assets/author/ (z. B. jung-a), datum = JJJJ-MM-TT, sterne = 1 bis 5. Angezeigt werden nur Einträge mit \"freigegeben\": true; ohne solche Einträge bleibt das Panel ausgeblendet. Nur echte, vom Autor stammende Texte eintragen.",
+  "hinweis": "Erfahrungsberichte für die Startseite. autor = Kürzel aus assets/author/ (z. B. jung-a), datum = JJJJ-MM-TT, sterne = 1 bis 5. Angezeigt werden nur Einträge mit \"freigegeben\": true; ohne solche Einträge bleibt das Panel ausgeblendet. Nur echte, vom Autor stammende Texte eintragen. \"kurz\" (optional) ist der angezeigte Ausschnitt mit … davor und danach; per Klick erscheint der volle \"text\".",
   "berichte": [
     {
       "autor": "jung-a",
       "datum": "2026-12-30",
       "sterne": 5,
-      "text": "Du hast mir sehr gut geholfen und die Übersetzung war wirklich schnell und 1a. Ich hab sie ja bis nach Afrika geschickt und auch in die USA. Ohne dich wäre das nicht möglich gewesen. Danke dir!",
+      "kurz": "… hat sie es mir ermöglicht, mein Buch auch englischsprachigen Leserinnen und Lesern zugänglich zu machen und damit einen ganz neuen Leserkreis zu erreichen …",
+      "text": "Ich kenne Bettina Lohr seit vielen Jahren und habe mich sehr gefreut, dass sie sich mit so viel Engagement und Begeisterung bereit erklärt hat, mein Buch „Ein Lichtstrahl Seiner Liebe“ unentgeltlich ins Englische zu übersetzen. Durch ihre wertvolle Arbeit hat sie es mir ermöglicht, mein Buch auch englischsprachigen Leserinnen und Lesern zugänglich zu machen und damit einen ganz neuen Leserkreis zu erreichen. Dafür bin ich ihr von Herzen dankbar.",
       "freigegeben": true
     }
   ]
