@@ -15,7 +15,7 @@
   ],
   "sprachen": {
     "Deutsch": {
-      "neu": { "anzahl": 0, "preis": 10 },
+      "neu": { "anzahl": 0, "preis": 12 },
       "werkstatt": { "anzahl": 0, "preis": null },
       "gebraucht": [],
       "digital": { "anzahl": 0, "preis": 7 }
