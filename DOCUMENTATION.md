@@ -3549,7 +3549,8 @@ erschienenen Buch mit Tag `politics`). Die Artikel stehen am Ende als
 persönliche Sicht wiedergeben und nicht das Verlagsprogramm sind. Auf der
 Startseite ist die Julius-Faucher-Medaille aus den Fakten zur Verlegerin
 entfernt; das Gendern-Zitat bleibt.
-Ergänzt (30.12.2026): internationale Autoren (USA, China), Rezniks Werdegang
+Ergänzt (30.12.2026): Buchprojekte seit 2024 (Mitarbeit an „Ein Lichtstrahl
+seiner Liebe“, englische Übersetzung 2025), internationale Autoren (USA, China), Rezniks Werdegang
 und Amazon-Bewertungen (Face Reading Secrets 4,7/43, Taming the Debater
 Within 4,8/25, Ein Lichtstrahl seiner Liebe 4,6/12; Stand Dezember 2026,
 bei Änderung im Erzeuger anpassen), bestellbare

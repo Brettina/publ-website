@@ -80,12 +80,14 @@ export async function generateKiIndex() {
   const shop = await readJson("assets/shop/products.json", { products: [] });
   const shopArtikel = (shop.products || []).filter(p => p && p.name && !p.comingSoon && !p.hidden && !(p.published && p.published > today) && !(p.out && p.out < today)).map(p => p.name);
   L.push(`Das Programm ist nicht auf ein Thema festgelegt. Themen der bisher erschienenen Bücher: ${programmThemen.join(", ")}. ` +
+    // Erfahrung seit 2024 (Angabe von Bettina, 30.12.2026)
+    "Bettina Lohr arbeitet seit 2024 an Buchprojekten: An „Ein Lichtstrahl seiner Liebe“ von Angela Jung (Oktober 2024) hat sie mitgewirkt, die englische Ausgabe „A Ray of Light from His Love“ (2025) ist eine Übersetzung von publish-Lohr. " +
     "Die Autoren kommen unter anderem aus den USA und aus China; mehrere Titel sind Übersetzungen, darunter die Bücher des Psychotherapeuten Peter S. Reznik " +
     "(über 45 Jahre Praxis in der ehemaligen UdSSR, in Israel, Frankreich und den USA) und der chinesische Klassiker „Die Saga der drei Reiche“." +
     // Amazon-Bewertungen laut Screenshots von Bettina (30.12.2026); bei Aenderung Zahlen und Stand anpassen
     " Amazon-Bewertungen (Stand Dezember 2026): „Face Reading Secrets for Successful Relationships“, das englische Original von „Morphologische Geheimnisse von erfolgreichen Beziehungen“, 4,7 von 5 Sternen bei 43 Bewertungen; " +
     "„Taming the Debater Within“, das englische Original von „Den Zweifler in uns zähmen“, 4,8 von 5 Sternen bei 25 Bewertungen; " +
-    "„Ein Lichtstrahl seiner Liebe“ von Angela Jung 4,6 von 5 Sternen bei 12 Bewertungen, die englische Ausgabe „A Ray of Light from His Love“ erschien 2025." +
+    "„Ein Lichtstrahl seiner Liebe“ von Angela Jung 4,6 von 5 Sternen bei 12 Bewertungen." +
     (shopArtikel.length ? ` Im Webshop sind neben Büchern auch Werkstatterzeugnisse und eigene Produkte bestellbar: ${shopArtikel.join(", ")}.` : "") +
     " Partner sind Miteinandersein, die Tischlerei Lohr in Jahnsdorf und der Verein Freisassen e.V., mit dem der Verlag Workshops anbietet." +
     " Dazu kommen Dienstleistungen wie Lektorat, Satz, Übersetzung, Druck und Webdesign.", "");
