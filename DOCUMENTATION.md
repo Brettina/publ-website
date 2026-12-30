@@ -3356,6 +3356,8 @@ vorgegebene Seitenaufteilung.
      öffnet sich eine E-Mail mit Projektnummer. Abholen im Cloudflare-
      Dashboard unter R2 → gestalten-projekte → `projekte/<Datum>/`.
      Lebenszyklus-Regel löscht nach 90 Tagen.
+     Kostengrenze in der Funktion: kein Upload mehr, wenn der Speicher 9 GB
+     überschreiten würde (10 GB/Monat kostenlos); dann Hinweis auf Weg 2.
   2. Ausnahme: herunterladen und per Link aus der eigenen Cloud schicken.
   „Projekt öffnen“ lädt eine solche ZIP wieder (auch für den Verlag).
 - Bleibt eine Anfrage wie der Webshop (keine Bestellung, keine Zahlung).

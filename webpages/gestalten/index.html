@@ -851,7 +851,9 @@
         meldung(`Hochgeladen (${mb(zip.size)}). Ihre Projektnummer: ${fertig.nummer}. Die E-Mail öffnet sich jetzt.`);
         mailOeffnen(`Projekt sicher hochgeladen, Projektnummer: ${fertig.nummer} (${fertig.schluessel})`);
       } catch (err) {
-        meldung("Hochladen hat nicht geklappt. Bitte später erneut versuchen oder das Projekt herunterladen und mir per Link schicken.");
+        meldung(err.message === "speicher voll"
+          ? "Der Speicher für Uploads ist gerade voll. Bitte das Projekt herunterladen und mir per Link schicken."
+          : "Hochladen hat nicht geklappt. Bitte später erneut versuchen oder das Projekt herunterladen und mir per Link schicken.");
       } finally { laeuft = false; }
     });
 
