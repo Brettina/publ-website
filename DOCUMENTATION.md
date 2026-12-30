@@ -3215,7 +3215,7 @@ Autorenübersicht, auf der Autorenseite (sonst Hinweis „erscheint zusammen
 mit dem ersten Werk“), in der Archiv-Suche und in `llms.txt`/`sitemap.xml`
 (`generate-ki-index.mjs`). Autoren ohne Bücher bleiben sichtbar.
 Beispiel: Partei der Vernunft (`pdv`, Logo im Rahmen von Viktoria, Text nach
-der eigenen Website mit Link) erscheint am 31.12.2026 mit „Wem gehörst du?“.
+der eigenen Website mit Link) erscheint am 30.12.2026 mit „Wem gehörst du?“.
 Querformatige Logos auf eine weiße Hochformatfläche setzen, damit der Rahmen
 nichts abschneidet (`pdv.png`; Original `pdv-logo.png` nicht im Repo).
 
