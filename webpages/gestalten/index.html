@@ -266,7 +266,7 @@
           <br>2. Nur im Ausnahmefall: herunterladen und mir per Link schicken.</li>
         <li>Beim Senden bekommt jede Seite dieselbe Auflösung (300 dpi).</li>
         <li>Hochgeladene Projekte werden nach 3 Monaten gelöscht. Länger nötig? Schreiben Sie mir oder speichern Sie das Projekt selbst.</li>
-        <li>Richtpreise inkl. MwSt.; verbindlich ist mein Angebot.</li>
+        <li>Richtpreise inkl. MwSt., ggf. zzgl. Versand-/Abholkosten nach Absprache; verbindlich ist mein Angebot.</li>
       </ul>
       <form method="dialog"><button class="button">Verstanden</button></form>
     </dialog>
@@ -352,7 +352,7 @@
     </div>
     <div class="gs-kasse-leiste">
       <div class="gs-preis" id="gs-preis"></div>
-      <button type="button" class="button" id="gs-kasse-knopf" aria-expanded="false" aria-controls="gs-abschluss">Abschließen und senden</button>
+      <button type="button" class="button" id="gs-kasse-knopf" aria-expanded="false" aria-controls="gs-abschluss">Zur Anfrage</button>
     </div>
   </div>
 
@@ -418,13 +418,17 @@
     }
 
     /* ===== Speicher im Browser (IndexedDB) ===== */
-    const dbOffen = new Promise((ok, fehler) => {
+    // Browserspeicher wird erst angelegt, wenn wirklich etwas gespeichert wird (§ 25 TDDDG)
+    let dbOffen = null;
+    const dbAnlegen = () => dbOffen || (dbOffen = new Promise((ok, fehler) => {
       const r = indexedDB.open("gestalten", 1);
       r.onupgradeneeded = () => { r.result.createObjectStore("projekt"); r.result.createObjectStore("bilder"); };
       r.onsuccess = () => ok(r.result); r.onerror = () => fehler(r.error);
-    });
+    }));
+    const dbVorhanden = async () => dbOffen ? true : (indexedDB.databases ? (await indexedDB.databases()).some(d => d.name === "gestalten") : true);
     async function db(store, art, ...args) {
-      const d = await dbOffen;
+      if ((art === "get" || art === "getAllKeys") && !(await dbVorhanden())) return art === "getAllKeys" ? [] : undefined;   // nichts gespeichert: nichts anlegen
+      const d = await dbAnlegen();
       return new Promise((ok, fehler) => {
         const req = d.transaction(store, art === "get" || art === "getAllKeys" ? "readonly" : "readwrite").objectStore(store)[art](...args);
         req.onsuccess = () => ok(req.result); req.onerror = () => fehler(req.error);
@@ -925,7 +929,7 @@
     const offeneGruppen = new Set(["umschlag", "inhalt"]);   // alle Positionen sichtbar, einzeln zuklappbar
     function zeichnenKasse() {
       const st = stueckpreis(), anz = Math.max(1, P.anzahl || 1);
-      document.getElementById("gs-preis").innerHTML = `<small class="gs-liefer">Lieferzeit ca. 2 Wochen</small>${euro(gesamt())}<small>${anz > 1 ? anz + " × " + euro(st) + ", " : ""}Richtpreis inkl. MwSt.</small>`;
+      document.getElementById("gs-preis").innerHTML = `<small class="gs-liefer">Lieferzeit ca. 2 Wochen</small>${euro(gesamt())}<small>${anz > 1 ? anz + " × " + euro(st) + ", " : ""}Richtpreis inkl. MwSt., ggf. zzgl. Versand-/Abholkosten nach Absprache</small>`;
       document.getElementById("gs-summe").textContent = euro(gesamt());
       document.getElementById("gs-anzahl").value = anz;
       const mb = projektBytes() / 1048576;
@@ -1372,7 +1376,7 @@
     function oeffneKasse(auf = true) {
       abschluss.hidden = !auf;
       kasseKnopf.setAttribute("aria-expanded", String(auf));
-      kasseKnopf.textContent = auf ? "Schließen" : "Abschließen und senden";
+      kasseKnopf.textContent = auf ? "Schließen" : "Zur Anfrage";
     }
     kasseKnopf.addEventListener("click", () => oeffneKasse(abschluss.hidden));
     // auch ein Klick auf den Preis klappt die Positionen auf und zu

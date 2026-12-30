@@ -3456,7 +3456,11 @@ ist nicht abschaltbar.
   nicht angezeigt. Beim Laden kann der Tab kurz aufblitzen.
 
 ### Rechtliches zum Tab „Gestalten“ (legal-check 30.12.2026)
-Vor dem Live-Gang auf master zu erledigen (Details LEGAL_SCAN_LOG.md):
+Stand 30.12.2026 erledigt: Widerrufsausschluss (Absatz „Ausschluss des
+Widerrufsrechts“), Versandhinweis im Preisfeld wie im Webshop, Satz zu
+DPF/Standardvertragsklauseln im Datenschutz, Knopf „Zur Anfrage“,
+Browserspeicher erst beim ersten Speichern. **Offen: echte Preise.**
+Ursprüngliche Liste (Details LEGAL_SCAN_LOG.md):
 - **Echte Preise statt Platzhalter.** Öffentlich gezeigte Fantasiepreise
   sind irreführend (UWG), auch mit „Richtpreis“. Bis dahin den Tab auf der
   Live-Seite über den Schalter abschalten (`aus` = `gestalten`). Positiv:
