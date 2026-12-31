@@ -18,6 +18,29 @@ Neuester Eintrag zuerst.
 
 -->
 
+## 2026-12-31 — delta — Anfrage: Cookie-Richtlinie, Speicher im Browser, Einwilligungsbanner
+
+- Geprüfte Bereiche: § 25 TDDDG (alle Zugriffe auf das Endgerät, nicht nur
+  Cookies), Datenschutzerklärung und Cookie-Richtlinie gegen den Code,
+  Drittanbieter-Einbindungen, Stand Digital Omnibus.
+- Ergebnis: Kein Banner nötig. Der Code setzt keine Cookies; er speichert nur
+  den Warenkorb (localStorage) und den Gestalten-Entwurf (IndexedDB), beides
+  für den vom Besucher gewünschten Dienst (§ 25 Abs. 2 Nr. 2 TDDDG). Keine
+  Analyse, kein Tracking, Schriften und Freistellen-Modell selbst gehostet.
+  Niedrig: Cookie-Richtlinie und Datenschutz sprechen von „Cookies“, gemeint
+  ist Speicher im Browser (Wortlaut ungenau). Niedrig: /webpages/ar/ lädt
+  aframe.io und cdn.jsdelivr.net (IP an Drittanbieter), nicht verlinkt, nicht
+  in der Datenschutzerklärung. Offen: ob im Cloudflare-Dashboard Web Analytics
+  oder Bot-Cookies aktiv sind; wer den Mail-Relay (RELAY_URL) betreibt.
+  Digital Omnibus: noch nicht geltendes Recht. BGH I ZR 5/26 (17.12.2026)
+  betrifft Drittanbieter-Cookies, hier nicht einschlägig.
+- Quellen: https://www.gesetze-im-internet.de/ttdsg/__25.html ,
+  https://datenschutzkonferenz-online.de/media/oh/OH_Digitale_Dienste.pdf ,
+  https://www.datenschutz.sachsen.de/download/20260130_Cookies_und_Drittanbieter_in_Websites_und_Apps_datenschutzkonform_einbinden.pdf ,
+  https://www.heuking.de/de/news-events/newsletter-fachbeitraege/artikel/cookie-einwilligung-nach-dem-digital-omnibus-geplante-aenderungen-und-technische-umsetzung.html ,
+  https://www.e-recht24.de/datenschutz/13548-digital-omnibus.html ,
+  https://ppc.land/content/files/2026/12/I_ZR___5-26.pdf
+
 ## 2026-12-30 — delta — Tab „Gestalten“ (Upload R2, IndexedDB, Preise), Archiv-Textsuche, Tab-Schalter
 
 - Geprüfte Bereiche: DSGVO/Drittlandübermittlung (Cloudflare R2, EU-Speicherort,
