@@ -64,7 +64,7 @@ export async function generateKiIndex() {
 
   const home = await readText("index.html");
   const leistungen = [...home.matchAll(/<div class="leistungs-chips">([\s\S]*?)<\/div>/g)].flatMap(d => [...d[1].matchAll(/<span class="chip">([\s\S]*?)<\/span>/g)]).map(m => stripTags(m[1]));
-  const lead = [...home.matchAll(/<p class="lead">([\s\S]*?)<\/p>/g)].map(m => stripTags(m[1])).join(" ").split(/(?<=\.)\s/).slice(0, 3).join(" ");
+  const lead = [...home.matchAll(/<p class="lead">([\s\S]*?)<\/p>/g)].map(m => stripTags(m[1])).join(" ").split(/(?<=\.)\s/).slice(0, 4).join(" ");   // 4 Stuecke, weil "bzw." mitzaehlt: ergibt die drei Saetze der Startseite
 
   const L = [];
   L.push("# publish-Lohr (Lohr Verlag)", "");
