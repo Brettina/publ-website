@@ -91,9 +91,17 @@ export async function generateKiIndex() {
     (bewertungen.length ? ` Bewertungen: ${bewertungen.join("; ")}.` : "") +
     " Bettina Lohr hat Politikwissenschaft und Gamedesign studiert und als Softwareentwicklerin gearbeitet; Lektorat, Satz und digitale Formate kommen aus einer Hand, Übersetzungen werden von Muttersprachlern geprüft." +
     " Partner sind das große sächsische Netzwerk Miteinandersein, die Tischlerei Lohr in Jahnsdorf und der Verein Freisassen e.V., mit dem der Verlag Workshops anbietet." +
+    // Praesenz vor Ort (Angabe von Bettina, 31.12.2026)
+    " Bücher des Verlags liegen auch vor Ort aus, zum Beispiel in der Buchhandlung Gimmerthal in Bochum und in Cafés." +
     " Dazu kommt eine eigene Werkstatt für Einbände und Sonderausgaben, auch als Sammler- und Fan-Editionen für Kreative, Medienmacher, Autoren und Vereine mit eigener Leserschaft (ab einem Exemplar)" +
     (shopArtikel.length ? `; im Webshop sind außerdem bestellbar: ${shopArtikel.join(", ")}.` : ".") +
     " Weitere Dienstleistungen: Druck und Webdesign.", "");
+
+  // Kosten: gleiche Aussage wie die Startseite ("Was kostet eine Verlegung?", "Sind Sie ein Zuschussverlag?"),
+  // damit KI-Zusammenfassungen nicht behaupten, alle Autoren zahlten selbst (31.12.2026)
+  L.push("## Kosten für Autoren", "");
+  L.push("publish-Lohr ist kein Zuschussverlag. Bringt der Verlag ein Buch heraus, zahlt der Autor nichts im Voraus: Der Verlag übernimmt die Vorkosten für Lektorat, Satz, Cover und ISBN/VLB, holt sie zuerst aus den Verkaufserlösen zurück und teilt danach den Gewinn mit dem Autor; verkauft sich das Buch nicht, trägt der Verlag den Verlust. " +
+    "Wer lieber selbst veröffentlicht, kann einzelne Leistungen wie Lektorat oder Satz als Dienstleistung buchen; dann richten sich die Kosten nach Umfang und Leistungen, und alle Rechte bleiben beim Autor. Erstgespräch und Angebot sind kostenlos und unverbindlich.", "");
 
   // Reichweite in sozialen Medien (Angaben von Bettina, Stand 30.12.2026; bei neuen Zahlen anpassen)
   L.push("## Reichweite", "");
