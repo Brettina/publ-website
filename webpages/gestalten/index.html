@@ -135,7 +135,16 @@
     .gs-leer{ background: #ddd5c6; }
     .gs-nr{ position: absolute; bottom: 1.5%; left: 0; right: 0; text-align: center; font-size: 9px; color: #9a8a74; pointer-events: none; }
     .gs-o{ position: absolute; transform: translate(-50%, -50%); }
-    .gs-o.bild{ display: block; object-fit: cover; }
+    .gs-o.bild{ display: block; object-fit: cover; box-sizing: border-box; }   /* Rahmen liegen im Innenabstand */
+    @font-face{ font-family: "GS Playfair"; src: url("/assets/gestalten/schriften/playfair.woff2") format("woff2"); font-display: swap; }
+    @font-face{ font-family: "GS Lora"; src: url("/assets/gestalten/schriften/lora.woff2") format("woff2"); font-display: swap; }
+    @font-face{ font-family: "GS Montserrat"; src: url("/assets/gestalten/schriften/montserrat.woff2") format("woff2"); font-display: swap; }
+    @font-face{ font-family: "GS Caveat"; src: url("/assets/gestalten/schriften/caveat.woff2") format("woff2"); font-display: swap; }
+    @font-face{ font-family: "GS Dancing"; src: url("/assets/gestalten/schriften/dancing.woff2") format("woff2"); font-display: swap; }
+    @font-face{ font-family: "GS Special Elite"; src: url("/assets/gestalten/schriften/special.woff2") format("woff2"); font-display: swap; }
+    @font-face{ font-family: "GS Bebas"; src: url("/assets/gestalten/schriften/bebas.woff2") format("woff2"); font-display: swap; }
+    .gs-element-leiste{ display: contents; }
+    .gs-pop .gs-regler{ display: grid; grid-template-columns: 6.5em 1fr; align-items: center; gap: 6px; font-size: .82rem; color: var(--muted); }
     .gs-o.text{ white-space: pre; line-height: 1.25; font-family: Georgia, "Times New Roman", serif; outline: none; }
     .gs-o.kal{ background: rgba(255,255,255,.85); color: #2a1d12; font-family: Georgia, serif; padding: 0; }
     .gs-o.kal .kal-kopf{ display: flex; align-items: center; line-height: 1.6em; padding: 0 .35em; font-weight: 700; }
@@ -288,11 +297,11 @@
       <div class="gs-oberleiste">
           <button type="button" class="gs-ober-knopf" id="gs-material-knopf" title="Material: zugeklappt der Umschlag, aufgeschlagen das Papier dieser Seite (für das ganze Buch: Zahnrad)" aria-label="Material wählen" aria-haspopup="true" aria-expanded="false">
             <svg viewBox="0 0 24 24"><path d="M4 7l8-4 8 4-8 4z"/><path d="M4 12l8 4 8-4"/><path d="M4 17l8 4 8-4"/></svg><span>Material</span></button>
+          <span class="gs-element-leiste" id="gs-element-leiste"></span>
         <span class="gs-seitenfarbe" id="gs-seitenfarbe" title="Hintergrundfarbe der gewählten Seite">
           <label for="gs-farbe-seite">Seitenfarbe</label>
           <input type="color" id="gs-farbe-seite" value="#ffffff" />
-          <button type="button" id="gs-farbe-weiss" title="Seite wieder weiß">Weiß</button>
-          <button type="button" id="gs-farbe-alle" title="Diese Farbe auf alle Seiten">auf alle Seiten</button>
+          <button type="button" id="gs-farbe-weiss" title="Diese Seite wieder wie das ganze Buch (Zahnrad)">wie Buch</button>
         </span>
         <div class="gs-pop" id="gs-bindung-pop" role="dialog" aria-label="Bindung" hidden></div>
       </div>
@@ -320,7 +329,7 @@
             <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button>
           <span class="gs-trenner" aria-hidden="true"></span>
           <button type="button" class="gs-wz-gross" id="gs-einst-knopf" title="Einstellungen für das ganze Buch" aria-label="Einstellungen für das ganze Buch" aria-haspopup="true" aria-expanded="false">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
         </div>
         <div class="gs-pop gs-einst" id="gs-einst-pop" role="dialog" aria-label="Einstellungen für das ganze Buch" hidden></div>
         <div class="gs-szene" id="gs-szene" data-wz="auswahl"></div>
@@ -420,6 +429,66 @@
     const ZUSCHNITT = { umschlag: 8, alleSeiten: 6, seite: 1 };
     const FORMEN = { oval: "Oval", abgerundet: "Abgerundet", herz: "Herz", stern: "Stern", bogen: "Bogen oben", welle: "Welle unten" };
     const MUSTER = { punkte: "Punkte", sterne: "Sterne", herzen: "Herzen", rauten: "Rauten" };
+    // Fotofilter: Voreinstellung plus Regler; dieselben Schritte gelten im Editor (CSS) und im Druckbild (Pixel)
+    const FILTER = {
+      original:  { text: "Original (bunt)", schritte: [] },
+      sw:        { text: "Schwarzweiß",     schritte: [["grayscale", 1]] },
+      sepia:     { text: "Sepia",           schritte: [["sepia", 1]] },
+      warm:      { text: "Warm",            schritte: [["sepia", 0.3], ["saturate", 1.25]] },
+      verblasst: { text: "Verblasst",       schritte: [["contrast", 0.85], ["saturate", 0.7], ["brightness", 1.08]] }
+    };
+    // Rahmen: unabhaengig von der Schere; Innenabstand als Anteil der Fotobreite [oben, rechts, unten, links]
+    const RAHMEN = {
+      ohne:         { text: "Ohne" },
+      gefedert:     { text: "Gefederter Rand" },
+      abgerundet:   { text: "Abgerundet" },
+      rund:         { text: "Rund" },
+      gold:         { text: "Bilderrahmen Gold", rand: [.06, .06, .06, .06], grund: "linear-gradient(135deg, #7a5a16, #f1d27a 30%, #a77b25 55%, #f5df94 80%, #7a5a16)" },
+      holz:         { text: "Bilderrahmen Holz", rand: [.06, .06, .06, .06], grund: "repeating-linear-gradient(8deg, rgba(90,50,20,.35) 0 2px, transparent 2px 9px), linear-gradient(90deg, #8a5a2b, #b07a45 40%, #7d5228)" },
+      passepartout: { text: "Weiß mit Passepartout", rand: [.09, .09, .09, .09], grund: "#ffffff" },
+      polaroid:     { text: "Polaroid", rand: [.05, .05, .2, .05], grund: "#ffffff" },
+      schatten:     { text: "Schatten" }
+    };
+    const SCHRIFTEN = {
+      georgia:    { text: "Georgia (Standard)", css: 'Georgia, "Times New Roman", serif' },
+      playfair:   { text: "Playfair Display",   css: '"GS Playfair", Georgia, serif' },
+      lora:       { text: "Lora",               css: '"GS Lora", Georgia, serif' },
+      montserrat: { text: "Montserrat",         css: '"GS Montserrat", Arial, sans-serif' },
+      caveat:     { text: "Caveat (Handschrift)", css: '"GS Caveat", cursive' },
+      dancing:    { text: "Dancing Script",     css: '"GS Dancing", cursive' },
+      special:    { text: "Schreibmaschine",    css: '"GS Special Elite", "Courier New", monospace' },
+      bebas:      { text: "Bebas Neue",         css: '"GS Bebas", Impact, sans-serif' }
+    };
+    const schriftCss = o => (SCHRIFTEN[o.schrift] || SCHRIFTEN.georgia).css;
+    const filterSchritte = o => { const fi = o.filter || {}; return [...(FILTER[fi.art] || FILTER.original).schritte,
+      ["brightness", (fi.hell ?? 100) / 100], ["contrast", (fi.kontrast ?? 100) / 100], ["saturate", (fi.saett ?? 100) / 100]]; };
+    const filterCss = o => filterSchritte(o).map(([n, a]) => `${n}(${a})`).join(" ") + (o.rahmen === "schatten" ? " drop-shadow(0 4px 8px rgba(0,0,0,.45))" : "");
+    // Farbmatrix nach der CSS-Filter-Spezifikation (sRGB), fuer das Druckbild
+    function filterMatrix(schritte) {
+      let m = [1,0,0,0, 0,1,0,0, 0,0,1,0];
+      const mal = (a, b) => { const r = []; for (let i = 0; i < 3; i++) for (let j = 0; j < 4; j++) r.push(a[i*4]*b[j] + a[i*4+1]*b[4+j] + a[i*4+2]*b[8+j] + (j === 3 ? a[i*4+3] : 0)); return r; };
+      for (const [n, a] of schritte) {
+        const k = 1 - a; let t;
+        if (n === "grayscale") t = [.2126+.7874*k, .7152-.7152*k, .0722-.0722*k, 0, .2126-.2126*k, .7152+.2848*k, .0722-.0722*k, 0, .2126-.2126*k, .7152-.7152*k, .0722+.9278*k, 0];
+        else if (n === "sepia") t = [.393+.607*k, .769-.769*k, .189-.189*k, 0, .349-.349*k, .686+.314*k, .168-.168*k, 0, .272-.272*k, .534-.534*k, .131+.869*k, 0];
+        else if (n === "saturate") t = [.213+.787*a, .715-.715*a, .072-.072*a, 0, .213-.213*a, .715+.285*a, .072-.072*a, 0, .213-.213*a, .715-.715*a, .072+.928*a, 0];
+        else if (n === "brightness") t = [a,0,0,0, 0,a,0,0, 0,0,a,0];
+        else if (n === "contrast") { const o = 127.5 * (1 - a); t = [a,0,0,o, 0,a,0,o, 0,0,a,o]; }
+        else continue;
+        m = mal(t, m);
+      }
+      return m;
+    }
+    function filterAnwenden(canvas, o) {
+      const m = filterMatrix(filterSchritte(o));
+      if (m.every((v, i) => v === [1,0,0,0, 0,1,0,0, 0,0,1,0][i])) return;
+      const cx = canvas.getContext("2d"), d = cx.getImageData(0, 0, canvas.width, canvas.height), px = d.data;
+      for (let i = 0; i < px.length; i += 4) {
+        const r = px[i], g = px[i+1], b = px[i+2];
+        px[i] = m[0]*r + m[1]*g + m[2]*b + m[3]; px[i+1] = m[4]*r + m[5]*g + m[6]*b + m[7]; px[i+2] = m[8]*r + m[9]*g + m[10]*b + m[11];
+      }
+      cx.putImageData(d, 0, 0);
+    }
     const MONATE = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
     const ANSICHT_3D = { rx: 14, ry: -24 };
 
@@ -437,7 +506,7 @@
         groessen: {},       // Bytes je Foto, fuer die 1-GB-Grenze
         bindungText: "", aus: {}, anzahl: 1,
         schnitte: { umschlag: null, alle: null, seiten: {} },
-        seitenFarben: {} };   // Hintergrundfarbe je Seite; fehlt = weiss   // Zuschnitte; seiten[p] = null heisst: diese Seite ungeschnitten
+        seitenFarben: {}, grundFarbe: null };   // Hintergrundfarbe je Seite; fehlt = weiss   // Zuschnitte; seiten[p] = null heisst: diese Seite ungeschnitten
     }
 
     /* ===== Speicher im Browser (IndexedDB) ===== */
@@ -544,14 +613,17 @@
       const art = z.art === "frei" ? "Freihand" : z.art === "form" ? FORMEN[z.form] : z.art === "text" ? `Buchstaben „${z.text}“` : "Muster " + MUSTER[z.muster];
       return art + (z.modus === "aus" ? ", ausgeschnitten" : "");
     }
-    const farbigeSeiten = () => Object.entries(P.seitenFarben).filter(([f, c]) => c && c.toLowerCase() !== "#ffffff" && Number(f.slice(1)) < P.inhalt.seiten).length;
+    // Seitenfarbe: Grundfarbe fuer das ganze Buch (Zahnrad), einzelne Seiten duerfen abweichen (Leiste oben)
+    const eigeneFarbe = f => P.seitenFarben[f] || P.grundFarbe || "#ffffff";
+    const abweichendeFarben = () => Object.keys(P.seitenFarben).filter(f => Number(f.slice(1)) < P.inhalt.seiten);
+    const farbigeSeiten = () => { let n = 0; for (let k = 0; k < P.inhalt.seiten; k++) if (eigeneFarbe("p" + k).toLowerCase() !== "#ffffff") n++; return n; };
     function farbPosten() {
       const n = farbigeSeiten();
       return n ? [{ gruppe: "inhalt", key: "farbe", titel: "Farbige Seiten", info: `${n} × ${euro(FARBSEITE)}`,
         betrag: P.inhalt.an && !P.aus.farbe ? n * FARBSEITE : 0 }] : [];
     }
     // wirksame Seitenfarbe (abgehakt oder ohne Inhalt: weiss)
-    const seitenFarbe = f => (P.inhalt.an && !P.aus.farbe && P.seitenFarben[f]) || "#ffffff";
+    const seitenFarbe = f => (P.inhalt.an && !P.aus.farbe) ? eigeneFarbe(f) : "#ffffff";
     function zuschnittPosten() {
       const S = P.schnitte, aus = [], einzeln = Object.values(S.seiten).filter(Boolean).length;
       if (S.umschlag) aus.push({ gruppe: "umschlag", key: "zuschnittU", titel: "Zuschnitt", info: schnittText(S.umschlag),
@@ -641,6 +713,26 @@
       return S.alle ? { z: S.alle, spiegeln: Number(f.slice(1)) % 2 === 0 } : null;   // linke Seiten gespiegelt, damit der Falz gerade bleibt
     }
 
+    // Rahmen im Editor: Rundung per border-radius, gefederter Rand als zusaetzliche Maske, Bilderrahmen als Innenabstand mit Hintergrund
+    function rahmenSetzen(e, o) {
+      const r = RAHMEN[o.rahmen]; if (!r) return;
+      if (o.rahmen === "abgerundet") e.style.borderRadius = "8%";
+      if (o.rahmen === "rund") e.style.borderRadius = "50%";
+      if (o.rahmen === "gefedert") {
+        const verlauf = "linear-gradient(to right, transparent, #000 10%, #000 90%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent)";
+        const alt = e.style.maskImage;
+        e.style.maskImage = e.style.webkitMaskImage = alt ? alt + ", " + verlauf : verlauf;
+        e.style.maskSize = e.style.webkitMaskSize = "100% 100%"; e.style.maskRepeat = e.style.webkitMaskRepeat = "no-repeat";
+        e.style.maskComposite = "intersect"; e.style.webkitMaskComposite = "source-in";
+      }
+      if (r.rand) {
+        e.style.padding = r.rand.map(a => (a * o.w * 100).toFixed(3) + "%").join(" ");   // Prozent beziehen sich auf die Flaechenbreite
+        e.style.background = r.grund;
+        if (o.rahmen === "polaroid") e.style.boxShadow = "0 2px 6px rgba(0,0,0,.3)";
+        if (o.rahmen === "passepartout") e.style.boxShadow = "0 0 0 1px rgba(0,0,0,.25)";
+      }
+    }
+
     /* ===== Elemente auf einer Flaeche ===== */
     function kalenderInhalt(monat) {
       const [j, m] = (monat || "").split("-").map(Number);
@@ -677,11 +769,12 @@
       }
       const pos = `left:${o.x * 100}%; top:${o.y * 100}%;`;
       if (o.t === "bild") {
-        e = el("img", { class: "gs-o bild", alt: "", draggable: "false", style: `${pos} width:${o.w * 100}%; aspect-ratio:${o.ar}; transform: translate(-50%, -50%) rotate(${o.rot || 0}deg);` });
+        e = el("img", { class: "gs-o bild", alt: "", draggable: "false", style: `${pos} width:${o.w * 100}%; aspect-ratio:${o.ar}; transform: translate(-50%, -50%) rotate(${o.rot || 0}deg); filter:${filterCss(o)};` });
         bildUrl(o.id).then(u => { if (u) e.src = u; });
         if (o.schnitt) maskeSetzen(e, o.schnitt, 1000 / o.ar, false);
+        rahmenSetzen(e, o);
       } else if (o.t === "text") {
-        e = el("div", { class: "gs-o text", style: `${pos} font-size:calc(${o.gr} * 100cqh); color:${o.farbe};` });
+        e = el("div", { class: "gs-o text", style: `${pos} font-size:calc(${o.gr} * 100cqh); color:${o.farbe}; font-family:${schriftCss(o)};` });
         e.textContent = o.text;
       } else {
         e = el("div", { class: "gs-o kal", style: `${pos} width:${o.w * 100}%; font-size:calc(${o.w} * 6.5cqw); transform: translate(-50%, -50%) rotate(${o.rot || 0}deg);` }, [kalenderInhalt(o.monat)]);
@@ -1012,9 +1105,9 @@
       farbknopfAnzeigen();
       const box = document.getElementById("gs-seitenfarbe");
       box.hidden = ansicht === "zu";
-      if (ansicht !== "zu") document.getElementById("gs-farbe-seite").value = P.seitenFarben[aktiveFlaeche()] || "#ffffff";
+      if (ansicht !== "zu") document.getElementById("gs-farbe-seite").value = eigeneFarbe(aktiveFlaeche());
     }
-    function zeichnen() { zeichnenBuch(); zeichnenWerkzeuge(); zeichnenKasse(); zeichnenSeitenfarbe(); if (popArt) zeichnenPop(); zeichnenEinst(); zeichnenNeu(); }
+    function zeichnen() { zeichnenBuch(); zeichnenWerkzeuge(); zeichnenKasse(); zeichnenSeitenfarbe(); zeichnenElementLeiste(); if (popArt) zeichnenPop(); zeichnenEinst(); zeichnenNeu(); }
     // "Neu beginnen" erscheint erst, wenn der Entwurf vom leeren Anfang abweicht
     const LEER = ohneLeere(neuesProjekt());
     function zeichnenNeu() { const leer = ohneLeere(P) === LEER; for (const id of ["gs-neu-oben", "gs-neu"]) document.getElementById(id).hidden = leer; }
@@ -1041,14 +1134,9 @@
       zeichnen();   // auch die Schnitt-Vorschau
     }));
     document.getElementById("gs-loeschen").addEventListener("click", loeschen);
-    const farbeSetzen = (f, c) => { if (!c || c.toLowerCase() === "#ffffff") delete P.seitenFarben[f]; else P.seitenFarben[f] = c; };
+    const farbeSetzen = (f, c) => { if (!c || c.toLowerCase() === (P.grundFarbe || "#ffffff").toLowerCase()) delete P.seitenFarben[f]; else P.seitenFarben[f] = c; };   // wie das Buch: keine Abweichung
     document.getElementById("gs-farbe-seite").addEventListener("input", e => { farbeSetzen(aktiveFlaeche(), e.target.value); P.aus.farbe = false; speichern(); zeichnenBuch(); zeichnenKasse(); });
     document.getElementById("gs-farbe-weiss").addEventListener("click", () => { farbeSetzen(aktiveFlaeche(), null); speichern(); zeichnen(); });
-    document.getElementById("gs-farbe-alle").addEventListener("click", () => {
-      const c = P.seitenFarben[aktiveFlaeche()] || "#ffffff";
-      for (let n = 0; n < P.inhalt.seiten; n++) farbeSetzen("p" + n, c);
-      speichern(); zeichnen();
-    });
     document.getElementById("gs-kalender-knopf").addEventListener("click", () => {
       const f = aktiveFlaeche(), l = liste(f), da = l.findIndex(o => o.t === "kal");
       if (da >= 0) { l.splice(da, 1); sel = null; }   // erneuter Klick: Kalenderblatt dieser Seite entfernen
@@ -1086,8 +1174,63 @@
         ? { titel: "Material Umschlag", tabelle: MATERIAL, wert: P.umschlag.material, key: "material", gruppe: "umschlag", faktor: faktor() }
         : { titel: `Papier Seite ${Number(aktiveFlaeche().slice(1)) + 1}`, tabelle: PAPIER, wert: papierVon(aktiveFlaeche()), key: "papierSeite", gruppe: "inhalt", proSeite: true };
     }
+    // Knoepfe oben fuer das gewaehlte Element: Foto (Filter, Rahmen) oder Text (Schrift)
+    const ELEMENT_POPS = ["filter", "rahmen", "schrift"];
+    function zeichnenElementLeiste() {
+      const box = document.getElementById("gs-element-leiste"); box.replaceChildren();
+      ELEMENT_POPS.forEach(k => delete popKnoepfe[k]);
+      const o = sel && liste(sel.f)[sel.i];
+      const knopf = (art, text, symbol) => {
+        const b = el("button", { type: "button", class: "gs-ober-knopf", "aria-haspopup": "true", "aria-expanded": String(popArt === art), title: text });
+        b.innerHTML = `<svg viewBox="0 0 24 24">${symbol}</svg><span>${text}</span>`;
+        b.addEventListener("click", e => {
+          e.stopPropagation();
+          if (popArt === art) { popSchliessen(); return; }
+          popSchliessen(); einstSchliessen(); popArt = art; pop.hidden = false; b.setAttribute("aria-expanded", "true"); zeichnenPop();
+        });
+        popKnoepfe[art] = b; box.append(b);
+      };
+      if (o && o.t === "bild") {
+        knopf("filter", "Filter", '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 3a9 9 0 0 1 0 18"/>');
+        knopf("rahmen", "Rahmen", '<rect x="3" y="3" width="18" height="18" rx="1"/><rect x="7" y="7" width="10" height="10"/>');
+      }
+      if (o && o.t === "text") knopf("schrift", "Schrift", '<path d="M4 20l6-16h1l6 16M7 14h7"/>');
+      if (ELEMENT_POPS.includes(popArt) && !popKnoepfe[popArt]) popSchliessen();
+    }
+    function zeichnenElementPop() {
+      const o = sel && liste(sel.f)[sel.i];
+      if (!o) { popSchliessen(); return; }
+      const wahl = (tabelle, aktuell, setzenWahl, stil) => Object.entries(tabelle).map(([id, t]) =>
+        el("button", { type: "button", "aria-pressed": String(aktuell === id), style: stil ? stil(t) : null,
+          onclick: () => { setzenWahl(id); speichern(); zeichnen(); } }, [el("span", { text: t.text })]));
+      if (popArt === "filter") {
+        const fi = o.filter || {};
+        const regler = (titel, key, min, max) => {
+          const r = el("input", { type: "range", min, max, value: fi[key] ?? 100, "aria-label": titel });
+          r.addEventListener("input", () => {
+            o.filter = { ...(o.filter || {}), [key]: Number(r.value) };
+            const img = szene.querySelector(".gs-o.bild.gew"); if (img) img.style.filter = filterCss(o);   // sofort sichtbar, ohne neu zu zeichnen
+            zeichnenKasse();
+          });
+          r.addEventListener("change", speichern);
+          return el("label", { class: "gs-regler" }, [document.createTextNode(titel), r]);
+        };
+        pop.replaceChildren(el("strong", { text: "Filter" }),
+          ...wahl(FILTER, fi.art || "original", id => { o.filter = { ...(o.filter || {}), art: id }; }),
+          regler("Helligkeit", "hell", 50, 150), regler("Kontrast", "kontrast", 50, 150), regler("Sättigung", "saett", 0, 200),
+          el("button", { type: "button", onclick: () => { delete o.filter; speichern(); zeichnen(); } }, [el("span", { text: "Zurücksetzen" })]),
+          el("small", { class: "gs-klein", text: "Seiten, auf denen alles schwarzweiß ist, sind günstiger. Sepia zählt als Farbe." }));
+      } else if (popArt === "rahmen") {
+        pop.replaceChildren(el("strong", { text: "Rahmen" }),
+          ...wahl(RAHMEN, o.rahmen || "ohne", id => { if (id === "ohne") delete o.rahmen; else o.rahmen = id; }));
+      } else if (popArt === "schrift") {
+        pop.replaceChildren(el("strong", { text: "Schrift" }),
+          ...wahl(SCHRIFTEN, o.schrift || "georgia", id => { if (id === "georgia") delete o.schrift; else o.schrift = id; }, t => `font-family:${t.css}; font-size:1.05rem;`));
+      }
+    }
     function zeichnenPop() {
       if (!popArt) return;
+      if (ELEMENT_POPS.includes(popArt)) { zeichnenElementPop(); return; }
       const c = popInhalt(popArt), f = faktor();
       pop.setAttribute("aria-label", c.titel);
       pop.replaceChildren(el("strong", { text: c.titel }));
@@ -1144,7 +1287,9 @@
         el("strong", { text: "Für das ganze Buch" }),
         einstAuswahl("Format", FORMATE, P.format, w => setzen("format", w), o => ` · ${pixel(o.b)} × ${pixel(o.h)} px`),
         el("label", {}, [document.createTextNode(`Auflösung (eine Seite: ${pixel(fmt.b)} × ${pixel(fmt.h)} px)`), el("div", { class: "gs-reihe" }, [dpiWahl, dpiFeld, document.createTextNode("dpi")])]),
-        einstFarbe("Seitenfarbe (alle Seiten)", P.seitenFarben.p0, c => { for (let n = 0; n < P.inhalt.seiten; n++) farbeSetzen("p" + n, c); P.aus.farbe = false; }, "Weiß"),
+        einstFarbe("Seitenfarbe (alle Seiten)", P.grundFarbe, c => { P.grundFarbe = c && c.toLowerCase() !== "#ffffff" ? c : null; P.aus.farbe = false; }, "Weiß"),
+        abweichendeFarben().length ? el("div", { class: "gs-reihe gs-klein" }, [document.createTextNode("Abweichend: " + abweichendeFarben().map(f => "Seite " + (Number(f.slice(1)) + 1)).join(", ")),
+          el("button", { type: "button", class: "gs-knopf", text: "Alle wie oben", onclick: () => { P.seitenFarben = {}; speichern(); zeichnen(); } })]) : null,
         einstFarbe("Coverfarbe", P.coverFarbe, c => { P.coverFarbe = c; }, "Material zeigen"),
         einstAuswahl("Material Umschlag", MATERIAL, P.umschlag.material, w => { setzen("material", w); P.aus.material = false; }, o => " · " + euro(Math.round(o.preis * f * 100) / 100)),
         einstAuswahl("Papier Innenteil", PAPIER, P.inhalt.papier, w => { setzen("papier", w); P.aus.papier = false; }, o => o.aufpreis ? ` · +${euro(o.aufpreis * f)} je Seite` : ""),
@@ -1321,7 +1466,7 @@
     let stiftFarbe = "#222222", stiftStaerke = 8;   // Staerke in Tausendsteln der Flaechenbreite
     function farbknopfAnzeigen() {
       const o = sel && liste(sel.f)[sel.i];
-      document.getElementById("gs-farbe").value = wz === "stift" ? stiftFarbe : o && o.t === "text" ? o.farbe : (P.seitenFarben[aktiveFlaeche()] || "#ffffff");
+      document.getElementById("gs-farbe").value = wz === "stift" ? stiftFarbe : o && o.t === "text" ? o.farbe : eigeneFarbe(aktiveFlaeche());
     }
     // aktuelle Seite = Seite, ueber der der Zeiger zuletzt war (fuer Farbe, Kalender, Foto)
     function aktiveMarkieren() {
@@ -1485,6 +1630,7 @@
       await img.decode(); return img;
     }
     async function rendern(f, W, H, hintergrund) {
+      for (const o of liste(f)) if (o.t === "text" && o.schrift) await document.fonts.load(`40px ${schriftCss(o)}`).catch(() => {});
       const c = document.createElement("canvas"); c.width = W; c.height = H;
       const ctx = c.getContext("2d");
       const sch = schnittFuer(f);
@@ -1493,20 +1639,39 @@
         if (o.t === "bild") {
           const blob = await db("bilder", "get", o.id); if (!blob) continue;
           const bm = await createImageBitmap(blob);
-          const w = o.w * W, h = w / o.ar;
-          let quelle = bm;
-          if (o.schnitt) {
-            const t = document.createElement("canvas"); t.width = Math.round(w); t.height = Math.round(h);
-            const tc = t.getContext("2d"); tc.drawImage(bm, 0, 0, t.width, t.height);
-            tc.globalCompositeOperation = "destination-in"; tc.drawImage(await maskeLaden(o.schnitt, 1000 / o.ar, false), 0, 0, t.width, t.height);
-            quelle = t;
+          const w = o.w * W, h = w / o.ar, ra = RAHMEN[o.rahmen] || {};
+          const t = document.createElement("canvas"); t.width = Math.max(1, Math.round(w)); t.height = Math.max(1, Math.round(h));
+          const tc = t.getContext("2d");
+          const [ro, rr, ru, rl] = (ra.rand || [0, 0, 0, 0]).map(a => a * t.width);
+          if (ra.rand) { tc.fillStyle = ra.grund.startsWith("#") ? ra.grund : (o.rahmen === "gold" ? "#c9a24a" : "#9a6a38"); tc.fillRect(0, 0, t.width, t.height); }
+          // Foto im Innenraum wie object-fit: cover
+          const iw = t.width - rl - rr, ih = t.height - ro - ru, s = Math.max(iw / bm.width, ih / bm.height);
+          const sw = iw / s, sh = ih / s;
+          tc.drawImage(bm, (bm.width - sw) / 2, (bm.height - sh) / 2, sw, sh, rl, ro, iw, ih);
+          if (o.rahmen === "passepartout") { tc.strokeStyle = "rgba(0,0,0,.25)"; tc.lineWidth = Math.max(1, t.width / 400); tc.strokeRect(0, 0, t.width, t.height); }
+          filterAnwenden(t, o);
+          tc.globalCompositeOperation = "destination-in";
+          if (o.schnitt) tc.drawImage(await maskeLaden(o.schnitt, 1000 / o.ar, false), 0, 0, t.width, t.height);
+          if (o.rahmen === "abgerundet" || o.rahmen === "rund") {
+            tc.beginPath();
+            if (o.rahmen === "rund") tc.ellipse(t.width / 2, t.height / 2, t.width / 2, t.height / 2, 0, 0, Math.PI * 2);
+            else tc.roundRect(0, 0, t.width, t.height, Math.min(t.width, t.height) * 0.08);
+            tc.fill();
+          }
+          if (o.rahmen === "gefedert") {
+            for (const [x1, y1] of [[t.width, 0], [0, t.height]]) {
+              const g = tc.createLinearGradient(0, 0, x1, y1);
+              g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(.1, "#000"); g.addColorStop(.9, "#000"); g.addColorStop(1, "rgba(0,0,0,0)");
+              tc.fillStyle = g; tc.fillRect(0, 0, t.width, t.height);
+            }
           }
           ctx.save(); ctx.translate(o.x * W, o.y * H); ctx.rotate((o.rot || 0) * Math.PI / 180);
-          ctx.drawImage(quelle, -w / 2, -h / 2, w, h); ctx.restore();
+          if (o.rahmen === "schatten" || o.rahmen === "polaroid") { ctx.shadowColor = "rgba(0,0,0,.4)"; ctx.shadowBlur = W * 0.012; ctx.shadowOffsetY = W * 0.006; }
+          ctx.drawImage(t, -w / 2, -h / 2, w, h); ctx.restore();
           bm.close();
         } else if (o.t === "text") {
           const px = o.gr * H, zeilen = o.text.split("\n");
-          ctx.font = `${px}px Georgia, "Times New Roman", serif`; ctx.fillStyle = o.farbe; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.font = `${px}px ${schriftCss(o)}`; ctx.fillStyle = o.farbe; ctx.textAlign = "center"; ctx.textBaseline = "middle";
           zeilen.forEach((z, k) => ctx.fillText(z, o.x * W, o.y * H + (k - (zeilen.length - 1) / 2) * px * 1.25));
         } else if (o.t === "strich") {
           ctx.strokeStyle = o.farbe; ctx.lineWidth = o.br * W; ctx.lineCap = "round"; ctx.lineJoin = "round";
