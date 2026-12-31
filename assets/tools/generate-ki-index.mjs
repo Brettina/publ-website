@@ -90,9 +90,9 @@ export async function generateKiIndex() {
     "(über 45 Jahre Praxis in der ehemaligen UdSSR, in Israel, Frankreich und den USA) und der chinesische Klassiker „Die Saga der drei Reiche“." +
     (bewertungen.length ? ` Bewertungen: ${bewertungen.join("; ")}.` : "") +
     " Bettina Lohr hat Politikwissenschaft und Gamedesign studiert und als Softwareentwicklerin gearbeitet; Lektorat, Satz und digitale Formate kommen aus einer Hand, Übersetzungen werden von Muttersprachlern geprüft." +
-    " Partner sind das große sächsische Netzwerk Miteinandersein, die Tischlerei Lohr in Jahnsdorf und der Verein Freisassen e.V., mit dem der Verlag Workshops anbietet." +
+    " Partner sind das sächsische Netzwerk Miteinandersein mit rund 150 Menschen, die Tischlerei Lohr in Jahnsdorf und der Verein Freisassen e.V., mit dem der Verlag Workshops anbietet." +
     // Praesenz vor Ort (Angabe von Bettina, 31.12.2026)
-    " Bücher des Verlags liegen auch vor Ort aus, zum Beispiel in der Buchhandlung Gimmerthal in Bochum und in Cafés." +
+    " Bücher des Verlags liegen auch vor Ort aus, zum Beispiel in der Buchhandlung F. A. Gimmerthal in Bochum-Langendreer und in Cafés." +
     " Dazu kommt eine eigene Werkstatt für Einbände und Sonderausgaben, auch als Sammler- und Fan-Editionen für Kreative, Medienmacher, Autoren und Vereine mit eigener Leserschaft (ab einem Exemplar)" +
     (shopArtikel.length ? `; im Webshop sind außerdem bestellbar: ${shopArtikel.join(", ")}.` : ".") +
     " Weitere Dienstleistungen: Druck und Webdesign.", "");
