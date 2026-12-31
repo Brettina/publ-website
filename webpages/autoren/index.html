@@ -238,15 +238,15 @@
       // autoren-elli-nur-rahmen.png, autoren_linus.png,
       // autoren_linus_nur-rahmen.png, autoren_milo+.png,
       // autoren_milo-nur rahmen.png, autoren_viktoria.png und
-      // autoren-viktoria-nur-rahmen.png; Linus und Viktoria mit Figur neu am 31.12.2026,
+      // autoren-viktoria-nur-rahmen.png; alle vier mit Figur neu am 31.12.2026,
       // Fenster rundum 1,5 % groesser, damit das Foto unter den Rahmen greift.
       const RAHMEN = {
         "elli":           { l: 22.53, t: 14.87, w: 57.38, h: 63.43 },
         "milo":           { l: 14.44, t: 13.47, w: 70.52, h: 73.42 },
         "linus":          { l: 11.31, t: 8.87, w: 77.09, h: 81.74 },
         "viktoria":       { l: 13.44, t: 10.2, w: 73.03, h: 78.95 },
-        "elli-figur":     { l: 41.8, t: 38.7, w: 43.08, h: 44.6 },
-        "milo-figur":     { l: 40.05, t: 38.5, w: 49.66, h: 52.33 },
+        "elli-figur":     { l: 30.97, t: 49.53, w: 48.71, h: 37.1 },
+        "milo-figur":     { l: 15.09, t: 40.39, w: 65.27, h: 56.4 },
         "linus-figur":    { l: 32.8, t: 44.01, w: 58.88, h: 48.58 },
         "viktoria-figur": { l: 27.23, t: 43.18, w: 64.18, h: 49.82 }
       };
@@ -267,7 +267,7 @@
           <div class="av-card av-${avatar} ${mitFigur ? "is-figur" : "is-einfach"}" data-tags="${(author.tags || []).join(" ")}">
             <a class="av-bild" href="${href}" aria-label="Zum Profil von ${escapeHtml(name)}">
               <img class="av-foto" style="${fotoStyle}" src="${photo.replace(/\.(png|jpe?g)$/i, (m, e) => `-${e.toLowerCase()}-klein.webp`)}" data-original="${photo}" alt="${escapeHtml(name)}" loading="lazy" decoding="async" onerror="if(this.dataset.original&&!this.dataset.versucht){this.dataset.versucht=1;this.src=this.dataset.original}else{this.src='/img/webicon.png'}" />
-              <img class="av-rahmen" src="/assets/website-elements/rahmen-${key}-klein.webp?v=7" alt="" loading="lazy" />
+              <img class="av-rahmen" src="/assets/website-elements/rahmen-${key}-klein.webp?v=8" alt="" loading="lazy" />
             </a>
             <details class="av-text">
               <summary>
