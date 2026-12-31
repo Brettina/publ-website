@@ -51,7 +51,7 @@ Geplant:
 - [Ein Lichtstrahl seiner Liebe](https://publish-lohr.com/webpages/webshop/?p=jung-lichtstrahl) von Angela Jung: Eine ehemalige Bürgerin der DDR berichtet von ihren Erlebnissen mit Jesus. (Themen: Christlich, Biografie, Übersetzung)
 - [Den Zweifler in uns zähmen](https://publish-lohr.com/webpages/webshop/?p=reznik-debater) von Peter S. Reznik, Ph.D: Die Hinweise eines jüdischen Therapeuten an Jugendliche und alle, die mit sich hadern. (Themen: Heilung, Ratgeber, Psychologie, Übersetzung)
 - [Morphologische Geheimnisse von erfolgreichen Beziehungen](https://publish-lohr.com/webpages/webshop/?p=reznik-relationships) von Peter S. Reznik, Ph.D: Für alle, die an die Liebe auf den ersten Blick glauben, sowie phenomenologisch Interessierte. (Themen: Beziehung, Gesichtslesen, Ratgeber, Psychologie, Übersetzung)
-- [Wem gehörst du?](https://publish-lohr.com/webpages/webshop/?p=wem-gehoerst-du) von Partei der Vernunft: Was Eigentum bedeutet, was das mit Freiheit zu tun hat und warum wir darüber streiten. (Themen: Libertär, Politik, Philosophie)
+- [Wem gehörst du?](https://publish-lohr.com/webpages/webshop/?p=wem-gehoerst-du) von Wir Libertären: Was Eigentum bedeutet, was das mit Freiheit zu tun hat, und warum wir darüber streiten. (Themen: Libertär, Politik, Philosophie)
 
 ## Autoren
 
@@ -82,4 +82,4 @@ Sie geben ihre persönliche Sicht wieder und sind nicht das Verlagsprogramm.
 - [400.000](https://publish-lohr.com/assets/work/articles/400000/article.html) (2023-03-30): Ein kritischer Kommentar zum gescheiterten Berliner Klima-Volksentscheid und zur Reaktion der Grünen auf die Niederlage.
 - [Neuer Lebensraum im Osten](https://publish-lohr.com/assets/work/articles/lebensraum/article.html) (2023-02-18): Ein kritischer Kommentar zur Haltung der Bundesregierung im Ukraine-Krieg und zu deutschen Waffenlieferungen.
 
-Stand: 2026-12-30
+Stand: 2026-12-31
