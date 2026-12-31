@@ -66,6 +66,12 @@
     .gs-pop{ position: absolute; left: 50%; top: calc(100% + 6px); transform: translateX(-50%); z-index: 20; width: min(280px, 80vw); padding: 12px 14px; border: 1.5px solid #C5A04A;
       border-radius: 12px; background: #1a110b; box-shadow: 0 10px 26px rgba(0,0,0,.6); display: grid; gap: 6px; }
     .gs-pop[hidden]{ display: none; }
+    .gs-einst{ left: 58px; top: auto; bottom: 0; transform: none; width: min(340px, 86vw); max-height: 78vh; overflow: auto; }
+    .gs-einst label{ display: grid; gap: 3px; font-size: .82rem; color: var(--muted); }
+    .gs-einst select, .gs-einst input[type="number"]{ background: #120c08; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 5px 6px; font: inherit; font-size: .85rem; }
+    .gs-einst .gs-reihe{ display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .gs-einst input[type="color"]{ width: 34px; height: 28px; padding: 0; border: 1px solid var(--border); border-radius: 6px; background: none; cursor: pointer; }
+    .gs-einst .gs-reihe button{ padding: 3px 9px; font-size: .8rem; }
     .gs-pop strong{ color: var(--gold); }
     .gs-pop button{ text-align: left; border: 1px solid var(--border); border-radius: 8px; background: rgba(0,0,0,.3); color: var(--text);
       padding: 6px 10px; cursor: pointer; font: inherit; font-size: .88rem; display: flex; justify-content: space-between; gap: 8px; }
@@ -234,6 +240,7 @@
       .gs-preis small{ font-size: .6rem; }
       .gs-kasse-leiste .button{ padding: 8px 12px; font-size: .85rem; }
       .gs-pop{ left: 0; right: 0; width: auto; transform: none; }
+      .gs-einst{ bottom: auto; max-height: 70vh; }   /* top setzt das Skript: direkt unter der Werkzeugleiste */
     }
   </style>
 </head>
@@ -270,7 +277,7 @@
         <li>Senden, zwei Möglichkeiten:
           <br>1. Sicher hochladen (bis 1 GB).
           <br>2. Nur im Ausnahmefall: herunterladen und mir per Link schicken.</li>
-        <li>Beim Senden bekommt jede Seite dieselbe Auflösung (300 dpi).</li>
+        <li>Zahnrad (unten links): Format, Auflösung, Seiten- und Coverfarbe, Material, Papier und Bindung für das ganze Buch. Einzelne Seiten können über „Material“ oben ein anderes Papier bekommen. Beim Senden bekommt jede Seite die gewählte Auflösung (Standard 300 dpi).</li>
         <li>Hochgeladene Projekte werden nach 3 Monaten gelöscht. Länger nötig? Schreiben Sie mir oder speichern Sie das Projekt selbst.</li>
         <li>Richtpreise inkl. MwSt., ggf. zzgl. Versand-/Abholkosten nach Absprache; verbindlich ist mein Angebot.</li>
       </ul>
@@ -279,10 +286,8 @@
 
     <section aria-label="Buch gestalten">
       <div class="gs-oberleiste">
-          <button type="button" class="gs-ober-knopf" id="gs-material-knopf" title="Material wählen (Umschlag oder Papier)" aria-label="Material wählen" aria-haspopup="true" aria-expanded="false">
+          <button type="button" class="gs-ober-knopf" id="gs-material-knopf" title="Material: zugeklappt der Umschlag, aufgeschlagen das Papier dieser Seite (für das ganze Buch: Zahnrad)" aria-label="Material wählen" aria-haspopup="true" aria-expanded="false">
             <svg viewBox="0 0 24 24"><path d="M4 7l8-4 8 4-8 4z"/><path d="M4 12l8 4 8-4"/><path d="M4 17l8 4 8-4"/></svg><span>Material</span></button>
-          <button type="button" class="gs-ober-knopf" id="gs-bindung-knopf" title="Bindung wählen" aria-label="Bindung wählen" aria-haspopup="true" aria-expanded="false">
-            <svg viewBox="0 0 24 24"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6"/><path d="M6 3v18"/><path d="M4 6h4M4 10h4M4 14h4M4 18h4"/></svg><span>Bindung</span></button>
         <span class="gs-seitenfarbe" id="gs-seitenfarbe" title="Hintergrundfarbe der gewählten Seite">
           <label for="gs-farbe-seite">Seitenfarbe</label>
           <input type="color" id="gs-farbe-seite" value="#ffffff" />
@@ -313,7 +318,11 @@
             <svg viewBox="0 0 24 24"><path d="M5 5h14M12 5v14M9 19h6"/></svg></button>
           <button type="button" id="gs-kalender-knopf" title="Kalenderblatt auf die Seite legen oder wieder entfernen" aria-label="Kalenderblatt hinzufügen oder entfernen">
             <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button>
+          <span class="gs-trenner" aria-hidden="true"></span>
+          <button type="button" class="gs-wz-gross" id="gs-einst-knopf" title="Einstellungen für das ganze Buch" aria-label="Einstellungen für das ganze Buch" aria-haspopup="true" aria-expanded="false">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
         </div>
+        <div class="gs-pop gs-einst" id="gs-einst-pop" role="dialog" aria-label="Einstellungen für das ganze Buch" hidden></div>
         <div class="gs-szene" id="gs-szene" data-wz="auswahl"></div>
       </div>
       <p class="gs-hinweis-inhalt" id="gs-hinweis-inhalt" hidden>Inhalt abgewählt: geliefert wird nur der Umschlag.</p>
@@ -339,7 +348,7 @@
         <input id="gs-anzahl" type="number" min="1" max="500" value="1" style="width:5em;" />
       </div>
       <p class="gs-klein" id="gs-groesse"></p>
-      <p class="gs-klein">Beim Herunterladen wird jede Seite und der Umschlag in derselben Auflösung (300 dpi) als Druckbild erzeugt. Kleine Fotos werden dabei hochgerechnet und können unscharf wirken.</p>
+      <p class="gs-klein">Beim Herunterladen wird jede Seite und der Umschlag in der gewählten Auflösung (Zahnrad, Standard 300 dpi) als Druckbild erzeugt. Kleine Fotos werden dabei hochgerechnet und können unscharf wirken.</p>
       <div class="field"><label for="gs-name">Name</label><input id="gs-name" autocomplete="name" /></div>
       <div class="field"><label for="gs-notiz">Notizen</label><textarea id="gs-notiz" rows="2" placeholder="Wünsche, Fragen, Termin"></textarea></div>
       <div class="gs-reihe">
@@ -367,17 +376,25 @@
   (function () {
     const EMAIL = "anfrage@publish-lohr.com";
     const MAX_BYTES = 1024 ** 3;   // hoechstens 1 GB Fotos pro Projekt, wie beim Hochladen
-    const DPI = 300;
 
     /* ===== Angebot und Preise: hier pflegen (vorlaeufige Platzhalter) ===== */
-    const FORMATE = {   // Masse einer Seite in cm
+    const FORMATE = {   // Masse einer Seite in cm (gaengige Fotobuch-Formate)
       a5h:  { text: "A5 hoch",     b: 14.8, h: 21 },
-      q15:  { text: "15 × 15 cm",  b: 15,   h: 15 },
-      q21:  { text: "21 × 21 cm",  b: 21,   h: 21 },
+      a5q:  { text: "A5 quer",     b: 21,   h: 14.8 },
       a4h:  { text: "A4 hoch",     b: 21,   h: 29.7 },
       a4q:  { text: "A4 quer",     b: 29.7, h: 21 },
+      a3q:  { text: "A3 quer",     b: 42,   h: 29.7 },
+      q15:  { text: "15 × 15 cm",  b: 15,   h: 15 },
+      q20:  { text: "20 × 20 cm",  b: 20,   h: 20 },
+      q21:  { text: "21 × 21 cm",  b: 21,   h: 21 },
+      q30:  { text: "30 × 30 cm",  b: 30,   h: 30 },
+      h2030: { text: "20 × 30 cm hoch", b: 20, h: 30 },
+      q3020: { text: "30 × 20 cm quer", b: 30, h: 20 },
       pano: { text: "Panorama 30 × 15 cm", b: 30, h: 15 }
     };
+    const DPI_WAHL = [150, 200, 300, 600];   // Vorschlaege; frei waehlbar von 72 bis 1200 dpi
+    const dpi = () => Math.min(1200, Math.max(72, Number(P.dpi) || 300));
+    const pixel = cm => Math.round(cm / 2.54 * dpi());
     const MATERIAL = {   // Umschlag, Preis je Stueck bei 21 x 21 cm
       soft:   { text: "Softcover (Karton)", preis: 6 },
       hard:   { text: "Hardcover", preis: 14 },
@@ -396,6 +413,7 @@
     const PAPIER =  { glanz: { text: "Fotopapier glänzend", aufpreis: 0 }, matt: { text: "Fotopapier matt", aufpreis: 0.1 } };
     const ECKEN =   { eckig: { text: "Eckig", preis: 0 }, rund: { text: "Abgerundet", preis: 3 }, schraeg: { text: "Abgeschnitten", preis: 4 } };
     const SEITE_GRUND = 0.5;   // je Seite bei 21 x 21 cm, Fotopapier farbig
+    const SEITE_SW = 0.3;      // je Seite bei 21 x 21 cm, wenn alles darauf schwarzweiss ist (Platzhalter)
     const STANDARD = { material: "soft", form: "eckig", bindung: "klebe", papier: "glanz", ecken: "eckig" };   // jeweils guenstigste Wahl: Start, Neu beginnen und abgewaehlte Posten
     // Zuschnitt (Platzhalterpreise)
     const FARBSEITE = 0.5;   // Aufschlag je vollfarbiger (nicht weisser) Seite
@@ -413,7 +431,8 @@
     function neuesProjekt() {
       return { version: 2, format: "a4q", bindung: STANDARD.bindung,   // keine Aufpreis-Optionen von Anfang an
         umschlag: { an: true, material: STANDARD.material, form: STANDARD.form },
-        inhalt: { an: true, papier: STANDARD.papier, ecken: STANDARD.ecken, seiten: 2 },
+        inhalt: { an: true, papier: STANDARD.papier, ecken: STANDARD.ecken, seiten: 2, papierSeiten: {} },   // papierSeiten: abweichendes Papier einzelner Seiten
+        dpi: 300, coverFarbe: null,
         flaechen: {},       // je Flaeche (vorne, hinten, p0, p1, ...) eine Liste frei gesetzter Elemente
         groessen: {},       // Bytes je Foto, fuer die 1-GB-Grenze
         bindungText: "", aus: {}, anzahl: 1,
@@ -488,15 +507,33 @@
                  : key === "papier" ? P.inhalt.papier : P.inhalt.ecken;
       return (P[gruppe].an && !P.aus[key]) ? wert : STANDARD[key];
     }
+    // Papier einer Seite: Einstellung fuer das ganze Buch, einzelne Seiten duerfen abweichen
+    const papierSeiten = () => P.inhalt.papierSeiten || (P.inhalt.papierSeiten = {});
+    const papierVon = f => (P.inhalt.an && !P.aus.papier) ? (papierSeiten()[f] || P.inhalt.papier) : STANDARD.papier;
+    const abweichendePapiere = () => Object.entries(papierSeiten()).filter(([f, w]) => Number(f.slice(1)) < P.inhalt.seiten && w !== P.inhalt.papier);
+    // Schwarzweiss-Seite: alles darauf ohne Farbe (Fotos mit Filter Schwarzweiss, graue Striche und Texte, weisser oder grauer Grund)
+    const grau = c => { const m = /^#?([0-9a-f]{6})$/i.exec(c || ""); if (!m) return false; const n = parseInt(m[1], 16), r = n >> 16, g = n >> 8 & 255, b = n & 255; return Math.max(r, g, b) - Math.min(r, g, b) <= 12; };
+    const fotoOhneFarbe = o => !!o.filter && (o.filter.art === "sw" || (o.filter.art !== "sepia" && Number(o.filter.saett) === 0));
+    const istSchwarzweiss = f => grau(seitenFarbe(f)) && liste(f).every(o =>
+      o.t === "bild" ? fotoOhneFarbe(o) : o.t === "kal" ? true : grau(o.farbe));   // Kalenderblatt: dunkle Schrift auf Weiss
+    function seitenZahlen() {
+      let sw = 0;
+      for (let k = 0; k < P.inhalt.seiten; k++) if (istSchwarzweiss("p" + k)) sw++;
+      return { sw, farbe: P.inhalt.seiten - sw };
+    }
     function posten() {
       const f = faktor(), n = P.inhalt.seiten, I = P.inhalt.an, r = x => Math.round(x * 100) / 100;
+      const z = seitenZahlen(), abw = abweichendePapiere().length;
+      let papierBetrag = 0;
+      for (let k = 0; k < n; k++) papierBetrag += PAPIER[papierVon("p" + k)].aufpreis;
       return [
         { gruppe: "umschlag", key: "material", titel: "Material", tabelle: MATERIAL, wert: P.umschlag.material, betrag: r(MATERIAL[wirksam("material")].preis * f) },
         { gruppe: "umschlag", key: "form",     titel: "Form",     tabelle: FORM,     wert: P.umschlag.form,     betrag: FORM[wirksam("form")].preis },
         { gruppe: "umschlag", key: "bindung",  titel: "Bindung",  tabelle: BINDUNG,  wert: P.bindung,           betrag: I ? BINDUNG[wirksam("bindung")].preis : 0, anfrage: I && BINDUNG[wirksam("bindung")].anfrage },
         { gruppe: "inhalt",   key: "format",   titel: "Format",   tabelle: FORMATE,  wert: P.format,            betrag: 0, fest: true },
-        { gruppe: "inhalt",   key: "seiten",   titel: "Seiten",   wert: n,                                      betrag: I ? r(n * SEITE_GRUND * f) : 0, fest: true },
-        { gruppe: "inhalt",   key: "papier",   titel: "Papier",   tabelle: PAPIER,   wert: P.inhalt.papier,     betrag: I ? r(n * PAPIER[wirksam("papier")].aufpreis * f) : 0 },
+        { gruppe: "inhalt",   key: "seiten",   titel: z.sw ? `Seiten (${z.sw} schwarzweiß)` : "Seiten", wert: n, betrag: I ? r((z.farbe * SEITE_GRUND + z.sw * SEITE_SW) * f) : 0, fest: true },
+        { gruppe: "inhalt",   key: "papier",   titel: "Papier",   tabelle: PAPIER,   wert: P.inhalt.papier,     betrag: I ? r(papierBetrag * f) : 0,
+          info: abw ? `${PAPIER[P.inhalt.papier].text}, ${abw} Seite${abw > 1 ? "n" : ""} abweichend` : "" },
         { gruppe: "inhalt",   key: "ecken",    titel: "Ecken",    tabelle: ECKEN,    wert: P.inhalt.ecken,      betrag: I ? ECKEN[wirksam("ecken")].preis : 0 },
         ...zuschnittPosten(),
         ...farbPosten()
@@ -530,6 +567,7 @@
       if (key === "material") P.umschlag.material = wert; else if (key === "form") P.umschlag.form = wert;
       else if (key === "bindung") P.bindung = wert; else if (key === "format") P.format = wert;
       else if (key === "papier") P.inhalt.papier = wert; else if (key === "ecken") P.inhalt.ecken = wert;
+      else if (key === "papierSeite") { const f = aktiveFlaeche(); if (wert === P.inhalt.papier) delete papierSeiten()[f]; else papierSeiten()[f] = wert; }
       else if (key === "seiten") {
         P.inhalt.seiten = Math.min(400, Math.max(2, Math.round(wert / 2) * 2));
         for (const f of Object.keys(P.flaechen)) if (f[0] === "p" && Number(f.slice(1)) >= P.inhalt.seiten) delete P.flaechen[f];   // weggenommene Seiten (Rueckgaengig holt sie zurueck)
@@ -699,6 +737,7 @@
       w = Math.min(w, sh * 0.78 * v);
       return { w, h: w / v, d: Math.max(6, Math.min(38, P.inhalt.seiten * 0.3)) };
     }
+    const coverStil = () => P.coverFarbe ? `background:${P.coverFarbe};` : "";   // Coverfarbe ersetzt die Materialansicht
     function zeichnenBuch() {
       const { w, h, d } = masse(), v = seitenV();
       const b = el("div", { class: "gs-b3d" });
@@ -709,9 +748,9 @@
         b.style.setProperty("--w", w + "px");
         b.classList.add("gs-form-" + wirksam("form"));
         b.append(
-          flaecheEl("vorne", "gs-vorne", v, { "data-mat": mat }),
-          flaecheEl("hinten", "gs-hinten", v, { "data-mat": mat }),
-          el("div", { class: "gs-ruecken", "data-mat": mat }),
+          flaecheEl("vorne", "gs-vorne", v, { "data-mat": mat, style: coverStil() }),
+          flaecheEl("hinten", "gs-hinten", v, { "data-mat": mat, style: coverStil() }),
+          el("div", { class: "gs-ruecken", "data-mat": mat, style: coverStil() }),
           el("div", { class: "gs-schnitt-r" }), el("div", { class: "gs-schnitt-o" }), el("div", { class: "gs-schnitt-u" })
         );
       } else {
@@ -719,11 +758,11 @@
         b.classList.add("gs-ecken-" + wirksam("ecken"));
         if (!P.inhalt.an) b.classList.add("gs-ausgegraut");
         const seite = (n, klasse) => n < P.inhalt.seiten
-          ? flaecheEl("p" + n, "gs-seite " + klasse + (wirksam("papier") === "glanz" ? " glanz" : ""), v, { style: `background-color:${seitenFarbe("p" + n)};` })
+          ? flaecheEl("p" + n, "gs-seite " + klasse + (papierVon("p" + n) === "glanz" ? " glanz" : ""), v, { style: `background-color:${seitenFarbe("p" + n)};` })
           : el("div", { class: "gs-fl gs-leer " + klasse });
         const l = seite(ansicht * 2, "gs-links"), r = seite(ansicht * 2 + 1, "gs-rechts");
         [l, r].forEach((s, k) => { if (s.dataset.f) s.append(el("span", { class: "gs-nr", text: ansicht * 2 + k + 1 })); });
-        const deckelL = el("div", { class: "gs-deckel gs-deckel-l", "data-mat": mat }), deckelR = el("div", { class: "gs-deckel gs-deckel-r", "data-mat": mat });
+        const deckelL = el("div", { class: "gs-deckel gs-deckel-l", "data-mat": mat, style: coverStil() }), deckelR = el("div", { class: "gs-deckel gs-deckel-r", "data-mat": mat, style: coverStil() });
         const stapelL = el("div", { class: "gs-stapel-h gs-stapel-l" }), stapelR = el("div", { class: "gs-stapel-h gs-stapel-r" });
         // Umschlag aufgeschlagen: links der Vorderdeckel von innen (gespiegelt), rechts der Rueckdeckel von innen
         const cu = schnittFuer("vorne");
@@ -953,6 +992,7 @@
           c.addEventListener("change", () => { P.aus[p.key] = !c.checked; speichern(); zeichnen(); });
           let feld;
           if (p.info) feld = el("span", { text: p.info, style: "font-size:.85rem;" });
+          else if (p.tabelle && ["format", "material", "papier", "bindung"].includes(p.key)) feld = el("span", { text: p.tabelle[p.wert].text, style: "font-size:.85rem;", title: "Ändern über das Zahnrad" });
           else if (p.tabelle) {
             feld = el("select", { "aria-label": p.titel });
             for (const [id, o] of Object.entries(p.tabelle)) feld.add(new Option(o.text, id, false, id === p.wert));
@@ -974,7 +1014,7 @@
       box.hidden = ansicht === "zu";
       if (ansicht !== "zu") document.getElementById("gs-farbe-seite").value = P.seitenFarben[aktiveFlaeche()] || "#ffffff";
     }
-    function zeichnen() { zeichnenBuch(); zeichnenWerkzeuge(); zeichnenKasse(); zeichnenSeitenfarbe(); if (popArt) zeichnenPop(); zeichnenNeu(); }
+    function zeichnen() { zeichnenBuch(); zeichnenWerkzeuge(); zeichnenKasse(); zeichnenSeitenfarbe(); if (popArt) zeichnenPop(); zeichnenEinst(); zeichnenNeu(); }
     // "Neu beginnen" erscheint erst, wenn der Entwurf vom leeren Anfang abweicht
     const LEER = ohneLeere(neuesProjekt());
     function zeichnenNeu() { const leer = ohneLeere(P) === LEER; for (const id of ["gs-neu-oben", "gs-neu"]) document.getElementById(id).hidden = leer; }
@@ -1038,13 +1078,13 @@
     }
     // Ein Auswahlfenster fuer Bindung und Material: zugeklappt Umschlagmaterial, aufgeschlagen Papier
     const pop = document.getElementById("gs-bindung-pop");
-    const popKnoepfe = { bindung: document.getElementById("gs-bindung-knopf"), material: document.getElementById("gs-material-knopf") };
+    const popKnoepfe = { material: document.getElementById("gs-material-knopf") };
     let popArt = null;
     function popInhalt(art) {
       if (art === "bindung") return { titel: "Bindung", tabelle: BINDUNG, wert: P.bindung, key: "bindung", gruppe: "umschlag" };
       return ansicht === "zu"
         ? { titel: "Material Umschlag", tabelle: MATERIAL, wert: P.umschlag.material, key: "material", gruppe: "umschlag", faktor: faktor() }
-        : { titel: "Papier Innenteil", tabelle: PAPIER, wert: P.inhalt.papier, key: "papier", gruppe: "inhalt", proSeite: true };
+        : { titel: `Papier Seite ${Number(aktiveFlaeche().slice(1)) + 1}`, tabelle: PAPIER, wert: papierVon(aktiveFlaeche()), key: "papierSeite", gruppe: "inhalt", proSeite: true };
     }
     function zeichnenPop() {
       if (!popArt) return;
@@ -1075,6 +1115,55 @@
       if (popArt && !pop.contains(e.target) && !Object.values(popKnoepfe).some(k => k.contains(e.target))) popSchliessen();
     });
 
+
+    /* ===== Einstellungen fuer das ganze Buch (Zahnrad) ===== */
+    const einstPop = document.getElementById("gs-einst-pop"), einstKnopf = document.getElementById("gs-einst-knopf");
+    function einstAuswahl(titel, tabelle, wert, beimWechsel, preisText) {
+      const s = el("select", { "aria-label": titel });
+      for (const [id, o] of Object.entries(tabelle)) s.add(new Option(o.text + (preisText ? preisText(o) : ""), id, false, id === wert));
+      s.addEventListener("change", () => { beimWechsel(s.value); speichern(); zeichnen(); });
+      return el("label", {}, [document.createTextNode(titel), s]);
+    }
+    function einstFarbe(titel, wert, setzenFarbe, zuruecktext) {
+      const c = el("input", { type: "color", value: wert || "#ffffff", "aria-label": titel });
+      c.addEventListener("input", () => { setzenFarbe(c.value); speichern(); zeichnenBuch(); zeichnenKasse(); });
+      return el("label", {}, [document.createTextNode(titel), el("div", { class: "gs-reihe" }, [c,
+        el("button", { type: "button", class: "gs-knopf", text: zuruecktext, onclick: () => { setzenFarbe(null); speichern(); zeichnen(); } })])]);
+    }
+    function zeichnenEinst() {
+      if (einstPop.hidden) return;
+      const fmt = FORMATE[P.format], f = faktor();
+      const dpiWahl = el("select", { "aria-label": "Auflösung" });
+      for (const d of DPI_WAHL) dpiWahl.add(new Option(d + " dpi" + (d === 300 ? " (Druckstandard)" : ""), d, false, d === dpi()));
+      if (!DPI_WAHL.includes(dpi())) dpiWahl.add(new Option(dpi() + " dpi (eigene)", dpi(), false, true));
+      const dpiFeld = el("input", { type: "number", min: 72, max: 1200, step: 1, value: dpi(), "aria-label": "Eigene Auflösung in dpi", style: "width:6em;" });
+      const dpiSetzen = v => { P.dpi = Math.min(1200, Math.max(72, Math.round(Number(v)) || 300)); speichern(); zeichnen(); };
+      dpiWahl.addEventListener("change", () => dpiSetzen(dpiWahl.value)); dpiFeld.addEventListener("change", () => dpiSetzen(dpiFeld.value));
+      const abw = abweichendePapiere();
+      einstPop.replaceChildren(...[
+        el("strong", { text: "Für das ganze Buch" }),
+        einstAuswahl("Format", FORMATE, P.format, w => setzen("format", w), o => ` · ${pixel(o.b)} × ${pixel(o.h)} px`),
+        el("label", {}, [document.createTextNode(`Auflösung (eine Seite: ${pixel(fmt.b)} × ${pixel(fmt.h)} px)`), el("div", { class: "gs-reihe" }, [dpiWahl, dpiFeld, document.createTextNode("dpi")])]),
+        einstFarbe("Seitenfarbe (alle Seiten)", P.seitenFarben.p0, c => { for (let n = 0; n < P.inhalt.seiten; n++) farbeSetzen("p" + n, c); P.aus.farbe = false; }, "Weiß"),
+        einstFarbe("Coverfarbe", P.coverFarbe, c => { P.coverFarbe = c; }, "Material zeigen"),
+        einstAuswahl("Material Umschlag", MATERIAL, P.umschlag.material, w => { setzen("material", w); P.aus.material = false; }, o => " · " + euro(Math.round(o.preis * f * 100) / 100)),
+        einstAuswahl("Papier Innenteil", PAPIER, P.inhalt.papier, w => { setzen("papier", w); P.aus.papier = false; }, o => o.aufpreis ? ` · +${euro(o.aufpreis * f)} je Seite` : ""),
+        abw.length ? el("div", { class: "gs-reihe gs-klein" }, [document.createTextNode("Abweichend: " + abw.map(([s, w]) => `Seite ${Number(s.slice(1)) + 1} ${PAPIER[w].text.replace("Fotopapier ", "")}`).join(", ")),
+          el("button", { type: "button", class: "gs-knopf", text: "Alle wie oben", onclick: () => { P.inhalt.papierSeiten = {}; speichern(); zeichnen(); } })]) : null,
+        einstAuswahl("Bindung", BINDUNG, P.bindung, w => { setzen("bindung", w); P.aus.bindung = false; }, o => o.anfrage ? " · auf Anfrage" : " · " + euro(o.preis)),
+        P.bindung === "besonders" ? bindungTextfeld() : null
+      ].filter(Boolean));
+    }
+    function einstSchliessen() { einstPop.hidden = true; einstKnopf.setAttribute("aria-expanded", "false"); }
+    einstKnopf.addEventListener("click", e => {
+      e.stopPropagation();
+      if (!einstPop.hidden) { einstSchliessen(); return; }
+      popSchliessen(); einstPop.hidden = false; einstKnopf.setAttribute("aria-expanded", "true");
+      const leiste = einstKnopf.parentElement;   // Handy: Leiste liegt waagerecht oben, Fenster darunter
+      einstPop.style.top = matchMedia("(max-width: 520px)").matches ? (leiste.offsetTop + leiste.offsetHeight + 6) + "px" : "";
+      zeichnenEinst();
+    });
+    document.addEventListener("pointerdown", e => { if (!einstPop.hidden && !einstPop.contains(e.target) && !einstKnopf.contains(e.target)) einstSchliessen(); });
 
     function aktiveFlaeche() {
       if (ansicht === "zu") return aktiv === "hinten" ? "hinten" : "vorne";
@@ -1491,7 +1580,7 @@
     /* ===== Abschluss ===== */
     const dateiName = () => "gestalten-" + new Date().toISOString().slice(0, 10) + ".zip";
     async function projektZip(mitDruck = true) {   // ohne Druckbilder: kleiner Stand zum spaeteren Weiterbearbeiten
-      const fmt = FORMATE[P.format], W = Math.round(fmt.b / 2.54 * DPI), H = Math.round(fmt.h / 2.54 * DPI);
+      const fmt = FORMATE[P.format], W = pixel(fmt.b), H = pixel(fmt.h);
       const dateien = [], namen = {};
       const ids = [...new Set(Object.values(P.flaechen).flat().filter(o => o.t === "bild").map(o => o.id))];
       for (const id of ids) {
@@ -1501,8 +1590,8 @@
       }
       if (mitDruck && (P.umschlag.an || !P.inhalt.an)) {
         meldung("Umschlag wird erzeugt…");
-        dateien.push({ name: "druck/umschlag-vorne.png", blob: (await rendern("vorne", W, H, null)).blob });
-        dateien.push({ name: "druck/umschlag-hinten.png", blob: (await rendern("hinten", W, H, null)).blob });
+        dateien.push({ name: "druck/umschlag-vorne.png", blob: (await rendern("vorne", W, H, P.coverFarbe)).blob });
+        dateien.push({ name: "druck/umschlag-hinten.png", blob: (await rendern("hinten", W, H, P.coverFarbe)).blob });
       }
       if (mitDruck && P.inhalt.an) {
         for (let n = 0; n < P.inhalt.seiten; n++) {
@@ -1512,7 +1601,7 @@
         }
       }
       const auszug = { ...P, preis: { stueck: stueckpreis(), gesamt: gesamt(), posten: posten().map(({ tabelle, ...r }) => r) }, bilder: namen,
-        druck: { dpi: DPI, breite: W, hoehe: H }, erstellt: new Date().toISOString() };
+        druck: { dpi: dpi(), breite: W, hoehe: H }, erstellt: new Date().toISOString() };
       dateien.unshift({ name: "projekt.json", blob: new Blob([JSON.stringify(auszug, null, 2)], { type: "application/json" }) });
       meldung("Datei wird zusammengestellt…");
       return { zip: await zipErstellen(dateien), W, H };

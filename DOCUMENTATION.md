@@ -3383,9 +3383,26 @@ vorgegebene Seitenaufteilung.
   Anfassen eines Elements verschiebt es (ein schräg stehendes Buch wird dabei
   erst gerade gedreht). Fotos lassen sich
   überall auf der Seite fallen lassen und landen auf der Buchfläche.
-- Material-Fenster: zugeklappt Umschlagmaterial, aufgeschlagen Papier;
-  Bindung-Fenster mit „Besondere Bindung“ und Textfeld (Preis auf Anfrage).
-  Beides wirkt sofort im Preisfeld und ist dort änderbar.
+- Zahnrad „Einstellungen“ (31.12.2026), unterstes Symbol der Werkzeugleiste,
+  so groß wie der Verschieben-Pfeil: gilt für das ganze Buch. Format (zwölf
+  gängige Formate mit Pixelmaß), Auflösung (150/200/300/600 dpi oder eigener
+  Wert 72 bis 1200, `P.dpi`, Standard 300; gilt für alle Druckbilder),
+  Seitenfarbe aller Seiten, Coverfarbe (`P.coverFarbe`, ersetzt die
+  Materialansicht und ist der Hintergrund im Umschlag-Druckbild), Material
+  Umschlag, Papier Innenteil, Bindung (mit „Besondere Bindung“ und Textfeld).
+  Im Preisfeld stehen Format, Material, Papier und Bindung nur noch zur
+  Anzeige. Einen eigenen Bindungsknopf oben gibt es nicht mehr.
+- Material-Knopf oben: zugeklappt Umschlagmaterial, aufgeschlagen das Papier
+  der gewählten Seite. Weicht es vom Buch ab, steht es in
+  `P.inhalt.papierSeiten`; das Zahnrad zeigt „Abweichend: Seite …“ mit „Alle
+  wie oben“, das Preisfeld „x Seiten abweichend“. Papieraufpreis wird je
+  Seite gerechnet (`papierVon`).
+- Schwarzweiß-Seiten: Eine Seite gilt als schwarzweiß, wenn alles darauf ohne
+  Farbe ist: weißer oder grauer Grund, Fotos mit Filter Schwarzweiß (oder
+  Sättigung 0; Sepia zählt als Farbe), graue Striche und Texte;
+  Kalenderblätter (dunkle Schrift auf Weiß) zählen nicht als Farbe. Leere
+  Seiten sind damit schwarzweiß. Preis je Seite `SEITE_SW` (Platzhalter
+  0,30 €) statt `SEITE_GRUND`; das Preisfeld zeigt „Seiten (x schwarzweiß)“.
 - Blättern wie bei einem Buch: nach der letzten Seite liegt die Rückseite oben
   („Zurück“ führt zur letzten Doppelseite, „Vorderseite ›“ dreht das Buch
   um). Bei jedem Wechsel wird die Ansicht zurückgesetzt, damit man nie ein
