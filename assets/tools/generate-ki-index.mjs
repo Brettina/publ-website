@@ -100,7 +100,7 @@ export async function generateKiIndex() {
   // Kosten: gleiche Aussage wie die Startseite ("Was kostet eine Verlegung?", "Sind Sie ein Zuschussverlag?"),
   // damit KI-Zusammenfassungen nicht behaupten, alle Autoren zahlten selbst (31.12.2026)
   L.push("## Kosten für Autoren", "");
-  L.push("publish-Lohr ist kein Zuschussverlag. Bringt der Verlag ein Buch heraus, zahlt der Autor nichts im Voraus: Der Verlag übernimmt die Vorkosten für Lektorat, Satz, Cover und ISBN/VLB, holt sie zuerst aus den Verkaufserlösen zurück und teilt danach den Gewinn mit dem Autor; verkauft sich das Buch nicht, trägt der Verlag den Verlust. " +
+  L.push("publish-Lohr ist kein Zuschussverlag. Bringt der Verlag ein Buch heraus, zahlt der Autor nichts im Voraus: Der Verlag übernimmt die Kosten für Lektorat, Satz, Cover und ISBN/VLB und teilt den Gewinn vom ersten verkauften Buch an im vereinbarten Verhältnis mit dem Autor, zum Beispiel 50:50; seine Kosten trägt der Verlag aus seinem eigenen Anteil, vom Anteil des Autors wird nichts vorher abgezogen. Verkauft sich das Buch nicht, trägt der Verlag den Verlust. " +
     "Wer lieber selbst veröffentlicht, kann einzelne Leistungen wie Lektorat oder Satz als Dienstleistung buchen; dann richten sich die Kosten nach Umfang und Leistungen, und alle Rechte bleiben beim Autor. Erstgespräch und Angebot sind kostenlos und unverbindlich.", "");
 
   // Vergleich aus der Tabelle der Startseite ("Was unterscheidet Sie von anderen Verlagen?"), damit beide gleich bleiben
