@@ -3411,6 +3411,17 @@ vorgegebene Seitenaufteilung.
   SIL Open Font License bzw. Apache 2.0 bei Special Elite), keine Verbindung
   zu Google.
 - Blättern: Auf der Vorderseite führt „‹ Rückseite“ direkt zur Rückseite.
+- Freistellen (31.12.2026): Knopf oben beim gewählten Foto, entfernt den
+  Hintergrund automatisch, ganz im Browser. Modell U-2-Net klein (`u2netp.onnx`,
+  4,6 MB, Apache 2.0, Bezug über die Releases von rembg) mit ONNX Runtime Web
+  1.31.1 (MIT, `ort.wasm.min.js` plus `ort-wasm-simd-threaded.wasm/.mjs`),
+  alles selbst gehostet in `assets/gestalten/freistellen/`, erst beim ersten
+  Klick geladen (zusammen etwa 20 MB), ein Thread (kein COOP/COEP nötig).
+  Ergebnis: neues PNG mit Transparenz im Browserspeicher, `o.id` zeigt darauf;
+  „Rückgängig“ holt das Original zurück, das alte Foto wird beim nächsten
+  Laden aufgeräumt. Gut bei klarem Hauptmotiv, feine Haare oder unruhige
+  Szenen werden nicht perfekt. Keine fremden Dienste, das Foto verlässt das
+  Gerät nicht.
 - Material-Knopf oben: zugeklappt Material der sichtbaren Coverseite,
   aufgeschlagen das Papier der gewählten Seite. Weicht es vom Buch ab, steht es in
   `P.inhalt.papierSeiten`; das Zahnrad zeigt „Abweichend: Seite …“ mit „Alle

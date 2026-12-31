@@ -286,6 +286,7 @@
         <li>Senden, zwei Möglichkeiten:
           <br>1. Sicher hochladen (bis 1 GB).
           <br>2. Nur im Ausnahmefall: herunterladen und mir per Link schicken.</li>
+        <li>Foto anklicken: oben Freistellen (Hintergrund automatisch entfernen; beim ersten Mal werden etwa 20 MB geladen, das Foto verlässt Ihr Gerät dabei nicht), Filter und Rahmen. Text anklicken: Schrift.</li>
         <li>Zahnrad (unten links): Format, Auflösung, Seiten- und Coverfarbe, Material, Papier und Bindung für das ganze Buch. Einzelne Seiten können über „Material“ oben ein anderes Papier bekommen. Beim Senden bekommt jede Seite die gewählte Auflösung (Standard 300 dpi).</li>
         <li>Hochgeladene Projekte werden nach 3 Monaten gelöscht. Länger nötig? Schreiben Sie mir oder speichern Sie das Projekt selbst.</li>
         <li>Richtpreise inkl. MwSt., ggf. zzgl. Versand-/Abholkosten nach Absprache; verbindlich ist mein Angebot.</li>
@@ -1208,11 +1209,60 @@
         popKnoepfe[art] = b; box.append(b);
       };
       if (o && o.t === "bild") {
+        const fb = el("button", { type: "button", class: "gs-ober-knopf", title: "Hintergrund automatisch entfernen (läuft auf Ihrem Gerät)", disabled: freistellenLaeuft });
+        fb.innerHTML = `<svg viewBox="0 0 24 24"><path d="M12 3c3 2 5 5 5 8a5 5 0 0 1-10 0c0-3 2-6 5-8z"/><path d="M3 21h18" stroke-dasharray="2 2"/></svg><span>${freistellenLaeuft ? "Wird freigestellt…" : "Freistellen"}</span>`;
+        fb.addEventListener("click", e => { e.stopPropagation(); freistellen(o); });
+        box.append(fb);
+        if (freiMeldung) box.append(el("span", { class: "gs-klein", style: "align-self:center;", text: freiMeldung }));
         knopf("filter", "Filter", '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 3a9 9 0 0 1 0 18"/>');
         knopf("rahmen", "Rahmen", '<rect x="3" y="3" width="18" height="18" rx="1"/><rect x="7" y="7" width="10" height="10"/>');
       }
       if (o && o.t === "text") knopf("schrift", "Schrift", '<path d="M4 20l6-16h1l6 16M7 14h7"/>');
       if (ELEMENT_POPS.includes(popArt) && !popKnoepfe[popArt]) popSchliessen();
+    }
+    /* ===== Freistellen: Hintergrund automatisch entfernen, ganz auf dem Geraet =====
+       Modell U-2-Net (u2netp, Apache-2.0) mit ONNX Runtime Web (MIT), beides selbst gehostet unter
+       /assets/gestalten/freistellen/; wird erst beim ersten Klick geladen (ca. 20 MB). Das freigestellte
+       Foto wird als neues PNG gespeichert, Rueckgaengig holt das Original zurueck. */
+    const FREI = "/assets/gestalten/freistellen/";
+    let freistellenLaeuft = false, freiSitzung = null, freiMeldung = "";   // Hinweis neben dem Knopf
+    async function freiModell() {
+      if (freiSitzung) return freiSitzung;
+      if (!window.ort) await new Promise((ok, fehler) => { const sc = document.createElement("script"); sc.src = FREI + "ort.wasm.min.js"; sc.onload = ok; sc.onerror = fehler; document.head.append(sc); });
+      ort.env.wasm.wasmPaths = FREI; ort.env.wasm.numThreads = 1;
+      return (freiSitzung = await ort.InferenceSession.create(FREI + "u2netp.onnx", { executionProviders: ["wasm"] }));
+    }
+    async function freistellen(o) {
+      if (freistellenLaeuft) return;
+      freistellenLaeuft = true; freiMeldung = ""; zeichnenElementLeiste();
+      try {
+        const sitzung = await freiModell();
+        const blob = await db("bilder", "get", o.id); if (!blob) throw new Error("Foto fehlt");
+        const bm = await createImageBitmap(blob), N = 320;
+        const klein = document.createElement("canvas"); klein.width = klein.height = N;
+        const kc = klein.getContext("2d"); kc.drawImage(bm, 0, 0, N, N);
+        const px = kc.getImageData(0, 0, N, N).data;
+        let gross = 1; for (let i = 0; i < px.length; i += 4) gross = Math.max(gross, px[i], px[i + 1], px[i + 2]);
+        const mittel = [0.485, 0.456, 0.406], streu = [0.229, 0.224, 0.225], ein = new Float32Array(3 * N * N);
+        for (let i = 0; i < N * N; i++) for (let k = 0; k < 3; k++) ein[k * N * N + i] = (px[i * 4 + k] / gross - mittel[k]) / streu[k];
+        const aus = await sitzung.run({ [sitzung.inputNames[0]]: new ort.Tensor("float32", ein, [1, 3, N, N]) });
+        const m = aus[sitzung.outputNames[0]].data;
+        let lo = Infinity, hi = -Infinity; for (const v of m) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
+        const maske = document.createElement("canvas"); maske.width = maske.height = N;
+        const mc = maske.getContext("2d"), md = mc.createImageData(N, N);
+        for (let i = 0; i < N * N; i++) md.data[i * 4 + 3] = Math.round((m[i] - lo) / (hi - lo || 1) * 255);
+        mc.putImageData(md, 0, 0);
+        const voll = document.createElement("canvas"); voll.width = bm.width; voll.height = bm.height;
+        const vc = voll.getContext("2d"); vc.drawImage(bm, 0, 0);
+        vc.globalCompositeOperation = "destination-in"; vc.imageSmoothingQuality = "high"; vc.drawImage(maske, 0, 0, bm.width, bm.height);
+        bm.close();
+        const neu = await new Promise(ok => voll.toBlob(ok, "image/png"));
+        if (projektBytes() + neu.size > MAX_BYTES) { freiMeldung = "Das freigestellte Foto passt nicht mehr in die 1-GB-Grenze."; return; }
+        const id = neueId(); await db("bilder", "put", neu, id); P.groessen[id] = neu.size;
+        o.id = id; speichern(); freiMeldung = "Freigestellt. „Rückgängig“ holt das Original zurück.";
+      } catch (err) {
+        freiMeldung = "Freistellen hat nicht geklappt. Bitte später erneut versuchen.";
+      } finally { freistellenLaeuft = false; zeichnen(); }
     }
     function zeichnenElementPop() {
       const o = sel && liste(sel.f)[sel.i];
