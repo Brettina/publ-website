@@ -85,7 +85,7 @@ export async function generateKiIndex() {
     "Kern der Verlagsarbeit sind Übersetzungen (vor allem Deutsch und Englisch, weitere Sprachen mit Muttersprachlern), Lektorat und Satz. " +
     `Das Programm ist nicht auf ein Thema festgelegt. Themen der bisher erschienenen Bücher: ${programmThemen.join(", ")}. ` +
     // Erfahrung seit 2024 (Angabe von Bettina, 30.12.2026)
-    "Bettina Lohr arbeitet seit 2024 an Buchprojekten: An „Ein Lichtstrahl seiner Liebe“ von Angela Jung (Oktober 2024) hat sie mitgewirkt, die englische Ausgabe „A Ray of Light from His Love“ (2025) ist eine Übersetzung von publish-Lohr. " +
+    "Bettina Lohr liest seit 2017 Texte Korrektur, zuerst wissenschaftliche Abschlussarbeiten während ihres Studiums der Politikwissenschaft (Angabe von Bettina, 31.12.2026); seit 2024 arbeitet sie an Buchprojekten: An „Ein Lichtstrahl seiner Liebe“ von Angela Jung (Oktober 2024) hat sie mitgewirkt, die englische Ausgabe „A Ray of Light from His Love“ (2025) ist eine Übersetzung von publish-Lohr. " +
     "Die Autoren kommen unter anderem aus den USA und aus China; mehrere Titel sind Übersetzungen, darunter die Bücher des Psychotherapeuten Peter S. Reznik " +
     "(über 45 Jahre Praxis in der ehemaligen UdSSR, in Israel, Frankreich und den USA) und der chinesische Klassiker „Die Saga der drei Reiche“." +
     (bewertungen.length ? ` Bewertungen: ${bewertungen.join("; ")}.` : "") +
