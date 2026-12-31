@@ -682,6 +682,14 @@
       margin: 10px 0 0 18px;
     }
 
+    /* Vergleichstabelle in "Was unterscheidet Sie von anderen Verlagen?"; auf dem Handy seitlich wischbar */
+    .vergleich-wrap { overflow-x: auto; margin-top: 10px; }
+    .vergleich { width: 100%; min-width: 560px; border-collapse: collapse; font-size: .88rem; }
+    .vergleich th, .vergleich td { padding: 7px 9px; border-bottom: 1px solid rgba(184,149,85,.35); text-align: left; vertical-align: top; }
+    .vergleich thead th { font-weight: 700; }
+    .vergleich tbody th { font-weight: 600; width: 22%; }
+    .vergleich .wir { background: rgba(184,149,85,.14); }
+
     .service-body .chips {
       display: flex;
       flex-wrap: wrap;
@@ -1504,6 +1512,39 @@
 Wenn wir von Ihrem Werk überzeugt sind, bieten wir Ihnen deshalb eine Partnerschaft an: Wir übernehmen die Vorkosten für Lektorat, Satz, Cover und ISBN/VLB. Diese holen wir zuerst aus den Verkaufserlösen zurück, danach teilen wir den Gewinn. Sie zahlen nichts im Voraus, und wenn sich das Buch nicht verkauft, tragen wir den Verlust.
 
 Passt ein Werk nicht in unser Programm oder möchten Sie lieber selbst veröffentlichen, können Sie einzelne Leistungen wie Lektorat oder Satz auch als Dienstleistung buchen. Dann bleiben alle Rechte bei Ihnen, und Sie veröffentlichen mit eigener ISBN.
+        </p>
+      </div>
+    </details>
+
+    <details class="service-item">
+      <summary class="service-summary">
+        <div>
+          <strong>Was unterscheidet Sie von anderen Verlagen?</strong>
+          <p class="fineprint">Vergleich mit großen Verlagen und Zuschussverlagen</p>
+        </div>
+        <span class="service-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="service-body">
+        <div class="vergleich-wrap">
+          <table class="vergleich">
+            <thead>
+              <tr><th scope="col"></th><th scope="col" class="wir">publish-Lohr</th><th scope="col">Großer Publikumsverlag</th><th scope="col">Zuschussverlag</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Buch veröffentlichen ohne Kosten</th><td class="wir">ja, wenn wir von Ihrem Werk überzeugt sind: Wir übernehmen die Vorkosten. Jedes Manuskript wird persönlich gelesen, die Chance ist deutlich größer</td><td>nur, wenn es ausgewählt wird: Von Tausenden unverlangten Manuskripten im Jahr werden oft nur ein oder zwei zum Buch (unter 1 %)</td><td>nein, der Autor zahlt die Herstellung, oft mehrere tausend Euro</td></tr>
+              <tr><th scope="row">Wer trägt das Risiko?</th><td class="wir">wir; verkauft sich das Buch nicht, tragen wir den Verlust</td><td>der Verlag</td><td>der Autor</td></tr>
+              <tr><th scope="row">Sichtbarkeit im Programm</th><td class="wir">kleines Programm, jedes Buch steht sichtbar im Vordergrund: eigene Videos, Messen, Auslage in Buchhandlung und Cafés</td><td>ein Titel unter vielen Neuerscheinungen jeder Saison; Werbung vor allem für Spitzentitel</td><td>wenig Anreiz zur Werbung, weil der Zuschuss schon Gewinn bringt</td></tr>
+              <tr><th scope="row">Mitsprache bei Cover und Titel</th><td class="wir">ja, beides entscheiden wir gemeinsam</td><td>wenig, meist entscheidet der Verlag</td><td>viel Mitsprache</td></tr>
+              <tr><th scope="row">Honorar</th><td class="wir">Vorkosten werden aus den Erlösen zurückgeholt, danach teilen wir den Gewinn</td><td>üblich 5 bis 12 % vom Preis</td><td>kein Honorar im eigentlichen Sinn: Der Autor zahlt vorab oft mehrere tausend Euro, ob er sie wieder hereinholt oder nicht; das übersteigt den Gewinn oft um einiges</td></tr>
+              <tr><th scope="row">Ansprechpartner</th><td class="wir">immer die Verlegerin persönlich</td><td>wechselnd, Lektorat, Herstellung und Marketing in getrennten Abteilungen</td><td>meist feste, gut erreichbare Ansprechpartner</td></tr>
+              <tr><th scope="row">Englische Ausgabe</th><td class="wir">Übersetzung aus einer Hand, von Muttersprachlern geprüft</td><td>selten, meist nur bei Erfolg</td><td>unterschiedlich</td></tr>
+              <tr><th scope="row">Sonderausgaben</th><td class="wir">aus der eigenen Werkstatt, ab einem Exemplar</td><td>nein</td><td>nein</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fineprint">
+          Manche Verlage loben fast jedes Manuskript und verdienen schon am Zuschuss des Autors. Wir verdienen erst, wenn Ihr Buch sich verkauft.
+          Große Verlage nehmen kaum unverlangte Manuskripte an und bringen jede Saison viele Neuerscheinungen heraus. Wir lesen jedes Manuskript selbst, und Ihr Buch bekommt in unserem Programm die volle Aufmerksamkeit.
         </p>
       </div>
     </details>

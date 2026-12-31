@@ -18,6 +18,21 @@ Neuester Eintrag zuerst.
 
 -->
 
+## 2026-12-31 — delta — Vergleichstabelle „Was unterscheidet Sie von anderen Verlagen?“ (Startseite)
+
+- Geprüfte Bereiche: vergleichende Werbung und Herabsetzung (§ 6 UWG).
+- Ergebnis: Vergleich nur mit Verlagsarten (großer Publikumsverlag,
+  Zuschussverlag), keine Namen, keine Bewertungen einzelner Verlage zitiert.
+  Zahlen belegt: unter 1 % (Tausende unverlangte Manuskripte, ein oder zwei
+  Bücher im Jahr, netzpolitik.org 2018 nach Initiative Fairer Buchmarkt),
+  Honorar 5 bis 12 %. Aussagen zu Mitsprache und Ansprechpartnern bei
+  Zuschussverlagen nach Angabe von Bettina. Neue Zeilen nur mit Beleg oder
+  eigener Erfahrung, nie abwertend.
+- Quellen: https://www.gesetze-im-internet.de/uwg_2004/__6.html ,
+  https://www.frankfurt-main.ihk.de/recht/uebersicht-alle-rechtsthemen/wettbewerbsrecht/unlauterer-wettbewerb/vergleichende-werbung/verunglimpfung-5196258 ,
+  https://netzpolitik.org/2018/bestseller-algorithmus-ist-das-kunst-oder-kann-das-weg/ ,
+  https://bildungsportal.sachsen.de/opal/oer/5AYipox2po1w
+
 ## 2026-12-31 — delta — Anfrage: Cookie-Richtlinie, Speicher im Browser, Einwilligungsbanner
 
 - Geprüfte Bereiche: § 25 TDDDG (alle Zugriffe auf das Endgerät, nicht nur

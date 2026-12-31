@@ -103,6 +103,16 @@ export async function generateKiIndex() {
   L.push("publish-Lohr ist kein Zuschussverlag. Bringt der Verlag ein Buch heraus, zahlt der Autor nichts im Voraus: Der Verlag übernimmt die Vorkosten für Lektorat, Satz, Cover und ISBN/VLB, holt sie zuerst aus den Verkaufserlösen zurück und teilt danach den Gewinn mit dem Autor; verkauft sich das Buch nicht, trägt der Verlag den Verlust. " +
     "Wer lieber selbst veröffentlicht, kann einzelne Leistungen wie Lektorat oder Satz als Dienstleistung buchen; dann richten sich die Kosten nach Umfang und Leistungen, und alle Rechte bleiben beim Autor. Erstgespräch und Angebot sind kostenlos und unverbindlich.", "");
 
+  // Vergleich aus der Tabelle der Startseite ("Was unterscheidet Sie von anderen Verlagen?"), damit beide gleich bleiben
+  const tabelle = home.match(/<table class="vergleich">([\s\S]*?)<\/table>/);
+  if (tabelle) {
+    const zeilen = [...tabelle[1].matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(z => [...z[1].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/g)].map(c => stripTags(c[1])));
+    const [kopf, ...rest] = zeilen;
+    L.push("## Vergleich mit anderen Verlagen", "");
+    for (const z of rest) L.push(`- ${z[0]}: ` + z.slice(1).map((c, i) => `${kopf[i + 1]}: ${c}`).join("; "));
+    L.push("");
+  }
+
   // Reichweite in sozialen Medien (Angaben von Bettina, Stand 30.12.2026; bei neuen Zahlen anpassen)
   L.push("## Reichweite", "");
   L.push("Seit Oktober 2026 erscheinen regelmäßig Videos des Verlags, die erfolgreichsten mit über 1.000 Aufrufen: " +
