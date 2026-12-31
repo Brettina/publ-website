@@ -980,7 +980,11 @@
       box.hidden = ansicht === "zu";
       if (ansicht !== "zu") document.getElementById("gs-farbe-seite").value = P.seitenFarben[aktiveFlaeche()] || "#ffffff";
     }
-    function zeichnen() { zeichnenBuch(); zeichnenWerkzeuge(); zeichnenKasse(); zeichnenSeitenfarbe(); if (popArt) zeichnenPop(); }
+    function zeichnen() { zeichnenBuch(); zeichnenWerkzeuge(); zeichnenKasse(); zeichnenSeitenfarbe(); if (popArt) zeichnenPop(); zeichnenNeu(); }
+    // "Neu beginnen" erscheint erst, wenn der Entwurf vom leeren Anfang abweicht
+    const ohneLeere = q => JSON.stringify(q, (k, v) => Array.isArray(v) && !v.length ? undefined : v);   // leere Flaechenlisten zaehlen nicht
+    const LEER = ohneLeere(neuesProjekt());
+    function zeichnenNeu() { const leer = ohneLeere(P) === LEER; for (const id of ["gs-neu-oben", "gs-neu"]) document.getElementById(id).hidden = leer; }
 
     /* ===== Werkzeuge waehlen: zum Bearbeiten dreht sich das Buch gerade ===== */
     function sofortGerade() {

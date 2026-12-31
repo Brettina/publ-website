@@ -3568,12 +3568,16 @@ Bewertung). Optional `kurz`: angezeigter Ausschnitt mit „…“ davor und dana
 ### Neustart-Knöpfe oben rechts (seit 30.12.2026)
 - Webshop: „Auswahl leeren“ rechts neben der Sortiment-Überschrift
   (`#cart-clear-oben`), ruft dieselbe Funktion wie „Alles leeren“ (mit
-  Rückfrage), ausgegraut bei leerer Auswahl.
+  Rückfrage), nur sichtbar, wenn etwas in der Auswahl liegt.
 - Gestalten: „Neu beginnen“ rechts neben der Überschrift (`#gs-neu-oben`),
   gleicher Neustart wie im Preisfeld (Entwurf und Fotos aus dem Browser
-  löschen, mit Rückfrage).
+  löschen, mit Rückfrage). Beide Knöpfe (`#gs-neu-oben`, `#gs-neu`) nur
+  sichtbar, wenn der Entwurf vom leeren Anfang abweicht (`zeichnenNeu`,
+  Vergleich mit `neuesProjekt()`, leere Flächenlisten zählen nicht).
 - Archiv: „Suche leeren“ (`#archiv-leeren`) leert Feld, Treffer und `?q=`;
-  das Archiv speichert nichts.
+  das Archiv speichert nichts. Nur sichtbar, wenn etwas im Suchfeld steht.
+- Regel seit 31.12.2026: Neustart-Knöpfe erscheinen erst, wenn es etwas zu
+  leeren gibt.
 
 ### Dateien für KI-Suchdienste
 Seit 30.12.2026 (mit Bettina abgestimmt, weil KI-Dienste den Verlag als
