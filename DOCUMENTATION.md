@@ -3392,8 +3392,27 @@ vorgegebene Seitenaufteilung.
   Umschlag, Papier Innenteil, Bindung (mit „Besondere Bindung“ und Textfeld).
   Im Preisfeld stehen Format, Material, Papier und Bindung nur noch zur
   Anzeige. Einen eigenen Bindungsknopf oben gibt es nicht mehr.
-- Material-Knopf oben: zugeklappt Umschlagmaterial, aufgeschlagen das Papier
-  der gewählten Seite. Weicht es vom Buch ab, steht es in
+- Regel „ganzes Buch, einzelne Seite darf abweichen“ (31.12.2026): Das Zahnrad
+  stellt für das ganze Buch ein, die Knöpfe oben gelten nur für die sichtbare
+  Seite bzw. Coverseite. Gilt für Seitenfarbe (`P.grundFarbe`, Abweichung in
+  `P.seitenFarben`), Papier (`P.inhalt.papierSeiten`), Coverfarbe und
+  Covermaterial (`P.coverFarbe`/`P.umschlag.material`, Abweichung je Seite in
+  `P.coverSeiten.vorne/hinten`; Materialpreis = Mittel beider Seiten) und
+  Schrift (`P.schrift`, Abweichung je Text in `o.schrift`). Das Zahnrad zeigt
+  unter jeder Einstellung „Abweichend: Seite 3 ×“; × setzt diese Seite zurück,
+  „Alle wie oben“ alle.
+- Foto anklicken: oben „Filter“ (Original, Schwarzweiß, Sepia, Warm,
+  Verblasst, Regler für Helligkeit, Kontrast, Sättigung; `o.filter`) und
+  „Rahmen“ (Ohne, Gefedert, Abgerundet, Rund, Bilderrahmen Gold/Holz,
+  Passepartout, Polaroid, Schatten; `o.rahmen`, unabhängig von der Schere).
+  Im Editor per CSS, im Druckbild dieselben Schritte als Farbmatrix
+  (`filterMatrix`) und Canvas. Text anklicken: „Schrift“ mit acht Schriften;
+  sieben liegen selbst gehostet in `assets/gestalten/schriften/` (Google Fonts,
+  SIL Open Font License bzw. Apache 2.0 bei Special Elite), keine Verbindung
+  zu Google.
+- Blättern: Auf der Vorderseite führt „‹ Rückseite“ direkt zur Rückseite.
+- Material-Knopf oben: zugeklappt Material der sichtbaren Coverseite,
+  aufgeschlagen das Papier der gewählten Seite. Weicht es vom Buch ab, steht es in
   `P.inhalt.papierSeiten`; das Zahnrad zeigt „Abweichend: Seite …“ mit „Alle
   wie oben“, das Preisfeld „x Seiten abweichend“. Papieraufpreis wird je
   Seite gerechnet (`papierVon`).
