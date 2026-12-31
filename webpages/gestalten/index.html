@@ -396,7 +396,7 @@
     const PAPIER =  { glanz: { text: "Fotopapier glänzend", aufpreis: 0 }, matt: { text: "Fotopapier matt", aufpreis: 0.1 } };
     const ECKEN =   { eckig: { text: "Eckig", preis: 0 }, rund: { text: "Abgerundet", preis: 3 }, schraeg: { text: "Abgeschnitten", preis: 4 } };
     const SEITE_GRUND = 0.5;   // je Seite bei 21 x 21 cm, Fotopapier farbig
-    const STANDARD = { material: "soft", form: "eckig", bindung: "klebe", papier: "glanz", ecken: "eckig" };
+    const STANDARD = { material: "soft", form: "eckig", bindung: "klebe", papier: "glanz", ecken: "eckig" };   // jeweils guenstigste Wahl: Start, Neu beginnen und abgewaehlte Posten
     // Zuschnitt (Platzhalterpreise)
     const FARBSEITE = 0.5;   // Aufschlag je vollfarbiger (nicht weisser) Seite
     const ZUSCHNITT = { umschlag: 8, alleSeiten: 6, seite: 1 };
@@ -411,9 +411,9 @@
     const seitenV = () => FORMATE[P.format].b / FORMATE[P.format].h;
 
     function neuesProjekt() {
-      return { version: 2, format: "a4q", bindung: "klebe",
-        umschlag: { an: true, material: "hard", form: "eckig" },
-        inhalt: { an: true, papier: "glanz", ecken: "eckig", seiten: 2 },
+      return { version: 2, format: "a4q", bindung: STANDARD.bindung,   // keine Aufpreis-Optionen von Anfang an
+        umschlag: { an: true, material: STANDARD.material, form: STANDARD.form },
+        inhalt: { an: true, papier: STANDARD.papier, ecken: STANDARD.ecken, seiten: 2 },
         flaechen: {},       // je Flaeche (vorne, hinten, p0, p1, ...) eine Liste frei gesetzter Elemente
         groessen: {},       // Bytes je Foto, fuer die 1-GB-Grenze
         bindungText: "", aus: {}, anzahl: 1,
