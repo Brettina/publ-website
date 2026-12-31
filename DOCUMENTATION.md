@@ -3434,7 +3434,7 @@ vorgegebene Seitenaufteilung.
 - Kalenderblatt: Kalendersymbol legt ein Blatt mitten auf die gewählte Seite,
   erneuter Klick entfernt es. Verschiebbar, mit den Knöpfen wie bei Fotos
   (entfernen, Größe, drehen, Ebene); Pfeile ‹ › auf dem Blatt schalten den
-  Monat (alle Monate und Jahre), oben Auswahl von Monat und Jahr. Das Jahr
+  Monat (alle Monate und Jahre); keine zusätzliche Leiste über dem Buch (31.12.2026). Das Jahr
   steht oben rechts im Blatt, auch im Druckbild.
 - Leere Flächen zeigen ein Ablagefeld „Fotos hierher ziehen, oder klicken“
   (nur Anzeige, nicht im Druck); beim Hineinziehen leuchtet die Fläche unter
@@ -3570,8 +3570,12 @@ Bewertung). Optional `kurz`: angezeigter Ausschnitt mit „…“ davor und dana
   (`#cart-clear-oben`), ruft dieselbe Funktion wie „Alles leeren“ (mit
   Rückfrage), nur sichtbar, wenn etwas in der Auswahl liegt.
 - Gestalten: „Neu beginnen“ rechts neben der Überschrift (`#gs-neu-oben`),
-  gleicher Neustart wie im Preisfeld (Entwurf und Fotos aus dem Browser
-  löschen, mit Rückfrage). Beide Knöpfe (`#gs-neu-oben`, `#gs-neu`) nur
+  gleicher Neustart wie im Preisfeld (Entwurf leeren, mit Rückfrage). Seit
+  31.12.2026 mit „Rückgängig“ zurückholbar, solange die Seite offen ist; die
+  Fotos bleiben dafür bis zum nächsten Öffnen der Seite im Browser und werden
+  dann von `bilderAufraeumen` gelöscht. Der Verlauf vergleicht Stände ohne
+  leere Flächenlisten (`ohneLeere`), sonst zählte schon das Zeichnen als
+  Änderung. Beide Knöpfe (`#gs-neu-oben`, `#gs-neu`) nur
   sichtbar, wenn der Entwurf vom leeren Anfang abweicht (`zeichnenNeu`,
   Vergleich mit `neuesProjekt()`, leere Flächenlisten zählen nicht).
 - Archiv: „Suche leeren“ (`#archiv-leeren`) leert Feld, Treffer und `?q=`;

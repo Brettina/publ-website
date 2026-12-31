@@ -249,7 +249,7 @@
       <span class="gs-klein" id="gs-oben-meldung" style="margin:0 0 0 auto;" aria-live="polite"></span>
       <button type="button" class="gs-knopf" id="gs-stand-speichern" title="Aktuellen Stand als kleine Projektdatei herunterladen (ohne Druckbilder), später mit „Projekt öffnen“ weiterbearbeiten" style="font-size:.88rem;"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px;margin-right:5px;"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Stand speichern</button>
       <label class="gs-knopf" title="Gespeicherten Stand oder Projektdatei laden und weiterbearbeiten" style="font-size:.88rem;"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px;margin-right:5px;"><path d="M3 7h6l2 2h10v10H3z"/></svg>Projekt öffnen<input type="file" id="gs-oeffnen-oben" accept=".zip" hidden /></label>
-      <button type="button" class="gs-knopf" id="gs-neu-oben" title="Entwurf und Fotos aus Ihrem Browser löschen" style="font-size:.88rem;"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px;margin-right:5px;"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Neu beginnen</button>
+      <button type="button" class="gs-knopf" id="gs-neu-oben" title="Entwurf leeren (rückgängig machbar)" style="font-size:.88rem;"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px;margin-right:5px;"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Neu beginnen</button>
     </div>
 
     <dialog class="gs-info" id="gs-info" aria-labelledby="gs-info-titel">
@@ -441,17 +441,19 @@
     // Speichern mit Verlauf: jeder gespeicherte Stand kommt in den Rueckgaengig-Stapel
     // (Aenderungen innerhalb von 0,3 s, etwa beim Tippen, zaehlen als ein Schritt).
     let speichernTimer, letzter = null, zurueckStapel = [], vorStapel = [];
+    // Vergleich ohne leere Flaechenlisten: die legt schon das Zeichnen an, sie sind keine Aenderung
+    const ohneLeere = q => JSON.stringify(q, (k, v) => Array.isArray(v) && !v.length ? undefined : v);
     function speichern() { clearTimeout(speichernTimer); speichernTimer = setTimeout(festhalten, 300); }
     function festhalten() {
       clearTimeout(speichernTimer);
-      const jetzt = JSON.stringify(P);
+      const jetzt = ohneLeere(P);
       if (jetzt === letzter) return;
       if (letzter !== null) { zurueckStapel.push(letzter); if (zurueckStapel.length > 100) zurueckStapel.shift(); vorStapel = []; }
       letzter = jetzt;
       db("projekt", "put", P, "aktuell");
       verlaufKnoepfe();
     }
-    function verlaufNeu() { zurueckStapel = []; vorStapel = []; letzter = JSON.stringify(P); verlaufKnoepfe(); }
+    function verlaufNeu() { zurueckStapel = []; vorStapel = []; letzter = ohneLeere(P); verlaufKnoepfe(); }
     function verlaufSchritt(von, nach) {
       festhalten();
       if (!von.length) return;
@@ -779,15 +781,7 @@
       }
       const o = sel && liste(sel.f)[sel.i];
       if (!o) return;
-      if (o.t === "kal") {
-        const [j, mo] = o.monat.split("-").map(Number);
-        const ms = el("select", { "aria-label": "Monat" });
-        MONATE.forEach((n, k) => ms.add(new Option(n, k + 1, false, k + 1 === mo)));
-        const js = el("input", { type: "number", min: 1, max: 9999, value: j, "aria-label": "Jahr", style: "width:6em;" });
-        const setzenMonat = () => { const jj = Math.min(9999, Math.max(1, parseInt(js.value, 10) || j)); o.monat = `${String(jj).padStart(4, "0")}-${String(ms.value).padStart(2, "0")}`; speichern(); zeichnen(); };
-        ms.addEventListener("change", setzenMonat); js.addEventListener("change", setzenMonat);
-        box.append(ms, js, el("button", { type: "button", text: "Kalenderblatt entfernen", onclick: loeschen }));
-      }
+      if (o.t === "kal" || o.t === "bild") return;   // Kalenderblatt und Foto: alles ueber die Knoepfe und Pfeile am Element selbst
       box.append(el("button", { type: "button", text: "Nach vorne", onclick: () => { const l = liste(sel.f); l.push(l.splice(sel.i, 1)[0]); sel.i = l.length - 1; speichern(); zeichnen(); } }));
     }
     /* ===== Schneidwerkzeug ===== */
@@ -982,7 +976,6 @@
     }
     function zeichnen() { zeichnenBuch(); zeichnenWerkzeuge(); zeichnenKasse(); zeichnenSeitenfarbe(); if (popArt) zeichnenPop(); zeichnenNeu(); }
     // "Neu beginnen" erscheint erst, wenn der Entwurf vom leeren Anfang abweicht
-    const ohneLeere = q => JSON.stringify(q, (k, v) => Array.isArray(v) && !v.length ? undefined : v);   // leere Flaechenlisten zaehlen nicht
     const LEER = ohneLeere(neuesProjekt());
     function zeichnenNeu() { const leer = ohneLeere(P) === LEER; for (const id of ["gs-neu-oben", "gs-neu"]) document.getElementById(id).hidden = leer; }
 
@@ -1626,10 +1619,10 @@
 
     document.getElementById("gs-neu-oben").addEventListener("click", () => document.getElementById("gs-neu").click());   // gleicher Neustart wie im Preisfeld
     document.getElementById("gs-neu").addEventListener("click", async () => {
-      if (!confirm("Neu beginnen? Der aktuelle Entwurf und seine Fotos werden aus Ihrem Browser gelöscht.")) return;
-      for (const id of await db("bilder", "getAllKeys")) await db("bilder", "delete", id);
-      bildUrls.clear(); P = neuesProjekt(); ansicht = "zu"; sel = null; rx = ANSICHT_3D.rx; ry = ANSICHT_3D.ry; wz = "auswahl";
-      db("projekt", "put", P, "aktuell"); verlaufNeu(); zeichnen(); meldung("");
+      if (!confirm("Neu beginnen? Der aktuelle Entwurf wird geleert. „Rückgängig“ holt ihn zurück, solange die Seite offen ist; die Fotos werden beim nächsten Öffnen der Seite aus Ihrem Browser gelöscht.")) return;
+      // Fotos bleiben bis zum naechsten Laden im Browser (bilderAufraeumen beim Start), damit Rueckgaengig sie noch findet
+      P = neuesProjekt(); ansicht = "zu"; sel = null; rx = ANSICHT_3D.rx; ry = ANSICHT_3D.ry; wz = "auswahl";
+      festhalten(); zeichnen(); meldung("");
     });
 
     let groesseTimer;
