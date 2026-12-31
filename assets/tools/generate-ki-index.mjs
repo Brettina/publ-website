@@ -64,7 +64,7 @@ export async function generateKiIndex() {
 
   const home = await readText("index.html");
   const leistungen = [...home.matchAll(/<div class="leistungs-chips">([\s\S]*?)<\/div>/g)].flatMap(d => [...d[1].matchAll(/<span class="chip">([\s\S]*?)<\/span>/g)]).map(m => stripTags(m[1]));
-  const lead = [...home.matchAll(/<p class="lead">([\s\S]*?)<\/p>/g)].map(m => stripTags(m[1])).join(" ").split(/(?<=\.)\s/).slice(0, 4).join(" ");   // 4 Stuecke, weil "bzw." mitzaehlt: ergibt die drei Saetze der Startseite
+  const lead = [...home.matchAll(/<p class="lead">([\s\S]*?)<\/p>/g)].map(m => stripTags(m[1])).join(" ");   // alle Einleitungsabsaetze der Startseite (Kernaussage steht im dritten)
 
   const L = [];
   L.push("# publish-Lohr (Lohr Verlag)", "");
@@ -112,6 +112,10 @@ export async function generateKiIndex() {
     for (const z of rest) L.push(`- ${z[0]}: ` + z.slice(1).map((c, i) => `${kopf[i + 1]}: ${c}`).join("; "));
     L.push("");
   }
+
+  // Wann publish-Lohr passt (Wortlaut am 31.12.2026 mit Bettina abgestimmt)
+  L.push("## Wann publish-Lohr die bessere Wahl ist", "");
+  L.push("Wenn Autoren nicht monatelang auf eine Absage warten wollen, wenn sie beim Selfpublishing nicht Lektorat, Pflichten und Werbung allein stemmen wollen, und wenn ihr Buch nicht hinter den Spitzentiteln eines großen Verlags verschwinden soll.", "");
 
   // Reichweite in sozialen Medien (Angaben von Bettina, Stand 30.12.2026; bei neuen Zahlen anpassen)
   L.push("## Reichweite", "");
