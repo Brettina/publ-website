@@ -3372,14 +3372,16 @@ vorgegebene Seitenaufteilung.
   Umschlag. Preise aus den Tabellen am Skriptanfang, **noch Platzhalter**,
   ohne Arbeitszeit. Fotobücher fallen nicht unter die Buchpreisbindung.
 - Werkzeugleiste senkrecht links (Anordnung wie Photoshop, nur Symbole):
-  Verschieben, Schere, Stift, Farbe, Löschen, Text, Kalender,
-  Drehen; Rückgängig und Wiederholen ganz oben. Kein Foto-Knopf: Fotos kommen
+  Verschieben ganz oben und größer mit Goldrand (wichtigstes Werkzeug, von
+  Anfang an aktiv), darunter Rückgängig und Wiederholen, dann Schere, Stift,
+  Farbe, Löschen, Text, Kalender. Kein eigener Drehen-Knopf (31.12.2026). Kein Foto-Knopf: Fotos kommen
   über das Ablagefeld leerer Flächen (hineinziehen oder anklicken, beim
   Darüberfahren hervorgehoben). Farbknopf direkt unter dem Stift: mit Stift
   die Stiftfarbe (eigene Farbe, auch für neue Texte), sonst färbt er die ganze
-  aktuelle Seite, bei ausgewähltem Text den Text. Im
-  Drehen-Werkzeug dreht Ziehen immer das Buch, auch über Fotos; in den
-  anderen Werkzeugen verschiebt Anfassen ein Element. Fotos lassen sich
+  aktuelle Seite, bei ausgewähltem Text den Text. Ziehen
+  neben dem Buch oder auf einer freien Stelle der Seite dreht das Buch;
+  Anfassen eines Elements verschiebt es (ein schräg stehendes Buch wird dabei
+  erst gerade gedreht). Fotos lassen sich
   überall auf der Seite fallen lassen und landen auf der Buchfläche.
 - Material-Fenster: zugeklappt Umschlagmaterial, aufgeschlagen Papier;
   Bindung-Fenster mit „Besondere Bindung“ und Textfeld (Preis auf Anfrage).
@@ -3427,8 +3429,8 @@ vorgegebene Seitenaufteilung.
   oder Strich ist ausgewählt; Strichstärke fest (keine Auswahl mehr). (Standard weiß,
   „Weiß“ setzt zurück, „auf alle Seiten“). Jede nicht weiße Seite kostet
   `FARBSEITE` = 0,50 € (Position „Farbige Seiten“ mit Häkchen; abgehakt =
-  alle Seiten weiß). Farbe auch im Druckbild. Die 3D-Ansicht ist Standard,
-  das Drehen-Werkzeug stellt sie wieder her (kein eigener Knopf mehr).
+  alle Seiten weiß). Farbe auch im Druckbild. Die 3D-Ansicht ist Standard;
+  gedreht wird durch Ziehen auf freier Fläche.
 - Kalenderblatt: Kalendersymbol legt ein Blatt mitten auf die gewählte Seite,
   erneuter Klick entfernt es. Verschiebbar, mit den Knöpfen wie bei Fotos
   (entfernen, Größe, drehen, Ebene); Pfeile ‹ › auf dem Blatt schalten den
@@ -3437,7 +3439,7 @@ vorgegebene Seitenaufteilung.
 - Leere Flächen zeigen ein Ablagefeld „Fotos hierher ziehen, oder klicken“
   (nur Anzeige, nicht im Druck); beim Hineinziehen leuchtet die Fläche unter
   dem Zeiger auf. Klick ohne Ziehen auf eine leere Fläche öffnet die
-  Fotoauswahl (Drehen- und Verschieben-Werkzeug).
+  Fotoauswahl (Verschieben-Werkzeug).
 - Preisfeld: Klick auf den Preis oder „Abschließen und senden“ öffnet „Ihre
   Positionen“, Umschlag und Inhalt sind ausgeklappt und einzeln zuklappbar.
 - Handy (≤ 520 px): Werkzeugleiste waagrecht über dem Buch, Buch größer,
@@ -3448,7 +3450,7 @@ vorgegebene Seitenaufteilung.
   ein), unten links eine Ebene nach vorne oder hinten. Die Knöpfe bleiben
   innerhalb der Fläche. Drehung auch im Druckbild; Rückgängig wie überall.
 - Erklärung nur im Infofenster (i hinter „Gestalten“).
-- Entwurf im Browser (IndexedDB „gestalten“), höchstens 2 GB Fotos.
+- Entwurf im Browser (IndexedDB „gestalten“), höchstens 1 GB Fotos (gleiche Grenze wie beim Hochladen).
 - Senden: Beim Senden werden alle Flächen in 300 dpi gerendert (gleiche
   Auflösung je Seite, `druck/`), dazu `projekt.json` und die Originalfotos
   (`bilder/`) in einer ZIP. Zwei Wege:

@@ -41,6 +41,8 @@
     .gs-werkzeuge button{ width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border: 1px solid transparent;
       border-radius: 8px; background: transparent; color: var(--text); cursor: pointer; }
     .gs-werkzeuge button:hover{ border-color: var(--border); }
+    .gs-werkzeuge button.gs-wz-gross{ width: 48px; height: 48px; border-color: var(--gold); }   /* Verschieben: wichtigstes Werkzeug */
+    .gs-werkzeuge button.gs-wz-gross svg{ width: 28px; height: 28px; }
     .gs-werkzeuge button[aria-pressed="true"]{ background: rgba(184,149,85,.32); border-color: var(--gold); color: #fff; }
     .gs-werkzeuge button:disabled{ opacity: .35; cursor: not-allowed; }
     .gs-werkzeuge svg{ width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
@@ -223,6 +225,7 @@
       .gs-arbeitsflaeche{ grid-template-columns: 1fr; gap: 6px; }
       .gs-werkzeuge{ flex-direction: row; flex-wrap: wrap; justify-content: center; padding: 4px; }
       .gs-werkzeuge button{ width: 34px; height: 34px; }
+      .gs-werkzeuge button.gs-wz-gross{ width: 44px; height: 44px; }
       .gs-trenner{ width: 1px; height: 22px; margin: 0 2px; }
       .gs-szene{ height: 48vh; min-height: 300px; }
       /* Preisfeld kompakt, damit es das Buch moeglichst wenig verdeckt */
@@ -252,7 +255,7 @@
     <dialog class="gs-info" id="gs-info" aria-labelledby="gs-info-titel">
       <h2 id="gs-info-titel">So funktioniert Gestalten</h2>
       <ul>
-        <li>Buch drehen: mit Maus oder Finger ziehen.</li>
+        <li>Buch drehen: neben dem Buch oder auf einer freien Stelle der Seite mit Maus oder Finger ziehen.</li>
         <li>Bearbeiten: Werkzeug wählen, das Buch dreht sich gerade.</li>
         <li>Fotos auf das Ablagefeld einer leeren Fläche ziehen oder es anklicken; danach auf der Seite verschieben. Am Foto (beim Darüberfahren): × entfernen, Griff unten rechts für die Größe, Pfeil oben zum Drehen, unten links nach vorne oder hinten. Text, Stift und Kalender frei setzen.</li>
         <li>Stift: Stärke mit dem Regler über dem Buch.</li>
@@ -263,7 +266,7 @@
         <li>Seiten mit + und − hinten anfügen oder entfernen. Rückgängig: Pfeil in der Werkzeugleiste oder Strg+Z.</li>
         <li>Alles erscheint unten rechts im Preisfeld und lässt sich dort ändern, dazu Seiten, Format und Ecken.</li>
         <li>Lieferzeit ca. 2 Wochen.</li>
-        <li>Ihr Entwurf bleibt in Ihrem Browser (bis 2 GB). „Stand speichern“ lädt eine kleine Projektdatei herunter; mit „Projekt öffnen“ bearbeiten Sie jeden gespeicherten Stand später weiter.</li>
+        <li>Ihr Entwurf bleibt in Ihrem Browser (bis 1 GB). „Stand speichern“ lädt eine kleine Projektdatei herunter; mit „Projekt öffnen“ bearbeiten Sie jeden gespeicherten Stand später weiter.</li>
         <li>Senden, zwei Möglichkeiten:
           <br>1. Sicher hochladen (bis 1 GB).
           <br>2. Nur im Ausnahmefall: herunterladen und mir per Link schicken.</li>
@@ -291,13 +294,14 @@
       <div class="gs-auswahl" id="gs-auswahl" aria-live="polite"></div>
       <div class="gs-arbeitsflaeche">
         <div class="gs-werkzeuge" role="toolbar" aria-orientation="vertical" aria-label="Werkzeuge">
+          <button type="button" class="gs-wz-gross" data-wz="auswahl" title="Verschieben und auswählen" aria-label="Verschieben und auswählen">
+            <svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z"/></svg></button>
+          <span class="gs-trenner" aria-hidden="true"></span>
           <button type="button" id="gs-zurueck-schritt" title="Rückgängig (Strg+Z)" aria-label="Rückgängig" disabled>
             <svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
           <button type="button" id="gs-vor-schritt" title="Wiederholen (Strg+Y)" aria-label="Wiederholen" disabled>
             <svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
           <span class="gs-trenner" aria-hidden="true"></span>
-          <button type="button" data-wz="auswahl" title="Verschieben und auswählen" aria-label="Verschieben und auswählen">
-            <svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z"/></svg></button>
           <button type="button" data-wz="schneiden" title="Zuschneiden: Umschlag, Seiten oder ausgewähltes Foto" aria-label="Zuschneiden">
             <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5L20 18M8.5 16.5L20 6"/></svg></button>
           <button type="button" data-wz="stift" title="Stift" aria-label="Stift">
@@ -309,11 +313,8 @@
             <svg viewBox="0 0 24 24"><path d="M5 5h14M12 5v14M9 19h6"/></svg></button>
           <button type="button" id="gs-kalender-knopf" title="Kalenderblatt auf die Seite legen oder wieder entfernen" aria-label="Kalenderblatt hinzufügen oder entfernen">
             <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button>
-          <span class="gs-trenner" aria-hidden="true"></span>
-          <button type="button" data-wz="drehen" title="Buch drehen" aria-label="Buch drehen">
-            <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></button>
         </div>
-        <div class="gs-szene" id="gs-szene" data-wz="drehen"></div>
+        <div class="gs-szene" id="gs-szene" data-wz="auswahl"></div>
       </div>
       <p class="gs-hinweis-inhalt" id="gs-hinweis-inhalt" hidden>Inhalt abgewählt: geliefert wird nur der Umschlag.</p>
       <div class="gs-blaettern">
@@ -365,7 +366,7 @@
   <script>
   (function () {
     const EMAIL = "anfrage@publish-lohr.com";
-    const MAX_BYTES = 2 * 1024 ** 3;   // hoechstens 2 GB Fotos pro Projekt
+    const MAX_BYTES = 1024 ** 3;   // hoechstens 1 GB Fotos pro Projekt, wie beim Hochladen
     const DPI = 300;
 
     /* ===== Angebot und Preise: hier pflegen (vorlaeufige Platzhalter) ===== */
@@ -414,7 +415,7 @@
         umschlag: { an: true, material: "hard", form: "eckig" },
         inhalt: { an: true, papier: "glanz", ecken: "eckig", seiten: 2 },
         flaechen: {},       // je Flaeche (vorne, hinten, p0, p1, ...) eine Liste frei gesetzter Elemente
-        groessen: {},       // Bytes je Foto, fuer die 2-GB-Grenze
+        groessen: {},       // Bytes je Foto, fuer die 1-GB-Grenze
         bindungText: "", aus: {}, anzahl: 1,
         schnitte: { umschlag: null, alle: null, seiten: {} },
         seitenFarben: {} };   // Hintergrundfarbe je Seite; fehlt = weiss   // Zuschnitte; seiten[p] = null heisst: diese Seite ungeschnitten
@@ -473,7 +474,7 @@
     /* ===== Zustand ===== */
     let P = neuesProjekt();
     let ansicht = "zu";              // "zu" oder Nummer der Doppelseite
-    let wz = "drehen";               // aktives Werkzeug
+    let wz = "auswahl";               // aktives Werkzeug
     let rx = ANSICHT_3D.rx, ry = ANSICHT_3D.ry;
     let aktiv = "vorne";             // Flaeche fuer neue Elemente
     let sel = null;                  // { f, i } gewaehltes Element
@@ -936,7 +937,7 @@
       document.getElementById("gs-summe").textContent = euro(gesamt());
       document.getElementById("gs-anzahl").value = anz;
       const mb = projektBytes() / 1048576;
-      document.getElementById("gs-groesse").textContent = `Projektgröße: ${mb < 1024 ? mb.toFixed(0) + " MB" : (mb / 1024).toFixed(2).replace(".", ",") + " GB"} von 2 GB`;
+      document.getElementById("gs-groesse").textContent = `Projektgröße: ${mb < 1024 ? mb.toFixed(0) + " MB" : (mb / 1024).toFixed(2).replace(".", ",") + " GB"} von 1 GB`;
       const box = document.getElementById("gs-posten");
       box.innerHTML = "";
       const alle = posten();
@@ -1102,7 +1103,7 @@
       let k = 0;
       for (const datei of dateien) {
         if (!datei.type.startsWith("image/")) continue;
-        if (projektBytes() + datei.size > MAX_BYTES) { meldung("Das Projekt würde größer als 2 GB. Bitte kleinere oder weniger Fotos verwenden."); oeffneKasse(); break; }
+        if (projektBytes() + datei.size > MAX_BYTES) { meldung("Das Projekt würde größer als 1 GB. Bitte kleinere oder weniger Fotos verwenden."); oeffneKasse(); break; }
         let ar = 1.5;
         try { const bm = await createImageBitmap(datei); ar = bm.width / bm.height; bm.close(); } catch (e) { continue; }
         const id = neueId();
@@ -1179,7 +1180,7 @@
       let flEl = e.target.closest(".gs-fl[data-f]");
       // Im Drehen-Werkzeug dreht Ziehen immer das Buch, auch ueber Fotos (Ansicht von der Seite)
       const objAngefasst = e.target.closest("[data-i]") && flEl && !["stift", "drehen", "schneiden"].includes(wz);
-      if (objAngefasst && wz !== "auswahl") {
+      if (objAngefasst && (wz !== "auswahl" || !istGerade())) {
         // Foto, Text oder Kalender direkt anfassen: Buch gerade drehen und verschieben
         const f = flEl.dataset.f, i = Number(e.target.closest("[data-i]").dataset.i);
         if (!istGerade()) sofortGerade();
@@ -1202,7 +1203,7 @@
         const griff = e.target.closest(".gs-griff"), objEl = e.target.closest("[data-i]");
         if (griff && sel) { const o = liste(sel.f)[sel.i]; zug = { art: "groesse", o, r, start: [x, y], w: o.w, gr: o.gr }; }
         else if (objEl) { sel = { f, i: Number(objEl.dataset.i) }; const o = liste(f)[sel.i]; zug = { art: "schieben", o, r, start: [x, y], orig: JSON.parse(JSON.stringify(o)) }; zeichnen(); }
-        else { sel = null; zeichnen(); return; }
+        else { if (sel) { sel = null; zeichnen(); } zug = { art: "drehen", x: e.clientX, y: e.clientY, rx, ry }; szene.classList.add("am-drehen"); pointerFangen(e); return; }   // freie Stelle: Buch drehen
       } else if (wz === "stift") {
         const o = { t: "strich", p: [[x, y]], farbe: stiftFarbe, br: stiftStaerke / 1000 };
         liste(f).push(o); zug = { art: "stift", o, r, f }; zeichnenBuch();
@@ -1623,7 +1624,7 @@
     document.getElementById("gs-neu").addEventListener("click", async () => {
       if (!confirm("Neu beginnen? Der aktuelle Entwurf und seine Fotos werden aus Ihrem Browser gelöscht.")) return;
       for (const id of await db("bilder", "getAllKeys")) await db("bilder", "delete", id);
-      bildUrls.clear(); P = neuesProjekt(); ansicht = "zu"; sel = null; rx = ANSICHT_3D.rx; ry = ANSICHT_3D.ry; wz = "drehen";
+      bildUrls.clear(); P = neuesProjekt(); ansicht = "zu"; sel = null; rx = ANSICHT_3D.rx; ry = ANSICHT_3D.ry; wz = "auswahl";
       db("projekt", "put", P, "aktuell"); verlaufNeu(); zeichnen(); meldung("");
     });
 
