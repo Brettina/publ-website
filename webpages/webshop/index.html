@@ -1835,6 +1835,13 @@ body{
       video.playsInline = true;
       video.preload = "metadata";
       video.style.display = "none";
+      // Am Ende des Films: zum naechsten Bild; ist der Film allein, steht er
+      // wieder am Anfang und bleibt angehalten (keine Endlosschleife)
+      let weiter = null;
+      video.addEventListener("ended", () => {
+        video.currentTime = 0;
+        if (weiter) weiter();
+      });
 
       function renderCurrent() {
         const src = imgs[idx];
@@ -1868,6 +1875,7 @@ body{
           renderCurrent();
           Array.from(dots.children).forEach((d, di) => d.classList.toggle("is-active", di === idx));
         }
+        weiter = () => show(idx + 1);
 
         const prev = document.createElement("button");
         prev.type = "button";
